@@ -1,7 +1,7 @@
 {
   "status": "READY",
   "target_date": "2026-11-28",
-  "generated_at_utc": "2026-11-28T20:27:12.425712+00:00",
+  "generated_at_utc": "2026-11-28T20:52:08.599503+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 106,
   "slate_teams": [
@@ -16,12 +16,12 @@
     "Philadelphia 76ers",
     "Washington Wizards"
   ],
-  "teams_affected": 7,
-  "absences_modeled": 18,
-  "recipient_rows": 64,
+  "teams_affected": 8,
+  "absences_modeled": 19,
+  "recipient_rows": 74,
   "unallocated_minutes": 61.77,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 103
+  "adjustment_rows": 113
 }
