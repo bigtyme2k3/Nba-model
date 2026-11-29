@@ -53,9 +53,9 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,3133603,Kelly Oubre Jr.,G,True,False,37.0,19.0,4.0,0.0,2.0,1.0,0.0,2.0,2.0,6.0,8.0,2.0,3.0,5.0,5.0,9.0,espn_api
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,4395712,Andrew Nembhard,G,True,False,38.0,9.0,1.0,9.0,2.0,0.0,4.0,1.0,0.0,3.0,15.0,0.0,3.0,3.0,5.0,-7.0,espn_api
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,4396909,Aaron Nesmith,G,True,False,35.0,19.0,6.0,4.0,1.0,1.0,2.0,1.0,5.0,6.0,16.0,3.0,8.0,4.0,4.0,2.0,espn_api
-401910048,2026,2026-11-28,Pacers,Indiana,IND,away,2580365,Larry Nance Jr.,F,False,False,10.0,4.0,5.0,0.0,0.0,0.0,0.0,2.0,3.0,1.0,2.0,0.0,1.0,2.0,2.0,-11.0,espn_api
+401910048,2026,2026-11-28,Pacers,Indiana,IND,away,2580365,Larry Nance Jr.,F,False,False,10.0,4.0,5.0,0.0,1.0,0.0,0.0,2.0,3.0,1.0,2.0,0.0,1.0,2.0,2.0,-11.0,espn_api
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,4278355,Obi Toppin,F,False,False,22.0,15.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,6.0,9.0,3.0,6.0,0.0,0.0,-4.0,espn_api
-401910048,2026,2026-11-28,Pacers,Indiana,IND,away,4398207,Jalen Slawson,F,False,False,13.0,2.0,2.0,1.0,2.0,0.0,1.0,0.0,2.0,1.0,3.0,0.0,1.0,0.0,0.0,-5.0,espn_api
+401910048,2026,2026-11-28,Pacers,Indiana,IND,away,4398207,Jalen Slawson,F,False,False,13.0,2.0,2.0,1.0,1.0,0.0,1.0,0.0,2.0,1.0,3.0,0.0,1.0,0.0,0.0,-5.0,espn_api
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,5106060,Jarace Walker,F,False,False,10.0,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,3.0,1.0,2.0,0.0,0.0,-5.0,espn_api
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,2530530,T.J. McConnell,G,False,False,12.0,8.0,1.0,2.0,1.0,1.0,0.0,0.0,1.0,3.0,7.0,0.0,0.0,2.0,2.0,3.0,espn_api
 401910048,2026,2026-11-28,Pacers,Indiana,IND,away,4065731,Jay Huff,C,False,True,,,,,,,,,,,,,,,,,espn_api
@@ -73,14 +73,14 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910048,2026,2026-11-28,Bulls,Chicago,CHI,home,4066650,Zach Collins,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910048,2026,2026-11-28,Bulls,Chicago,CHI,home,5044385,Leonard Miller,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4222252,Isaiah Hartenstein,C,True,False,32.0,2.0,12.0,4.0,1.0,0.0,2.0,6.0,6.0,1.0,7.0,0.0,0.0,0.0,2.0,-18.0,espn_api
-401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4278073,Shai Gilgeous-Alexander,G,True,False,35.0,31.0,1.0,8.0,0.0,0.0,3.0,0.0,1.0,13.0,27.0,4.0,7.0,1.0,2.0,-24.0,espn_api
+401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4278073,Shai Gilgeous-Alexander,G,True,False,35.0,31.0,0.0,8.0,0.0,0.0,3.0,0.0,0.0,13.0,27.0,4.0,7.0,1.0,2.0,-24.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4432185,Micah Peavy,G,True,False,24.0,6.0,9.0,1.0,0.0,1.0,0.0,3.0,6.0,2.0,7.0,2.0,4.0,0.0,0.0,1.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4900671,Ajay Mitchell,G,True,False,33.0,24.0,4.0,6.0,1.0,0.0,2.0,1.0,3.0,9.0,14.0,2.0,4.0,4.0,5.0,8.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,5241364,Bennett Stirtz,G,True,False,17.0,6.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,2.0,4.0,2.0,3.0,0.0,0.0,-1.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4684208,Brooks Barnhizer,F,False,False,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,2991350,Alex Caruso,G,False,False,24.0,13.0,3.0,4.0,1.0,0.0,1.0,0.0,3.0,5.0,8.0,3.0,6.0,0.0,0.0,0.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,3133626,Kenrich Williams,G,False,False,22.0,8.0,4.0,1.0,1.0,0.0,0.0,0.0,4.0,3.0,7.0,2.0,5.0,0.0,0.0,1.0,espn_api
-401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4683778,Jared McCain,G,False,False,31.0,9.0,4.0,1.0,0.0,0.0,1.0,0.0,4.0,4.0,16.0,1.0,10.0,0.0,0.0,-7.0,espn_api
+401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4683778,Jared McCain,G,False,False,31.0,9.0,5.0,1.0,0.0,0.0,1.0,0.0,5.0,4.0,16.0,1.0,10.0,0.0,0.0,-7.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,4702384,Nique Clifford,G,False,False,16.0,9.0,2.0,1.0,0.0,0.0,1.0,1.0,1.0,4.0,5.0,1.0,1.0,0.0,0.0,1.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,5105800,Josh Dix,G,False,False,5.0,3.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,3.0,1.0,3.0,0.0,0.0,-4.0,espn_api
 401910049,2026,2026-11-28,Thunder,Oklahoma City,OKC,away,5174983,Aday Mara,C,False,True,,,,,,,,,,,,,,,,,espn_api
