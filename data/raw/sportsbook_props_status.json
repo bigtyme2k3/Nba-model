@@ -14,12 +14,12 @@
     "player_threes",
     "player_points_rebounds_assists"
   ],
-  "events_found": 10,
-  "events_queried": 10,
-  "min_minutes_to_tip": null,
-  "max_minutes_to_tip": null,
-  "rows": 7766,
-  "unique_players": 130,
+  "events_found": 3,
+  "events_queried": 3,
+  "min_minutes_to_tip": 20.0,
+  "max_minutes_to_tip": 115.0,
+  "rows": 2749,
+  "unique_players": 44,
   "books_returned": [
     "draftkings",
     "fanatics",
@@ -33,11 +33,11 @@
     "player_rebounds",
     "player_threes"
   ],
-  "http_calls": 10,
-  "api_requests_used": "14755",
-  "api_requests_remaining": "5245",
+  "http_calls": 3,
+  "api_requests_used": "14803",
+  "api_requests_remaining": "5197",
   "api_requests_last": "5",
   "error": null,
   "output_prefix": "sportsbook_props",
-  "generated_at_utc": "2026-11-29T14:18:19.758358+00:00"
+  "generated_at_utc": "2026-11-29T19:21:44.097395+00:00"
 }

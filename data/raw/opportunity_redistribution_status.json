@@ -1,7 +1,7 @@
 {
   "status": "READY",
   "target_date": "2026-11-29",
-  "generated_at_utc": "2026-11-29T14:19:08.610862+00:00",
+  "generated_at_utc": "2026-11-29T19:21:58.223272+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 112,
   "slate_teams": [
@@ -27,11 +27,11 @@
     "Utah Jazz"
   ],
   "teams_affected": 5,
-  "absences_modeled": 9,
+  "absences_modeled": 10,
   "recipient_rows": 45,
   "unallocated_minutes": 0.023,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 103
+  "adjustment_rows": 104
 }
