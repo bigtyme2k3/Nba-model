@@ -404,12 +404,12 @@
       ]
     }
   },
-  "generated_at_utc": "2026-11-28T18:53:44.333722+00:00",
+  "generated_at_utc": "2026-11-29T08:05:18.285953+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 193,
+  "forward_prop_bets": 195,
   "matched_closes": 5,
-  "match_rate": 0.0259,
+  "match_rate": 0.0256,
   "avg_line_clv": 0.4,
   "positive_line_clv_rate": 0.2,
   "same_line_price_rows": 4,
@@ -440,9 +440,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 62,
+      "entries": 64,
       "matched_closes": 1,
-      "match_rate": 0.0161,
+      "match_rate": 0.0156,
       "avg_line_clv": 2.0,
       "positive_line_clv_rate": 1.0,
       "same_line_price_rows": 0,
@@ -453,9 +453,9 @@
   },
   "by_stat": {
     "AST": {
-      "entries": 53,
+      "entries": 54,
       "matched_closes": 1,
-      "match_rate": 0.0189,
+      "match_rate": 0.0185,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 1,
@@ -475,9 +475,9 @@
       "beat_close_rate": null
     },
     "PTS": {
-      "entries": 46,
+      "entries": 47,
       "matched_closes": 2,
-      "match_rate": 0.0435,
+      "match_rate": 0.0426,
       "avg_line_clv": 1.0,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -521,7 +521,7 @@
       "beat_close_rate": 1.0
     },
     "50740eff3b8234e824ee7bb4b3d8e89a121f6b8a3c503cc302838f90b542b615": {
-      "entries": 50,
+      "entries": 52,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -556,9 +556,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 136,
+      "entries": 138,
       "matched_closes": 5,
-      "match_rate": 0.0368,
+      "match_rate": 0.0362,
       "avg_line_clv": 0.4,
       "positive_line_clv_rate": 0.2,
       "same_line_price_rows": 4,

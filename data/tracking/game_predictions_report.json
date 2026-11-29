@@ -1,90 +1,250 @@
 {
-  "generated_at_utc": "2026-11-28T20:27:54.548139+00:00",
+  "generated_at_utc": "2026-11-29T08:05:42.064897+00:00",
   "season_from": "2026-10-27",
-  "games": 218,
+  "games": 223,
   "first_date": "2026-10-27",
-  "last_date": "2026-11-27",
+  "last_date": "2026-11-28",
   "winner": {
-    "model_wins": 131,
-    "model_losses": 87,
+    "model_wins": 134,
+    "model_losses": 89,
     "model_rate": 0.6009,
-    "market_favorite_wins": 128,
-    "market_favorite_losses": 87,
-    "market_favorite_rate": 0.5953,
-    "games_with_market_line": 215
+    "market_favorite_wins": 131,
+    "market_favorite_losses": 89,
+    "market_favorite_rate": 0.5955,
+    "games_with_market_line": 220
   },
   "spread": {
-    "games": 218,
-    "model_wins": 102,
-    "model_losses": 116,
-    "model_win_rate": 0.4679,
-    "follow_units": -22.29,
-    "follow_roi": -0.1023,
-    "fade_units": -8.52,
-    "fade_roi": -0.0391,
+    "games": 223,
+    "model_wins": 104,
+    "model_losses": 119,
+    "model_win_rate": 0.4664,
+    "follow_units": -23.55,
+    "follow_roi": -0.1056,
+    "fade_units": -7.78,
+    "fade_roi": -0.0349,
     "qualified_bets": "12-13"
   },
   "total": {
-    "games": 218,
-    "model_wins": 99,
-    "model_losses": 119,
-    "model_win_rate": 0.4541,
-    "follow_units": -29.5,
-    "follow_roi": -0.1353,
-    "fade_units": 0.58,
-    "fade_roi": 0.0027,
+    "games": 223,
+    "model_wins": 102,
+    "model_losses": 121,
+    "model_win_rate": 0.4574,
+    "follow_units": -28.79,
+    "follow_roi": -0.1291,
+    "fade_units": -0.51,
+    "fade_roi": -0.0023,
     "qualified_bets": "5-10"
   },
   "error": {
-    "model_margin_mae": 12.26,
-    "model_total_mae": 17.08,
-    "market_total_mae": 14.45,
-    "total_games": 218
+    "model_margin_mae": 12.37,
+    "model_total_mae": 16.93,
+    "market_total_mae": 14.4,
+    "total_games": 223
   },
   "phases": {
     "EARLY": {
-      "games": 71,
+      "games": 76,
       "winner": {
-        "wins": 41,
-        "losses": 30,
-        "rate": 0.5775
-      },
-      "ats": {
-        "wins": 27,
-        "losses": 44,
-        "rate": 0.3803
-      },
-      "ou": {
-        "wins": 30,
-        "losses": 41,
-        "rate": 0.4225
-      },
-      "margin_mae": 10.14,
-      "total_mae": 16.97,
-      "line_total_mae": 15.93
-    },
-    "ADJUSTED": {
-      "games": 73,
-      "winner": {
-        "wins": 41,
+        "wins": 44,
         "losses": 32,
-        "rate": 0.5616
+        "rate": 0.5789
       },
       "ats": {
-        "wins": 28,
-        "losses": 45,
-        "rate": 0.3836
+        "wins": 30,
+        "losses": 46,
+        "rate": 0.3947
       },
       "ou": {
         "wins": 34,
-        "losses": 39,
-        "rate": 0.4658
+        "losses": 42,
+        "rate": 0.4474
       },
-      "margin_mae": 10.18,
-      "total_mae": 16.72,
-      "line_total_mae": 15.72
+      "margin_mae": 10.49,
+      "total_mae": 16.49,
+      "line_total_mae": 15.64
+    },
+    "ADJUSTED": {
+      "games": 78,
+      "winner": {
+        "wins": 43,
+        "losses": 35,
+        "rate": 0.5513
+      },
+      "ats": {
+        "wins": 31,
+        "losses": 47,
+        "rate": 0.3974
+      },
+      "ou": {
+        "wins": 37,
+        "losses": 41,
+        "rate": 0.4744
+      },
+      "margin_mae": 10.62,
+      "total_mae": 16.32,
+      "line_total_mae": 15.46
     },
     "history": [
+      {
+        "date": "2026-11-28",
+        "phase": "EARLY",
+        "game": "Philadelphia 76ers @ Houston Rockets",
+        "pred_winner": "Houston Rockets",
+        "winner": "Houston Rockets",
+        "pred_home_margin": 13.1,
+        "home_margin": 38.0,
+        "market_home_line": -12.5,
+        "pred_total": 230.3,
+        "total": 224.0,
+        "market_total": 219.88,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "EARLY",
+        "game": "Orlando Magic @ Washington Wizards",
+        "pred_winner": "Orlando Magic",
+        "winner": "Orlando Magic",
+        "pred_home_margin": -0.8,
+        "home_margin": -25.0,
+        "market_home_line": 3.5,
+        "pred_total": 223.3,
+        "total": 207.0,
+        "market_total": 219.25,
+        "winner_right": true,
+        "ats_right": false,
+        "ou_right": false
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "EARLY",
+        "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+        "pred_winner": "Oklahoma City Thunder",
+        "winner": "Milwaukee Bucks",
+        "pred_home_margin": -5.1,
+        "home_margin": 8.0,
+        "market_home_line": 11.5,
+        "pred_total": 229.3,
+        "total": 230.0,
+        "market_total": 228.5,
+        "winner_right": false,
+        "ats_right": true,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "EARLY",
+        "game": "Indiana Pacers @ Chicago Bulls",
+        "pred_winner": "Chicago Bulls",
+        "winner": "Chicago Bulls",
+        "pred_home_margin": 9.2,
+        "home_margin": 1.0,
+        "market_home_line": -3.12,
+        "pred_total": 231.8,
+        "total": 215.0,
+        "market_total": 234.12,
+        "winner_right": true,
+        "ats_right": false,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "EARLY",
+        "game": "Brooklyn Nets @ Charlotte Hornets",
+        "pred_winner": "Charlotte Hornets",
+        "winner": "Brooklyn Nets",
+        "pred_home_margin": 4.9,
+        "home_margin": -2.0,
+        "market_home_line": -6.0,
+        "pred_total": 225.5,
+        "total": 234.0,
+        "market_total": 212.75,
+        "winner_right": false,
+        "ats_right": true,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "ADJUSTED",
+        "game": "Philadelphia 76ers @ Houston Rockets",
+        "pred_winner": "Houston Rockets",
+        "winner": "Houston Rockets",
+        "pred_home_margin": 12.2,
+        "home_margin": 38.0,
+        "market_home_line": -13.5,
+        "pred_total": 232.2,
+        "total": 224.0,
+        "market_total": 220.88,
+        "winner_right": true,
+        "ats_right": false,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "ADJUSTED",
+        "game": "Orlando Magic @ Washington Wizards",
+        "pred_winner": "Washington Wizards",
+        "winner": "Orlando Magic",
+        "pred_home_margin": 0.4,
+        "home_margin": -25.0,
+        "market_home_line": 5.38,
+        "pred_total": 223.5,
+        "total": 207.0,
+        "market_total": 217.38,
+        "winner_right": false,
+        "ats_right": false,
+        "ou_right": false
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "ADJUSTED",
+        "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+        "pred_winner": "Oklahoma City Thunder",
+        "winner": "Milwaukee Bucks",
+        "pred_home_margin": -11.8,
+        "home_margin": 8.0,
+        "market_home_line": 13.0,
+        "pred_total": 226.7,
+        "total": 230.0,
+        "market_total": 222.62,
+        "winner_right": false,
+        "ats_right": true,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "ADJUSTED",
+        "game": "Indiana Pacers @ Chicago Bulls",
+        "pred_winner": "Chicago Bulls",
+        "winner": "Chicago Bulls",
+        "pred_home_margin": 7.5,
+        "home_margin": 1.0,
+        "market_home_line": 1.88,
+        "pred_total": 231.3,
+        "total": 215.0,
+        "market_total": 230.75,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": false
+      },
+      {
+        "date": "2026-11-28",
+        "phase": "ADJUSTED",
+        "game": "Brooklyn Nets @ Charlotte Hornets",
+        "pred_winner": "Charlotte Hornets",
+        "winner": "Brooklyn Nets",
+        "pred_home_margin": 5.4,
+        "home_margin": -2.0,
+        "market_home_line": -6.5,
+        "pred_total": 225.8,
+        "total": 234.0,
+        "market_total": 212.38,
+        "winner_right": false,
+        "ats_right": true,
+        "ou_right": true
+      },
       {
         "date": "2026-11-27",
         "phase": "EARLY",
@@ -2391,12 +2551,12 @@
       }
     ],
     "changes": {
-      "games_with_both": 71,
-      "spread_moved": 30,
-      "mean_spread_move": 0.84,
-      "total_moved": 30,
-      "mean_total_move": 0.35,
-      "winner_flipped": 3
+      "games_with_both": 76,
+      "spread_moved": 35,
+      "mean_spread_move": 0.93,
+      "total_moved": 35,
+      "mean_total_move": 0.4,
+      "winner_flipped": 4
     }
   }
 }

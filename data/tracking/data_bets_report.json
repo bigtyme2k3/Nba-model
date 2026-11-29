@@ -1,28 +1,28 @@
 {
-  "generated_at_utc": "2026-11-28T20:27:53.370506+00:00",
+  "generated_at_utc": "2026-11-29T08:05:41.239876+00:00",
   "rule": "top 10 per day by raw model probability minus no-vig market probability; flat 1 unit",
   "fade_break_even_note": "fading needs the model side to win less than ~47.6% at -110 both ways",
   "live": {
     "overall": {
-      "bets": 124,
-      "model_wins": 56,
-      "model_losses": 68,
-      "model_win_rate": 0.4516,
-      "follow_units": -18.83,
-      "follow_roi": -0.1519,
-      "fade_units": 3.44,
-      "fade_roi": 0.0277
+      "bets": 135,
+      "model_wins": 60,
+      "model_losses": 75,
+      "model_win_rate": 0.4444,
+      "follow_units": -21.44,
+      "follow_roi": -0.1588,
+      "fade_units": 5.54,
+      "fade_roi": 0.0411
     },
     "by_stat": {
       "AST": {
-        "bets": 29,
-        "model_wins": 11,
-        "model_losses": 18,
-        "model_win_rate": 0.3793,
-        "follow_units": -8.95,
-        "follow_roi": -0.3086,
-        "fade_units": 6.82,
-        "fade_roi": 0.2351
+        "bets": 35,
+        "model_wins": 14,
+        "model_losses": 21,
+        "model_win_rate": 0.4,
+        "follow_units": -8.4,
+        "follow_roi": -0.24,
+        "fade_units": 6.73,
+        "fade_roi": 0.1924
       },
       "PRA": {
         "bets": 12,
@@ -35,14 +35,14 @@
         "fade_roi": -0.0548
       },
       "PTS": {
-        "bets": 33,
-        "model_wins": 14,
-        "model_losses": 19,
-        "model_win_rate": 0.4242,
-        "follow_units": -6.76,
-        "follow_roi": -0.205,
-        "fade_units": 2.41,
-        "fade_roi": 0.0729
+        "bets": 37,
+        "model_wins": 15,
+        "model_losses": 22,
+        "model_win_rate": 0.4054,
+        "follow_units": -8.93,
+        "follow_roi": -0.2414,
+        "fade_units": 4.17,
+        "fade_roi": 0.1128
       },
       "REB": {
         "bets": 25,
@@ -55,36 +55,36 @@
         "fade_roi": 0.2073
       },
       "THREES": {
-        "bets": 25,
+        "bets": 26,
         "model_wins": 16,
-        "model_losses": 9,
-        "model_win_rate": 0.64,
-        "follow_units": 6.36,
-        "follow_roi": 0.2546,
-        "fade_units": -10.31,
-        "fade_roi": -0.4125
+        "model_losses": 10,
+        "model_win_rate": 0.6154,
+        "follow_units": 5.36,
+        "follow_roi": 0.2063,
+        "fade_units": -9.89,
+        "fade_roi": -0.3804
       }
     },
     "by_side": {
       "OVER": {
-        "bets": 86,
-        "model_wins": 39,
-        "model_losses": 47,
-        "model_win_rate": 0.4535,
-        "follow_units": -11.47,
-        "follow_roi": -0.1333,
-        "fade_units": 0.13,
-        "fade_roi": 0.0015
+        "bets": 95,
+        "model_wins": 43,
+        "model_losses": 52,
+        "model_win_rate": 0.4526,
+        "follow_units": -12.08,
+        "follow_roi": -0.1272,
+        "fade_units": 0.24,
+        "fade_roi": 0.0025
       },
       "UNDER": {
-        "bets": 38,
+        "bets": 40,
         "model_wins": 17,
-        "model_losses": 21,
-        "model_win_rate": 0.4474,
-        "follow_units": -7.36,
-        "follow_roi": -0.1938,
-        "fade_units": 3.31,
-        "fade_roi": 0.087
+        "model_losses": 23,
+        "model_win_rate": 0.425,
+        "follow_units": -9.36,
+        "follow_roi": -0.2341,
+        "fade_units": 5.3,
+        "fade_roi": 0.1326
       }
     },
     "by_date": {
@@ -187,6 +187,16 @@
         "follow_roi": -0.1978,
         "fade_units": 0.07,
         "fade_roi": 0.0071
+      },
+      "2026-11-28": {
+        "bets": 11,
+        "model_wins": 4,
+        "model_losses": 7,
+        "model_win_rate": 0.3636,
+        "follow_units": -2.62,
+        "follow_roi": -0.2377,
+        "fade_units": 2.1,
+        "fade_roi": 0.1913
       }
     }
   },
@@ -481,25 +491,25 @@
   "phases": {
     "EARLY": {
       "overall": {
-        "bets": 88,
-        "model_wins": 37,
-        "model_losses": 51,
-        "model_win_rate": 0.4205,
-        "follow_units": -17.81,
-        "follow_roi": -0.2024,
-        "fade_units": 6.83,
-        "fade_roi": 0.0776
+        "bets": 97,
+        "model_wins": 40,
+        "model_losses": 57,
+        "model_win_rate": 0.4124,
+        "follow_units": -20.85,
+        "follow_roi": -0.2149,
+        "fade_units": 8.95,
+        "fade_roi": 0.0923
       },
       "by_stat": {
         "AST": {
-          "bets": 24,
-          "model_wins": 8,
-          "model_losses": 16,
-          "model_win_rate": 0.3333,
-          "follow_units": -9.97,
-          "follow_roi": -0.4155,
-          "fade_units": 7.78,
-          "fade_roi": 0.3241
+          "bets": 29,
+          "model_wins": 10,
+          "model_losses": 19,
+          "model_win_rate": 0.3448,
+          "follow_units": -10.84,
+          "follow_roi": -0.3738,
+          "fade_units": 8.69,
+          "fade_roi": 0.2997
         },
         "PRA": {
           "bets": 7,
@@ -512,14 +522,14 @@
           "fade_roi": -0.2092
         },
         "PTS": {
-          "bets": 20,
-          "model_wins": 7,
-          "model_losses": 13,
-          "model_win_rate": 0.35,
-          "follow_units": -6.92,
-          "follow_roi": -0.3461,
-          "fade_units": 3.94,
-          "fade_roi": 0.1969
+          "bets": 23,
+          "model_wins": 8,
+          "model_losses": 15,
+          "model_win_rate": 0.3478,
+          "follow_units": -8.09,
+          "follow_roi": -0.3517,
+          "fade_units": 4.72,
+          "fade_roi": 0.2054
         },
         "REB": {
           "bets": 16,
@@ -532,36 +542,36 @@
           "fade_roi": 0.2724
         },
         "THREES": {
-          "bets": 21,
+          "bets": 22,
           "model_wins": 13,
-          "model_losses": 8,
-          "model_win_rate": 0.619,
-          "follow_units": 5.42,
-          "follow_roi": 0.258,
-          "fade_units": -7.78,
-          "fade_roi": -0.3704
+          "model_losses": 9,
+          "model_win_rate": 0.5909,
+          "follow_units": 4.42,
+          "follow_roi": 0.2008,
+          "fade_units": -7.36,
+          "fade_roi": -0.3344
         }
       },
       "by_side": {
         "OVER": {
-          "bets": 62,
-          "model_wins": 25,
-          "model_losses": 37,
-          "model_win_rate": 0.4032,
-          "follow_units": -13.45,
-          "follow_roi": -0.2169,
-          "fade_units": 5.55,
-          "fade_roi": 0.0896
+          "bets": 69,
+          "model_wins": 28,
+          "model_losses": 41,
+          "model_win_rate": 0.4058,
+          "follow_units": -14.48,
+          "follow_roi": -0.2099,
+          "fade_units": 5.68,
+          "fade_roi": 0.0823
         },
         "UNDER": {
-          "bets": 26,
+          "bets": 28,
           "model_wins": 12,
-          "model_losses": 14,
-          "model_win_rate": 0.4615,
-          "follow_units": -4.37,
-          "follow_roi": -0.1679,
-          "fade_units": 1.28,
-          "fade_roi": 0.0491
+          "model_losses": 16,
+          "model_win_rate": 0.4286,
+          "follow_units": -6.37,
+          "follow_roi": -0.2273,
+          "fade_units": 3.27,
+          "fade_roi": 0.1169
         }
       },
       "by_date": {
@@ -654,30 +664,40 @@
           "follow_roi": -0.1978,
           "fade_units": 0.07,
           "fade_roi": 0.0071
+        },
+        "2026-11-28": {
+          "bets": 9,
+          "model_wins": 3,
+          "model_losses": 6,
+          "model_win_rate": 0.3333,
+          "follow_units": -3.04,
+          "follow_roi": -0.3372,
+          "fade_units": 2.12,
+          "fade_roi": 0.236
         }
       }
     },
     "ADJUSTED": {
       "overall": {
-        "bets": 113,
-        "model_wins": 56,
-        "model_losses": 57,
-        "model_win_rate": 0.4956,
-        "follow_units": -9.17,
-        "follow_roi": -0.0811,
-        "fade_units": -6.7,
-        "fade_roi": -0.0593
+        "bets": 123,
+        "model_wins": 61,
+        "model_losses": 62,
+        "model_win_rate": 0.4959,
+        "follow_units": -9.21,
+        "follow_roi": -0.0748,
+        "fade_units": -7.63,
+        "fade_roi": -0.0621
       },
       "by_stat": {
         "AST": {
-          "bets": 31,
+          "bets": 33,
           "model_wins": 15,
-          "model_losses": 16,
-          "model_win_rate": 0.4839,
-          "follow_units": -4.38,
-          "follow_roi": -0.1414,
-          "fade_units": 0.16,
-          "fade_roi": 0.0053
+          "model_losses": 18,
+          "model_win_rate": 0.4545,
+          "follow_units": -6.38,
+          "follow_roi": -0.1935,
+          "fade_units": 2.25,
+          "fade_roi": 0.0683
         },
         "PRA": {
           "bets": 15,
@@ -690,56 +710,56 @@
           "fade_roi": -0.4997
         },
         "PTS": {
-          "bets": 25,
-          "model_wins": 11,
-          "model_losses": 14,
-          "model_win_rate": 0.44,
-          "follow_units": -4.32,
-          "follow_roi": -0.1727,
-          "fade_units": 1.5,
-          "fade_roi": 0.0601
+          "bets": 30,
+          "model_wins": 14,
+          "model_losses": 16,
+          "model_win_rate": 0.4667,
+          "follow_units": -3.77,
+          "follow_roi": -0.1258,
+          "fade_units": 0.18,
+          "fade_roi": 0.0059
         },
         "REB": {
-          "bets": 24,
-          "model_wins": 9,
+          "bets": 25,
+          "model_wins": 10,
           "model_losses": 15,
-          "model_win_rate": 0.375,
-          "follow_units": -7.65,
-          "follow_roi": -0.3186,
-          "fade_units": 3.97,
-          "fade_roi": 0.1655
+          "model_win_rate": 0.4,
+          "follow_units": -6.85,
+          "follow_roi": -0.2739,
+          "fade_units": 2.97,
+          "fade_roi": 0.1188
         },
         "THREES": {
-          "bets": 18,
-          "model_wins": 10,
-          "model_losses": 8,
-          "model_win_rate": 0.5556,
-          "follow_units": 1.67,
-          "follow_roi": 0.0929,
-          "fade_units": -4.84,
-          "fade_roi": -0.2688
+          "bets": 20,
+          "model_wins": 11,
+          "model_losses": 9,
+          "model_win_rate": 0.55,
+          "follow_units": 2.29,
+          "follow_roi": 0.1146,
+          "fade_units": -5.54,
+          "fade_roi": -0.277
         }
       },
       "by_side": {
         "OVER": {
-          "bets": 72,
-          "model_wins": 37,
-          "model_losses": 35,
-          "model_win_rate": 0.5139,
-          "follow_units": -2.11,
-          "follow_roi": -0.0293,
-          "fade_units": -8.31,
-          "fade_roi": -0.1154
+          "bets": 80,
+          "model_wins": 41,
+          "model_losses": 39,
+          "model_win_rate": 0.5125,
+          "follow_units": -1.95,
+          "follow_roi": -0.0243,
+          "fade_units": -9.46,
+          "fade_roi": -0.1183
         },
         "UNDER": {
-          "bets": 41,
-          "model_wins": 19,
-          "model_losses": 22,
-          "model_win_rate": 0.4634,
-          "follow_units": -7.06,
-          "follow_roi": -0.1722,
-          "fade_units": 1.61,
-          "fade_roi": 0.0393
+          "bets": 43,
+          "model_wins": 20,
+          "model_losses": 23,
+          "model_win_rate": 0.4651,
+          "follow_units": -7.26,
+          "follow_roi": -0.1688,
+          "fade_units": 1.83,
+          "fade_roi": 0.0426
         }
       },
       "by_date": {
@@ -842,18 +862,332 @@
           "follow_roi": 0.0175,
           "fade_units": -2.34,
           "fade_roi": -0.2128
+        },
+        "2026-11-28": {
+          "bets": 10,
+          "model_wins": 5,
+          "model_losses": 5,
+          "model_win_rate": 0.5,
+          "follow_units": -0.04,
+          "follow_roi": -0.0036,
+          "fade_units": -0.94,
+          "fade_roi": -0.0937
         }
       }
     }
   },
   "phase_changes": {
-    "dates_with_both": 9,
-    "early_picks": 90,
-    "kept_same_side": 36,
+    "dates_with_both": 10,
+    "early_picks": 100,
+    "kept_same_side": 39,
     "flipped_side": 0,
-    "dropped_after_report": 54
+    "dropped_after_report": 61
   },
   "graded_picks": [
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+      "player": "Ajay Mitchell",
+      "stat": "THREES",
+      "side": "OVER",
+      "line": 1.5,
+      "odds": 162,
+      "opp_odds": -210.0,
+      "book_key": "fanduel",
+      "actual": 2.0,
+      "outcome": "WIN",
+      "follow_units": 1.62,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Orlando Magic @ Washington Wizards",
+      "player": "Alex Sarr",
+      "stat": "REB",
+      "side": "UNDER",
+      "line": 7.5,
+      "odds": -125,
+      "opp_odds": -102.0,
+      "book_key": "fanduel",
+      "actual": 4.0,
+      "outcome": "WIN",
+      "follow_units": 0.8,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Philadelphia 76ers @ Houston Rockets",
+      "player": "Amen Thompson",
+      "stat": "THREES",
+      "side": "OVER",
+      "line": 0.5,
+      "odds": 245,
+      "opp_odds": -336.0,
+      "book_key": "draftkings",
+      "actual": 0.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.3
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Indiana Pacers @ Chicago Bulls",
+      "player": "Andrew Nembhard",
+      "stat": "AST",
+      "side": "UNDER",
+      "line": 8.5,
+      "odds": -156,
+      "opp_odds": 122.0,
+      "book_key": "fanduel",
+      "actual": 9.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 1.22
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+      "player": "Brayden Burries",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 15.5,
+      "odds": -121,
+      "opp_odds": -105.0,
+      "book_key": "draftkings",
+      "actual": 20.0,
+      "outcome": "WIN",
+      "follow_units": 0.83,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Indiana Pacers @ Chicago Bulls",
+      "player": "Buddy Hield",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 15.5,
+      "odds": -109,
+      "opp_odds": -117.0,
+      "book_key": "draftkings",
+      "actual": 19.0,
+      "outcome": "WIN",
+      "follow_units": 0.92,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+      "player": "Jared McCain",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 14.5,
+      "odds": -110,
+      "opp_odds": -115.0,
+      "book_key": "draftkings",
+      "actual": 9.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.87
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Brooklyn Nets @ Charlotte Hornets",
+      "player": "Julius Randle",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "odds": -125,
+      "opp_odds": -102.0,
+      "book_key": "draftkings",
+      "actual": 28.0,
+      "outcome": "WIN",
+      "follow_units": 0.8,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Brooklyn Nets @ Charlotte Hornets",
+      "player": "Mikel Brown Jr.",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 12.5,
+      "odds": -103,
+      "opp_odds": -124.0,
+      "book_key": "draftkings",
+      "actual": 9.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.81
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "ADJUSTED",
+      "game": "Brooklyn Nets @ Charlotte Hornets",
+      "player": "Naz Reid",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 2.5,
+      "odds": -111,
+      "opp_odds": -115.0,
+      "book_key": "fanduel",
+      "actual": 2.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.87
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Orlando Magic @ Washington Wizards",
+      "player": "AJ Dybantsa",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 3.5,
+      "odds": -120,
+      "opp_odds": -109.0,
+      "book_key": "draftkings",
+      "actual": 3.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.92
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Indiana Pacers @ Chicago Bulls",
+      "player": "Andrew Nembhard",
+      "stat": "AST",
+      "side": "UNDER",
+      "line": 8.5,
+      "odds": -148,
+      "opp_odds": 112.0,
+      "book_key": "draftkings",
+      "actual": 9.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 1.12
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Brooklyn Nets @ Charlotte Hornets",
+      "player": "Danny Wolf",
+      "stat": "THREES",
+      "side": "OVER",
+      "line": 1.5,
+      "odds": 177,
+      "opp_odds": -237.0,
+      "book_key": "draftkings",
+      "actual": 1.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.42
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Orlando Magic @ Washington Wizards",
+      "player": "Desmond Bane",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 3.5,
+      "odds": 117,
+      "opp_odds": -155.0,
+      "book_key": "draftkings",
+      "actual": 5.0,
+      "outcome": "WIN",
+      "follow_units": 1.17,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Philadelphia 76ers @ Houston Rockets",
+      "player": "Jabari Walker",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "odds": -111,
+      "opp_odds": -115.0,
+      "book_key": "draftkings",
+      "actual": 6.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.87
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Orlando Magic @ Washington Wizards",
+      "player": "Jalen Suggs",
+      "stat": "AST",
+      "side": "UNDER",
+      "line": 4.5,
+      "odds": -114,
+      "opp_odds": -114.0,
+      "book_key": "fanduel",
+      "actual": 11.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.88
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+      "player": "Jared McCain",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 14.5,
+      "odds": -117,
+      "opp_odds": -109.0,
+      "book_key": "draftkings",
+      "actual": 9.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.92
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Brooklyn Nets @ Charlotte Hornets",
+      "player": "Julius Randle",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "odds": -120,
+      "opp_odds": -106.0,
+      "book_key": "draftkings",
+      "actual": 28.0,
+      "outcome": "WIN",
+      "follow_units": 0.83,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-11-28",
+      "phase": "EARLY",
+      "game": "Indiana Pacers @ Chicago Bulls",
+      "player": "Tre Jones",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 4.5,
+      "odds": -104,
+      "opp_odds": -127.0,
+      "book_key": "draftkings",
+      "actual": 8.0,
+      "outcome": "WIN",
+      "follow_units": 0.96,
+      "fade_units": -1.0
+    },
     {
       "date": "2026-11-27",
       "phase": "ADJUSTED",
