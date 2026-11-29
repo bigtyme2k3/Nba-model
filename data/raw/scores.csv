@@ -313,3 +313,13 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-18,401910015,STATUS_FINAL,True,False,Denver Nuggets,Boston Celtics,105,101,4,206,24.0,25.0,31.0,25.0,30.0,31.0,19.0,21.0,,,Ball Arena,19520,2026-11-29T08:05:11.096928
 2026-11-18,401910017,STATUS_FINAL,True,False,Los Angeles Lakers,Utah Jazz,97,109,-12,206,34.0,20.0,22.0,21.0,29.0,27.0,22.0,31.0,,,crypto.com Arena,19057,2026-11-29T08:05:11.096938
 2026-11-18,401910018,STATUS_FINAL,True,False,Sacramento Kings,Phoenix Suns,107,128,-21,235,31.0,29.0,24.0,23.0,36.0,29.0,34.0,29.0,,,Golden 1 Center,13016,2026-11-29T08:05:11.096947
+2026-11-29,401910054,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,Miami Heat,0,0,0,0,,,,,,,,,MIA -1.5,240.5,Rocket Arena,0,2026-11-29T14:18:28.883572
+2026-11-29,401910051,STATUS_SCHEDULED,False,False,Memphis Grizzlies,Los Angeles Lakers,0,0,0,0,,,,,,,,,LAL -4.5,229.5,FedExForum,0,2026-11-29T14:18:28.883590
+2026-11-29,401910052,STATUS_SCHEDULED,False,False,San Antonio Spurs,Boston Celtics,0,0,0,0,,,,,,,,,SA -4.5,213.5,Frost Bank Center,0,2026-11-29T14:18:28.883601
+2026-11-29,401910053,STATUS_SCHEDULED,False,False,Utah Jazz,Phoenix Suns,0,0,0,0,,,,,,,,,PHX -4.5,222.5,Delta Center,0,2026-11-29T14:18:28.883611
+2026-11-29,401910055,STATUS_SCHEDULED,False,False,Detroit Pistons,Orlando Magic,0,0,0,0,,,,,,,,,DET -4.5,207.5,Little Caesars Arena,0,2026-11-29T14:18:28.883620
+2026-11-29,401910056,STATUS_SCHEDULED,False,False,New York Knicks,Atlanta Hawks,0,0,0,0,,,,,,,,,NY -5.5,217.5,Madison Square Garden,0,2026-11-29T14:18:28.883629
+2026-11-29,401910057,STATUS_SCHEDULED,False,False,Toronto Raptors,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -3.5,223.5,Scotiabank Arena,0,2026-11-29T14:18:28.883637
+2026-11-29,401910058,STATUS_SCHEDULED,False,False,Portland Trail Blazers,New Orleans Pelicans,0,0,0,0,,,,,,,,,POR -10.5,229.5,Moda Center,0,2026-11-29T14:18:28.883655
+2026-11-29,401910059,STATUS_SCHEDULED,False,False,Golden State Warriors,LA Clippers,0,0,0,0,,,,,,,,,GS -2.5,215.5,Chase Center,0,2026-11-29T14:18:28.883665
+2026-11-29,401910060,STATUS_SCHEDULED,False,False,Sacramento Kings,Minnesota Timberwolves,0,0,0,0,,,,,,,,,MIN -8.5,220.5,Golden 1 Center,0,2026-11-29T14:18:28.883675
