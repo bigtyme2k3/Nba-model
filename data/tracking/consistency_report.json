@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T19:14:29.398145+00:00",
+  "generated_at_utc": "2026-11-29T20:48:24.367908+00:00",
   "version": "consistency-v2.0",
   "note": "TREND rows are monitored thresholds (consistency tracking, alternate lines), never wagers. LINE rows are exact sportsbook lines; units are what following would have returned at the recorded best price. Only BET rows are qualified selections.",
   "graded": 1065,
@@ -2440,7 +2440,7 @@
       "recorded_at_utc": "2026-11-28T23:51:55.858133+00:00",
       "quote_scraped_at": null,
       "game_id": "401910049",
-      "actual": 32.0,
+      "actual": 31.0,
       "minutes": 35.0,
       "outcome": "HIT",
       "units_if_followed": null
@@ -2469,7 +2469,7 @@
       "recorded_at_utc": "2026-11-28T23:51:55.858133+00:00",
       "quote_scraped_at": "2026-11-28T23:51:40.158594+00:00",
       "game_id": "401910049",
-      "actual": 40.0,
+      "actual": 39.0,
       "minutes": 35.0,
       "outcome": "WIN",
       "units_if_followed": 0.962
@@ -2498,7 +2498,7 @@
       "recorded_at_utc": "2026-11-28T23:51:55.858133+00:00",
       "quote_scraped_at": null,
       "game_id": "401910049",
-      "actual": 40.0,
+      "actual": 39.0,
       "minutes": 35.0,
       "outcome": "HIT",
       "units_if_followed": null
@@ -2585,7 +2585,7 @@
       "recorded_at_utc": "2026-11-28T23:51:55.858133+00:00",
       "quote_scraped_at": null,
       "game_id": "401910049",
-      "actual": 9.0,
+      "actual": 8.0,
       "minutes": 35.0,
       "outcome": "HIT",
       "units_if_followed": null
@@ -2614,7 +2614,7 @@
       "recorded_at_utc": "2026-11-28T23:51:55.858133+00:00",
       "quote_scraped_at": "2026-11-28T23:51:40.158594+00:00",
       "game_id": "401910049",
-      "actual": 1.0,
+      "actual": 0.0,
       "minutes": 35.0,
       "outcome": "WIN",
       "units_if_followed": 0.704
