@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-11-29",
-  "generated_at_utc": "2026-11-29T20:47:32.449963+00:00",
+  "generated_at_utc": "2026-11-29T20:52:31.990080+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 111,
+  "injury_rows": 110,
   "slate_teams": [
     "Atlanta Hawks",
     "Boston Celtics",
@@ -31,5 +31,5 @@
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 110
+  "adjustment_rows": 109
 }
