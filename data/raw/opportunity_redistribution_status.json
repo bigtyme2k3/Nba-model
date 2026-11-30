@@ -1,7 +1,7 @@
 {
   "status": "READY",
   "target_date": "2026-11-30",
-  "generated_at_utc": "2026-11-30T22:51:19.029211+00:00",
+  "generated_at_utc": "2026-11-30T22:52:47.365185+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 116,
   "slate_teams": [
@@ -21,7 +21,7 @@
     "Washington Wizards"
   ],
   "teams_affected": 10,
-  "absences_modeled": 20,
+  "absences_modeled": 17,
   "recipient_rows": 94,
   "unallocated_minutes": 0.022,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
