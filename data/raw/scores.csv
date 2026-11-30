@@ -323,3 +323,10 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-15,401909991,STATUS_FINAL,True,False,Washington Wizards,Houston Rockets,119,147,-28,266,31.0,23.0,34.0,31.0,36.0,37.0,46.0,28.0,,,Capital One Arena,18041,2026-11-30T08:05:01.850089
 2026-11-15,401909992,STATUS_FINAL,True,False,Milwaukee Bucks,Atlanta Hawks,106,113,-7,219,37.0,16.0,27.0,26.0,18.0,37.0,32.0,26.0,,,Fiserv Forum,11474,2026-11-30T08:05:01.850105
 2026-11-15,401909993,STATUS_FINAL,True,False,Sacramento Kings,Oklahoma City Thunder,103,125,-22,228,24.0,26.0,30.0,23.0,32.0,30.0,32.0,31.0,,,Golden 1 Center,13021,2026-11-30T08:05:01.850116
+2026-11-30,401910061,STATUS_SCHEDULED,False,False,Charlotte Hornets,Washington Wizards,0,0,0,0,,,,,,,,,CHA -3.5,213.5,Spectrum Center,0,2026-11-30T14:20:07.503648
+2026-11-30,401910062,STATUS_SCHEDULED,False,False,Detroit Pistons,Denver Nuggets,0,0,0,0,,,,,,,,,DET -2.5,218.5,Little Caesars Arena,0,2026-11-30T14:20:07.503664
+2026-11-30,401910063,STATUS_SCHEDULED,False,False,Brooklyn Nets,Oklahoma City Thunder,0,0,0,0,,,,,,,,,OKC -8.5,225.5,Barclays Center,0,2026-11-30T14:20:07.503672
+2026-11-30,401910064,STATUS_SCHEDULED,False,False,Houston Rockets,Los Angeles Lakers,0,0,0,0,,,,,,,,,HOU -7.5,221.5,Toyota Center (Houston),0,2026-11-30T14:20:07.503679
+2026-11-30,401910065,STATUS_SCHEDULED,False,False,Dallas Mavericks,Boston Celtics,0,0,0,0,,,,,,,,,BOS -2.5,217.5,American Airlines Center,0,2026-11-30T14:20:07.503685
+2026-11-30,401910066,STATUS_SCHEDULED,False,False,Milwaukee Bucks,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -13.5,224.5,Fiserv Forum,0,2026-11-30T14:20:07.503693
+2026-11-30,401910067,STATUS_SCHEDULED,False,False,Sacramento Kings,New Orleans Pelicans,0,0,0,0,,,,,,,,,NO -2.5,227.5,Golden 1 Center,0,2026-11-30T14:20:07.503699
