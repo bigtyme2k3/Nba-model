@@ -420,12 +420,12 @@
       ]
     }
   },
-  "generated_at_utc": "2026-11-29T19:13:49.264446+00:00",
+  "generated_at_utc": "2026-11-30T08:05:08.615780+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 205,
+  "forward_prop_bets": 207,
   "matched_closes": 5,
-  "match_rate": 0.0244,
+  "match_rate": 0.0242,
   "avg_line_clv": 0.4,
   "positive_line_clv_rate": 0.2,
   "same_line_price_rows": 4,
@@ -434,9 +434,9 @@
   "beat_close_rate": 1.0,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 137,
+      "entries": 138,
       "matched_closes": 4,
-      "match_rate": 0.0292,
+      "match_rate": 0.029,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 4,
@@ -456,9 +456,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 64,
+      "entries": 65,
       "matched_closes": 1,
-      "match_rate": 0.0156,
+      "match_rate": 0.0154,
       "avg_line_clv": 2.0,
       "positive_line_clv_rate": 1.0,
       "same_line_price_rows": 0,
@@ -491,9 +491,9 @@
       "beat_close_rate": null
     },
     "PTS": {
-      "entries": 48,
+      "entries": 49,
       "matched_closes": 2,
-      "match_rate": 0.0417,
+      "match_rate": 0.0408,
       "avg_line_clv": 1.0,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -502,9 +502,9 @@
       "beat_close_rate": 1.0
     },
     "REB": {
-      "entries": 39,
+      "entries": 40,
       "matched_closes": 1,
-      "match_rate": 0.0256,
+      "match_rate": 0.025,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 1,
@@ -537,7 +537,7 @@
       "beat_close_rate": 1.0
     },
     "50740eff3b8234e824ee7bb4b3d8e89a121f6b8a3c503cc302838f90b542b615": {
-      "entries": 62,
+      "entries": 64,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -572,9 +572,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 148,
+      "entries": 150,
       "matched_closes": 5,
-      "match_rate": 0.0338,
+      "match_rate": 0.0333,
       "avg_line_clv": 0.4,
       "positive_line_clv_rate": 0.2,
       "same_line_price_rows": 4,
