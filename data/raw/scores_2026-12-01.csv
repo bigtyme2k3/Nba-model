@@ -1,0 +1,9 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-01,401910068,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,Indiana Pacers,0,0,0,0,,,,,,,,,CLE -2.5,237.5,Rocket Arena,0,2026-12-01T14:20:04.375551
+2026-12-01,401910069,STATUS_SCHEDULED,False,False,Philadelphia 76ers,Memphis Grizzlies,0,0,0,0,,,,,,,,,PHI -4.5,226.5,Xfinity Mobile Arena,0,2026-12-01T14:20:04.375566
+2026-12-01,401910070,STATUS_SCHEDULED,False,False,Miami Heat,Atlanta Hawks,0,0,0,0,,,,,,,,,MIA -1.5,235.5,Kaseya Center,0,2026-12-01T14:20:04.375574
+2026-12-01,401910071,STATUS_SCHEDULED,False,False,Chicago Bulls,New York Knicks,0,0,0,0,,,,,,,,,NY -7.5,222.5,United Center,0,2026-12-01T14:20:04.375581
+2026-12-01,401910072,STATUS_SCHEDULED,False,False,Houston Rockets,Toronto Raptors,0,0,0,0,,,,,,,,,HOU -5.5,216.5,Toyota Center (Houston),0,2026-12-01T14:20:04.375588
+2026-12-01,401910073,STATUS_SCHEDULED,False,False,Phoenix Suns,LA Clippers,0,0,0,0,,,,,,,,,PHX -6.5,222.5,Mortgage Matchup Center,0,2026-12-01T14:20:04.375594
+2026-12-01,401910075,STATUS_SCHEDULED,False,False,Golden State Warriors,Utah Jazz,0,0,0,0,,,,,,,,,GS -4.5,216.5,Chase Center,0,2026-12-01T14:20:04.375601
+2026-12-01,401910074,STATUS_SCHEDULED,False,False,Portland Trail Blazers,Minnesota Timberwolves,0,0,0,0,,,,,,,,,POR -2.5,215.5,Moda Center,0,2026-12-01T14:20:04.375615
