@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T00:03:41.232317+00:00",
+  "generated_at_utc": "2026-12-01T02:50:04.942242+00:00",
   "season_from": "2026-10-27",
   "games": 232,
   "first_date": "2026-10-27",
@@ -43,48 +43,112 @@
   },
   "phases": {
     "EARLY": {
-      "games": 86,
-      "winner": {
-        "wins": 50,
-        "losses": 36,
-        "rate": 0.5814
-      },
-      "ats": {
-        "wins": 34,
-        "losses": 52,
-        "rate": 0.3953
-      },
-      "ou": {
-        "wins": 38,
-        "losses": 47,
-        "rate": 0.4471
-      },
-      "margin_mae": 10.63,
-      "total_mae": 15.9,
-      "line_total_mae": 15.23
-    },
-    "ADJUSTED": {
       "games": 88,
       "winner": {
-        "wins": 49,
-        "losses": 39,
-        "rate": 0.5568
+        "wins": 52,
+        "losses": 36,
+        "rate": 0.5909
       },
       "ats": {
-        "wins": 36,
-        "losses": 52,
-        "rate": 0.4091
+        "wins": 35,
+        "losses": 53,
+        "rate": 0.3977
       },
       "ou": {
-        "wins": 40,
+        "wins": 39,
         "losses": 48,
-        "rate": 0.4545
+        "rate": 0.4483
       },
-      "margin_mae": 10.71,
-      "total_mae": 15.76,
-      "line_total_mae": 14.88
+      "margin_mae": 10.58,
+      "total_mae": 15.75,
+      "line_total_mae": 15.02
+    },
+    "ADJUSTED": {
+      "games": 90,
+      "winner": {
+        "wins": 51,
+        "losses": 39,
+        "rate": 0.5667
+      },
+      "ats": {
+        "wins": 37,
+        "losses": 53,
+        "rate": 0.4111
+      },
+      "ou": {
+        "wins": 41,
+        "losses": 49,
+        "rate": 0.4556
+      },
+      "margin_mae": 10.64,
+      "total_mae": 15.62,
+      "line_total_mae": 14.69
     },
     "history": [
+      {
+        "date": "2026-11-30",
+        "phase": "EARLY",
+        "game": "Washington Wizards @ Charlotte Hornets",
+        "pred_winner": "Charlotte Hornets",
+        "winner": "Charlotte Hornets",
+        "pred_home_margin": 2.8,
+        "home_margin": 12.0,
+        "market_home_line": -3.5,
+        "pred_total": 221.2,
+        "total": 218.0,
+        "market_total": 213.5,
+        "winner_right": true,
+        "ats_right": false,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-30",
+        "phase": "EARLY",
+        "game": "Denver Nuggets @ Detroit Pistons",
+        "pred_winner": "Detroit Pistons",
+        "winner": "Detroit Pistons",
+        "pred_home_margin": 4.8,
+        "home_margin": 13.0,
+        "market_home_line": -2.12,
+        "pred_total": 226.4,
+        "total": 211.0,
+        "market_total": 218.62,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": false
+      },
+      {
+        "date": "2026-11-30",
+        "phase": "ADJUSTED",
+        "game": "Washington Wizards @ Charlotte Hornets",
+        "pred_winner": "Charlotte Hornets",
+        "winner": "Charlotte Hornets",
+        "pred_home_margin": 2.8,
+        "home_margin": 12.0,
+        "market_home_line": -3.5,
+        "pred_total": 221.2,
+        "total": 218.0,
+        "market_total": 213.5,
+        "winner_right": true,
+        "ats_right": false,
+        "ou_right": true
+      },
+      {
+        "date": "2026-11-30",
+        "phase": "ADJUSTED",
+        "game": "Denver Nuggets @ Detroit Pistons",
+        "pred_winner": "Detroit Pistons",
+        "winner": "Detroit Pistons",
+        "pred_home_margin": 7.0,
+        "home_margin": 13.0,
+        "market_home_line": -3.88,
+        "pred_total": 226.8,
+        "total": 211.0,
+        "market_total": 218.5,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": false
+      },
       {
         "date": "2026-11-29",
         "phase": "EARLY",
@@ -2871,10 +2935,10 @@
       }
     ],
     "changes": {
-      "games_with_both": 86,
-      "spread_moved": 38,
-      "mean_spread_move": 0.86,
-      "total_moved": 38,
+      "games_with_both": 88,
+      "spread_moved": 39,
+      "mean_spread_move": 0.87,
+      "total_moved": 39,
       "mean_total_move": 0.36,
       "winner_flipped": 4
     }

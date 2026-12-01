@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-01T00:03:21.649692Z",
+  "generated_at_utc": "2026-12-01T02:50:09.371523Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -18,8 +18,8 @@
     "spread": {
       "name": "spread",
       "status": "trained",
-      "trained_through": "2026-11-29",
-      "trained_rows": 6855,
+      "trained_through": "2026-11-30",
+      "trained_rows": 6857,
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge (Baseline)",
@@ -28,8 +28,8 @@
     "totals": {
       "name": "totals",
       "status": "trained",
-      "trained_through": "2026-11-29",
-      "trained_rows": 6855,
+      "trained_through": "2026-11-30",
+      "trained_rows": 6857,
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge",
@@ -38,8 +38,8 @@
     "props": {
       "name": "props",
       "status": "trained",
-      "trained_through": "2026-11-29",
-      "trained_rows": 146369,
+      "trained_through": "2026-11-30",
+      "trained_rows": 146411,
       "validation": "expanding_date_groups_fold_imputation",
       "markets": [
         "ast",
@@ -55,8 +55,8 @@
   "feature_stores": {
     "player": {
       "status": "READY",
-      "max_game_date": "2026-11-29",
-      "rows": 146369,
+      "max_game_date": "2026-11-30",
+      "rows": 146411,
       "seasons": [
         2021,
         2022,
@@ -68,7 +68,7 @@
     },
     "team": {
       "status": "READY",
-      "max_game_date": "2026-11-29",
+      "max_game_date": "2026-11-30",
       "teams": 30,
       "seasons": [
         2021,
@@ -83,9 +83,9 @@
   "forward_evidence": {
     "scope": "CURRENT_ALGORITHM_AND_FEATURE_FAMILIES_ONLY",
     "active_artifact_ids": {
-      "SPREAD": "0ec0494193b70cb9c62bf555136878132bc7531cc093b7382e13f43e6335abc4",
-      "TOTAL": "823ed50667cdbf935ec05dce37361499b3b0e7d2becfd80c0e44fd7e04ee0912",
-      "PROP": "751f1649faf96a8fb7083f6657be2bee96ff38dac2dbd8ebadad83bd9460cd8c"
+      "SPREAD": "a77dff74e7e6decec7d571c833c89bc0e92e133fdd9b48b21fdadb8df6c99edb",
+      "TOTAL": "e4401b7f6452bb815d09e0ad4494405b68754e83170b6bbb426fd810ee92e8b8",
+      "PROP": "682cec67e1fc51e5fa2364de882ab28df5f61be0b39b1faa481221c8ca75fe93"
     },
     "active_family_ids": {
       "SPREAD": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
