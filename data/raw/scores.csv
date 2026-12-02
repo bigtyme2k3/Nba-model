@@ -338,3 +338,14 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-25,401909323,STATUS_FINAL,True,False,Houston Rockets,Phoenix Suns,116,104,12,220,29.0,37.0,26.0,24.0,33.0,23.0,25.0,23.0,,,Toyota Center (Houston),18055,2026-12-02T08:56:45.962994
 2026-11-25,401909324,STATUS_FINAL,True,False,Golden State Warriors,Sacramento Kings,129,110,19,239,44.0,28.0,29.0,28.0,19.0,34.0,36.0,21.0,,,Chase Center,18064,2026-12-02T08:56:45.963011
 2026-11-25,401909325,STATUS_FINAL,True,False,Portland Trail Blazers,San Antonio Spurs,116,111,5,227,38.0,22.0,24.0,32.0,35.0,22.0,30.0,24.0,,,Moda Center,19672,2026-12-02T08:56:45.963040
+2026-12-02,401910076,STATUS_SCHEDULED,False,False,Detroit Pistons,Memphis Grizzlies,0,0,0,0,,,,,,,,,DET -7.5,216.5,Little Caesars Arena,0,2026-12-02T11:04:00.110230
+2026-12-02,401910077,STATUS_SCHEDULED,False,False,Philadelphia 76ers,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -6.5,226.5,Xfinity Mobile Arena,0,2026-12-02T11:04:00.110251
+2026-12-02,401910078,STATUS_SCHEDULED,False,False,Boston Celtics,Charlotte Hornets,0,0,0,0,,,,,,,,,BOS -11.5,206.5,TD Garden,0,2026-12-02T11:04:00.110264
+2026-12-02,401910079,STATUS_SCHEDULED,False,False,Dallas Mavericks,Orlando Magic,0,0,0,0,,,,,,,,,DAL -1.5,218.5,American Airlines Center,0,2026-12-02T11:04:00.110275
+2026-12-02,401910080,STATUS_SCHEDULED,False,False,Milwaukee Bucks,New York Knicks,0,0,0,0,,,,,,,,,NY -8.5,221.5,Fiserv Forum,0,2026-12-02T11:04:00.110286
+2026-12-02,401910081,STATUS_SCHEDULED,False,False,New Orleans Pelicans,Los Angeles Lakers,0,0,0,0,,,,,,,,,LAL -8.5,228.5,Smoothie King Center,0,2026-12-02T11:04:00.110298
+2026-12-02,401910082,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Brooklyn Nets,0,0,0,0,,,,,,,,,OKC -11.5,221.5,Paycom Center,0,2026-12-02T11:04:00.110307
+2026-12-02,401910085,STATUS_SCHEDULED,False,False,Atlanta Hawks,Indiana Pacers,0,0,0,0,,,,,,,,,ATL -6.5,230.5,State Farm Arena,0,2026-12-02T11:04:00.110326
+2026-12-02,401910088,STATUS_SCHEDULED,False,False,San Antonio Spurs,Toronto Raptors,0,0,0,0,,,,,,,,,SA -13.5,215.5,Frost Bank Center,0,2026-12-02T11:04:00.110338
+2026-12-02,401910083,STATUS_SCHEDULED,False,False,Phoenix Suns,Sacramento Kings,0,0,0,0,,,,,,,,,PHX -10.5,224.5,Mortgage Matchup Center,0,2026-12-02T11:04:00.110349
+2026-12-02,401910084,STATUS_SCHEDULED,False,False,LA Clippers,Minnesota Timberwolves,0,0,0,0,,,,,,,,,MIN -5.5,216.5,Intuit Dome,0,2026-12-02T11:04:00.110359
