@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final availability check</title><body><h1>Final injury &amp; lineup check</h1><p id="message">Checking for today's Eastern slate report…</p><p><a href="../index.html">Return to the NBA model</a></p><script>
+const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+const p = Object.fromEntries(parts.map(x=>[x.type,x.value]));
+const date = p.year+'-'+p.month+'-'+p.day;
+fetch(date+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('missing');return r.json()}).then(d=>{
+if(d.date!==date)throw Error('wrong slate');location.replace(date+'.html');
+}).catch(()=>{document.getElementById('message').textContent='No completed final checks available for '+date+' (Eastern). Do not assume lineups or availability are confirmed.';});
+</script></body></html>
