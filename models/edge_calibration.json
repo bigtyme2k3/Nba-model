@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T08:05:10.317553+00:00",
+  "generated_at_utc": "2026-12-02T05:21:38.235318+00:00",
   "method": "earlier-date MLE fit; later-date Brier and log-loss nonregression versus market",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "min_graded": 200,
@@ -7,50 +7,50 @@
     "prop_price": {
       "status": "VALIDATED",
       "shrink": 0.0,
-      "graded": 5429,
+      "graded": 5787,
       "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
       "validation": "PASSED",
-      "dated_evidence_dates": 14,
+      "dated_evidence_dates": 15,
       "min_dated_evidence_dates": 5,
-      "training_rows": 4262,
-      "holdout_rows": 1167,
-      "train_through": "2026-11-27",
-      "holdout_from": "2026-11-28",
+      "training_rows": 4515,
+      "holdout_rows": 1272,
+      "train_through": "2026-11-28",
+      "holdout_from": "2026-11-29",
       "candidate_shrink": 0.0,
       "candidate_scores": {
-        "brier": 0.24490759258783196,
-        "log_loss": 0.682735572169308
+        "brier": 0.24409859971698153,
+        "log_loss": 0.6810199456934015
       },
       "market_scores": {
-        "brier": 0.24490759258783196,
-        "log_loss": 0.682735572169308
+        "brier": 0.24409859971698153,
+        "log_loss": 0.6810199456934015
       }
     },
     "spread": {
       "status": "MARKET_ONLY",
       "shrink": 0.0,
-      "graded": 68,
+      "graded": 74,
       "model_family_id": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
       "validation": "INSUFFICIENT_DATED_EVIDENCE",
-      "dated_evidence_dates": 9,
+      "dated_evidence_dates": 10,
       "min_dated_evidence_dates": 5,
-      "training_rows": 51,
-      "holdout_rows": 17,
-      "train_through": "2026-11-28",
-      "holdout_from": "2026-11-29"
+      "training_rows": 61,
+      "holdout_rows": 13,
+      "train_through": "2026-11-29",
+      "holdout_from": "2026-11-30"
     },
     "totals": {
       "status": "MARKET_ONLY",
       "shrink": 0.0,
-      "graded": 67,
+      "graded": 73,
       "model_family_id": "4fd4d0311393439186a61dc101757b5b58a7489efbe7fc35089d56a7179cbb09",
       "validation": "INSUFFICIENT_DATED_EVIDENCE",
-      "dated_evidence_dates": 9,
+      "dated_evidence_dates": 10,
       "min_dated_evidence_dates": 5,
-      "training_rows": 50,
-      "holdout_rows": 17,
-      "train_through": "2026-11-28",
-      "holdout_from": "2026-11-29"
+      "training_rows": 60,
+      "holdout_rows": 13,
+      "train_through": "2026-11-29",
+      "holdout_from": "2026-11-30"
     },
     "props": {
       "status": "MARKET_ONLY",

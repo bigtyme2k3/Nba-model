@@ -1,28 +1,28 @@
 {
-  "generated_at_utc": "2026-12-01T14:21:13.805647+00:00",
+  "generated_at_utc": "2026-12-02T05:22:05.899188+00:00",
   "rule": "top 10 per day by raw model probability minus no-vig market probability; flat 1 unit",
   "fade_break_even_note": "fading needs the model side to win less than ~47.6% at -110 both ways",
   "live": {
     "overall": {
-      "bets": 163,
-      "model_wins": 70,
-      "model_losses": 93,
-      "model_win_rate": 0.4294,
-      "follow_units": -31.94,
-      "follow_roi": -0.196,
-      "fade_units": 8.6,
-      "fade_roi": 0.0528
+      "bets": 172,
+      "model_wins": 76,
+      "model_losses": 96,
+      "model_win_rate": 0.4419,
+      "follow_units": -30.06,
+      "follow_roi": -0.1748,
+      "fade_units": 4.16,
+      "fade_roi": 0.0242
     },
     "by_stat": {
       "AST": {
-        "bets": 44,
-        "model_wins": 17,
-        "model_losses": 27,
-        "model_win_rate": 0.3864,
-        "follow_units": -12.41,
-        "follow_roi": -0.2821,
-        "fade_units": 8.15,
-        "fade_roi": 0.1853
+        "bets": 50,
+        "model_wins": 21,
+        "model_losses": 29,
+        "model_win_rate": 0.42,
+        "follow_units": -11.19,
+        "follow_roi": -0.2238,
+        "fade_units": 5.67,
+        "fade_roi": 0.1135
       },
       "PRA": {
         "bets": 14,
@@ -35,56 +35,56 @@
         "fade_roi": -0.0589
       },
       "PTS": {
-        "bets": 43,
-        "model_wins": 18,
+        "bets": 44,
+        "model_wins": 19,
         "model_losses": 25,
-        "model_win_rate": 0.4186,
-        "follow_units": -9.37,
-        "follow_roi": -0.2179,
-        "fade_units": 3.8,
-        "fade_roi": 0.0883
+        "model_win_rate": 0.4318,
+        "follow_units": -8.48,
+        "follow_roi": -0.1926,
+        "fade_units": 2.8,
+        "fade_roi": 0.0635
       },
       "REB": {
-        "bets": 27,
-        "model_wins": 9,
+        "bets": 28,
+        "model_wins": 10,
         "model_losses": 18,
-        "model_win_rate": 0.3333,
-        "follow_units": -10.47,
-        "follow_roi": -0.388,
-        "fade_units": 7.36,
-        "fade_roi": 0.2726
+        "model_win_rate": 0.3571,
+        "follow_units": -9.71,
+        "follow_roi": -0.3466,
+        "fade_units": 6.36,
+        "fade_roi": 0.2271
       },
       "THREES": {
-        "bets": 35,
+        "bets": 36,
         "model_wins": 19,
-        "model_losses": 16,
-        "model_win_rate": 0.5429,
-        "follow_units": 1.44,
-        "follow_roi": 0.0412,
-        "fade_units": -9.88,
-        "fade_roi": -0.2824
+        "model_losses": 17,
+        "model_win_rate": 0.5278,
+        "follow_units": 0.44,
+        "follow_roi": 0.0122,
+        "fade_units": -9.85,
+        "fade_roi": -0.2735
       }
     },
     "by_side": {
       "OVER": {
-        "bets": 118,
-        "model_wins": 51,
-        "model_losses": 67,
-        "model_win_rate": 0.4322,
-        "follow_units": -21.09,
-        "follow_roi": -0.1788,
-        "fade_units": 2.93,
-        "fade_roi": 0.0248
+        "bets": 124,
+        "model_wins": 54,
+        "model_losses": 70,
+        "model_win_rate": 0.4355,
+        "follow_units": -21.75,
+        "follow_roi": -0.1754,
+        "fade_units": 1.49,
+        "fade_roi": 0.012
       },
       "UNDER": {
-        "bets": 45,
-        "model_wins": 19,
+        "bets": 48,
+        "model_wins": 22,
         "model_losses": 26,
-        "model_win_rate": 0.4222,
-        "follow_units": -10.85,
-        "follow_roi": -0.2411,
-        "fade_units": 5.67,
-        "fade_roi": 0.126
+        "model_win_rate": 0.4583,
+        "follow_units": -8.31,
+        "follow_roi": -0.1731,
+        "fade_units": 2.67,
+        "fade_roi": 0.0556
       }
     },
     "by_date": {
@@ -217,6 +217,16 @@
         "follow_roi": -0.4227,
         "fade_units": 2.94,
         "fade_roi": 0.1836
+      },
+      "2026-12-01": {
+        "bets": 9,
+        "model_wins": 6,
+        "model_losses": 3,
+        "model_win_rate": 0.6667,
+        "follow_units": 1.89,
+        "follow_roi": 0.2095,
+        "fade_units": -4.44,
+        "fade_roi": -0.4937
       }
     }
   },
@@ -511,25 +521,25 @@
   "phases": {
     "EARLY": {
       "overall": {
-        "bets": 117,
-        "model_wins": 48,
-        "model_losses": 69,
-        "model_win_rate": 0.4103,
-        "follow_units": -27.0,
-        "follow_roi": -0.2308,
-        "fade_units": 9.14,
-        "fade_roi": 0.0781
+        "bets": 125,
+        "model_wins": 54,
+        "model_losses": 71,
+        "model_win_rate": 0.432,
+        "follow_units": -24.11,
+        "follow_roi": -0.1929,
+        "fade_units": 4.66,
+        "fade_roi": 0.0373
       },
       "by_stat": {
         "AST": {
-          "bets": 37,
-          "model_wins": 13,
-          "model_losses": 24,
-          "model_win_rate": 0.3514,
-          "follow_units": -13.85,
-          "follow_roi": -0.3744,
-          "fade_units": 9.26,
-          "fade_roi": 0.2502
+          "bets": 43,
+          "model_wins": 17,
+          "model_losses": 26,
+          "model_win_rate": 0.3953,
+          "follow_units": -12.63,
+          "follow_roi": -0.2937,
+          "fade_units": 6.78,
+          "fade_roi": 0.1576
         },
         "PRA": {
           "bets": 8,
@@ -542,24 +552,24 @@
           "fade_roi": -0.308
         },
         "PTS": {
-          "bets": 25,
-          "model_wins": 9,
+          "bets": 26,
+          "model_wins": 10,
           "model_losses": 16,
-          "model_win_rate": 0.36,
-          "follow_units": -8.18,
-          "follow_roi": -0.3272,
-          "fade_units": 4.58,
-          "fade_roi": 0.1832
+          "model_win_rate": 0.3846,
+          "follow_units": -7.29,
+          "follow_roi": -0.2803,
+          "fade_units": 3.58,
+          "fade_roi": 0.1377
         },
         "REB": {
-          "bets": 17,
-          "model_wins": 5,
+          "bets": 18,
+          "model_wins": 6,
           "model_losses": 12,
-          "model_win_rate": 0.2941,
-          "follow_units": -7.67,
-          "follow_roi": -0.4512,
-          "fade_units": 5.23,
-          "fade_roi": 0.3079
+          "model_win_rate": 0.3333,
+          "follow_units": -6.9,
+          "follow_roi": -0.3834,
+          "fade_units": 4.23,
+          "fade_roi": 0.2353
         },
         "THREES": {
           "bets": 30,
@@ -574,24 +584,24 @@
       },
       "by_side": {
         "OVER": {
-          "bets": 84,
-          "model_wins": 34,
-          "model_losses": 50,
-          "model_win_rate": 0.4048,
-          "follow_units": -19.15,
-          "follow_roi": -0.228,
-          "fade_units": 5.5,
-          "fade_roi": 0.0655
+          "bets": 89,
+          "model_wins": 37,
+          "model_losses": 52,
+          "model_win_rate": 0.4157,
+          "follow_units": -18.8,
+          "follow_roi": -0.2113,
+          "fade_units": 4.02,
+          "fade_roi": 0.0452
         },
         "UNDER": {
-          "bets": 33,
-          "model_wins": 14,
+          "bets": 36,
+          "model_wins": 17,
           "model_losses": 19,
-          "model_win_rate": 0.4242,
-          "follow_units": -7.85,
-          "follow_roi": -0.2379,
-          "fade_units": 3.64,
-          "fade_roi": 0.1103
+          "model_win_rate": 0.4722,
+          "follow_units": -5.31,
+          "follow_roi": -0.1475,
+          "fade_units": 0.64,
+          "fade_roi": 0.0177
         }
       },
       "by_date": {
@@ -714,30 +724,40 @@
           "follow_roi": -0.2596,
           "fade_units": 0.36,
           "fade_roi": 0.0365
+        },
+        "2026-12-01": {
+          "bets": 8,
+          "model_wins": 6,
+          "model_losses": 2,
+          "model_win_rate": 0.75,
+          "follow_units": 2.89,
+          "follow_roi": 0.3606,
+          "fade_units": -4.48,
+          "fade_roi": -0.5602
         }
       }
     },
     "ADJUSTED": {
       "overall": {
-        "bets": 146,
-        "model_wins": 71,
-        "model_losses": 75,
-        "model_win_rate": 0.4863,
-        "follow_units": -13.06,
-        "follow_roi": -0.0895,
-        "fade_units": -7.76,
-        "fade_roi": -0.0532
+        "bets": 154,
+        "model_wins": 74,
+        "model_losses": 80,
+        "model_win_rate": 0.4805,
+        "follow_units": -15.14,
+        "follow_roi": -0.0983,
+        "fade_units": -6.69,
+        "fade_roi": -0.0435
       },
       "by_stat": {
         "AST": {
-          "bets": 37,
-          "model_wins": 18,
-          "model_losses": 19,
-          "model_win_rate": 0.4865,
-          "follow_units": -4.89,
-          "follow_roi": -0.1323,
-          "fade_units": -0.17,
-          "fade_roi": -0.0047
+          "bets": 41,
+          "model_wins": 20,
+          "model_losses": 21,
+          "model_win_rate": 0.4878,
+          "follow_units": -4.9,
+          "follow_roi": -0.1195,
+          "fade_units": -0.73,
+          "fade_roi": -0.0177
         },
         "PRA": {
           "bets": 18,
@@ -750,14 +770,14 @@
           "fade_roi": -0.2713
         },
         "PTS": {
-          "bets": 37,
-          "model_wins": 17,
-          "model_losses": 20,
-          "model_win_rate": 0.4595,
-          "follow_units": -5.1,
-          "follow_roi": -0.1379,
-          "fade_units": 0.83,
-          "fade_roi": 0.0225
+          "bets": 39,
+          "model_wins": 18,
+          "model_losses": 21,
+          "model_win_rate": 0.4615,
+          "follow_units": -5.18,
+          "follow_roi": -0.1327,
+          "fade_units": 0.64,
+          "fade_roi": 0.0164
         },
         "REB": {
           "bets": 28,
@@ -770,36 +790,36 @@
           "fade_roi": 0.12
         },
         "THREES": {
-          "bets": 26,
+          "bets": 28,
           "model_wins": 14,
-          "model_losses": 12,
-          "model_win_rate": 0.5385,
-          "follow_units": 2.25,
-          "follow_roi": 0.0867,
-          "fade_units": -6.9,
-          "fade_roi": -0.2652
+          "model_losses": 14,
+          "model_win_rate": 0.5,
+          "follow_units": 0.25,
+          "follow_roi": 0.0091,
+          "fade_units": -5.08,
+          "fade_roi": -0.1815
         }
       },
       "by_side": {
         "OVER": {
-          "bets": 98,
-          "model_wins": 48,
-          "model_losses": 50,
-          "model_win_rate": 0.4898,
-          "follow_units": -6.37,
-          "follow_roi": -0.065,
-          "fade_units": -8.37,
-          "fade_roi": -0.0854
+          "bets": 105,
+          "model_wins": 51,
+          "model_losses": 54,
+          "model_win_rate": 0.4857,
+          "follow_units": -7.45,
+          "follow_roi": -0.071,
+          "fade_units": -8.54,
+          "fade_roi": -0.0813
         },
         "UNDER": {
-          "bets": 48,
+          "bets": 49,
           "model_wins": 23,
-          "model_losses": 25,
-          "model_win_rate": 0.4792,
-          "follow_units": -6.69,
-          "follow_roi": -0.1394,
-          "fade_units": 0.61,
-          "fade_roi": 0.0126
+          "model_losses": 26,
+          "model_win_rate": 0.4694,
+          "follow_units": -7.69,
+          "follow_roi": -0.1569,
+          "fade_units": 1.85,
+          "fade_roi": 0.0377
         }
       },
       "by_date": {
@@ -932,18 +952,284 @@
           "follow_roi": 0.0823,
           "fade_units": -2.36,
           "fade_roi": -0.2147
+        },
+        "2026-12-01": {
+          "bets": 8,
+          "model_wins": 3,
+          "model_losses": 5,
+          "model_win_rate": 0.375,
+          "follow_units": -2.08,
+          "follow_roi": -0.2601,
+          "fade_units": 1.07,
+          "fade_roi": 0.1335
         }
       }
     }
   },
   "phase_changes": {
-    "dates_with_both": 12,
-    "early_picks": 120,
-    "kept_same_side": 44,
+    "dates_with_both": 13,
+    "early_picks": 130,
+    "kept_same_side": 48,
     "flipped_side": 0,
-    "dropped_after_report": 76
+    "dropped_after_report": 82
   },
   "graded_picks": [
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "Indiana Pacers @ Cleveland Cavaliers",
+      "player": "Aaron Nesmith",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 1.5,
+      "odds": -119,
+      "opp_odds": -110.0,
+      "book_key": "draftkings",
+      "actual": 1.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.91
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "Toronto Raptors @ Houston Rockets",
+      "player": "Alperen Sengun",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "odds": -103,
+      "opp_odds": -124.0,
+      "book_key": "draftkings",
+      "actual": 19.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.81
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "LA Clippers @ Phoenix Suns",
+      "player": "Dillon Brooks",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 2.5,
+      "odds": 144,
+      "opp_odds": -186.0,
+      "book_key": "fanduel",
+      "actual": 0.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.54
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "Toronto Raptors @ Houston Rockets",
+      "player": "Immanuel Quickley",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 6.5,
+      "odds": -120,
+      "opp_odds": -106.0,
+      "book_key": "fanduel",
+      "actual": 9.0,
+      "outcome": "WIN",
+      "follow_units": 0.83,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "Atlanta Hawks @ Miami Heat",
+      "player": "Klay Thompson",
+      "stat": "THREES",
+      "side": "UNDER",
+      "line": 3.5,
+      "odds": -158,
+      "opp_odds": 124.0,
+      "book_key": "fanduel",
+      "actual": 7.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 1.24
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "Memphis Grizzlies @ Philadelphia 76ers",
+      "player": "LeBron James",
+      "stat": "PTS",
+      "side": "OVER",
+      "line": 17.5,
+      "odds": -108,
+      "opp_odds": -118.0,
+      "book_key": "fanduel",
+      "actual": 20.0,
+      "outcome": "WIN",
+      "follow_units": 0.93,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "Indiana Pacers @ Cleveland Cavaliers",
+      "player": "Peyton Watson",
+      "stat": "THREES",
+      "side": "OVER",
+      "line": 1.5,
+      "odds": 136,
+      "opp_odds": -174.0,
+      "book_key": "fanduel",
+      "actual": 1.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.57
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "ADJUSTED",
+      "game": "New York Knicks @ Chicago Bulls",
+      "player": "Tre Jones",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 4.5,
+      "odds": 116,
+      "opp_odds": -148.0,
+      "book_key": "fanduel",
+      "actual": 7.0,
+      "outcome": "WIN",
+      "follow_units": 1.16,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "Indiana Pacers @ Cleveland Cavaliers",
+      "player": "Aaron Nesmith",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 1.5,
+      "odds": -132,
+      "opp_odds": 100.0,
+      "book_key": "draftkings",
+      "actual": 1.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "Toronto Raptors @ Houston Rockets",
+      "player": "Amen Thompson",
+      "stat": "AST",
+      "side": "UNDER",
+      "line": 4.5,
+      "odds": -114,
+      "opp_odds": -114.0,
+      "book_key": "fanduel",
+      "actual": 1.0,
+      "outcome": "WIN",
+      "follow_units": 0.88,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "LA Clippers @ Phoenix Suns",
+      "player": "Brandon Ingram",
+      "stat": "PTS",
+      "side": "UNDER",
+      "line": 18.5,
+      "odds": -112,
+      "opp_odds": -114.0,
+      "book_key": "draftkings",
+      "actual": 18.0,
+      "outcome": "WIN",
+      "follow_units": 0.89,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "LA Clippers @ Phoenix Suns",
+      "player": "Dillon Brooks",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 2.5,
+      "odds": 145,
+      "opp_odds": -193.0,
+      "book_key": "draftkings",
+      "actual": 0.0,
+      "outcome": "LOSS",
+      "follow_units": -1.0,
+      "fade_units": 0.52
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "Toronto Raptors @ Houston Rockets",
+      "player": "Immanuel Quickley",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 6.5,
+      "odds": -153,
+      "opp_odds": 116.0,
+      "book_key": "draftkings",
+      "actual": 9.0,
+      "outcome": "WIN",
+      "follow_units": 0.65,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "New York Knicks @ Chicago Bulls",
+      "player": "Karl-Anthony Towns",
+      "stat": "REB",
+      "side": "UNDER",
+      "line": 13.5,
+      "odds": -130,
+      "opp_odds": -101.0,
+      "book_key": "draftkings",
+      "actual": 13.0,
+      "outcome": "WIN",
+      "follow_units": 0.77,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "New York Knicks @ Chicago Bulls",
+      "player": "Tre Jones",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 3.5,
+      "odds": -151,
+      "opp_odds": 115.0,
+      "book_key": "draftkings",
+      "actual": 7.0,
+      "outcome": "WIN",
+      "follow_units": 0.66,
+      "fade_units": -1.0
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "EARLY",
+      "game": "Memphis Grizzlies @ Philadelphia 76ers",
+      "player": "VJ Edgecombe",
+      "stat": "AST",
+      "side": "OVER",
+      "line": 4.5,
+      "odds": 103,
+      "opp_odds": -135.0,
+      "book_key": "draftkings",
+      "actual": 6.0,
+      "outcome": "WIN",
+      "follow_units": 1.03,
+      "fade_units": -1.0
+    },
     {
       "date": "2026-11-30",
       "phase": "ADJUSTED",
