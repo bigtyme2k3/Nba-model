@@ -1,0 +1,72 @@
+name: NBA Final Injury and Lineup Check
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.capture.outputs.found }}
+      target: ${{ steps.capture.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check eligible games using only standard-library Python
+        id: capture
+        run: |
+          TARGET=$(python3 active_slate_date.py)
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+          python3 final_availability.py capture --date "$TARGET"
+          # Only this job's new capture, not previously committed snapshots.
+          SNAPSHOT=$(git ls-files --others --exclude-standard -- "data/tracking/final_availability/$TARGET/*.json")
+          if [ -z "$SNAPSHOT" ]; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            mkdir -p final-capture
+            cp "$SNAPSHOT" final-capture/
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.capture.outputs.found == 'true'
+        with:
+          name: final-availability-${{ github.run_id }}-${{ github.run_attempt }}
+          path: final-capture/*.json
+          retention-days: 7
+
+  publish:
+    needs: capture
+    if: needs.capture.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: nba-model-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      TARGET: ${{ needs.capture.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-availability-${{ github.run_id }}-${{ github.run_attempt }}
+          path: final-capture
+      - name: Append audit evidence and publish independent report
+        run: |
+          git config user.name "NBA Model Bot"
+          git config user.email "actions@github.com"
+          mkdir -p "data/tracking/final_availability/$TARGET"
+          cp -n final-capture/*.json "data/tracking/final_availability/$TARGET/"
+          python3 final_availability.py publish --date "$TARGET"
+          git add "data/tracking/final_availability/$TARGET" "docs/final-check/$TARGET.html" "docs/final-check/$TARGET.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "NBA final availability audit — $TARGET"
+            git push
+          fi
