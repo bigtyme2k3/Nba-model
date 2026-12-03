@@ -63,6 +63,7 @@ def truth(value):
 
 
 def box_index(rows, target):
+    rows = list(rows)
     groups = defaultdict(dict)
     for r in rows:
         if r.get("game_date") != target or not r.get("game_id"):
