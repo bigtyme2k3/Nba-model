@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T08:56:53.014104+00:00",
+  "generated_at_utc": "2026-12-03T08:05:38.924321+00:00",
   "method": "earlier-date MLE fit; later-date Brier and log-loss nonregression versus market",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "min_graded": 200,
@@ -7,48 +7,48 @@
     "prop_price": {
       "status": "VALIDATED",
       "shrink": 0.0,
-      "graded": 5911,
+      "graded": 6527,
       "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
       "validation": "PASSED",
-      "dated_evidence_dates": 15,
+      "dated_evidence_dates": 16,
       "min_dated_evidence_dates": 5,
       "training_rows": 4515,
-      "holdout_rows": 1396,
+      "holdout_rows": 2012,
       "train_through": "2026-11-28",
       "holdout_from": "2026-11-29",
       "candidate_shrink": 0.0,
       "candidate_scores": {
-        "brier": 0.24468662389684853,
-        "log_loss": 0.6822379205682673
+        "brier": 0.24594377341948398,
+        "log_loss": 0.6848362712317149
       },
       "market_scores": {
-        "brier": 0.24468662389684853,
-        "log_loss": 0.6822379205682673
+        "brier": 0.24594377341948398,
+        "log_loss": 0.6848362712317149
       }
     },
     "spread": {
       "status": "MARKET_ONLY",
       "shrink": 0.0,
-      "graded": 76,
+      "graded": 87,
       "model_family_id": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
       "validation": "INSUFFICIENT_DATED_EVIDENCE",
-      "dated_evidence_dates": 10,
+      "dated_evidence_dates": 11,
       "min_dated_evidence_dates": 5,
       "training_rows": 61,
-      "holdout_rows": 15,
+      "holdout_rows": 26,
       "train_through": "2026-11-29",
       "holdout_from": "2026-11-30"
     },
     "totals": {
       "status": "MARKET_ONLY",
       "shrink": 0.0,
-      "graded": 75,
+      "graded": 86,
       "model_family_id": "4fd4d0311393439186a61dc101757b5b58a7489efbe7fc35089d56a7179cbb09",
       "validation": "INSUFFICIENT_DATED_EVIDENCE",
-      "dated_evidence_dates": 10,
+      "dated_evidence_dates": 11,
       "min_dated_evidence_dates": 5,
       "training_rows": 60,
-      "holdout_rows": 15,
+      "holdout_rows": 26,
       "train_through": "2026-11-29",
       "holdout_from": "2026-11-30"
     },
