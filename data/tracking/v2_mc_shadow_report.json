@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T13:20:12.804968+00:00",
+  "generated_at_utc": "2026-12-03T14:18:54.169148+00:00",
   "policy": "SHADOW_ONLY",
   "strict_gate_rules": {
     "min_holdout_dates": 7,
@@ -93,12 +93,12 @@
       },
       "calibration_diagnostics": {
         "market": {
-          "slope": 1.0840012252508515,
+          "slope": 1.084001225250852,
           "mean_over_prob": 0.49439517587939696,
           "over_rate": 0.4966259870782484
         },
         "v1": {
-          "slope": 0.07703195149909467,
+          "slope": 0.07703195149909454,
           "mean_over_prob": 0.5370509547738693,
           "over_rate": 0.4966259870782484,
           "weight_on_top_of_market": -0.04226175263645801,
@@ -106,7 +106,7 @@
           "abs_disagreement_vs_market": 0.10861081119885141
         },
         "mc_v1": {
-          "slope": 0.10645815469681037,
+          "slope": 0.10645815469681034,
           "mean_over_prob": 0.49599006460875805,
           "over_rate": 0.4966259870782484,
           "weight_on_top_of_market": -0.05421545472303153,
@@ -114,7 +114,7 @@
           "abs_disagreement_vs_market": 0.09313987078248384
         },
         "mc_v2": {
-          "slope": 0.10967543098586088,
+          "slope": 0.10967543098586098,
           "mean_over_prob": 0.48810905958363243,
           "over_rate": 0.4966259870782484,
           "weight_on_top_of_market": -0.07102191673158888,
@@ -902,12 +902,12 @@
       },
       "calibration_diagnostics": {
         "market": {
-          "slope": 1.08403826289181,
+          "slope": 1.0840382628918102,
           "mean_over_prob": 0.4943947753695995,
           "over_rate": 0.4964834218458447
         },
         "v1": {
-          "slope": 0.07193279172951517,
+          "slope": 0.07193279172951507,
           "mean_over_prob": 0.5371717956078657,
           "over_rate": 0.4964834218458447,
           "weight_on_top_of_market": -0.0468696929915621,
@@ -915,7 +915,7 @@
           "abs_disagreement_vs_market": 0.10871311898952203
         },
         "mc_v1": {
-          "slope": 0.10141630837779021,
+          "slope": 0.10141630837779031,
           "mean_over_prob": 0.4961102913736185,
           "over_rate": 0.4964834218458447,
           "weight_on_top_of_market": -0.05910267196200392,
