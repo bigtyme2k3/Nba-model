@@ -61,12 +61,12 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910063,2026,2026-11-30,Thunder,Oklahoma City,OKC,away,4702384,Nique Clifford,G,False,False,17.0,2.0,6.0,0.0,1.0,1.0,0.0,2.0,4.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,espn_api
 401910063,2026,2026-11-30,Thunder,Oklahoma City,OKC,away,5174983,Aday Mara,C,False,True,,,,,,,,,,,,,,,,,espn_api
 401910063,2026,2026-11-30,Thunder,Oklahoma City,OKC,away,5105800,Josh Dix,G,False,True,,,,,,,,,,,,,,,,,espn_api
-401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,3064514,Julius Randle,F,True,False,35.0,20.0,6.0,4.0,2.0,0.0,4.0,1.0,5.0,6.0,15.0,4.0,9.0,4.0,6.0,-9.0,espn_api
+401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,3064514,Julius Randle,F,True,False,35.0,20.0,5.0,4.0,2.0,0.0,4.0,1.0,4.0,6.0,15.0,4.0,9.0,4.0,6.0,-9.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,4278104,Michael Porter Jr.,F,True,False,38.0,24.0,8.0,5.0,1.0,0.0,3.0,2.0,6.0,9.0,18.0,6.0,14.0,0.0,0.0,-8.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,5107173,Danny Wolf,F,True,False,25.0,3.0,6.0,2.0,0.0,1.0,2.0,0.0,6.0,1.0,2.0,1.0,1.0,0.0,0.0,3.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,4432194,Day'Ron Sharpe,C,True,False,28.0,15.0,6.0,0.0,0.0,2.0,1.0,3.0,3.0,7.0,9.0,0.0,0.0,1.0,1.0,2.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,5101761,Mikel Brown Jr.,G,True,False,31.0,9.0,2.0,6.0,0.0,0.0,1.0,0.0,2.0,4.0,13.0,1.0,7.0,0.0,0.0,1.0,espn_api
-401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,4702670,Grant Nelson,F,False,False,21.0,2.0,4.0,2.0,1.0,1.0,2.0,2.0,2.0,0.0,2.0,0.0,1.0,2.0,2.0,-13.0,espn_api
+401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,4702670,Grant Nelson,F,False,False,21.0,2.0,5.0,2.0,1.0,1.0,2.0,2.0,3.0,0.0,2.0,0.0,1.0,2.0,2.0,-13.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,4712896,Noah Clowney,F,False,False,21.0,15.0,2.0,2.0,0.0,1.0,2.0,2.0,0.0,5.0,8.0,4.0,6.0,1.0,2.0,-13.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,4702177,Keon Ellis,G,False,False,21.0,4.0,1.0,1.0,1.0,0.0,1.0,1.0,0.0,1.0,5.0,1.0,5.0,1.0,2.0,2.0,espn_api
 401910063,2026,2026-11-30,Nets,Brooklyn,BKN,home,5175643,Egor Demin,G,False,False,20.0,9.0,2.0,3.0,2.0,0.0,2.0,0.0,2.0,3.0,8.0,1.0,5.0,2.0,2.0,-5.0,espn_api
@@ -107,8 +107,8 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910064,2026,2026-11-30,Rockets,Houston,HOU,home,3037789,Bogdan Bogdanovic,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910064,2026,2026-11-30,Rockets,Houston,HOU,home,5105837,Bruce Thornton,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4065648,Jayson Tatum,F,True,False,33.0,22.0,7.0,10.0,3.0,0.0,4.0,2.0,5.0,7.0,19.0,2.0,8.0,6.0,10.0,27.0,espn_api
-401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4397424,Neemias Queta,C,True,False,21.0,12.0,5.0,2.0,0.0,0.0,4.0,2.0,3.0,5.0,8.0,0.0,0.0,2.0,3.0,24.0,espn_api
-401910065,2026,2026-11-30,Celtics,Boston,BOS,away,3078576,Derrick White,G,True,False,28.0,12.0,2.0,8.0,1.0,0.0,2.0,1.0,1.0,5.0,12.0,2.0,4.0,0.0,0.0,23.0,espn_api
+401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4397424,Neemias Queta,C,True,False,21.0,12.0,4.0,2.0,0.0,0.0,4.0,1.0,3.0,5.0,8.0,0.0,0.0,2.0,3.0,24.0,espn_api
+401910065,2026,2026-11-30,Celtics,Boston,BOS,away,3078576,Derrick White,G,True,False,28.0,12.0,1.0,8.0,1.0,0.0,2.0,0.0,1.0,5.0,12.0,2.0,4.0,0.0,0.0,23.0,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4593841,Baylor Scheierman,G,True,False,21.0,19.0,6.0,3.0,2.0,0.0,2.0,1.0,5.0,6.0,10.0,3.0,6.0,4.0,4.0,21.0,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4683689,Jordan Walsh,G,True,False,17.0,17.0,3.0,0.0,1.0,0.0,0.0,1.0,2.0,7.0,7.0,2.0,2.0,1.0,2.0,24.0,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4065804,Sam Hauser,F,False,False,14.0,6.0,3.0,2.0,0.0,0.0,1.0,0.0,3.0,2.0,4.0,2.0,4.0,0.0,0.0,6.0,espn_api
@@ -117,7 +117,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,3195,Mike Conley,G,False,False,11.0,5.0,0.0,5.0,1.0,0.0,0.0,0.0,0.0,2.0,4.0,1.0,2.0,0.0,0.0,2.0,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4066354,Payton Pritchard,G,False,False,27.0,17.0,1.0,2.0,0.0,0.0,2.0,0.0,1.0,6.0,10.0,4.0,6.0,1.0,2.0,-4.0,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4397251,Ron Harper Jr.,G,False,False,11.0,2.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,2.0,0.0,1.0,0.0,0.0,-6.0,espn_api
-401910065,2026,2026-11-30,Celtics,Boston,BOS,away,5175647,Hugo Gonzalez,G,False,False,30.0,6.0,7.0,4.0,1.0,0.0,0.0,2.0,5.0,2.0,4.0,1.0,2.0,1.0,2.0,3.0,espn_api
+401910065,2026,2026-11-30,Celtics,Boston,BOS,away,5175647,Hugo Gonzalez,G,False,False,30.0,6.0,7.0,4.0,1.0,0.0,0.0,2.0,5.0,2.0,3.0,1.0,2.0,1.0,2.0,3.0,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,4251,Paul George,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910065,2026,2026-11-30,Celtics,Boston,BOS,away,5142621,Chris Cenac Jr.,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4278049,Daniel Gafford,F,True,False,18.0,2.0,1.0,3.0,0.0,0.0,1.0,0.0,1.0,1.0,2.0,0.0,0.0,0.0,1.0,-19.0,espn_api
@@ -127,11 +127,11 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4432582,Max Christie,G,True,False,22.0,17.0,4.0,1.0,0.0,2.0,2.0,0.0,4.0,5.0,7.0,5.0,7.0,2.0,2.0,-3.0,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4278078,P.J. Washington,F,False,False,21.0,11.0,7.0,2.0,0.0,0.0,2.0,1.0,6.0,5.0,10.0,1.0,6.0,0.0,0.0,-19.0,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4278594,Naji Marshall,F,False,False,20.0,9.0,1.0,0.0,3.0,0.0,2.0,1.0,0.0,4.0,7.0,0.0,2.0,1.0,2.0,-17.0,espn_api
-401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4593125,Santi Aldama,F,False,False,22.0,17.0,4.0,0.0,2.0,1.0,1.0,3.0,1.0,5.0,8.0,1.0,4.0,6.0,6.0,3.0,espn_api
+401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4593125,Santi Aldama,F,False,False,22.0,17.0,4.0,0.0,2.0,0.0,1.0,3.0,1.0,5.0,8.0,1.0,4.0,6.0,6.0,3.0,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4873153,Morez Johnson Jr.,F,False,False,23.0,8.0,4.0,2.0,1.0,1.0,4.0,1.0,3.0,4.0,6.0,0.0,1.0,0.0,0.0,-1.0,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4701208,Moussa Cisse,C,False,False,5.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4432107,Marcus Sasser,G,False,False,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,espn_api
-401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4896372,Walter Clayton Jr.,G,False,False,18.0,2.0,2.0,4.0,1.0,0.0,2.0,0.0,2.0,1.0,4.0,0.0,1.0,0.0,0.0,0.0,espn_api
+401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,4896372,Walter Clayton Jr.,G,False,False,18.0,2.0,2.0,3.0,1.0,0.0,2.0,0.0,2.0,1.0,4.0,0.0,1.0,0.0,0.0,0.0,espn_api
 401910065,2026,2026-11-30,Mavericks,Dallas,DAL,home,5105806,Jett Howard,G,False,False,5.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,4592479,Julian Champagnie,F,True,False,35.0,27.0,5.0,4.0,0.0,0.0,2.0,0.0,5.0,8.0,14.0,7.0,12.0,4.0,4.0,9.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,3064560,Luke Kornet,C,True,False,23.0,5.0,3.0,2.0,0.0,1.0,0.0,2.0,1.0,2.0,3.0,0.0,0.0,1.0,2.0,-9.0,espn_api
@@ -140,7 +140,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,4845367,Stephon Castle,G,True,False,36.0,27.0,11.0,8.0,1.0,2.0,4.0,2.0,9.0,10.0,22.0,5.0,13.0,2.0,3.0,12.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,6578,Harrison Barnes,F,False,False,12.0,4.0,3.0,1.0,0.0,0.0,0.0,2.0,1.0,1.0,1.0,1.0,1.0,1.0,4.0,-16.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,4395723,Keldon Johnson,F,False,False,21.0,16.0,4.0,2.0,0.0,0.0,0.0,1.0,3.0,5.0,11.0,2.0,3.0,4.0,4.0,-10.0,espn_api
-401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,5061568,Carter Bryant,F,False,False,23.0,12.0,5.0,1.0,1.0,2.0,2.0,2.0,3.0,4.0,7.0,3.0,6.0,1.0,2.0,-4.0,espn_api
+401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,5061568,Carter Bryant,F,False,False,23.0,12.0,4.0,1.0,1.0,2.0,1.0,1.0,3.0,4.0,7.0,3.0,6.0,1.0,2.0,-4.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,5105809,Tarris Reed Jr.,C,False,False,9.0,0.0,3.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,-6.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,3134916,Jordan McLaughlin,G,False,False,8.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,2.0,0.0,0.0,-9.0,espn_api
 401910066,2026,2026-11-30,Spurs,San Antonio,SA,away,5107968,Ja'Kobi Gillespie,G,False,False,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,-6.0,espn_api
@@ -149,7 +149,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,3134907,Kyle Kuzma,F,True,False,26.0,18.0,9.0,2.0,0.0,1.0,3.0,3.0,6.0,8.0,16.0,2.0,5.0,0.0,2.0,-1.0,espn_api
 401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,5164559,Nate Ament,F,True,False,16.0,0.0,2.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0,1.0,0.0,0.0,9.0,espn_api
 401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,5105623,Kel'el Ware,C,True,False,29.0,20.0,11.0,5.0,2.0,2.0,0.0,6.0,5.0,7.0,13.0,2.0,3.0,4.0,4.0,0.0,espn_api
-401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,4395725,Tyler Herro,G,True,False,32.0,19.0,3.0,6.0,2.0,0.0,5.0,1.0,2.0,7.0,13.0,2.0,5.0,3.0,3.0,1.0,espn_api
+401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,4395725,Tyler Herro,G,True,False,32.0,19.0,4.0,6.0,2.0,0.0,5.0,1.0,3.0,7.0,13.0,2.0,5.0,3.0,3.0,1.0,espn_api
 401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,4591725,Ryan Rollins,G,True,False,34.0,21.0,7.0,8.0,1.0,0.0,1.0,0.0,7.0,8.0,18.0,5.0,8.0,0.0,0.0,3.0,espn_api
 401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,4397233,Pete Nance,F,False,False,19.0,7.0,5.0,3.0,0.0,0.0,1.0,0.0,5.0,2.0,5.0,1.0,4.0,2.0,2.0,7.0,espn_api
 401910066,2026,2026-11-30,Bucks,Milwaukee,MIL,home,4997526,Ousmane Dieng,F,False,False,31.0,17.0,7.0,7.0,1.0,0.0,1.0,0.0,7.0,6.0,10.0,3.0,6.0,2.0,4.0,1.0,espn_api
