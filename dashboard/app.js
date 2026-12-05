@@ -74,15 +74,21 @@
     const w=Number(c.shrink||0), cand=numeric(c.candidate_shrink)?Number(c.candidate_shrink):w;
     const text=c.validation==='REJECTED_HOLDOUT'?`The fitted model weight (${fmt(cand*100,0)}%) did worse than the market on later dates, so calibrated probabilities stay at the market's.`
       :w>0?`Model weight ${fmt(w*100,0)}%: calibrated probabilities blend the model into the market, and edges can appear.`
-      :'Model weight 0%: the best fit on earlier dates trusts the market fully, so calibrated probabilities equal the market\u2019s and there is no edge or BET yet.';
+      :'Model weight 0%: the best fit on earlier dates trusts the market fully, so calibrated probabilities equal the market\u2019s and there is no edge, so no QUALIFIED bet yet (data-collection picks are labelled BET but are not edge bets).';
     return `<p class="small"><strong>Result:</strong> ${esc(text)} (fit through ${esc(c.train_through||'—')}, tested from ${esc(c.holdout_from||'—')}).</p>`;
   }
   function top10Calibration() {
-    const t=D.top10_calibration||{}, r=t.top10||{}, tm=t.temporal||{};
+    const t=D.top10_calibration||{}, r=t.top10||{}, tm=t.temporal||{}, live=t.live_data_collection?.record||{};
     if(!r.n) return '';
+    const family=D.calibration?.markets?.prop_price?.model_family_id, built=Date.parse(t.generated_at_utc||'');
+    if(family&&t.model_family_id&&family!==t.model_family_id) return '<p class="small muted"><strong>Top-10 check (research only):</strong> the last report was for a previous model and is hidden until it is rebuilt.</p>';
+    const stale=!Number.isFinite(built)||Date.now()-built>3*864e5;
+    const ci=(k)=>{const v=r.intervals_95?.[k];return Array.isArray(v)?` [95% range ${pct(v[0])} to ${pct(v[1])}]`:'';};
     const verdict=tm.status==='MODEL_ADDS_INFORMATION'?`the strongest opinions add information (weight ${fmt(tm.fitted_shrink*100,0)}%)`
       :tm.status==='MARKET_AS_GOOD_OR_BETTER'?'the market is as good or better on later dates (weight 0%)':'not enough dated evidence yet';
-    return `<p class="small"><strong>Top-10 check (research only):</strong> on each day\u2019s 10 strongest opinions (${fmt(r.n,0)} graded) the model averaged ${pct(r.mean_model_probability)} and the market ${pct(r.mean_market_probability)}; they won ${pct(r.win_rate)}. Follow ${signed(r.follow_units,2)}u (${pct(r.follow_roi)}), fade ${signed(r.fade_units,2)}u (${pct(r.fade_roi)}). Later-date test: ${esc(verdict)}.</p>`;
+    const sample=t.evidence?.status==='SAMPLE_SUFFICIENT'?'':` Exploratory: ${fmt(t.evidence?.dates||0,0)} of ${fmt(t.evidence?.min_dates||20,0)} dates needed, so this is not evidence of an edge either way.`;
+    const liveText=live.n?` Data-collection picks actually issued: ${fmt(live.n,0)} graded, won ${pct(live.win_rate)}, follow ${pct(live.follow_roi)}, fade ${pct(live.fade_roi)}.`:'';
+    return `<p class="small"><strong>Top-10 check (research only):</strong> on each day\u2019s 10 strongest opinions (${fmt(r.n,0)} graded, chosen before results) the model averaged ${pct(r.mean_model_probability)} and the market ${pct(r.mean_market_probability)}; they won ${pct(r.win_rate)}. Follow ${pct(r.follow_roi)}${ci('follow_roi')}, fade at recorded prices ${pct(r.fade_roi)}${ci('fade_roi_recorded')}. Later-date test: ${esc(verdict)}.${esc(sample)}${esc(liveText)}${stale?' <span class="muted">(report more than 3 days old)</span>':''}</p>`;
   }
   function freshness() {
     const waiting=D.slate_status==='AWAITING_PREDICTIONS', stamp=D.generated||D.last_successful_prediction_at;

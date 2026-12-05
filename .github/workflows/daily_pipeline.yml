@@ -179,9 +179,13 @@ jobs:
           python -m v2.simulation.shadow grade
           python -m v2.compare
           python data_bets_report.py
-          python top10_calibration.py
           python game_predictions_report.py
           python consistency.py grade
+        continue-on-error: true
+
+      - name: Top-10 calibration check (research only)
+        if: env.SKIP != 'true'
+        run: python top10_calibration.py
         continue-on-error: true
 
       - name: Player consistency (top 20, trends, exact lines; research only)
