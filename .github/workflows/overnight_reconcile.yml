@@ -70,6 +70,10 @@ jobs:
           python consistency.py grade
         continue-on-error: true
 
+      - name: Top-10 calibration check (research only)
+        run: python top10_calibration.py
+        continue-on-error: true
+
       - name: Grade minutes calibration (read-only diagnostic)
         run: python minutes_calibration.py --date ${{ env.TARGET }} --days 30
         continue-on-error: true
