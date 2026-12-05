@@ -1,90 +1,154 @@
 {
-  "generated_at_utc": "2026-12-04T21:06:49.319416+00:00",
+  "generated_at_utc": "2026-12-05T08:05:51.480337+00:00",
   "season_from": "2026-10-27",
-  "games": 255,
+  "games": 257,
   "first_date": "2026-10-27",
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "winner": {
-    "model_wins": 153,
+    "model_wins": 155,
     "model_losses": 102,
-    "model_rate": 0.6,
-    "market_favorite_wins": 149,
-    "market_favorite_losses": 103,
-    "market_favorite_rate": 0.5913,
-    "games_with_market_line": 252
+    "model_rate": 0.6031,
+    "market_favorite_wins": 150,
+    "market_favorite_losses": 104,
+    "market_favorite_rate": 0.5906,
+    "games_with_market_line": 254
   },
   "spread": {
-    "games": 262,
-    "model_wins": 128,
-    "model_losses": 134,
-    "model_win_rate": 0.4885,
-    "follow_units": -17.24,
+    "games": 264,
+    "model_wins": 129,
+    "model_losses": 135,
+    "model_win_rate": 0.4886,
+    "follow_units": -17.37,
     "follow_roi": -0.0658,
-    "fade_units": -17.6,
-    "fade_roi": -0.0672,
+    "fade_units": -17.65,
+    "fade_roi": -0.0668,
     "qualified_bets": "12-13"
   },
   "total": {
-    "games": 262,
-    "model_wins": 123,
-    "model_losses": 139,
-    "model_win_rate": 0.4695,
-    "follow_units": -28.01,
-    "follow_roi": -0.1069,
-    "fade_units": -5.09,
+    "games": 264,
+    "model_wins": 124,
+    "model_losses": 140,
+    "model_win_rate": 0.4697,
+    "follow_units": -28.14,
+    "follow_roi": -0.1066,
+    "fade_units": -5.13,
     "fade_roi": -0.0194,
     "qualified_bets": "5-10"
   },
   "error": {
-    "model_margin_mae": 11.99,
-    "model_total_mae": 16.57,
-    "market_total_mae": 14.32,
-    "total_games": 255
+    "model_margin_mae": 11.94,
+    "model_total_mae": 16.62,
+    "market_total_mae": 14.4,
+    "total_games": 257
   },
   "phases": {
     "EARLY": {
-      "games": 115,
-      "winner": {
-        "wins": 68,
-        "losses": 47,
-        "rate": 0.5913
-      },
-      "ats": {
-        "wins": 52,
-        "losses": 63,
-        "rate": 0.4522
-      },
-      "ou": {
-        "wins": 54,
-        "losses": 60,
-        "rate": 0.4737
-      },
-      "margin_mae": 10.19,
-      "total_mae": 15.65,
-      "line_total_mae": 14.96
-    },
-    "ADJUSTED": {
       "games": 117,
       "winner": {
-        "wins": 66,
-        "losses": 51,
-        "rate": 0.5641
+        "wins": 70,
+        "losses": 47,
+        "rate": 0.5983
       },
       "ats": {
-        "wins": 53,
-        "losses": 64,
-        "rate": 0.453
+        "wins": 54,
+        "losses": 63,
+        "rate": 0.4615
       },
       "ou": {
-        "wins": 52,
-        "losses": 65,
-        "rate": 0.4444
+        "wins": 55,
+        "losses": 61,
+        "rate": 0.4741
       },
-      "margin_mae": 10.26,
-      "total_mae": 15.54,
-      "line_total_mae": 14.59
+      "margin_mae": 10.1,
+      "total_mae": 15.77,
+      "line_total_mae": 15.12
+    },
+    "ADJUSTED": {
+      "games": 119,
+      "winner": {
+        "wins": 68,
+        "losses": 51,
+        "rate": 0.5714
+      },
+      "ats": {
+        "wins": 55,
+        "losses": 64,
+        "rate": 0.4622
+      },
+      "ou": {
+        "wins": 53,
+        "losses": 66,
+        "rate": 0.4454
+      },
+      "margin_mae": 10.17,
+      "total_mae": 15.66,
+      "line_total_mae": 14.74
     },
     "history": [
+      {
+        "date": "2026-12-04",
+        "phase": "EARLY",
+        "game": "San Antonio Spurs @ Dallas Mavericks",
+        "pred_winner": "San Antonio Spurs",
+        "winner": "San Antonio Spurs",
+        "pred_home_margin": -4.1,
+        "home_margin": -7.0,
+        "market_home_line": 8.5,
+        "pred_total": 221.9,
+        "total": 251.0,
+        "market_total": 224.88,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": false
+      },
+      {
+        "date": "2026-12-04",
+        "phase": "EARLY",
+        "game": "Philadelphia 76ers @ Atlanta Hawks",
+        "pred_winner": "Atlanta Hawks",
+        "winner": "Atlanta Hawks",
+        "pred_home_margin": 1.8,
+        "home_margin": 9.0,
+        "market_home_line": 1.5,
+        "pred_total": 221.4,
+        "total": 205.0,
+        "market_total": 227.38,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": true
+      },
+      {
+        "date": "2026-12-04",
+        "phase": "ADJUSTED",
+        "game": "San Antonio Spurs @ Dallas Mavericks",
+        "pred_winner": "San Antonio Spurs",
+        "winner": "San Antonio Spurs",
+        "pred_home_margin": -4.1,
+        "home_margin": -7.0,
+        "market_home_line": 8.62,
+        "pred_total": 221.9,
+        "total": 251.0,
+        "market_total": 224.5,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": false
+      },
+      {
+        "date": "2026-12-04",
+        "phase": "ADJUSTED",
+        "game": "Philadelphia 76ers @ Atlanta Hawks",
+        "pred_winner": "Atlanta Hawks",
+        "winner": "Atlanta Hawks",
+        "pred_home_margin": 1.8,
+        "home_margin": 9.0,
+        "market_home_line": 1.38,
+        "pred_total": 221.4,
+        "total": 205.0,
+        "market_total": 225.88,
+        "winner_right": true,
+        "ats_right": true,
+        "ou_right": true
+      },
       {
         "date": "2026-12-03",
         "phase": "EARLY",
@@ -3220,76 +3284,12 @@
         "winner_right": true,
         "ats_right": false,
         "ou_right": false
-      },
-      {
-        "date": "2026-11-20",
-        "phase": "ADJUSTED",
-        "game": "Houston Rockets @ Denver Nuggets",
-        "pred_winner": "Denver Nuggets",
-        "winner": "Denver Nuggets",
-        "pred_home_margin": 2.1,
-        "home_margin": 9.0,
-        "market_home_line": -1.5,
-        "pred_total": 223.0,
-        "total": 257.0,
-        "market_total": 227.5,
-        "winner_right": true,
-        "ats_right": true,
-        "ou_right": false
-      },
-      {
-        "date": "2026-11-20",
-        "phase": "ADJUSTED",
-        "game": "Charlotte Hornets @ Atlanta Hawks",
-        "pred_winner": "Atlanta Hawks",
-        "winner": "Atlanta Hawks",
-        "pred_home_margin": 8.2,
-        "home_margin": 14.0,
-        "market_home_line": -7.5,
-        "pred_total": 223.5,
-        "total": 208.0,
-        "market_total": 219.12,
-        "winner_right": true,
-        "ats_right": true,
-        "ou_right": false
-      },
-      {
-        "date": "2026-11-19",
-        "phase": "EARLY",
-        "game": "Portland Trail Blazers @ Milwaukee Bucks",
-        "pred_winner": "Portland Trail Blazers",
-        "winner": "Portland Trail Blazers",
-        "pred_home_margin": -11.7,
-        "home_margin": -10.0,
-        "market_home_line": 10.12,
-        "pred_total": 227.6,
-        "total": 238.0,
-        "market_total": 228.62,
-        "winner_right": true,
-        "ats_right": false,
-        "ou_right": false
-      },
-      {
-        "date": "2026-11-19",
-        "phase": "EARLY",
-        "game": "New York Knicks @ Minnesota Timberwolves",
-        "pred_winner": "Minnesota Timberwolves",
-        "winner": "New York Knicks",
-        "pred_home_margin": 0.5,
-        "home_margin": -3.0,
-        "market_home_line": 1.38,
-        "pred_total": 217.7,
-        "total": 201.0,
-        "market_total": 216.38,
-        "winner_right": false,
-        "ats_right": false,
-        "ou_right": false
       }
     ],
     "changes": {
-      "games_with_both": 115,
+      "games_with_both": 117,
       "spread_moved": 55,
-      "mean_spread_move": 0.9,
+      "mean_spread_move": 0.89,
       "total_moved": 55,
       "mean_total_move": 0.4,
       "winner_flipped": 5
