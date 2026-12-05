@@ -6,8 +6,15 @@
 - Distinguish near-tip price/forecast refresh from final advisory lineup audit and closing-market capture. See [pre-tip contract](../07-pretip/CONTEXT.md).
 - Keep baseline feature lists distinct from extended candidates and preserve train/live feature semantics. See [game context research](../../research/GAME_BOX_MATCHUPS.md).
 
-## Open work
-- Independent review of this map and routing exercises; no merge until approved.
-- Future optional generated index/link validation, only after a separate design review.
-- Current research progress must be derived from dated reports; not inferred from this snapshot.
+## 2026-12-05 — independent review revisions
+- External dispatchers and queue behavior belong in the [operations contract](../00-control/OPERATIONS.md); current owner-side task definitions remain to be verified. Three observed final-audit runs had skipped publication; a green workflow alone is not successful capture.
+- DATA_COLLECTION is a research tier, not qualified edge. VALIDATED/PASSED with zero shrink is market-equivalent for priced props; read weight and tier before reporting.
+- Monday training does not bypass artifact publication: all three entry points call [model_publication](../../model_publication.py). Spread/totals call game_model_promotion evaluation internally. The actual risk is an approved changed family losing comparable calibration evidence, not an ungated retrain. See [calibration](../05-calibration/CONTEXT.md).
+- Static MC studies/parameters and daily shadow evidence serve different purposes. Check their individual dates.
+- Documentation links now have a manual validation procedure; adding automatic CI is a separately scoped executable/workflow change.
 
+## Open work
+- Independent re-review of revised map and routing exercises; no merge until approved.
+- Owner-side dispatcher inventory (names, schedules, overrides, private prompt location) and approval of any future final-audit reliability/queue changes.
+- Future optional automated link validation, only after separate design review.
+- Current research progress must be derived from dated reports; not inferred from this snapshot.

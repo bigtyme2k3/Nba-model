@@ -1,7 +1,7 @@
 # Control and governance
-**Read:** [README](../../README.md), [readiness gate](../../nba_v1_readiness.py), [publication gate](../../model_publication.py), [game promotion](../../game_model_promotion.py), [forward ledger](../../forward_ledger.py).
-**Evidence:** `data/tracking/nba_v1_readiness.json` (check date/epoch and model families), actual artifact metadata.
-**Process:** distinguish data/model health, readiness for forward testing and production readiness. Read constants from the live gate; audited defaults include 200 priced forward bets, 100 prop bets, ROI >=1%, Brier <=0.245, 100 matched closes and >=50% beat-close rate; other checks also apply. Do not interpret these as sufficient by themselves.
+**Read:** [README](../../README.md), [readiness gate](../../nba_v1_readiness.py), [publication gate](../../model_publication.py), [game promotion](../../game_model_promotion.py), [forward ledger](../../forward_ledger.py), [operations](OPERATIONS.md).
+**Evidence:** `data/tracking/nba_v1_readiness.json` (check date/epoch and model families), `data/tracking/model_publication/` and actual artifact metadata.
+**Process:** distinguish data/model health, readiness for forward testing and production readiness. Read constants from the live gate; audited defaults include 200 priced forward bets, 100 prop bets, ROI >=1%, Brier <=0.245, 100 matched closes and >=50% beat-close rate; other checks also apply. Do not interpret these as sufficient by themselves. Readiness counting logic is not interchangeable with dashboard qualification tiers.
+**Retraining:** [daily pipeline](../../.github/workflows/daily_pipeline.yml) calls all three train entry points on Monday target dates. Each calls model_publication.publish_model_bundle; spread/totals use game_model_promotion.evaluate_model and props has its own checks. This is artifact publication, not betting-production promotion. An approved changed family may reduce current calibration evidence; inspect publication reports and [calibration contract](../05-calibration/CONTEXT.md).
 **Output:** dated status with failed gates, sample and blocker; no policy mutations.
-**Boundary:** V1 research only; no promotion or evidence reset without explicit approval. Avoid copying live status into this file.
-
+**Boundary:** V1 research only; no promotion or evidence reset without explicit approval.

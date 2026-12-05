@@ -5,7 +5,7 @@ Purpose: route maintainers to the smallest relevant context, source and evidence
 Snapshot baseline: `a4171753db886058572e96d4905435698277fecc`, audited 2026-12-05. Source files remain in their original locations. Current code, workflow YAML, versioned configuration and dated reports outrank summaries. If they disagree, report the discrepancy; do not silently alter behavior.
 
 ## Routing
-- Governance, promotion, status and evidence policy: [00-control](00-control/CONTEXT.md)
+- Governance, promotion, external scheduling and run history: [00-control](00-control/CONTEXT.md)
 - Missing data, odds, quota, identifiers: [01-data](01-data/CONTEXT.md)
 - Minutes, rotations, features and leakage: [02-features](02-features/CONTEXT.md)
 - Predictions and game/prop model logic: [03-predictions](03-predictions/CONTEXT.md)
@@ -24,5 +24,4 @@ Read the relevant contract, inspect the referenced live files, trace downstream 
 ## Movement map
 Collectors → raw/processed data → prior-only features → V1 models → quote qualification → prediction payload → immutable forward ledger → reconciliation/calibration/readiness. Pre-tip execution and closing captures are separate evidence streams. V2/MC annotate or compare in shadow only. Final availability publishes an independent advisory audit. Dashboard reads dated outputs; it must not invent or re-label stale predictions.
 
-The GitHub Actions workflows remain the runtime orchestration. Read the actual workflow before asserting a schedule, ordering or command. GitHub cron is not a delivery guarantee.
-
+GitHub Actions executes runtime jobs; external dispatchers also initiate runs. See [dispatch and run-history contract](00-control/OPERATIONS.md). Read actual workflow inputs and job history, not just YAML defaults or cron schedules. GitHub cron is not a delivery guarantee.
