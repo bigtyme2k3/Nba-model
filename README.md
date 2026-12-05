@@ -232,3 +232,53 @@ insufficient or failed holdout evidence uses market-only probabilities. Promotio
 counts only the active algorithm and feature families, preserving comparable evidence
 across routine refits. Exact artifact hashes remain recorded for audits. Historical unversioned results
 remain available as diagnostics and cannot certify a newly trained model.
+
+
+### Final injury and lineup audit
+
+**NBA Final Injury and Lineup Check** is an independent, zero-Odds-API-credit
+workflow. It checks the ESPN schedule every five minutes in-season, captures
+eligible pregame matchups 5–20 minutes before scheduled tip (target 10–15), and
+queries the ESPN league injury feed and the NBA.com date-specific daily lineup
+feed only when games are eligible. GitHub scheduling delays and provider publication
+can prevent a check or lineup confirmation; the timestamps and actual minutes to
+tip are retained. No capture at or after scheduled tip is accepted.
+
+A lineup is CONFIRMED only when the NBA.com feed explicitly marks five distinct
+active starters confirmed for that team in a unique home/away matchup. Missing,
+partial and expected lineups are not confirmation. Missing team injury coverage
+is unverified; disappearance from the report does not prove availability.
+The audit compares against the latest valid dated prior injury file, flags newly
+listed or changed statuses, unresolved injuries, and starter/injury conflicts.
+It is advisory only: it does not alter model forecasts, prices, execution decisions,
+forward evidence, or calibration, and does not automatically clear any bet.
+
+Capture is separate from the publication lock. Timestamped snapshots accumulate
+under `data/tracking/final_availability/YYYY-MM-DD/`; the most recent observed
+check per game is published in `docs/final-check/YYYY-MM-DD.html` and JSON.
+Open **More → Final injury & lineup check** on the dashboard. Missing reports or
+unchecked games are not evidence of a successful check. The live NBA lineup feed
+is undocumented and may be unavailable; the check reports this explicitly.
+Run `python -m unittest discover -s tests -p test_final_availability.py` for the
+network-free tests. A manual run of the workflow uses the current Eastern date and
+the same live eligibility window; it never backfills a supposed pre-tip check.
+
+
+### Minutes calibration (diagnostic only)
+
+The overnight reconcile job now builds a rolling 30-calendar-day minutes audit
+from dated saved morning prediction JSON, reconciled pre-tip execution snapshots,
+and dated ESPN final player box scores. Use **More → Minutes calibration** in the
+dashboard. Run manually with `python minutes_calibration.py --date YYYY-MM-DD --days 30`.
+
+The report compares one observation per player/game/phase, with a common-player
+paired comparison, baseline versus adjusted MAE, RMSE, signed bias (projected minus
+actual), within-3/5-minute rates, projected and actual role, rotation risk and
+opportunity direction. DNPs and unmatched/ambiguous rows are separate coverage
+counts, not zeros. Only timezone-aware pre-tip forecasts qualify. Adjusted
+coverage depends on retained execution rows and the morning file is the saved
+forecast, not necessarily the first immutable run. The actual-minutes scaled
+stat diagnostic uses realized minutes only to diagnose error, never for live
+forecasting. No production weights, prices, model selections or training data
+are changed. Missing final box files and incomplete coverage are explicit.
+Outputs: `data/tracking/minutes_calibration.json` and `docs/minutes/index.html`.

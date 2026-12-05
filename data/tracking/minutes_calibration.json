@@ -1,0 +1,3786 @@
+{
+  "through_date": "2026-12-04",
+  "lookback_calendar_days": 30,
+  "generated_at_utc": "2026-12-05T19:15:59.258209+00:00",
+  "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
+  "morning": {
+    "overall": {
+      "predicted": 2343,
+      "matched": 2256,
+      "dnp": 24,
+      "missing": 63,
+      "mae": 4.5039,
+      "bias_projected_minus_actual": 1.1933,
+      "rmse": 5.8756,
+      "within_3": 0.4335,
+      "within_5": 0.652,
+      "baseline_matched": 2256,
+      "baseline_mae": 4.2785,
+      "adjusted_mae_on_baseline_sample": 4.5039
+    },
+    "splits": {
+      "actual_role:BENCH": {
+        "predicted": 581,
+        "matched": 581,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 4.9737,
+        "bias_projected_minus_actual": 2.7534,
+        "rmse": 6.2886,
+        "within_3": 0.3649,
+        "within_5": 0.599,
+        "baseline_matched": 581,
+        "baseline_mae": 4.4105,
+        "adjusted_mae_on_baseline_sample": 4.9737
+      },
+      "actual_role:STARTER": {
+        "predicted": 1675,
+        "matched": 1675,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 4.341,
+        "bias_projected_minus_actual": 0.6521,
+        "rmse": 5.7254,
+        "within_3": 0.4573,
+        "within_5": 0.6704,
+        "baseline_matched": 1675,
+        "baseline_mae": 4.2328,
+        "adjusted_mae_on_baseline_sample": 4.341
+      },
+      "opportunity:UNCHANGED": {
+        "predicted": 1330,
+        "matched": 1254,
+        "dnp": 16,
+        "missing": 60,
+        "mae": 4.2762,
+        "bias_projected_minus_actual": 0.017,
+        "rmse": 5.5214,
+        "within_3": 0.4418,
+        "within_5": 0.6746,
+        "baseline_matched": 1254,
+        "baseline_mae": 4.2568,
+        "adjusted_mae_on_baseline_sample": 4.2762
+      },
+      "opportunity:UP": {
+        "predicted": 1013,
+        "matched": 1002,
+        "dnp": 8,
+        "missing": 3,
+        "mae": 4.7889,
+        "bias_projected_minus_actual": 2.6654,
+        "rmse": 6.2908,
+        "within_3": 0.4232,
+        "within_5": 0.6238,
+        "baseline_matched": 1002,
+        "baseline_mae": 4.3058,
+        "adjusted_mae_on_baseline_sample": 4.7889
+      },
+      "projected_role:BENCH": {
+        "predicted": 610,
+        "matched": 598,
+        "dnp": 3,
+        "missing": 9,
+        "mae": 5.058,
+        "bias_projected_minus_actual": 1.538,
+        "rmse": 6.4622,
+        "within_3": 0.3696,
+        "within_5": 0.602,
+        "baseline_matched": 598,
+        "baseline_mae": 4.9453,
+        "adjusted_mae_on_baseline_sample": 5.058
+      },
+      "projected_role:MIXED": {
+        "predicted": 131,
+        "matched": 127,
+        "dnp": 3,
+        "missing": 1,
+        "mae": 4.6496,
+        "bias_projected_minus_actual": 1.215,
+        "rmse": 5.9904,
+        "within_3": 0.4488,
+        "within_5": 0.6457,
+        "baseline_matched": 127,
+        "baseline_mae": 4.6228,
+        "adjusted_mae_on_baseline_sample": 4.6496
+      },
+      "projected_role:STARTER": {
+        "predicted": 1602,
+        "matched": 1531,
+        "dnp": 18,
+        "missing": 53,
+        "mae": 4.2754,
+        "bias_projected_minus_actual": 1.0568,
+        "rmse": 5.6198,
+        "within_3": 0.4572,
+        "within_5": 0.6721,
+        "baseline_matched": 1531,
+        "baseline_mae": 3.9895,
+        "adjusted_mae_on_baseline_sample": 4.2754
+      },
+      "risk:MODERATE": {
+        "predicted": 62,
+        "matched": 60,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 5.99,
+        "bias_projected_minus_actual": -0.7833,
+        "rmse": 7.9305,
+        "within_3": 0.3333,
+        "within_5": 0.5667,
+        "baseline_matched": 60,
+        "baseline_mae": 6.05,
+        "adjusted_mae_on_baseline_sample": 5.99
+      },
+      "risk:STABLE": {
+        "predicted": 2281,
+        "matched": 2196,
+        "dnp": 23,
+        "missing": 62,
+        "mae": 4.4633,
+        "bias_projected_minus_actual": 1.2473,
+        "rmse": 5.8092,
+        "within_3": 0.4362,
+        "within_5": 0.6544,
+        "baseline_matched": 2196,
+        "baseline_mae": 4.2301,
+        "adjusted_mae_on_baseline_sample": 4.4633
+      }
+    },
+    "stat_diagnostic": {
+      "AST": {
+        "n": 2256,
+        "original_mae": 1.6198,
+        "actual_minutes_scaled_mae": 1.5246
+      },
+      "PRA": {
+        "n": 2256,
+        "original_mae": 6.6046,
+        "actual_minutes_scaled_mae": 5.2652
+      },
+      "PTS": {
+        "n": 2256,
+        "original_mae": 5.2221,
+        "actual_minutes_scaled_mae": 4.4219
+      },
+      "REB": {
+        "n": 2256,
+        "original_mae": 2.0715,
+        "actual_minutes_scaled_mae": 1.8776
+      },
+      "THREES": {
+        "n": 2256,
+        "original_mae": 1.0603,
+        "actual_minutes_scaled_mae": 1.0015
+      }
+    }
+  },
+  "adjusted": {
+    "overall": {
+      "predicted": 1660,
+      "matched": 1635,
+      "dnp": 11,
+      "missing": 14,
+      "mae": 4.4879,
+      "bias_projected_minus_actual": 1.729,
+      "rmse": 5.8877,
+      "within_3": 0.4428,
+      "within_5": 0.6593,
+      "baseline_matched": 1635,
+      "baseline_mae": 4.1397,
+      "adjusted_mae_on_baseline_sample": 4.4879
+    },
+    "splits": {
+      "actual_role:BENCH": {
+        "predicted": 463,
+        "matched": 463,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 5.3475,
+        "bias_projected_minus_actual": 3.5609,
+        "rmse": 6.7776,
+        "within_3": 0.3521,
+        "within_5": 0.5724,
+        "baseline_matched": 463,
+        "baseline_mae": 4.408,
+        "adjusted_mae_on_baseline_sample": 5.3475
+      },
+      "actual_role:STARTER": {
+        "predicted": 1172,
+        "matched": 1172,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 4.1483,
+        "bias_projected_minus_actual": 1.0053,
+        "rmse": 5.4966,
+        "within_3": 0.4787,
+        "within_5": 0.6937,
+        "baseline_matched": 1172,
+        "baseline_mae": 4.0337,
+        "adjusted_mae_on_baseline_sample": 4.1483
+      },
+      "opportunity:UNCHANGED": {
+        "predicted": 802,
+        "matched": 783,
+        "dnp": 7,
+        "missing": 12,
+        "mae": 3.8922,
+        "bias_projected_minus_actual": 0.3244,
+        "rmse": 5.1105,
+        "within_3": 0.4943,
+        "within_5": 0.7292,
+        "baseline_matched": 783,
+        "baseline_mae": 3.8625,
+        "adjusted_mae_on_baseline_sample": 3.8922
+      },
+      "opportunity:UP": {
+        "predicted": 858,
+        "matched": 852,
+        "dnp": 4,
+        "missing": 2,
+        "mae": 5.0353,
+        "bias_projected_minus_actual": 3.0198,
+        "rmse": 6.5208,
+        "within_3": 0.3955,
+        "within_5": 0.5951,
+        "baseline_matched": 852,
+        "baseline_mae": 4.3945,
+        "adjusted_mae_on_baseline_sample": 5.0353
+      },
+      "projected_role:BENCH": {
+        "predicted": 480,
+        "matched": 477,
+        "dnp": 1,
+        "missing": 2,
+        "mae": 5.1736,
+        "bias_projected_minus_actual": 2.3757,
+        "rmse": 6.6347,
+        "within_3": 0.3711,
+        "within_5": 0.5996,
+        "baseline_matched": 477,
+        "baseline_mae": 4.9476,
+        "adjusted_mae_on_baseline_sample": 5.1736
+      },
+      "projected_role:MIXED": {
+        "predicted": 95,
+        "matched": 94,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 5.1936,
+        "bias_projected_minus_actual": 2.2638,
+        "rmse": 6.6098,
+        "within_3": 0.3936,
+        "within_5": 0.5957,
+        "baseline_matched": 94,
+        "baseline_mae": 4.5213,
+        "adjusted_mae_on_baseline_sample": 5.1936
+      },
+      "projected_role:STARTER": {
+        "predicted": 1085,
+        "matched": 1064,
+        "dnp": 9,
+        "missing": 12,
+        "mae": 4.1181,
+        "bias_projected_minus_actual": 1.3918,
+        "rmse": 5.4475,
+        "within_3": 0.4793,
+        "within_5": 0.6917,
+        "baseline_matched": 1064,
+        "baseline_mae": 3.7438,
+        "adjusted_mae_on_baseline_sample": 4.1181
+      },
+      "risk:MODERATE": {
+        "predicted": 29,
+        "matched": 29,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 6.9828,
+        "bias_projected_minus_actual": 0.7138,
+        "rmse": 8.8249,
+        "within_3": 0.3103,
+        "within_5": 0.4828,
+        "baseline_matched": 29,
+        "baseline_mae": 7.2862,
+        "adjusted_mae_on_baseline_sample": 6.9828
+      },
+      "risk:STABLE": {
+        "predicted": 1631,
+        "matched": 1606,
+        "dnp": 11,
+        "missing": 14,
+        "mae": 4.4428,
+        "bias_projected_minus_actual": 1.7473,
+        "rmse": 5.8211,
+        "within_3": 0.4452,
+        "within_5": 0.6625,
+        "baseline_matched": 1606,
+        "baseline_mae": 4.0829,
+        "adjusted_mae_on_baseline_sample": 4.4428
+      }
+    },
+    "stat_diagnostic": {
+      "AST": {
+        "n": 1243,
+        "original_mae": 1.7695,
+        "actual_minutes_scaled_mae": 1.704
+      },
+      "PRA": {
+        "n": 1348,
+        "original_mae": 6.4324,
+        "actual_minutes_scaled_mae": 5.3234
+      },
+      "PTS": {
+        "n": 1630,
+        "original_mae": 5.1786,
+        "actual_minutes_scaled_mae": 4.3629
+      },
+      "REB": {
+        "n": 1514,
+        "original_mae": 2.1663,
+        "actual_minutes_scaled_mae": 1.9771
+      },
+      "THREES": {
+        "n": 1309,
+        "original_mae": 1.1987,
+        "actual_minutes_scaled_mae": 1.1214
+      }
+    }
+  },
+  "paired": {
+    "n": 1395,
+    "morning": {
+      "predicted": 1395,
+      "matched": 1395,
+      "dnp": 0,
+      "missing": 0,
+      "mae": 4.3249,
+      "bias_projected_minus_actual": 1.2894,
+      "rmse": 5.7079,
+      "within_3": 0.4602,
+      "within_5": 0.6724,
+      "baseline_matched": 1395,
+      "baseline_mae": 4.0702,
+      "adjusted_mae_on_baseline_sample": 4.3249
+    },
+    "adjusted": {
+      "predicted": 1395,
+      "matched": 1395,
+      "dnp": 0,
+      "missing": 0,
+      "mae": 4.4338,
+      "bias_projected_minus_actual": 1.6515,
+      "rmse": 5.8339,
+      "within_3": 0.4459,
+      "within_5": 0.6624,
+      "baseline_matched": 1395,
+      "baseline_mae": 4.069,
+      "adjusted_mae_on_baseline_sample": 4.4338
+    }
+  },
+  "daily": [
+    {
+      "date": "2026-11-05",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 26,
+        "matched": 26,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 3.1462,
+        "bias_projected_minus_actual": 0.9385,
+        "rmse": 3.7964,
+        "within_3": 0.5385,
+        "within_5": 0.8462,
+        "baseline_matched": 26,
+        "baseline_mae": 2.6615,
+        "adjusted_mae_on_baseline_sample": 3.1462
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 115,
+        "matched": 109,
+        "dnp": 1,
+        "missing": 5,
+        "mae": 4.6706,
+        "bias_projected_minus_actual": 1.6339,
+        "rmse": 6.0658,
+        "within_3": 0.3578,
+        "within_5": 0.6606,
+        "baseline_matched": 109,
+        "baseline_mae": 4.4211,
+        "adjusted_mae_on_baseline_sample": 4.6706
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 81,
+        "matched": 78,
+        "dnp": 0,
+        "missing": 3,
+        "mae": 4.5269,
+        "bias_projected_minus_actual": 1.4526,
+        "rmse": 5.6342,
+        "within_3": 0.3846,
+        "within_5": 0.6154,
+        "baseline_matched": 78,
+        "baseline_mae": 4.3269,
+        "adjusted_mae_on_baseline_sample": 4.5269
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 80,
+        "matched": 77,
+        "dnp": 0,
+        "missing": 3,
+        "mae": 4.4039,
+        "bias_projected_minus_actual": 0.6558,
+        "rmse": 5.4759,
+        "within_3": 0.3896,
+        "within_5": 0.6753,
+        "baseline_matched": 77,
+        "baseline_mae": 4.2727,
+        "adjusted_mae_on_baseline_sample": 4.4039
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 95,
+        "matched": 94,
+        "dnp": 0,
+        "missing": 1,
+        "mae": 5.25,
+        "bias_projected_minus_actual": 2.2947,
+        "rmse": 6.6083,
+        "within_3": 0.3936,
+        "within_5": 0.5426,
+        "baseline_matched": 94,
+        "baseline_mae": 4.6032,
+        "adjusted_mae_on_baseline_sample": 5.25
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 75,
+        "matched": 73,
+        "dnp": 0,
+        "missing": 2,
+        "mae": 4.1315,
+        "bias_projected_minus_actual": 2.5863,
+        "rmse": 5.2826,
+        "within_3": 0.5068,
+        "within_5": 0.6849,
+        "baseline_matched": 73,
+        "baseline_mae": 3.9288,
+        "adjusted_mae_on_baseline_sample": 4.1315
+      },
+      "adjusted": {
+        "predicted": 12,
+        "matched": 12,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 6.3917,
+        "bias_projected_minus_actual": 5.375,
+        "rmse": 8.349,
+        "within_3": 0.5,
+        "within_5": 0.5833,
+        "baseline_matched": 12,
+        "baseline_mae": 5.2667,
+        "adjusted_mae_on_baseline_sample": 6.3917
+      },
+      "paired": {
+        "n": 11,
+        "morning": {
+          "predicted": 11,
+          "matched": 11,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.2364,
+          "bias_projected_minus_actual": 2.6545,
+          "rmse": 6.1248,
+          "within_3": 0.7273,
+          "within_5": 0.7273,
+          "baseline_matched": 11,
+          "baseline_mae": 4.2364,
+          "adjusted_mae_on_baseline_sample": 4.2364
+        },
+        "adjusted": {
+          "predicted": 11,
+          "matched": 11,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.4636,
+          "bias_projected_minus_actual": 4.3545,
+          "rmse": 7.1409,
+          "within_3": 0.5455,
+          "within_5": 0.6364,
+          "baseline_matched": 11,
+          "baseline_mae": 4.2364,
+          "adjusted_mae_on_baseline_sample": 5.4636
+        }
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 117,
+        "matched": 112,
+        "dnp": 0,
+        "missing": 5,
+        "mae": 4.3116,
+        "bias_projected_minus_actual": 0.267,
+        "rmse": 5.8702,
+        "within_3": 0.4196,
+        "within_5": 0.6429,
+        "baseline_matched": 112,
+        "baseline_mae": 4.2107,
+        "adjusted_mae_on_baseline_sample": 4.3116
+      },
+      "adjusted": {
+        "predicted": 55,
+        "matched": 55,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 4.6291,
+        "bias_projected_minus_actual": 3.0691,
+        "rmse": 6.0514,
+        "within_3": 0.4545,
+        "within_5": 0.6545,
+        "baseline_matched": 55,
+        "baseline_mae": 3.8527,
+        "adjusted_mae_on_baseline_sample": 4.6291
+      },
+      "paired": {
+        "n": 45,
+        "morning": {
+          "predicted": 45,
+          "matched": 45,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.5778,
+          "bias_projected_minus_actual": 2.1733,
+          "rmse": 5.8419,
+          "within_3": 0.3556,
+          "within_5": 0.6444,
+          "baseline_matched": 45,
+          "baseline_mae": 3.8311,
+          "adjusted_mae_on_baseline_sample": 4.5778
+        },
+        "adjusted": {
+          "predicted": 45,
+          "matched": 45,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.9244,
+          "bias_projected_minus_actual": 3.3156,
+          "rmse": 6.3638,
+          "within_3": 0.4,
+          "within_5": 0.6444,
+          "baseline_matched": 45,
+          "baseline_mae": 3.8311,
+          "adjusted_mae_on_baseline_sample": 4.9244
+        }
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 53,
+        "matched": 53,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 6.3302,
+        "bias_projected_minus_actual": 0.4208,
+        "rmse": 7.8831,
+        "within_3": 0.3019,
+        "within_5": 0.4717,
+        "baseline_matched": 53,
+        "baseline_mae": 6.1,
+        "adjusted_mae_on_baseline_sample": 6.3302
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 110,
+        "matched": 108,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 5.0491,
+        "bias_projected_minus_actual": 0.6843,
+        "rmse": 6.535,
+        "within_3": 0.3981,
+        "within_5": 0.6296,
+        "baseline_matched": 108,
+        "baseline_mae": 4.9019,
+        "adjusted_mae_on_baseline_sample": 5.0491
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 60,
+        "matched": 49,
+        "dnp": 4,
+        "missing": 7,
+        "mae": 4.702,
+        "bias_projected_minus_actual": -1.0245,
+        "rmse": 6.3652,
+        "within_3": 0.4082,
+        "within_5": 0.6531,
+        "baseline_matched": 49,
+        "baseline_mae": 5.1939,
+        "adjusted_mae_on_baseline_sample": 4.702
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 99,
+        "matched": 92,
+        "dnp": 2,
+        "missing": 5,
+        "mae": 5.5663,
+        "bias_projected_minus_actual": 1.3424,
+        "rmse": 6.366,
+        "within_3": 0.2609,
+        "within_5": 0.4891,
+        "baseline_matched": 92,
+        "baseline_mae": 5.488,
+        "adjusted_mae_on_baseline_sample": 5.5663
+      },
+      "adjusted": {
+        "predicted": 11,
+        "matched": 11,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 5.5818,
+        "bias_projected_minus_actual": 4.2727,
+        "rmse": 6.8429,
+        "within_3": 0.3636,
+        "within_5": 0.5455,
+        "baseline_matched": 11,
+        "baseline_mae": 4.4273,
+        "adjusted_mae_on_baseline_sample": 5.5818
+      },
+      "paired": {
+        "n": 9,
+        "morning": {
+          "predicted": 9,
+          "matched": 9,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.0111,
+          "bias_projected_minus_actual": 3.3889,
+          "rmse": 4.6768,
+          "within_3": 0.4444,
+          "within_5": 0.6667,
+          "baseline_matched": 9,
+          "baseline_mae": 4.0111,
+          "adjusted_mae_on_baseline_sample": 4.0111
+        },
+        "adjusted": {
+          "predicted": 9,
+          "matched": 9,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.8889,
+          "bias_projected_minus_actual": 5.2667,
+          "rmse": 7.3008,
+          "within_3": 0.4444,
+          "within_5": 0.4444,
+          "baseline_matched": 9,
+          "baseline_mae": 4.0111,
+          "adjusted_mae_on_baseline_sample": 5.8889
+        }
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 15,
+        "matched": 15,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 3.6733,
+        "bias_projected_minus_actual": -1.4867,
+        "rmse": 4.8738,
+        "within_3": 0.4667,
+        "within_5": 0.7333,
+        "baseline_matched": 15,
+        "baseline_mae": 3.26,
+        "adjusted_mae_on_baseline_sample": 3.6733
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 67,
+        "matched": 65,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 4.8369,
+        "bias_projected_minus_actual": 0.2615,
+        "rmse": 6.1226,
+        "within_3": 0.4,
+        "within_5": 0.6,
+        "baseline_matched": 65,
+        "baseline_mae": 4.98,
+        "adjusted_mae_on_baseline_sample": 4.8369
+      },
+      "adjusted": {
+        "predicted": 65,
+        "matched": 64,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 4.7516,
+        "bias_projected_minus_actual": 0.7109,
+        "rmse": 5.8845,
+        "within_3": 0.375,
+        "within_5": 0.625,
+        "baseline_matched": 64,
+        "baseline_mae": 5.025,
+        "adjusted_mae_on_baseline_sample": 4.7516
+      },
+      "paired": {
+        "n": 62,
+        "morning": {
+          "predicted": 62,
+          "matched": 62,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.85,
+          "bias_projected_minus_actual": 0.4823,
+          "rmse": 6.0572,
+          "within_3": 0.3871,
+          "within_5": 0.5968,
+          "baseline_matched": 62,
+          "baseline_mae": 5.0,
+          "adjusted_mae_on_baseline_sample": 4.85
+        },
+        "adjusted": {
+          "predicted": 62,
+          "matched": 62,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.7597,
+          "bias_projected_minus_actual": 0.7242,
+          "rmse": 5.9235,
+          "within_3": 0.3871,
+          "within_5": 0.6129,
+          "baseline_matched": 62,
+          "baseline_mae": 5.0,
+          "adjusted_mae_on_baseline_sample": 4.7597
+        }
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 144,
+        "matched": 138,
+        "dnp": 3,
+        "missing": 3,
+        "mae": 4.9022,
+        "bias_projected_minus_actual": 2.5152,
+        "rmse": 6.5069,
+        "within_3": 0.4058,
+        "within_5": 0.6667,
+        "baseline_matched": 138,
+        "baseline_mae": 4.3072,
+        "adjusted_mae_on_baseline_sample": 4.9022
+      },
+      "adjusted": {
+        "predicted": 159,
+        "matched": 155,
+        "dnp": 3,
+        "missing": 1,
+        "mae": 5.111,
+        "bias_projected_minus_actual": 2.8568,
+        "rmse": 6.5794,
+        "within_3": 0.3613,
+        "within_5": 0.6194,
+        "baseline_matched": 155,
+        "baseline_mae": 4.251,
+        "adjusted_mae_on_baseline_sample": 5.111
+      },
+      "paired": {
+        "n": 135,
+        "morning": {
+          "predicted": 135,
+          "matched": 135,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.9519,
+          "bias_projected_minus_actual": 2.5607,
+          "rmse": 6.5646,
+          "within_3": 0.4074,
+          "within_5": 0.6593,
+          "baseline_matched": 135,
+          "baseline_mae": 4.3163,
+          "adjusted_mae_on_baseline_sample": 4.9519
+        },
+        "adjusted": {
+          "predicted": 135,
+          "matched": 135,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.0659,
+          "bias_projected_minus_actual": 2.7178,
+          "rmse": 6.6243,
+          "within_3": 0.3778,
+          "within_5": 0.637,
+          "baseline_matched": 135,
+          "baseline_mae": 4.3163,
+          "adjusted_mae_on_baseline_sample": 5.0659
+        }
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 50,
+        "matched": 49,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 3.8143,
+        "bias_projected_minus_actual": 0.7367,
+        "rmse": 5.5097,
+        "within_3": 0.5102,
+        "within_5": 0.6939,
+        "baseline_matched": 49,
+        "baseline_mae": 4.1918,
+        "adjusted_mae_on_baseline_sample": 3.8143
+      },
+      "adjusted": {
+        "predicted": 54,
+        "matched": 53,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 4.0849,
+        "bias_projected_minus_actual": 1.2283,
+        "rmse": 5.6799,
+        "within_3": 0.4717,
+        "within_5": 0.6792,
+        "baseline_matched": 53,
+        "baseline_mae": 4.3189,
+        "adjusted_mae_on_baseline_sample": 4.0849
+      },
+      "paired": {
+        "n": 48,
+        "morning": {
+          "predicted": 48,
+          "matched": 48,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.8875,
+          "bias_projected_minus_actual": 0.7458,
+          "rmse": 5.5666,
+          "within_3": 0.5,
+          "within_5": 0.6875,
+          "baseline_matched": 48,
+          "baseline_mae": 4.2646,
+          "adjusted_mae_on_baseline_sample": 3.8875
+        },
+        "adjusted": {
+          "predicted": 48,
+          "matched": 48,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.8667,
+          "bias_projected_minus_actual": 0.7125,
+          "rmse": 5.5538,
+          "within_3": 0.5,
+          "within_5": 0.6875,
+          "baseline_matched": 48,
+          "baseline_mae": 4.2646,
+          "adjusted_mae_on_baseline_sample": 3.8667
+        }
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 111,
+        "matched": 109,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 3.9147,
+        "bias_projected_minus_actual": 1.1495,
+        "rmse": 5.0153,
+        "within_3": 0.5413,
+        "within_5": 0.6972,
+        "baseline_matched": 109,
+        "baseline_mae": 3.5642,
+        "adjusted_mae_on_baseline_sample": 3.9147
+      },
+      "adjusted": {
+        "predicted": 110,
+        "matched": 109,
+        "dnp": 0,
+        "missing": 1,
+        "mae": 4.0248,
+        "bias_projected_minus_actual": 1.4633,
+        "rmse": 5.1286,
+        "within_3": 0.5413,
+        "within_5": 0.6697,
+        "baseline_matched": 109,
+        "baseline_mae": 3.6101,
+        "adjusted_mae_on_baseline_sample": 4.0248
+      },
+      "paired": {
+        "n": 106,
+        "morning": {
+          "predicted": 106,
+          "matched": 106,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.9557,
+          "bias_projected_minus_actual": 1.1481,
+          "rmse": 5.0659,
+          "within_3": 0.5377,
+          "within_5": 0.6887,
+          "baseline_matched": 106,
+          "baseline_mae": 3.5953,
+          "adjusted_mae_on_baseline_sample": 3.9557
+        },
+        "adjusted": {
+          "predicted": 106,
+          "matched": 106,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.0104,
+          "bias_projected_minus_actual": 1.3953,
+          "rmse": 5.0977,
+          "within_3": 0.5377,
+          "within_5": 0.6698,
+          "baseline_matched": 106,
+          "baseline_mae": 3.5953,
+          "adjusted_mae_on_baseline_sample": 4.0104
+        }
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 54,
+        "matched": 49,
+        "dnp": 2,
+        "missing": 3,
+        "mae": 4.6939,
+        "bias_projected_minus_actual": 0.449,
+        "rmse": 5.8454,
+        "within_3": 0.4082,
+        "within_5": 0.5714,
+        "baseline_matched": 49,
+        "baseline_mae": 3.8041,
+        "adjusted_mae_on_baseline_sample": 4.6939
+      },
+      "adjusted": {
+        "predicted": 77,
+        "matched": 76,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 4.6566,
+        "bias_projected_minus_actual": 1.7039,
+        "rmse": 5.9271,
+        "within_3": 0.4211,
+        "within_5": 0.6053,
+        "baseline_matched": 76,
+        "baseline_mae": 4.3553,
+        "adjusted_mae_on_baseline_sample": 4.6566
+      },
+      "paired": {
+        "n": 49,
+        "morning": {
+          "predicted": 49,
+          "matched": 49,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.6939,
+          "bias_projected_minus_actual": 0.449,
+          "rmse": 5.8454,
+          "within_3": 0.4082,
+          "within_5": 0.5714,
+          "baseline_matched": 49,
+          "baseline_mae": 3.8041,
+          "adjusted_mae_on_baseline_sample": 4.6939
+        },
+        "adjusted": {
+          "predicted": 49,
+          "matched": 49,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.4469,
+          "bias_projected_minus_actual": 1.5245,
+          "rmse": 5.6946,
+          "within_3": 0.4286,
+          "within_5": 0.5918,
+          "baseline_matched": 49,
+          "baseline_mae": 3.8041,
+          "adjusted_mae_on_baseline_sample": 4.4469
+        }
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 86,
+        "matched": 83,
+        "dnp": 1,
+        "missing": 2,
+        "mae": 5.0783,
+        "bias_projected_minus_actual": 0.1771,
+        "rmse": 6.0816,
+        "within_3": 0.3494,
+        "within_5": 0.5181,
+        "baseline_matched": 83,
+        "baseline_mae": 4.9398,
+        "adjusted_mae_on_baseline_sample": 5.0783
+      },
+      "adjusted": {
+        "predicted": 90,
+        "matched": 88,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 5.0886,
+        "bias_projected_minus_actual": 1.0091,
+        "rmse": 6.215,
+        "within_3": 0.3523,
+        "within_5": 0.5227,
+        "baseline_matched": 88,
+        "baseline_mae": 5.0159,
+        "adjusted_mae_on_baseline_sample": 5.0886
+      },
+      "paired": {
+        "n": 82,
+        "morning": {
+          "predicted": 82,
+          "matched": 82,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.1341,
+          "bias_projected_minus_actual": 0.1854,
+          "rmse": 6.1183,
+          "within_3": 0.3415,
+          "within_5": 0.5122,
+          "baseline_matched": 82,
+          "baseline_mae": 4.9939,
+          "adjusted_mae_on_baseline_sample": 5.1341
+        },
+        "adjusted": {
+          "predicted": 82,
+          "matched": 82,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.1098,
+          "bias_projected_minus_actual": 0.8024,
+          "rmse": 6.2283,
+          "within_3": 0.3415,
+          "within_5": 0.5244,
+          "baseline_matched": 82,
+          "baseline_mae": 4.9939,
+          "adjusted_mae_on_baseline_sample": 5.1098
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 105,
+        "matched": 103,
+        "dnp": 0,
+        "missing": 2,
+        "mae": 3.6165,
+        "bias_projected_minus_actual": 0.6437,
+        "rmse": 4.6426,
+        "within_3": 0.5049,
+        "within_5": 0.7282,
+        "baseline_matched": 103,
+        "baseline_mae": 3.7971,
+        "adjusted_mae_on_baseline_sample": 3.6165
+      },
+      "adjusted": {
+        "predicted": 127,
+        "matched": 127,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 4.1134,
+        "bias_projected_minus_actual": 1.526,
+        "rmse": 5.3582,
+        "within_3": 0.4724,
+        "within_5": 0.6929,
+        "baseline_matched": 127,
+        "baseline_mae": 3.9181,
+        "adjusted_mae_on_baseline_sample": 4.1134
+      },
+      "paired": {
+        "n": 94,
+        "morning": {
+          "predicted": 94,
+          "matched": 94,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.5574,
+          "bias_projected_minus_actual": 0.5468,
+          "rmse": 4.5394,
+          "within_3": 0.4894,
+          "within_5": 0.7234,
+          "baseline_matched": 94,
+          "baseline_mae": 3.7585,
+          "adjusted_mae_on_baseline_sample": 3.5574
+        },
+        "adjusted": {
+          "predicted": 94,
+          "matched": 94,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.7213,
+          "bias_projected_minus_actual": 0.6489,
+          "rmse": 4.6668,
+          "within_3": 0.4681,
+          "within_5": 0.7234,
+          "baseline_matched": 94,
+          "baseline_mae": 3.7415,
+          "adjusted_mae_on_baseline_sample": 3.7213
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 40,
+        "matched": 39,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 3.4282,
+        "bias_projected_minus_actual": 0.6436,
+        "rmse": 4.0822,
+        "within_3": 0.4615,
+        "within_5": 0.7949,
+        "baseline_matched": 39,
+        "baseline_mae": 3.1897,
+        "adjusted_mae_on_baseline_sample": 3.4282
+      },
+      "adjusted": {
+        "predicted": 38,
+        "matched": 37,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 3.4973,
+        "bias_projected_minus_actual": 0.6108,
+        "rmse": 4.151,
+        "within_3": 0.4595,
+        "within_5": 0.7838,
+        "baseline_matched": 37,
+        "baseline_mae": 3.1081,
+        "adjusted_mae_on_baseline_sample": 3.4973
+      },
+      "paired": {
+        "n": 37,
+        "morning": {
+          "predicted": 37,
+          "matched": 37,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.4973,
+          "bias_projected_minus_actual": 0.6108,
+          "rmse": 4.151,
+          "within_3": 0.4595,
+          "within_5": 0.7838,
+          "baseline_matched": 37,
+          "baseline_mae": 3.1081,
+          "adjusted_mae_on_baseline_sample": 3.4973
+        },
+        "adjusted": {
+          "predicted": 37,
+          "matched": 37,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.4973,
+          "bias_projected_minus_actual": 0.6108,
+          "rmse": 4.151,
+          "within_3": 0.4595,
+          "within_5": 0.7838,
+          "baseline_matched": 37,
+          "baseline_mae": 3.1081,
+          "adjusted_mae_on_baseline_sample": 3.4973
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 121,
+        "matched": 118,
+        "dnp": 0,
+        "missing": 3,
+        "mae": 4.239,
+        "bias_projected_minus_actual": 1.0492,
+        "rmse": 5.5728,
+        "within_3": 0.4492,
+        "within_5": 0.7288,
+        "baseline_matched": 118,
+        "baseline_mae": 3.9856,
+        "adjusted_mae_on_baseline_sample": 4.239
+      },
+      "adjusted": {
+        "predicted": 120,
+        "matched": 119,
+        "dnp": 0,
+        "missing": 1,
+        "mae": 4.2109,
+        "bias_projected_minus_actual": 1.0412,
+        "rmse": 5.4933,
+        "within_3": 0.4454,
+        "within_5": 0.7143,
+        "baseline_matched": 119,
+        "baseline_mae": 3.9134,
+        "adjusted_mae_on_baseline_sample": 4.2109
+      },
+      "paired": {
+        "n": 113,
+        "morning": {
+          "predicted": 113,
+          "matched": 113,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.1602,
+          "bias_projected_minus_actual": 0.8292,
+          "rmse": 5.4709,
+          "within_3": 0.4602,
+          "within_5": 0.7345,
+          "baseline_matched": 113,
+          "baseline_mae": 3.923,
+          "adjusted_mae_on_baseline_sample": 4.1602
+        },
+        "adjusted": {
+          "predicted": 113,
+          "matched": 113,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.2655,
+          "bias_projected_minus_actual": 1.1434,
+          "rmse": 5.5691,
+          "within_3": 0.4425,
+          "within_5": 0.708,
+          "baseline_matched": 113,
+          "baseline_mae": 3.923,
+          "adjusted_mae_on_baseline_sample": 4.2655
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "status": "NO_ELIGIBLE_PREDICTIONS",
+      "morning": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "adjusted": {
+        "predicted": 0,
+        "matched": 0,
+        "dnp": 0,
+        "missing": 0,
+        "mae": null,
+        "bias_projected_minus_actual": null,
+        "rmse": null,
+        "within_3": null,
+        "within_5": null,
+        "baseline_matched": 0,
+        "baseline_mae": null,
+        "adjusted_mae_on_baseline_sample": null
+      },
+      "paired": {
+        "n": 0,
+        "morning": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        },
+        "adjusted": {
+          "predicted": 0,
+          "matched": 0,
+          "dnp": 0,
+          "missing": 0,
+          "mae": null,
+          "bias_projected_minus_actual": null,
+          "rmse": null,
+          "within_3": null,
+          "within_5": null,
+          "baseline_matched": 0,
+          "baseline_mae": null,
+          "adjusted_mae_on_baseline_sample": null
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 145,
+        "matched": 143,
+        "dnp": 0,
+        "missing": 2,
+        "mae": 4.4042,
+        "bias_projected_minus_actual": 1.6462,
+        "rmse": 5.5668,
+        "within_3": 0.4266,
+        "within_5": 0.6294,
+        "baseline_matched": 143,
+        "baseline_mae": 4.1343,
+        "adjusted_mae_on_baseline_sample": 4.4042
+      },
+      "adjusted": {
+        "predicted": 141,
+        "matched": 139,
+        "dnp": 0,
+        "missing": 2,
+        "mae": 4.3079,
+        "bias_projected_minus_actual": 1.5007,
+        "rmse": 5.4813,
+        "within_3": 0.4317,
+        "within_5": 0.6475,
+        "baseline_matched": 139,
+        "baseline_mae": 4.1237,
+        "adjusted_mae_on_baseline_sample": 4.3079
+      },
+      "paired": {
+        "n": 138,
+        "morning": {
+          "predicted": 138,
+          "matched": 138,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.3036,
+          "bias_projected_minus_actual": 1.4457,
+          "rmse": 5.467,
+          "within_3": 0.4348,
+          "within_5": 0.6449,
+          "baseline_matched": 138,
+          "baseline_mae": 4.15,
+          "adjusted_mae_on_baseline_sample": 4.3036
+        },
+        "adjusted": {
+          "predicted": 138,
+          "matched": 138,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.3355,
+          "bias_projected_minus_actual": 1.508,
+          "rmse": 5.501,
+          "within_3": 0.4275,
+          "within_5": 0.6449,
+          "baseline_matched": 138,
+          "baseline_mae": 4.15,
+          "adjusted_mae_on_baseline_sample": 4.3355
+        }
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 62,
+        "matched": 57,
+        "dnp": 2,
+        "missing": 3,
+        "mae": 5.1105,
+        "bias_projected_minus_actual": 2.707,
+        "rmse": 6.821,
+        "within_3": 0.4912,
+        "within_5": 0.614,
+        "baseline_matched": 57,
+        "baseline_mae": 4.6737,
+        "adjusted_mae_on_baseline_sample": 5.1105
+      },
+      "adjusted": {
+        "predicted": 58,
+        "matched": 56,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 5.2821,
+        "bias_projected_minus_actual": 3.3036,
+        "rmse": 7.0043,
+        "within_3": 0.4464,
+        "within_5": 0.5893,
+        "baseline_matched": 56,
+        "baseline_mae": 4.5679,
+        "adjusted_mae_on_baseline_sample": 5.2821
+      },
+      "paired": {
+        "n": 55,
+        "morning": {
+          "predicted": 55,
+          "matched": 55,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.08,
+          "bias_projected_minus_actual": 2.5891,
+          "rmse": 6.7955,
+          "within_3": 0.4909,
+          "within_5": 0.6182,
+          "baseline_matched": 55,
+          "baseline_mae": 4.6182,
+          "adjusted_mae_on_baseline_sample": 5.08
+        },
+        "adjusted": {
+          "predicted": 55,
+          "matched": 55,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.3655,
+          "bias_projected_minus_actual": 3.3509,
+          "rmse": 7.0671,
+          "within_3": 0.4364,
+          "within_5": 0.5818,
+          "baseline_matched": 55,
+          "baseline_mae": 4.6182,
+          "adjusted_mae_on_baseline_sample": 5.3655
+        }
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 112,
+        "matched": 109,
+        "dnp": 0,
+        "missing": 3,
+        "mae": 4.4679,
+        "bias_projected_minus_actual": 1.9615,
+        "rmse": 5.9008,
+        "within_3": 0.4037,
+        "within_5": 0.6606,
+        "baseline_matched": 109,
+        "baseline_mae": 4.0761,
+        "adjusted_mae_on_baseline_sample": 4.4679
+      },
+      "adjusted": {
+        "predicted": 128,
+        "matched": 126,
+        "dnp": 0,
+        "missing": 2,
+        "mae": 4.1817,
+        "bias_projected_minus_actual": 1.6802,
+        "rmse": 5.6218,
+        "within_3": 0.4444,
+        "within_5": 0.6667,
+        "baseline_matched": 126,
+        "baseline_mae": 3.8825,
+        "adjusted_mae_on_baseline_sample": 4.1817
+      },
+      "paired": {
+        "n": 107,
+        "morning": {
+          "predicted": 107,
+          "matched": 107,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.5336,
+          "bias_projected_minus_actual": 2.0121,
+          "rmse": 5.9534,
+          "within_3": 0.3925,
+          "within_5": 0.6542,
+          "baseline_matched": 107,
+          "baseline_mae": 4.1346,
+          "adjusted_mae_on_baseline_sample": 4.5336
+        },
+        "adjusted": {
+          "predicted": 107,
+          "matched": 107,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.4869,
+          "bias_projected_minus_actual": 1.9542,
+          "rmse": 5.927,
+          "within_3": 0.4019,
+          "within_5": 0.6449,
+          "baseline_matched": 107,
+          "baseline_mae": 4.1346,
+          "adjusted_mae_on_baseline_sample": 4.4869
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 14,
+        "matched": 13,
+        "dnp": 1,
+        "missing": 0,
+        "mae": 7.8692,
+        "bias_projected_minus_actual": 4.4231,
+        "rmse": 10.0452,
+        "within_3": 0.3846,
+        "within_5": 0.4615,
+        "baseline_matched": 13,
+        "baseline_mae": 6.1,
+        "adjusted_mae_on_baseline_sample": 7.8692
+      },
+      "adjusted": {
+        "predicted": 89,
+        "matched": 85,
+        "dnp": 1,
+        "missing": 3,
+        "mae": 4.8624,
+        "bias_projected_minus_actual": 2.4624,
+        "rmse": 6.3462,
+        "within_3": 0.4235,
+        "within_5": 0.6471,
+        "baseline_matched": 85,
+        "baseline_mae": 4.4835,
+        "adjusted_mae_on_baseline_sample": 4.8624
+      },
+      "paired": {
+        "n": 11,
+        "morning": {
+          "predicted": 11,
+          "matched": 11,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 8.0,
+          "bias_projected_minus_actual": 4.6,
+          "rmse": 10.3824,
+          "within_3": 0.4545,
+          "within_5": 0.4545,
+          "baseline_matched": 11,
+          "baseline_mae": 6.0455,
+          "adjusted_mae_on_baseline_sample": 8.0
+        },
+        "adjusted": {
+          "predicted": 11,
+          "matched": 11,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 8.0,
+          "bias_projected_minus_actual": 4.6,
+          "rmse": 10.3824,
+          "within_3": 0.4545,
+          "within_5": 0.4545,
+          "baseline_matched": 11,
+          "baseline_mae": 6.0455,
+          "adjusted_mae_on_baseline_sample": 8.0
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 101,
+        "matched": 99,
+        "dnp": 0,
+        "missing": 2,
+        "mae": 3.7879,
+        "bias_projected_minus_actual": 0.0727,
+        "rmse": 5.2514,
+        "within_3": 0.5354,
+        "within_5": 0.7273,
+        "baseline_matched": 99,
+        "baseline_mae": 3.5677,
+        "adjusted_mae_on_baseline_sample": 3.7879
+      },
+      "adjusted": {
+        "predicted": 111,
+        "matched": 110,
+        "dnp": 0,
+        "missing": 1,
+        "mae": 3.7373,
+        "bias_projected_minus_actual": 0.8936,
+        "rmse": 5.2268,
+        "within_3": 0.5364,
+        "within_5": 0.7545,
+        "baseline_matched": 110,
+        "baseline_mae": 3.53,
+        "adjusted_mae_on_baseline_sample": 3.7373
+      },
+      "paired": {
+        "n": 99,
+        "morning": {
+          "predicted": 99,
+          "matched": 99,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.7879,
+          "bias_projected_minus_actual": 0.0727,
+          "rmse": 5.2514,
+          "within_3": 0.5354,
+          "within_5": 0.7273,
+          "baseline_matched": 99,
+          "baseline_mae": 3.5677,
+          "adjusted_mae_on_baseline_sample": 3.7879
+        },
+        "adjusted": {
+          "predicted": 99,
+          "matched": 99,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.703,
+          "bias_projected_minus_actual": 0.6909,
+          "rmse": 5.2159,
+          "within_3": 0.5354,
+          "within_5": 0.7576,
+          "baseline_matched": 99,
+          "baseline_mae": 3.5677,
+          "adjusted_mae_on_baseline_sample": 3.703
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 131,
+        "matched": 122,
+        "dnp": 3,
+        "missing": 6,
+        "mae": 3.7721,
+        "bias_projected_minus_actual": 1.4,
+        "rmse": 5.2695,
+        "within_3": 0.5492,
+        "within_5": 0.7623,
+        "baseline_matched": 122,
+        "baseline_mae": 3.6303,
+        "adjusted_mae_on_baseline_sample": 3.7721
+      },
+      "adjusted": {
+        "predicted": 142,
+        "matched": 140,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 4.7621,
+        "bias_projected_minus_actual": 1.5821,
+        "rmse": 6.4195,
+        "within_3": 0.4429,
+        "within_5": 0.6929,
+        "baseline_matched": 140,
+        "baseline_mae": 4.2307,
+        "adjusted_mae_on_baseline_sample": 4.7621
+      },
+      "paired": {
+        "n": 121,
+        "morning": {
+          "predicted": 121,
+          "matched": 121,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.7223,
+          "bias_projected_minus_actual": 1.3306,
+          "rmse": 5.2157,
+          "within_3": 0.5537,
+          "within_5": 0.7686,
+          "baseline_matched": 121,
+          "baseline_mae": 3.6107,
+          "adjusted_mae_on_baseline_sample": 3.7223
+        },
+        "adjusted": {
+          "predicted": 121,
+          "matched": 121,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.2,
+          "bias_projected_minus_actual": 2.0744,
+          "rmse": 5.7486,
+          "within_3": 0.4959,
+          "within_5": 0.7355,
+          "baseline_matched": 121,
+          "baseline_mae": 3.6107,
+          "adjusted_mae_on_baseline_sample": 4.2
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 45,
+        "matched": 45,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 3.4956,
+        "bias_projected_minus_actual": 2.1,
+        "rmse": 4.6226,
+        "within_3": 0.5778,
+        "within_5": 0.7556,
+        "baseline_matched": 45,
+        "baseline_mae": 3.4844,
+        "adjusted_mae_on_baseline_sample": 3.4956
+      },
+      "adjusted": {
+        "predicted": 44,
+        "matched": 44,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 3.8705,
+        "bias_projected_minus_actual": 2.4432,
+        "rmse": 4.9646,
+        "within_3": 0.5,
+        "within_5": 0.7045,
+        "baseline_matched": 44,
+        "baseline_mae": 3.5614,
+        "adjusted_mae_on_baseline_sample": 3.8705
+      },
+      "paired": {
+        "n": 44,
+        "morning": {
+          "predicted": 44,
+          "matched": 44,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.5636,
+          "bias_projected_minus_actual": 2.1364,
+          "rmse": 4.6742,
+          "within_3": 0.5682,
+          "within_5": 0.75,
+          "baseline_matched": 44,
+          "baseline_mae": 3.5614,
+          "adjusted_mae_on_baseline_sample": 3.5636
+        },
+        "adjusted": {
+          "predicted": 44,
+          "matched": 44,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.8705,
+          "bias_projected_minus_actual": 2.4432,
+          "rmse": 4.9646,
+          "within_3": 0.5,
+          "within_5": 0.7045,
+          "baseline_matched": 44,
+          "baseline_mae": 3.5614,
+          "adjusted_mae_on_baseline_sample": 3.8705
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 29,
+        "matched": 29,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 5.3793,
+        "bias_projected_minus_actual": 1.1448,
+        "rmse": 7.6059,
+        "within_3": 0.4138,
+        "within_5": 0.5862,
+        "baseline_matched": 29,
+        "baseline_mae": 5.3241,
+        "adjusted_mae_on_baseline_sample": 5.3793
+      },
+      "adjusted": {
+        "predicted": 29,
+        "matched": 29,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 5.3793,
+        "bias_projected_minus_actual": 1.1448,
+        "rmse": 7.6059,
+        "within_3": 0.4138,
+        "within_5": 0.5862,
+        "baseline_matched": 29,
+        "baseline_mae": 5.3241,
+        "adjusted_mae_on_baseline_sample": 5.3793
+      },
+      "paired": {
+        "n": 29,
+        "morning": {
+          "predicted": 29,
+          "matched": 29,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.3793,
+          "bias_projected_minus_actual": 1.1448,
+          "rmse": 7.6059,
+          "within_3": 0.4138,
+          "within_5": 0.5862,
+          "baseline_matched": 29,
+          "baseline_mae": 5.3241,
+          "adjusted_mae_on_baseline_sample": 5.3793
+        },
+        "adjusted": {
+          "predicted": 29,
+          "matched": 29,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.3793,
+          "bias_projected_minus_actual": 1.1448,
+          "rmse": 7.6059,
+          "within_3": 0.4138,
+          "within_5": 0.5862,
+          "baseline_matched": 29,
+          "baseline_mae": 5.3241,
+          "adjusted_mae_on_baseline_sample": 5.3793
+        }
+      }
+    }
+  ],
+  "latest_adjusted_players": [
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Luguentz Dort",
+      "projected": 27.6,
+      "base": 27.6,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 4.0,
+      "error": 23.6,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.2,
+          "actual": 3.0,
+          "at_actual_minutes": 1.7681,
+          "original_abs_error": 9.2,
+          "scaled_abs_error": 1.2318840579710146
+        },
+        {
+          "stat": "REB",
+          "projection": 3.66,
+          "actual": 0.0,
+          "at_actual_minutes": 0.5304,
+          "original_abs_error": 3.66,
+          "scaled_abs_error": 0.5304347826086957
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.89,
+          "actual": 1.0,
+          "at_actual_minutes": 0.2739,
+          "original_abs_error": 0.8899999999999999,
+          "scaled_abs_error": 0.7260869565217392
+        },
+        {
+          "stat": "PRA",
+          "projection": 17.71,
+          "actual": 3.0,
+          "at_actual_minutes": 2.5667,
+          "original_abs_error": 14.71,
+          "scaled_abs_error": 0.4333333333333331
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Naji Marshall",
+      "projected": 23.4,
+      "base": 23.4,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 5.0,
+      "error": 18.4,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.66,
+          "actual": 0.0,
+          "at_actual_minutes": 2.2778,
+          "original_abs_error": 10.66,
+          "scaled_abs_error": 2.2777777777777777
+        },
+        {
+          "stat": "REB",
+          "projection": 2.64,
+          "actual": 1.0,
+          "at_actual_minutes": 0.5641,
+          "original_abs_error": 1.6400000000000001,
+          "scaled_abs_error": 0.4358974358974358
+        },
+        {
+          "stat": "AST",
+          "projection": 2.48,
+          "actual": 0.0,
+          "at_actual_minutes": 0.5299,
+          "original_abs_error": 2.48,
+          "scaled_abs_error": 0.5299145299145299
+        },
+        {
+          "stat": "PRA",
+          "projection": 15.72,
+          "actual": 1.0,
+          "at_actual_minutes": 3.359,
+          "original_abs_error": 14.72,
+          "scaled_abs_error": 2.3589743589743595
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "P.J. Washington",
+      "projected": 27.5,
+      "base": 27.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 39.0,
+      "error": -11.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.39,
+          "actual": 18.0,
+          "at_actual_minutes": 17.5713,
+          "original_abs_error": 5.609999999999999,
+          "scaled_abs_error": 0.4287272727272722
+        },
+        {
+          "stat": "REB",
+          "projection": 5.66,
+          "actual": 8.0,
+          "at_actual_minutes": 8.0269,
+          "original_abs_error": 2.34,
+          "scaled_abs_error": 0.02690909090909166
+        },
+        {
+          "stat": "AST",
+          "projection": 1.46,
+          "actual": 2.0,
+          "at_actual_minutes": 2.0705,
+          "original_abs_error": 0.54,
+          "scaled_abs_error": 0.07054545454545424
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.94,
+          "actual": 4.0,
+          "at_actual_minutes": 2.7513,
+          "original_abs_error": 2.06,
+          "scaled_abs_error": 1.248727272727273
+        },
+        {
+          "stat": "PRA",
+          "projection": 20.35,
+          "actual": 28.0,
+          "at_actual_minutes": 28.86,
+          "original_abs_error": 7.649999999999999,
+          "scaled_abs_error": 0.860000000000003
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Julian Champagnie",
+      "projected": 31.4,
+      "base": 31.4,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 21.0,
+      "error": 10.399999999999999,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.13,
+          "actual": 6.0,
+          "at_actual_minutes": 8.1124,
+          "original_abs_error": 6.130000000000001,
+          "scaled_abs_error": 2.112420382165606
+        },
+        {
+          "stat": "REB",
+          "projection": 4.96,
+          "actual": 2.0,
+          "at_actual_minutes": 3.3172,
+          "original_abs_error": 2.96,
+          "scaled_abs_error": 1.3171974522292995
+        },
+        {
+          "stat": "AST",
+          "projection": 1.94,
+          "actual": 2.0,
+          "at_actual_minutes": 1.2975,
+          "original_abs_error": 0.06000000000000005,
+          "scaled_abs_error": 0.7025477707006369
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.03,
+          "actual": 2.0,
+          "at_actual_minutes": 1.3576,
+          "original_abs_error": 0.029999999999999805,
+          "scaled_abs_error": 0.6423566878980893
+        },
+        {
+          "stat": "PRA",
+          "projection": 18.78,
+          "actual": 10.0,
+          "at_actual_minutes": 12.5599,
+          "original_abs_error": 8.780000000000001,
+          "scaled_abs_error": 2.559872611464968
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Kentavious Caldwell-Pope",
+      "projected": 33.2,
+      "base": 26.1,
+      "delta": 7.16,
+      "role": "MIXED",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 24.0,
+      "error": 9.200000000000003,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.52,
+          "actual": 4.0,
+          "at_actual_minutes": 6.8819,
+          "original_abs_error": 5.52,
+          "scaled_abs_error": 2.8819277108433727
+        },
+        {
+          "stat": "REB",
+          "projection": 3.03,
+          "actual": 0.0,
+          "at_actual_minutes": 2.1904,
+          "original_abs_error": 3.03,
+          "scaled_abs_error": 2.1903614457831324
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.58,
+          "actual": 1.0,
+          "at_actual_minutes": 1.1422,
+          "original_abs_error": 0.5800000000000001,
+          "scaled_abs_error": 0.14216867469879513
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Aaron Wiggins",
+      "projected": 22.6,
+      "base": 22.6,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 31.0,
+      "error": -8.399999999999999,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.3,
+          "actual": 18.0,
+          "at_actual_minutes": 15.5,
+          "original_abs_error": 6.699999999999999,
+          "scaled_abs_error": 2.5
+        },
+        {
+          "stat": "REB",
+          "projection": 2.86,
+          "actual": 7.0,
+          "at_actual_minutes": 3.923,
+          "original_abs_error": 4.140000000000001,
+          "scaled_abs_error": 3.076991150442478
+        },
+        {
+          "stat": "AST",
+          "projection": 1.94,
+          "actual": 3.0,
+          "at_actual_minutes": 2.6611,
+          "original_abs_error": 1.06,
+          "scaled_abs_error": 0.33893805309734537
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.05,
+          "actual": 2.0,
+          "at_actual_minutes": 2.8119,
+          "original_abs_error": 0.04999999999999982,
+          "scaled_abs_error": 0.8119469026548671
+        },
+        {
+          "stat": "PRA",
+          "projection": 16.89,
+          "actual": 28.0,
+          "at_actual_minutes": 23.1677,
+          "original_abs_error": 11.11,
+          "scaled_abs_error": 4.832300884955753
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Anfernee Simons",
+      "projected": 28.3,
+      "base": 21.0,
+      "delta": 7.33,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 20.0,
+      "error": 8.3,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.8,
+          "actual": 0.0,
+          "at_actual_minutes": 8.3392,
+          "original_abs_error": 11.8,
+          "scaled_abs_error": 8.33922261484099
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.56,
+          "actual": 0.0,
+          "at_actual_minutes": 1.8092,
+          "original_abs_error": 2.56,
+          "scaled_abs_error": 1.8091872791519434
+        },
+        {
+          "stat": "PRA",
+          "projection": 14.63,
+          "actual": 2.0,
+          "at_actual_minutes": 10.3392,
+          "original_abs_error": 12.63,
+          "scaled_abs_error": 8.33922261484099
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Daniel Gafford",
+      "projected": 24.7,
+      "base": 24.7,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 33.0,
+      "error": -8.3,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.75,
+          "actual": 32.0,
+          "at_actual_minutes": 10.3543,
+          "original_abs_error": 24.25,
+          "scaled_abs_error": 21.64574898785425
+        },
+        {
+          "stat": "REB",
+          "projection": 5.76,
+          "actual": 11.0,
+          "at_actual_minutes": 7.6955,
+          "original_abs_error": 5.24,
+          "scaled_abs_error": 3.3044534412955473
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Cooper Flagg",
+      "projected": 34.5,
+      "base": 34.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 41.0,
+      "error": -6.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.16,
+          "actual": 38.0,
+          "at_actual_minutes": 29.9003,
+          "original_abs_error": 12.84,
+          "scaled_abs_error": 8.099710144927538
+        },
+        {
+          "stat": "REB",
+          "projection": 5.91,
+          "actual": 7.0,
+          "at_actual_minutes": 7.0235,
+          "original_abs_error": 1.0899999999999999,
+          "scaled_abs_error": 0.02347826086956495
+        },
+        {
+          "stat": "AST",
+          "projection": 6.93,
+          "actual": 8.0,
+          "at_actual_minutes": 8.2357,
+          "original_abs_error": 1.0700000000000003,
+          "scaled_abs_error": 0.23565217391304394
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.9,
+          "actual": 2.0,
+          "at_actual_minutes": 2.258,
+          "original_abs_error": 0.10000000000000009,
+          "scaled_abs_error": 0.25797101449275317
+        },
+        {
+          "stat": "PRA",
+          "projection": 37.83,
+          "actual": 53.0,
+          "at_actual_minutes": 44.9574,
+          "original_abs_error": 15.170000000000002,
+          "scaled_abs_error": 8.042608695652177
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Dylan Harper",
+      "projected": 29.8,
+      "base": 29.8,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": -6.199999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 19.76,
+          "actual": 31.0,
+          "at_actual_minutes": 23.8711,
+          "original_abs_error": 11.239999999999998,
+          "scaled_abs_error": 7.128859060402686
+        },
+        {
+          "stat": "REB",
+          "projection": 5.24,
+          "actual": 3.0,
+          "at_actual_minutes": 6.3302,
+          "original_abs_error": 2.24,
+          "scaled_abs_error": 3.33020134228188
+        },
+        {
+          "stat": "AST",
+          "projection": 3.84,
+          "actual": 4.0,
+          "at_actual_minutes": 4.6389,
+          "original_abs_error": 0.16000000000000014,
+          "scaled_abs_error": 0.6389261744966444
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.2,
+          "actual": 2.0,
+          "at_actual_minutes": 1.4497,
+          "original_abs_error": 0.8,
+          "scaled_abs_error": 0.5503355704697988
+        },
+        {
+          "stat": "PRA",
+          "projection": 28.91,
+          "actual": 38.0,
+          "at_actual_minutes": 34.9248,
+          "original_abs_error": 9.09,
+          "scaled_abs_error": 3.0751677852349033
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Morez Johnson Jr.",
+      "projected": 20.0,
+      "base": 20.0,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 14.0,
+      "error": 6.0,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.96,
+          "actual": 4.0,
+          "at_actual_minutes": 5.572,
+          "original_abs_error": 3.96,
+          "scaled_abs_error": 1.572
+        },
+        {
+          "stat": "REB",
+          "projection": 4.75,
+          "actual": 2.0,
+          "at_actual_minutes": 3.325,
+          "original_abs_error": 2.75,
+          "scaled_abs_error": 1.3250000000000002
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Kingston Flemings",
+      "projected": 25.2,
+      "base": 25.2,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 31.0,
+      "error": -5.800000000000001,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 8.27,
+          "actual": 4.0,
+          "at_actual_minutes": 10.1734,
+          "original_abs_error": 4.27,
+          "scaled_abs_error": 6.173412698412699
+        },
+        {
+          "stat": "REB",
+          "projection": 3.47,
+          "actual": 6.0,
+          "at_actual_minutes": 4.2687,
+          "original_abs_error": 2.53,
+          "scaled_abs_error": 1.731349206349206
+        },
+        {
+          "stat": "AST",
+          "projection": 4.02,
+          "actual": 9.0,
+          "at_actual_minutes": 4.9452,
+          "original_abs_error": 4.98,
+          "scaled_abs_error": 4.054761904761905
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.66,
+          "actual": 0.0,
+          "at_actual_minutes": 0.8119,
+          "original_abs_error": 0.66,
+          "scaled_abs_error": 0.8119047619047619
+        },
+        {
+          "stat": "PRA",
+          "projection": 15.56,
+          "actual": 19.0,
+          "at_actual_minutes": 19.1413,
+          "original_abs_error": 3.4399999999999995,
+          "scaled_abs_error": 0.14126984126984254
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "De'Aaron Fox",
+      "projected": 29.6,
+      "base": 29.6,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": -4.399999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 13.25,
+          "actual": 19.0,
+          "at_actual_minutes": 15.2196,
+          "original_abs_error": 5.75,
+          "scaled_abs_error": 3.7804054054054053
+        },
+        {
+          "stat": "REB",
+          "projection": 3.42,
+          "actual": 10.0,
+          "at_actual_minutes": 3.9284,
+          "original_abs_error": 6.58,
+          "scaled_abs_error": 6.071621621621622
+        },
+        {
+          "stat": "AST",
+          "projection": 4.81,
+          "actual": 13.0,
+          "at_actual_minutes": 5.525,
+          "original_abs_error": 8.190000000000001,
+          "scaled_abs_error": 7.4750000000000005
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.23,
+          "actual": 1.0,
+          "at_actual_minutes": 1.4128,
+          "original_abs_error": 0.22999999999999998,
+          "scaled_abs_error": 0.4128378378378377
+        },
+        {
+          "stat": "PRA",
+          "projection": 21.45,
+          "actual": 42.0,
+          "at_actual_minutes": 24.6385,
+          "original_abs_error": 20.55,
+          "scaled_abs_error": 17.361486486486488
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "VJ Edgecombe",
+      "projected": 40.0,
+      "base": 33.5,
+      "delta": 6.47,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": 4.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.71,
+          "actual": 15.0,
+          "at_actual_minutes": 15.939,
+          "original_abs_error": 2.710000000000001,
+          "scaled_abs_error": 0.9390000000000018
+        },
+        {
+          "stat": "REB",
+          "projection": 4.51,
+          "actual": 6.0,
+          "at_actual_minutes": 4.059,
+          "original_abs_error": 1.4900000000000002,
+          "scaled_abs_error": 1.9410000000000007
+        },
+        {
+          "stat": "AST",
+          "projection": 5.35,
+          "actual": 6.0,
+          "at_actual_minutes": 4.815,
+          "original_abs_error": 0.6500000000000004,
+          "scaled_abs_error": 1.1850000000000005
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.24,
+          "actual": 2.0,
+          "at_actual_minutes": 2.016,
+          "original_abs_error": 0.2400000000000002,
+          "scaled_abs_error": 0.01600000000000046
+        },
+        {
+          "stat": "PRA",
+          "projection": 26.44,
+          "actual": 27.0,
+          "at_actual_minutes": 23.796,
+          "original_abs_error": 0.5599999999999987,
+          "scaled_abs_error": 3.2040000000000006
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "LeBron James",
+      "projected": 39.5,
+      "base": 32.8,
+      "delta": 6.74,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": 3.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 22.21,
+          "actual": 28.0,
+          "at_actual_minutes": 20.242,
+          "original_abs_error": 5.789999999999999,
+          "scaled_abs_error": 7.757974683544301
+        },
+        {
+          "stat": "REB",
+          "projection": 6.69,
+          "actual": 4.0,
+          "at_actual_minutes": 6.0972,
+          "original_abs_error": 2.6900000000000004,
+          "scaled_abs_error": 2.0972151898734177
+        },
+        {
+          "stat": "AST",
+          "projection": 6.03,
+          "actual": 4.0,
+          "at_actual_minutes": 5.4957,
+          "original_abs_error": 2.0300000000000002,
+          "scaled_abs_error": 1.4956962025316463
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.31,
+          "actual": 5.0,
+          "at_actual_minutes": 2.1053,
+          "original_abs_error": 2.69,
+          "scaled_abs_error": 2.8946835443037977
+        },
+        {
+          "stat": "PRA",
+          "projection": 33.74,
+          "actual": 36.0,
+          "at_actual_minutes": 30.7504,
+          "original_abs_error": 2.259999999999998,
+          "scaled_abs_error": 5.249620253164554
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Onyeka Okongwu",
+      "projected": 31.4,
+      "base": 31.4,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 3.3999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.37,
+          "actual": 10.0,
+          "at_actual_minutes": 11.0306,
+          "original_abs_error": 2.369999999999999,
+          "scaled_abs_error": 1.0305732484076433
+        },
+        {
+          "stat": "REB",
+          "projection": 7.06,
+          "actual": 4.0,
+          "at_actual_minutes": 6.2955,
+          "original_abs_error": 3.0599999999999996,
+          "scaled_abs_error": 2.2955414012738853
+        },
+        {
+          "stat": "AST",
+          "projection": 2.28,
+          "actual": 2.0,
+          "at_actual_minutes": 2.0331,
+          "original_abs_error": 0.2799999999999998,
+          "scaled_abs_error": 0.03312101910828025
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.24,
+          "actual": 0.0,
+          "at_actual_minutes": 1.1057,
+          "original_abs_error": 1.24,
+          "scaled_abs_error": 1.105732484076433
+        },
+        {
+          "stat": "PRA",
+          "projection": 21.37,
+          "actual": 16.0,
+          "at_actual_minutes": 19.0561,
+          "original_abs_error": 5.370000000000001,
+          "scaled_abs_error": 3.0560509554140154
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Dyson Daniels",
+      "projected": 34.9,
+      "base": 34.9,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 38.0,
+      "error": -3.1000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.95,
+          "actual": 17.0,
+          "at_actual_minutes": 10.8338,
+          "original_abs_error": 7.050000000000001,
+          "scaled_abs_error": 6.166189111747851
+        },
+        {
+          "stat": "REB",
+          "projection": 7.53,
+          "actual": 10.0,
+          "at_actual_minutes": 8.1989,
+          "original_abs_error": 2.4699999999999998,
+          "scaled_abs_error": 1.801146131805158
+        },
+        {
+          "stat": "AST",
+          "projection": 5.32,
+          "actual": 3.0,
+          "at_actual_minutes": 5.7926,
+          "original_abs_error": 2.3200000000000003,
+          "scaled_abs_error": 2.7925501432664763
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.16,
+          "actual": 1.0,
+          "at_actual_minutes": 1.263,
+          "original_abs_error": 0.15999999999999992,
+          "scaled_abs_error": 0.2630372492836677
+        },
+        {
+          "stat": "PRA",
+          "projection": 23.14,
+          "actual": 30.0,
+          "at_actual_minutes": 25.1954,
+          "original_abs_error": 6.859999999999999,
+          "scaled_abs_error": 4.8045845272206265
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Victor Wembanyama",
+      "projected": 33.1,
+      "base": 33.1,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": -2.8999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 30.39,
+          "actual": 40.0,
+          "at_actual_minutes": 33.0526,
+          "original_abs_error": 9.61,
+          "scaled_abs_error": 6.9474320241691885
+        },
+        {
+          "stat": "REB",
+          "projection": 11.83,
+          "actual": 6.0,
+          "at_actual_minutes": 12.8665,
+          "original_abs_error": 5.83,
+          "scaled_abs_error": 6.866465256797582
+        },
+        {
+          "stat": "AST",
+          "projection": 4.23,
+          "actual": 2.0,
+          "at_actual_minutes": 4.6006,
+          "original_abs_error": 2.2300000000000004,
+          "scaled_abs_error": 2.600604229607251
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.25,
+          "actual": 3.0,
+          "at_actual_minutes": 2.4471,
+          "original_abs_error": 0.75,
+          "scaled_abs_error": 0.5528700906344413
+        },
+        {
+          "stat": "PRA",
+          "projection": 45.87,
+          "actual": 48.0,
+          "at_actual_minutes": 49.8888,
+          "original_abs_error": 2.1300000000000026,
+          "scaled_abs_error": 1.888821752265855
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Kyrie Irving",
+      "projected": 32.3,
+      "base": 32.3,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": 2.299999999999997,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.91,
+          "actual": 16.0,
+          "at_actual_minutes": 17.5635,
+          "original_abs_error": 2.91,
+          "scaled_abs_error": 1.563467492260063
+        },
+        {
+          "stat": "REB",
+          "projection": 4.17,
+          "actual": 4.0,
+          "at_actual_minutes": 3.8731,
+          "original_abs_error": 0.16999999999999993,
+          "scaled_abs_error": 0.12693498452012353
+        },
+        {
+          "stat": "AST",
+          "projection": 5.25,
+          "actual": 8.0,
+          "at_actual_minutes": 4.8762,
+          "original_abs_error": 2.75,
+          "scaled_abs_error": 3.1238390092879254
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.14,
+          "actual": 2.0,
+          "at_actual_minutes": 1.9876,
+          "original_abs_error": 0.14000000000000012,
+          "scaled_abs_error": 0.012383900928792269
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.95,
+          "actual": 28.0,
+          "at_actual_minutes": 25.9598,
+          "original_abs_error": 0.05000000000000071,
+          "scaled_abs_error": 2.0402476780185737
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Max Christie",
+      "projected": 15.0,
+      "base": 15.0,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 17.0,
+      "error": -2.0,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 6.86,
+          "actual": 3.0,
+          "at_actual_minutes": 7.7747,
+          "original_abs_error": 3.8600000000000003,
+          "scaled_abs_error": 4.774666666666667
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.07,
+          "actual": 1.0,
+          "at_actual_minutes": 1.2127,
+          "original_abs_error": 0.07000000000000006,
+          "scaled_abs_error": 0.21266666666666678
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Dominick Barlow",
+      "projected": 23.1,
+      "base": 17.0,
+      "delta": 6.1,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 25.0,
+      "error": -1.8999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.26,
+          "actual": 8.0,
+          "at_actual_minutes": 10.0216,
+          "original_abs_error": 1.2599999999999998,
+          "scaled_abs_error": 2.0216450216450212
+        },
+        {
+          "stat": "REB",
+          "projection": 6.34,
+          "actual": 5.0,
+          "at_actual_minutes": 6.8615,
+          "original_abs_error": 1.3399999999999999,
+          "scaled_abs_error": 1.8614718614718608
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Zaccharie Risacher",
+      "projected": 24.9,
+      "base": 24.9,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 23.0,
+      "error": 1.8999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.25,
+          "actual": 6.0,
+          "at_actual_minutes": 9.4679,
+          "original_abs_error": 4.25,
+          "scaled_abs_error": 3.4678714859437765
+        },
+        {
+          "stat": "REB",
+          "projection": 4.64,
+          "actual": 4.0,
+          "at_actual_minutes": 4.2859,
+          "original_abs_error": 0.6399999999999997,
+          "scaled_abs_error": 0.28594377510040214
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.04,
+          "actual": 0.0,
+          "at_actual_minutes": 0.9606,
+          "original_abs_error": 1.04,
+          "scaled_abs_error": 0.9606425702811247
+        },
+        {
+          "stat": "PRA",
+          "projection": 16.44,
+          "actual": 12.0,
+          "at_actual_minutes": 15.1855,
+          "original_abs_error": 4.440000000000001,
+          "scaled_abs_error": 3.185542168674699
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Keldon Johnson",
+      "projected": 22.7,
+      "base": 22.7,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 21.0,
+      "error": 1.6999999999999993,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 8.22,
+          "actual": 8.0,
+          "at_actual_minutes": 7.6044,
+          "original_abs_error": 0.22000000000000064,
+          "scaled_abs_error": 0.3955947136563873
+        },
+        {
+          "stat": "REB",
+          "projection": 4.48,
+          "actual": 5.0,
+          "at_actual_minutes": 4.1445,
+          "original_abs_error": 0.5199999999999996,
+          "scaled_abs_error": 0.8555066079295148
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Joel Embiid",
+      "projected": 36.1,
+      "base": 32.3,
+      "delta": 3.78,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": 1.1000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.97,
+          "actual": 24.0,
+          "at_actual_minutes": 25.1787,
+          "original_abs_error": 1.9699999999999989,
+          "scaled_abs_error": 1.1786703601108002
+        },
+        {
+          "stat": "REB",
+          "projection": 9.58,
+          "actual": 7.0,
+          "at_actual_minutes": 9.2881,
+          "original_abs_error": 2.58,
+          "scaled_abs_error": 2.2880886426592806
+        },
+        {
+          "stat": "AST",
+          "projection": 5.77,
+          "actual": 9.0,
+          "at_actual_minutes": 5.5942,
+          "original_abs_error": 3.2300000000000004,
+          "scaled_abs_error": 3.405817174515236
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.24,
+          "actual": 2.0,
+          "at_actual_minutes": 1.2022,
+          "original_abs_error": 0.76,
+          "scaled_abs_error": 0.7977839335180057
+        },
+        {
+          "stat": "PRA",
+          "projection": 40.74,
+          "actual": 40.0,
+          "at_actual_minutes": 39.4986,
+          "original_abs_error": 0.740000000000002,
+          "scaled_abs_error": 0.5013850415512451
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Devin Vassell",
+      "projected": 32.7,
+      "base": 32.7,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": 0.7000000000000028,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.03,
+          "actual": 7.0,
+          "at_actual_minutes": 11.7725,
+          "original_abs_error": 5.029999999999999,
+          "scaled_abs_error": 4.7724770642201815
+        },
+        {
+          "stat": "REB",
+          "projection": 3.61,
+          "actual": 2.0,
+          "at_actual_minutes": 3.5327,
+          "original_abs_error": 1.6099999999999999,
+          "scaled_abs_error": 1.5327217125382258
+        },
+        {
+          "stat": "AST",
+          "projection": 3.6,
+          "actual": 2.0,
+          "at_actual_minutes": 3.5229,
+          "original_abs_error": 1.6,
+          "scaled_abs_error": 1.5229357798165135
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.25,
+          "actual": 1.0,
+          "at_actual_minutes": 2.2018,
+          "original_abs_error": 1.25,
+          "scaled_abs_error": 1.2018348623853208
+        },
+        {
+          "stat": "PRA",
+          "projection": 19.2,
+          "actual": 11.0,
+          "at_actual_minutes": 18.789,
+          "original_abs_error": 8.2,
+          "scaled_abs_error": 7.788990825688071
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Jalen Johnson",
+      "projected": 33.8,
+      "base": 33.8,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": -0.20000000000000284,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 22.55,
+          "actual": 23.0,
+          "at_actual_minutes": 22.6834,
+          "original_abs_error": 0.4499999999999993,
+          "scaled_abs_error": 0.31656804733727384
+        },
+        {
+          "stat": "REB",
+          "projection": 9.44,
+          "actual": 9.0,
+          "at_actual_minutes": 9.4959,
+          "original_abs_error": 0.4399999999999995,
+          "scaled_abs_error": 0.49585798816567994
+        },
+        {
+          "stat": "AST",
+          "projection": 4.45,
+          "actual": 6.0,
+          "at_actual_minutes": 4.4763,
+          "original_abs_error": 1.5499999999999998,
+          "scaled_abs_error": 1.5236686390532537
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.35,
+          "actual": 0.0,
+          "at_actual_minutes": 1.358,
+          "original_abs_error": 1.35,
+          "scaled_abs_error": 1.3579881656804738
+        },
+        {
+          "stat": "PRA",
+          "projection": 35.69,
+          "actual": 38.0,
+          "at_actual_minutes": 35.9012,
+          "original_abs_error": 2.3100000000000023,
+          "scaled_abs_error": 2.098816568047333
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Nickeil Alexander-Walker",
+      "projected": 30.8,
+      "base": 30.8,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 31.0,
+      "error": -0.1999999999999993,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.78,
+          "actual": 21.0,
+          "at_actual_minutes": 18.9019,
+          "original_abs_error": 2.219999999999999,
+          "scaled_abs_error": 2.098051948051946
+        },
+        {
+          "stat": "REB",
+          "projection": 3.19,
+          "actual": 3.0,
+          "at_actual_minutes": 3.2107,
+          "original_abs_error": 0.18999999999999995,
+          "scaled_abs_error": 0.21071428571428585
+        },
+        {
+          "stat": "AST",
+          "projection": 2.98,
+          "actual": 2.0,
+          "at_actual_minutes": 2.9994,
+          "original_abs_error": 0.98,
+          "scaled_abs_error": 0.999350649350649
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.62,
+          "actual": 3.0,
+          "at_actual_minutes": 2.637,
+          "original_abs_error": 0.3799999999999999,
+          "scaled_abs_error": 0.3629870129870132
+        },
+        {
+          "stat": "PRA",
+          "projection": 24.91,
+          "actual": 26.0,
+          "at_actual_minutes": 25.0718,
+          "original_abs_error": 1.0899999999999999,
+          "scaled_abs_error": 0.9282467532467535
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "player": "Stephon Castle",
+      "projected": 34.1,
+      "base": 34.1,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T01:21:39.112707+00:00",
+      "tip": "2026-12-05T02:30Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": 0.10000000000000142,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 21.36,
+          "actual": 14.0,
+          "at_actual_minutes": 21.2974,
+          "original_abs_error": 7.359999999999999,
+          "scaled_abs_error": 7.297360703812316
+        },
+        {
+          "stat": "REB",
+          "projection": 5.91,
+          "actual": 9.0,
+          "at_actual_minutes": 5.8927,
+          "original_abs_error": 3.09,
+          "scaled_abs_error": 3.1073313782991203
+        },
+        {
+          "stat": "AST",
+          "projection": 8.34,
+          "actual": 4.0,
+          "at_actual_minutes": 8.3155,
+          "original_abs_error": 4.34,
+          "scaled_abs_error": 4.315542521994134
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.7,
+          "actual": 3.0,
+          "at_actual_minutes": 2.6921,
+          "original_abs_error": 0.2999999999999998,
+          "scaled_abs_error": 0.3079178885630496
+        },
+        {
+          "stat": "PRA",
+          "projection": 34.17,
+          "actual": 27.0,
+          "at_actual_minutes": 34.0698,
+          "original_abs_error": 7.170000000000002,
+          "scaled_abs_error": 7.069794721407625
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "player": "Tyrese Maxey",
+      "projected": 40.0,
+      "base": 33.1,
+      "delta": 6.91,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-04T22:51:51.403336+00:00",
+      "tip": "2026-12-05T00:00Z",
+      "date": "2026-12-04",
+      "status": "MATCHED",
+      "actual": 40.0,
+      "error": 0.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.63,
+          "actual": 15.0,
+          "at_actual_minutes": 25.63,
+          "original_abs_error": 10.629999999999999,
+          "scaled_abs_error": 10.630000000000003
+        },
+        {
+          "stat": "REB",
+          "projection": 4.57,
+          "actual": 4.0,
+          "at_actual_minutes": 4.57,
+          "original_abs_error": 0.5700000000000003,
+          "scaled_abs_error": 0.5700000000000003
+        },
+        {
+          "stat": "AST",
+          "projection": 6.06,
+          "actual": 4.0,
+          "at_actual_minutes": 6.06,
+          "original_abs_error": 2.0599999999999996,
+          "scaled_abs_error": 2.0599999999999996
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.18,
+          "actual": 0.0,
+          "at_actual_minutes": 2.18,
+          "original_abs_error": 2.18,
+          "scaled_abs_error": 2.18
+        },
+        {
+          "stat": "PRA",
+          "projection": 36.28,
+          "actual": 23.0,
+          "at_actual_minutes": 36.28,
+          "original_abs_error": 13.280000000000001,
+          "scaled_abs_error": 13.280000000000001
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Morning is the saved dated forecast, not guaranteed first observation.",
+    "Adjusted sample is priced props with retained execution rows, not the full rotation.",
+    "DNPs and unmatched or zero-minute results are counted separately, not treated as zero.",
+    "Actual-minutes scaling is a hindsight sensitivity diagnostic, not a deployable prediction.",
+    "No causal inference from one slate or from nonrandom matched samples."
+  ]
+}

@@ -3,26 +3,26 @@
     "present": true,
     "status": "trained",
     "model_name": "Ridge",
-    "trained_through": "2026-11-20",
-    "trained_rows": 6794,
+    "trained_through": "2026-11-29",
+    "trained_rows": 6855,
     "validation": "expanding_whole_date_groups",
     "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
     "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
     "feature_names_count": 35,
-    "mae": 15.015255432901736,
+    "mae": 15.025813491590041,
     "directional_accuracy": null
   },
   "candidate": {
     "present": true,
     "status": "trained",
     "model_name": "Ridge",
-    "trained_through": "2026-11-22",
-    "trained_rows": 6807,
+    "trained_through": "2026-11-30",
+    "trained_rows": 6857,
     "validation": "expanding_whole_date_groups",
     "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
     "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
     "feature_names_count": 35,
-    "mae": 15.02759423706761,
+    "mae": 15.024441457252374,
     "directional_accuracy": null
   },
   "checks": {
@@ -43,10 +43,10 @@
     "champion_validation": "expanding_whole_date_groups",
     "candidate_validation": "expanding_whole_date_groups"
   },
-  "mae_delta_candidate_minus_champion": 0.01234,
+  "mae_delta_candidate_minus_champion": -0.00137,
   "model": "totals",
-  "generated_at_utc": "2026-11-23T14:24:11.320754+00:00",
-  "prior_artifact_id": "6dffae32e005b5624893f73a3d2b5dbfb0a07b0868785c47db377b762a57c716",
-  "trained_through": "2026-11-22",
-  "active_artifact_id": "6c46ac54325a8d7539a2e40d606b8422bcca919d0e86e95efee20933ca8e68be"
+  "generated_at_utc": "2026-12-01T02:49:14.371165+00:00",
+  "prior_artifact_id": "823ed50667cdbf935ec05dce37361499b3b0e7d2becfd80c0e44fd7e04ee0912",
+  "trained_through": "2026-11-30",
+  "active_artifact_id": "e4401b7f6452bb815d09e0ad4494405b68754e83170b6bbb426fd810ee92e8b8"
 }

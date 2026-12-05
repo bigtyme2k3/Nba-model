@@ -1,0 +1,325 @@
+"""Independent final availability audit. No odds calls or prediction writes."""
+from __future__ import annotations
+
+import argparse
+import csv
+import html
+import json
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from active_slate_date import resolve_target_date, in_season
+
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+NBA = "https://stats.nba.com/js/data/leaders/00_daily_lineups_{}.json"
+ROOT = Path("data/tracking/final_availability")
+PUBLIC = Path("docs/final-check")
+ALIASES = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS",
+           "UTAH": "UTA", "WSH": "WAS", "BRK": "BKN", "PHO": "PHX"}
+BLOCKING = {"OUT", "DOUBTFUL", "QUESTIONABLE"}
+
+
+def utcnow():
+    return datetime.now(timezone.utc)
+
+
+def stamp(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def code(value):
+    value = str(value or "").upper()
+    return ALIASES.get(value, value)
+
+
+def norm(value):
+    return "".join(c for c in unicodedata.normalize("NFKD", str(value or "").casefold())
+                   if c.isalnum())
+
+
+def get_json(url):
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json",
+                                "Referer": "https://www.nba.com/"})
+    with urlopen(req, timeout=12) as response:
+        return json.load(response)
+
+
+def eligible_games(payload, now, minimum=5, maximum=20):
+    result = []
+    for event in payload.get("events", []):
+        try:
+            comp = event["competitions"][0]
+            status = (comp.get("status") or event.get("status") or {}).get("type", {})
+            if status.get("state") != "pre":
+                continue
+            if status.get("name") not in (None, "STATUS_SCHEDULED", "STATUS_PRE_GAME"):
+                continue
+            tip = stamp(event["date"])
+            mins = (tip - now).total_seconds() / 60
+            if not minimum <= mins <= maximum:
+                continue
+            teams = {c["homeAway"]: {"id": str(c["team"]["id"]),
+                                     "code": code(c["team"]["abbreviation"]),
+                                     "name": c["team"]["displayName"]}
+                     for c in comp["competitors"]}
+            if set(teams) != {"home", "away"} or not all(t["code"] for t in teams.values()):
+                continue
+            result.append({"event_id": str(event["id"]), "tip": event["date"], "teams": teams})
+        except (KeyError, IndexError, ValueError, TypeError):
+            continue
+    return result
+
+
+def severity(value):
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("description") or value.get("type")
+    value = str(value or "").strip().lower()
+    return {"out": "OUT", "doubtful": "DOUBTFUL", "questionable": "QUESTIONABLE",
+            "probable": "PROBABLE", "day-to-day": "QUESTIONABLE", "day to day": "QUESTIONABLE",
+            "ir": "OUT", "suspended": "OUT", "available": "AVAILABLE",
+            "active": "AVAILABLE"}.get(value, "UNKNOWN")
+
+
+def injury_groups(payload):
+    """Absent group is unknown, not a clean bill of health."""
+    groups = {}
+    for group in payload.get("injuries", []):
+        if not isinstance(group, dict):
+            continue
+        team = group.get("team") or {}
+        team_id = str(team.get("id") or "")
+        items = group.get("injuries")
+        if not team_id or not isinstance(items, list):
+            continue
+        rows = []
+        valid = True
+        for item in items:
+            athlete = item.get("athlete") or {}
+            name = athlete.get("displayName") or athlete.get("fullName")
+            status = severity(item.get("status") or item.get("type"))
+            if not name or status == "UNKNOWN":
+                valid = False
+            if name:
+                rows.append({"name": name, "player_id": str(athlete.get("id") or ""),
+                             "status": status})
+        # Duplicate/ambiguous groups are never verified.
+        if team_id in groups:
+            groups[team_id]["verified"] = False
+        else:
+            groups[team_id] = {"verified": valid, "rows": rows}
+    return groups
+
+
+def nba_lineups(payload, home, away):
+    """Only a unique game match and five explicit confirmed players per team qualify."""
+    matches = [g for g in payload.get("games", [])
+               if code((g.get("homeTeam") or {}).get("teamAbbreviation")) == home
+               and code((g.get("awayTeam") or {}).get("teamAbbreviation")) == away]
+    result = {}
+    for side in ("home", "away"):
+        players = []
+        if len(matches) == 1:
+            for p in (matches[0].get(side + "Team") or {}).get("players", []):
+                if not p.get("position") or p.get("rosterStatus") != "Active":
+                    continue
+                name = p.get("playerName") or (
+                    str(p.get("firstName") or "") + " " + str(p.get("lastName") or "")).strip()
+                players.append({"name": name, "player_id": str(p.get("personId") or ""),
+                                "position": p["position"],
+                                "status": str(p.get("lineupStatus") or "").strip().upper()})
+        complete = (len(players) == 5 and all(p["name"] and p["player_id"] for p in players)
+                    and len({p["player_id"] for p in players}) == 5
+                    and len({norm(p["name"]) for p in players}) == 5)
+        confirmed = complete and all(p["status"] == "CONFIRMED" for p in players)
+        result[side] = {"status": "CONFIRMED" if confirmed else
+                        "EXPECTED_OR_PARTIAL" if players else "UNAVAILABLE",
+                        "players": players}
+    return result
+
+
+def read_baseline(target, raw=Path("data/raw")):
+    """Reference only; missing or stale reports do not establish a status change."""
+    try:
+        meta = json.loads((raw / "injuries_status.json").read_text())
+        if meta.get("target_date") != target or meta.get("status") != "ok":
+            return {}, None
+        captured = meta.get("completed_at_utc") or meta.get("generated_at_utc")
+        age = (utcnow() - stamp(captured)).total_seconds()
+        if not 0 <= age <= 18 * 3600:
+            return {}, None
+        with (raw / ("injuries_" + target + ".csv")).open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        if not rows or any(r.get("game_date") != target for r in rows):
+            return {}, None
+        return {(norm(r["team"]), norm(r["player"])): r["severity"] for r in rows}, captured
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}, None
+
+
+def audit_game(game, groups, lineup, baseline, baseline_time, checked):
+    minutes = (stamp(game["tip"]) - checked).total_seconds() / 60
+    if minutes <= 0:
+        return None
+    teams = {}
+    for side, team in game["teams"].items():
+        group = groups.get(team["id"], {"verified": False, "rows": []})
+        injuries = group["rows"]
+        prior = {name: status for (t, name), status in baseline.items() if t == norm(team["name"])}
+        current = {norm(p["name"]): p for p in injuries}
+        changes = []
+        if baseline_time and group["verified"]:
+            for p in injuries:
+                old = prior.get(norm(p["name"]), "NOT_LISTED")
+                if old != p["status"]:
+                    changes.append({"name": p["name"], "before": old, "now": p["status"]})
+            for name, old in prior.items():
+                if name not in current:
+                    changes.append({"name": name, "before": old, "now": "NOT_LISTED_UNVERIFIED"})
+        starters = lineup[side]
+        conflicts = [p["name"] for p in starters["players"]
+                     if current.get(norm(p["name"]), {}).get("status") in BLOCKING]
+        teams[side] = {**team, "injury_status": "REPORTED" if group["verified"] else "UNVERIFIED",
+                       "injuries": injuries, "changes": changes, "lineup": starters,
+                       "starter_injury_conflicts": conflicts}
+    warnings = []
+    for t in teams.values():
+        if t["injury_status"] != "REPORTED":
+            warnings.append(t["code"] + " injury coverage unverified")
+        if t["lineup"]["status"] != "CONFIRMED":
+            warnings.append(t["code"] + " starting five not confirmed")
+        if t["starter_injury_conflicts"]:
+            warnings.append(t["code"] + " starter/injury conflict")
+        if t["changes"]:
+            warnings.append(t["code"] + " injury changes require review")
+        if any(p["status"] in {"QUESTIONABLE", "DOUBTFUL", "UNKNOWN"} for p in t["injuries"]):
+            warnings.append(t["code"] + " unresolved availability")
+    if not baseline_time:
+        warnings.append("No valid earlier injury report for comparison")
+    return {**game, "teams": teams, "checked_at_utc": checked.isoformat(),
+            "minutes_to_tip": round(minutes, 2), "target_window": 10 <= minutes <= 15,
+            "baseline_checked_at_utc": baseline_time, "warnings": warnings,
+            "status": "REVIEW_REQUIRED" if warnings else "NO_FLAGS_REPORTED",
+            "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY"}
+
+
+def capture(target, minimum=5, maximum=20):
+    if target != resolve_target_date() or not in_season(target):
+        return None
+    board = get_json(ESPN + "/scoreboard?dates=" + target.replace("-", "") + "&limit=30")
+    games = eligible_games(board, utcnow(), minimum, maximum)
+    if not games:
+        return None
+    errors = {}
+    try:
+        groups = injury_groups(get_json(ESPN + "/injuries"))
+        if not groups:
+            errors["injuries"] = "No recognizable injury groups"
+    except Exception as exc:
+        groups = {}
+        errors["injuries"] = str(exc)
+    try:
+        feed = get_json(NBA.format(target.replace("-", "")))
+        if not isinstance(feed.get("games"), list):
+            raise ValueError("Unrecognized NBA lineup feed")
+    except Exception as exc:
+        feed = {}
+        errors["lineups"] = str(exc)
+    baseline, baseline_time = read_baseline(target)
+    checked = utcnow()
+    rows = []
+    for game in games:
+        lineup = nba_lineups(feed, game["teams"]["home"]["code"], game["teams"]["away"]["code"])
+        row = audit_game(game, groups, lineup, baseline, baseline_time, checked)
+        if row:
+            rows.append(row)
+    if not rows:
+        return None
+    payload = {"date": target, "checked_at_utc": checked.isoformat(),
+               "sources": {"injuries": ESPN + "/injuries",
+                           "lineups": NBA.format(target.replace("-", ""))},
+               "errors": errors, "games": rows}
+    return payload
+
+
+def save_snapshot(payload, root=ROOT):
+    folder = root / payload["date"]
+    folder.mkdir(parents=True, exist_ok=True)
+    filename = stamp(payload["checked_at_utc"]).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
+    path = folder / filename
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    return path
+
+
+def latest_games(target, root=ROOT):
+    games = {}
+    for path in sorted((root / target).glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("date") != target:
+            continue
+        for row in payload["games"]:
+            key = row["event_id"]
+            if key not in games or stamp(row["checked_at_utc"]) > stamp(games[key]["checked_at_utc"]):
+                games[key] = {**row, "source_errors": payload.get("errors", {})}
+    return sorted(games.values(), key=lambda g: g["tip"])
+
+
+def publish(target, root=ROOT, public=PUBLIC):
+    """A small independently published report; never rewrites model forecasts."""
+    games = latest_games(target, root)
+    public.mkdir(parents=True, exist_ok=True)
+    e = lambda value: html.escape(str(value))
+    cards = []
+    for g in games:
+        teams = []
+        for side in ("away", "home"):
+            t = g["teams"][side]
+            starters = ", ".join(p["name"] + " (" + p["status"] + ")" for p in t["lineup"]["players"])
+            injuries = ", ".join(p["name"] + ": " + p["status"] for p in t["injuries"])
+            changes = "; ".join(p["name"] + ": " + p["before"] + " → " + p["now"] for p in t["changes"])
+            teams.append("<h3>" + e(t["name"]) + "</h3><p>Lineup: <b>" + e(t["lineup"]["status"])
+                         + "</b> — " + e(starters or "Not published") + "</p><p>Injuries: "
+                         + e(t["injury_status"]) + " — " + e(injuries or "No entries returned; not proof of availability")
+                         + "</p><p>Changes: " + e(changes or "None detected (or no comparison)") + "</p>")
+        cards.append("<section><h2>" + e(g["teams"]["away"]["code"] + " @ " + g["teams"]["home"]["code"])
+                     + "</h2><p><b>" + e(g["status"]) + "</b> · " + e(g["minutes_to_tip"])
+                     + " min before scheduled tip · " + e(g["checked_at_utc"]) + " UTC</p><p>"
+                     + e("; ".join(g["warnings"]) or "No flags reported; not a clearance")
+                     + "</p><p>" + e("; ".join(k + ": " + v for k, v in g["source_errors"].items()))
+                     + "</p>" + "".join(teams) + "</section>")
+    page = ("<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' "
+            "content='width=device-width,initial-scale=1'><title>NBA final availability check</title>"
+            "<style>body{font:16px system-ui;background:#091017;color:#e7edf4;max-width:850px;"
+            "margin:auto;padding:20px}section{border:1px solid #455260;padding:16px;margin:16px 0;"
+            "border-radius:12px}a{color:#8bcaff}h1,h2,h3{line-height:1.2}p{line-height:1.5}</style>"
+            "<a href='../index.html'>Back to NBA model</a><h1>Final injury &amp; lineup check</h1>"
+            "<p>Eastern slate date: <b>" + e(target) + "</b></p>"
+            "<p>Advisory only. Historical captures are not current availability. No odds, predictions, "
+            "or calibration changed. Missing/expected starters are not confirmed; verify late changes.</p>"
+            "<p>Only games with a completed pre-tip check appear below. Other games are not checked.</p>"
+            + ("".join(cards) or "<p>No completed checks for this slate.</p>") + "</html>")
+    (public / (target + ".html")).write_text(page, encoding="utf-8")
+    (public / (target + ".json")).write_text(json.dumps({"date": target, "games": games},
+                                                       ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=["capture", "publish"])
+    parser.add_argument("--date", default="")
+    args = parser.parse_args()
+    target = resolve_target_date(args.date)
+    if args.mode == "publish":
+        publish(target)
+    else:
+        payload = capture(target)
+        if payload:
+            print(save_snapshot(payload))
+        else:
+            print("No eligible completed pre-tip checks")
+
+
+if __name__ == "__main__":
+    main()

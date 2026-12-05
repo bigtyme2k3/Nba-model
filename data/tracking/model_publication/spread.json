@@ -3,27 +3,27 @@
     "present": true,
     "status": "trained",
     "model_name": "Ridge (Baseline)",
-    "trained_through": "2026-11-20",
-    "trained_rows": 6794,
+    "trained_through": "2026-11-29",
+    "trained_rows": 6855,
     "validation": "expanding_whole_date_groups",
     "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
     "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
     "feature_names_count": 34,
-    "mae": 11.233288558668871,
-    "directional_accuracy": 0.6432305132352762
+    "mae": 11.223179204037919,
+    "directional_accuracy": 0.6421410503761853
   },
   "candidate": {
     "present": true,
     "status": "trained",
     "model_name": "Ridge (Baseline)",
-    "trained_through": "2026-11-22",
-    "trained_rows": 6807,
+    "trained_through": "2026-11-30",
+    "trained_rows": 6857,
     "validation": "expanding_whole_date_groups",
     "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
     "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
     "feature_names_count": 34,
-    "mae": 11.214568866976062,
-    "directional_accuracy": 0.6420278706811505
+    "mae": 11.22488444024595,
+    "directional_accuracy": 0.641289423558278
   },
   "checks": {
     "candidate_present": true,
@@ -44,10 +44,10 @@
     "champion_validation": "expanding_whole_date_groups",
     "candidate_validation": "expanding_whole_date_groups"
   },
-  "mae_delta_candidate_minus_champion": -0.01872,
+  "mae_delta_candidate_minus_champion": 0.00171,
   "model": "spread",
-  "generated_at_utc": "2026-11-23T14:24:09.204176+00:00",
-  "prior_artifact_id": "d204a7686bb2a525abf6eac284f320e745437556bdad512937a8998dabb37a2e",
-  "trained_through": "2026-11-22",
-  "active_artifact_id": "df1e387b49d1d027fd4f072f7f7ac2bcd9539ad01348d8647889b483f36cc470"
+  "generated_at_utc": "2026-12-01T02:49:13.017062+00:00",
+  "prior_artifact_id": "0ec0494193b70cb9c62bf555136878132bc7531cc093b7382e13f43e6335abc4",
+  "trained_through": "2026-11-30",
+  "active_artifact_id": "a77dff74e7e6decec7d571c833c89bc0e92e133fdd9b48b21fdadb8df6c99edb"
 }

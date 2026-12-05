@@ -1,0 +1,5 @@
+game_date,player,team,position,injury_severity,base_minutes,adjusted_minutes,minutes_delta,base_usage,adjusted_usage,usage_delta,minutes_received,minutes_reduced,pts_multiplier,reb_multiplier,ast_multiplier,threes_multiplier,pra_multiplier,vacancy_sources,basis
+2026-12-04,Caleb Martin,Dallas Mavericks,F,QUESTIONABLE,23.055,23.055,0.0,0.12346,0.12346,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE
+2026-12-04,Marcus Sasser,Dallas Mavericks,G,QUESTIONABLE,8.9,8.9,0.0,0.17797,0.17797,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE
+2026-12-04,Sergio de Larrea,Dallas Mavericks,F,OUT,11.75,0.0,-11.75,0.20394,0.0,-0.20394,0.0,11.75,0.0,0.0,0.0,0.0,0.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE
+2026-12-04,Tobi Lawal,Dallas Mavericks,F,OUT,5.389,0.0,-5.389,0.17022,0.0,-0.17022,0.0,5.389,0.0,0.0,0.0,0.0,0.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE

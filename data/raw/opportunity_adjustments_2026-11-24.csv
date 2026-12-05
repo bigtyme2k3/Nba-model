@@ -1,0 +1,4 @@
+game_date,player,team,position,injury_severity,base_minutes,adjusted_minutes,minutes_delta,base_usage,adjusted_usage,usage_delta,minutes_received,minutes_reduced,pts_multiplier,reb_multiplier,ast_multiplier,threes_multiplier,pra_multiplier,vacancy_sources,basis
+2026-11-24,P.J. Washington,Dallas Mavericks,F,QUESTIONABLE,26.87,26.87,0.0,0.18732,0.18732,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE
+2026-11-24,Sergio de Larrea,Dallas Mavericks,F,OUT,11.75,0.0,-11.75,0.20394,0.0,-0.20394,0.0,11.75,0.0,0.0,0.0,0.0,0.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE
+2026-11-24,Tobi Lawal,Dallas Mavericks,F,OUT,5.389,0.0,-5.389,0.17022,0.0,-0.17022,0.0,5.389,0.0,0.0,0.0,0.0,0.0,,INJURY_STATUS_PLUS_PRIOR_ROTATION_PROFILE

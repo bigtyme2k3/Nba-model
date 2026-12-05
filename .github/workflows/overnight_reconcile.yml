@@ -71,6 +71,10 @@ jobs:
           python consistency.py grade
         continue-on-error: true
 
+      - name: Grade minutes calibration (read-only diagnostic)
+        run: python minutes_calibration.py --date ${{ env.TARGET }} --days 30
+        continue-on-error: true
+
       - name: Print evidence summary
         run: |
           python - <<'PY'
@@ -92,7 +96,7 @@ jobs:
         run: |
           git config user.name "NBA Model Bot"
           git config user.email "actions@github.com"
-          for f in data/raw/scores*.csv data/raw/result*.csv data/tracking data/history/nba_forward_predictions.jsonl models/edge_calibration.json; do
+          for f in data/raw/scores*.csv data/raw/result*.csv data/tracking docs/minutes data/history/nba_forward_predictions.jsonl models/edge_calibration.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           git diff --cached --quiet || git commit -m "✅ NBA overnight evidence reconcile — ${{ env.TARGET }}"

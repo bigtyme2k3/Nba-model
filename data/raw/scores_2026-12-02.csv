@@ -1,0 +1,12 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-02,401910076,STATUS_FINAL,True,False,Detroit Pistons,Memphis Grizzlies,97,89,8,186,23.0,15.0,29.0,30.0,23.0,21.0,21.0,24.0,,,Little Caesars Arena,17933,2026-12-03T13:19:42.948381
+2026-12-02,401910077,STATUS_FINAL,True,False,Philadelphia 76ers,Denver Nuggets,119,103,16,222,36.0,34.0,31.0,18.0,27.0,21.0,27.0,28.0,,,Xfinity Mobile Arena,20712,2026-12-03T13:19:42.948398
+2026-12-02,401910078,STATUS_FINAL,True,False,Boston Celtics,Charlotte Hornets,105,99,6,204,23.0,28.0,27.0,27.0,25.0,21.0,26.0,27.0,,,TD Garden,19156,2026-12-03T13:19:42.948423
+2026-12-02,401910079,STATUS_FINAL,True,False,Dallas Mavericks,Orlando Magic,96,104,-8,200,31.0,25.0,20.0,20.0,23.0,26.0,28.0,27.0,,,American Airlines Center,19088,2026-12-03T13:19:42.948432
+2026-12-02,401910080,STATUS_FINAL,True,False,Milwaukee Bucks,New York Knicks,114,103,11,217,27.0,29.0,32.0,26.0,36.0,17.0,30.0,20.0,,,Fiserv Forum,14722,2026-12-03T13:19:42.948441
+2026-12-02,401910081,STATUS_FINAL,True,False,New Orleans Pelicans,Los Angeles Lakers,123,129,-6,252,35.0,34.0,29.0,25.0,30.0,33.0,29.0,37.0,,,Smoothie King Center,16762,2026-12-03T13:19:42.948450
+2026-12-02,401910082,STATUS_FINAL,True,False,Oklahoma City Thunder,Brooklyn Nets,111,119,-8,230,30.0,25.0,30.0,26.0,25.0,36.0,23.0,35.0,,,Paycom Center,18203,2026-12-03T13:19:42.948459
+2026-12-02,401910085,STATUS_FINAL,True,False,Atlanta Hawks,Indiana Pacers,119,127,-8,246,35.0,28.0,29.0,27.0,36.0,31.0,36.0,24.0,,,State Farm Arena,15541,2026-12-03T13:19:42.948475
+2026-12-02,401910088,STATUS_FINAL,True,False,San Antonio Spurs,Toronto Raptors,120,109,11,229,29.0,24.0,33.0,34.0,23.0,26.0,33.0,27.0,,,Frost Bank Center,18683,2026-12-03T13:19:42.948485
+2026-12-02,401910083,STATUS_FINAL,True,False,Phoenix Suns,Sacramento Kings,116,101,15,217,25.0,39.0,30.0,22.0,23.0,24.0,30.0,24.0,,,Mortgage Matchup Center,17071,2026-12-03T13:19:42.948493
+2026-12-02,401910084,STATUS_FINAL,True,False,LA Clippers,Minnesota Timberwolves,122,124,-2,246,36.0,37.0,26.0,23.0,19.0,31.0,42.0,32.0,,,Intuit Dome,17927,2026-12-03T13:19:42.948501

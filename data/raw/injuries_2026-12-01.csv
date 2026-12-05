@@ -1,0 +1,102 @@
+game_date,team,player,player_id,position,status,severity,injury_type,detail,return_date,is_out,source,scraped_at
+2026-12-01,,Jock Landale,,C,Out,OUT,INJURY_STATUS_OUT,Sprain,2026-12-04,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Asa Newell,,F,Out,OUT,INJURY_STATUS_OUT,"Newell suffered the toe injury in the Nov. 4 win over Washington and is now set to miss an extended period. With Mouhamed Gueye (foot) expected to miss at least three more weeks, Aaron Wiggins and Corey Kispert could see a slight bump in minutes moving forward.",2027-03-17,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,CJ McCollum,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-19,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Mouhamed Gueye,,F,Out,OUT,INJURY_STATUS_OUT,Fracture,2026-12-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Henri Veesaar,,C,Out,OUT,INJURY_STATUS_OUT,"Veesaar suffered the injury during a workout on Sept. 15, and an MRI confirmed the diagnosis. The No. 52 overall pick in the 2026 NBA Draft, Veesaar was expected to spend a lot of time with Atlanta's G League affiliate this season.",2027-07-01,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Moritz Wagner,,C,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-07,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Nolan Traore,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2027-01-27,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Dennis Schroder,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Kon Knueppel,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Leonard Miller,,F,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Norman Powell,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Caleb Wilson,,F,Out,OUT,INJURY_STATUS_OUT,"The rookie forward went down during Wednesday's loss to the Spurs, and he now needs surgery to repair a fractured right hand. More pressure will likely fall on Josh Giddey going forward, while the likes of Tre Jones and Isaac Okoro will have a chance for added streaming value.",2026-12-13,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,James Harden,,G,Out,OUT,INJURY_STATUS_OUT,"With Harden sidelined after entering the game as questionable, Cleveland will be without one of its primary shot creators against Indiana. His absence should leave more ballhandling duties and minutes available for Tyrese Proctor on Tuesday.",2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Norchad Omier,,C,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-01-13,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Nae'Qwan Tomlin,,F,Out,OUT,INJURY_STATUS_OUT,Tomlin was diagnosed with a lower-back stress reaction Oct. 20 after not playing in the preseason. He has yet to make his season debut and can still be considered week-to-week.,2026-12-15,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Evan Mobley,,C,Out,OUT,INJURY_STATUS_OUT,Sprain,2026-12-10,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Tobi Lawal,,F,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-14,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Marcus Sasser,,G,Out,OUT,INJURY_STATUS_OUT,"Sasser is essentially dealing with irritation in his inner heel, so he will skip Wednesday's game. His next chance to play will come Friday against the Spurs.",2026-12-04,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Tarik Biberovic,,F,Out,OUT,INJURY_STATUS_OUT,Inflammation,2026-12-19,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Caleb Martin,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Sprain,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Dereck Lively II,,C,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-14,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Sergio de Larrea,,F,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-14,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Christian Braun,,G,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,"Braun didn't suit up for Monday's 112-99 loss to Detroit, marking his first absence of the season. If the 25-year-old can't get back on the floor Wednesday against the 76ers, Julian Strawther could remain in the starting lineup.",2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Spencer Jones,,F,Out,OUT,INJURY_STATUS_OUT,Sprain,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jalen Duren,,C,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-13,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Cade Cunningham,,G,Out,OUT,INJURY_STATUS_OUT,"Cunningham has missed four consecutive games due to a knee injury. If the 25-year-old remains on the shelf for Wednesday's meeting with the Grizzlies, Isaiah Joe could stay in the starting lineup, with Daniss Jenkins handling things at the one position.",2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Paul Reed,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Sprain,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Kevin Huerter,,G,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Bruise,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Ebuka Okorie,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-13,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Taurean Prince,,F,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-26,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Gui Santos,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Soreness,2026-12-01,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Brandin Podziemski,,G,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Bruise,2026-12-01,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,De'Anthony Melton,,G,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Soreness,2026-12-01,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Stephen Curry,,G,Out,OUT,INJURY_STATUS_OUT,"Curry hasn't played since Nov. 11 due to an oblique abdominal tear, though he's progressing in his recovery and may need to miss just one more game. The veteran floor general will likely face restrictions upon his return, though his presence would leave fewer minutes for guys like Brandon Williams, Gary Payton and Will Richard.",2026-12-07,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Kristaps Porzingis,,C,Out,OUT,INJURY_STATUS_OUT,"Porzingis said he was looking forward to joining the Warriors, but his body didn't respond the way he wanted it too during his ramp-up process before the season. Additionally, he said he will work with the Warriors on a solution that ""makes sense."" Porzingis is making this decision to prioritize his health and will hopefully turn a corner soon on that front.",2027-01-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Moses Moody,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-07,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jimmy Butler III,,F,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-01-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Isaiah Crawford,,F,Out,OUT,INJURY_STATUS_OUT,Not Specified,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Fred VanVleet,,G,Out,OUT,INJURY_STATUS_OUT,The veteran point guard is sitting out the back end of this back-to-back set. Reed Sheppard should play a larger role in the backcourt for the Rockets on Tuesday and is worth streaming in most fantasy leagues.,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Johnny Furphy,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-13,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Ben Sheppard,,G,Out,OUT,INJURY_STATUS_OUT,"Sheppard required a full repair and is without a definitive timetable for a return to action. With Tyrese Haliburton (hamstring) expected to miss at least two weeks, Quenton Jackson figures to see a significant uptick in playing time. Two-way player Braden Smith could also see increased action with the parent club.",2027-01-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Yanic Konan Niederhauser,,C,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Bradley Beal,,G,Out,OUT,INJURY_STATUS_OUT,Inflammation,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jordan Miller,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-03-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Matisse Thybulle,,G,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Spasms,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Zach Edey,,C,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Scotty Pippen Jr.,,G,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Cameron Boozer,,F,Out,OUT,INJURY_STATUS_OUT,Sprain,2026-12-21,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jerami Grant,,F,Out,OUT,INJURY_STATUS_OUT,Not Specified,2026-12-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,GG Jackson,,F,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-01-18,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Richie Saunders,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-01-18,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Kasparas Jakucionis,,G,Out,OUT,INJURY_STATUS_OUT,Jakucionis is rehabbing his left ankle injury in the G League. His continued absence Wednesday should keep AJ Green in the backcourt rotation for the Bucks.,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jaime Jaquez Jr.,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,"Jaquez has missed the past two games for the Bucks with an ankle injury, but it looks like there's a chance he might be able to get back out there for Wednesday's game. If Jaquez is cleared to play, there will be fewer minutes available for Ousmane Dieng and Nate Ament.",2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Myles Turner,,C,Out,OUT,INJURY_STATUS_OUT,Sprain,2027-01-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,LaMelo Ball,,G,Out,OUT,INJURY_STATUS_OUT,Ball will miss his third consecutive game while dealing with a left ankle sprain. Terrence Shannon should continue to benefit with Ball out of the lineup. The starting point guard's next chance to return will arrive Wednesday against the Clippers.,2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jaylen Clark,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-10,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Donte DiVincenzo,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-01-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Anthony Edwards,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-21,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Yves Missi,,C,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Soreness,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Bennedict Mathurin,,G,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,The Pelicans continue to monitor the swingman's health after Mathurin recently returned from a lengthy absence with plantar fasciitis. Jordan Poole would likely handle a larger role in the backcourt if Mathurin is held out of action Wednesday.,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Trey Murphy III,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,"Murphy missed Monday's 113-105 win over the Kings due to bilateral patellar tendinopathy, but he's on track to get back out there for Wednesday's game. Murphy's return will likely mean Trendon Watford heads back to the second unit.",2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Herbert Jones,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Tendinitis,2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Julian Reese,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,"Reese dropped a 15-point, 15-rebound double-double in the Squadron's win over the Mexico City Capitanes on Saturday and will return to the parent club ahead of its game Monday. Through five regular-season appearances at the NBA level this season, the big man is averaging 1.2 points and 1.0 rebounds in 5.4 minutes per tilt.",2026-12-01,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Dejounte Murray,,G,Out,OUT,INJURY_STATUS_OUT,"This was the expectation after the star guard requested a trade from the Pelicans earlier Friday. Given his standing with the club, Murray can be tentatively considered doubtful for future contests while New Orleans tries to find him another home.",2026-12-07,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Josh Hart,,G,Out,OUT,INJURY_STATUS_OUT,Hart is sitting out the front end of this back-to-back set. Landry Shamet should draw the start for the Knicks on Tuesday and see a boost in streaming value.,2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jordan Clarkson,,G,Out,OUT,INJURY_STATUS_OUT,Clarkson will miss Tuesday's contest due to right plantar fasciitis after returning from a five-game absence Sunday against Atlanta. Miles McBride and Jose Alvarado could see additional minutes. Clarkson's next opportunity to play comes Wednesday against Milwaukee.,2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Andre Drummond,,C,Out,OUT,INJURY_STATUS_OUT,Not Specified,2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jaylin Williams,,F,Out,OUT,INJURY_STATUS_OUT,Spasms,2026-12-09,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jalen Williams,,G,Out,OUT,INJURY_STATUS_OUT,Fracture,2027-03-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Thomas Sorber,,C,Out,OUT,INJURY_STATUS_OUT,"Once Sorber begins on-court work, there will be a ramp-up period before he's cleared for game-time action, so his absence will likely extend well beyond this initial 6-8-week window. Sorber was selected by the Thunder with the No. 15 pick in the 2025 NBA Draft, but he missed his entire rookie season after tearing the ACL in his right knee and has yet to play this season due to right knee issues.",2027-01-31,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Cason Wallace,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-03-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Chet Holmgren,,C,Out,OUT,INJURY_STATUS_OUT,"This is another massive blow to an Oklahoma City squad that's already set to be without Jalen Williams (leg) and Cason Wallace (shoulder) for most, if not all, of the season. With Holmgren sidelined, Kenrich Williams, Jaylin Williams and Aday Mara are all candidates to see increased playing time. Two-way player Brooks Barnhizer could also see more minutes.",2027-01-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Paolo Banchero,,F,Out,OUT,INJURY_STATUS_OUT,Sprain,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Izaiyah Nelson,,F,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jonathan Isaac,,F,Out,OUT,INJURY_STATUS_OUT,Not Specified,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Noah Penda,,F,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Dean Wade,,F,Out,OUT,INJURY_STATUS_OUT,"Wade will miss his third consecutive outing due to left hamstring injury management. With the first-year Sixer sidelined again, Dominick Barlow, Jabari Walker and Kentavious Caldwell-Pope should all see extra minutes. Wade's next chance to play will come against the Nuggets on Wednesday.",2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jaylen Brown,,G,Out,OUT,INJURY_STATUS_OUT,"Brown continues to nurse a left hamstring injury, and after not participating in practice Monday, it's not a surprise to hear that he's been ruled out for his third consecutive matchup. His next opportunity to suit up will arrive Wednesday against Denver.",2026-12-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Ariel Hukporti,,C,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-10-01,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Mark Williams,,C,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-02-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Robert Williams III,,C,Out,OUT,INJURY_STATUS_OUT,Williams can be deemed day-to-day going forward. His absence forces Portland to lean more heavily on Donovan Clingan and opens up more playing time at center for Micah Potter off the bench.,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Chris Youngblood,,G,Out,OUT,INJURY_STATUS_OUT,Bruise,2026-12-01,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Yang Hansen,,C,Out,OUT,INJURY_STATUS_OUT,Sprain,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Damian Lillard,,G,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Deni Avdija,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,Bruise,2026-12-01,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Vit Krejci,,G,Out,OUT,INJURY_STATUS_OUT,"Krejci suffered the ankle injury in last Wednesday's win over the Suns and is set to miss an extended period after undergoing surgery. With the 26-year-old and Ja Morant (hamstring) both on the shelf, Jrue Holiday and Sidy Cissoko should continue seeing increased minutes.",2027-01-12,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Shaedon Sharpe,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-03-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Zach LaVine,,G,Out,OUT,INJURY_STATUS_OUT,Soreness,2026-12-06,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Ben Simmons,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-10-01,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Stephon Castle,,G,Out,OUT,INJURY_STATUS_OUT,"Castle narrowly missed a triple-double in Monday's 132-125 loss to Milwaukee. He will miss his first game of the season Wednesday, though he will presumably be back on the floor Friday against the Mavericks. Without Castle, Dylan Harper (hip), who is cleared to play versus Toronto, is in line to return to the starting lineup.",2026-12-04,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Julian Champagnie,,F,Day-To-Day,QUESTIONABLE,INJURY_STATUS_DAYTODAY,"The Spurs may want Champagnie to test his hamstring while going through his pregame routine, so he could be headed for a game-time decision. If he's not able to give it a go, Harrison Barnes or Keldon Johnson could draw the start.",2026-12-02,False,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Tobias Harris,,F,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-04,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jayden Quaintance,,F,Out,OUT,INJURY_STATUS_OUT,Surgery,2026-12-04,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Kawhi Leonard,,F,Out,OUT,INJURY_STATUS_OUT,Inflammation,2026-12-07,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,RJ Barrett,,F,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-13,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Svi Mykhailiuk,,G,Out,OUT,INJURY_STATUS_OUT,Strain,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Lauri Markkanen,,F,Out,OUT,INJURY_STATUS_OUT,Fracture,2027-01-04,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jaren Jackson Jr.,,F,Out,OUT,INJURY_STATUS_OUT,Not Specified,2026-12-14,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Tristan Vukcevic,,F,Out,OUT,INJURY_STATUS_OUT,Pinched Nerve,2026-12-03,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Justin Champagnie,,F,Out,OUT,INJURY_STATUS_OUT,Not Specified,2027-02-25,True,espn_league,2026-12-02T01:52:05.513037+00:00
+2026-12-01,,Jamir Watkins,,G,Out,OUT,INJURY_STATUS_OUT,Surgery,2027-04-02,True,espn_league,2026-12-02T01:52:05.513037+00:00
