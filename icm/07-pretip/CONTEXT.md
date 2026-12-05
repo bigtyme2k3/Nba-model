@@ -1,0 +1,6 @@
+# Pre-tip, final availability, closing capture
+**Read:** [pre-tip workflow](../../.github/workflows/pretip_refresh.yml), [final availability workflow](../../.github/workflows/final_availability.yml), [final availability](../../final_availability.py), [closing workflow](../../.github/workflows/closing_market.yml), [closing market](../../closing_market.py), [capture window](../../capture_window.py), [execution ledger](../../execution_ledger.py).
+**Process:** distinguish three streams: pre-tip prediction refresh (audited defaults 35–70 min, refreshes odds and injuries); final independent injury/lineup audit (5–20 min, target 10–15, no Odds API credits, advisory only); exact-book closing-market evidence (documented 8–25 min). Verify actual workflow windows before claims. GitHub delays can miss a window. Expected lineups are not confirmed; unverified injury coverage is unknown.
+**Evidence:** `data/tracking/final_availability/YYYY-MM-DD/`, `docs/final-check/YYYY-MM-DD.json` and execution/closing ledgers. Verify capture timestamp precedes tip and match coverage. No final audit automatically changes a prediction or price.
+**Impact:** never merge evidence streams, overwrite first forecast, or treat an audit as refreshed odds.
+
