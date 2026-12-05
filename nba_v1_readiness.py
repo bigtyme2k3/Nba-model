@@ -78,6 +78,18 @@ def current_model_rows(rows, active_ids):
             and r["model_family_id"] == active_ids.get(r.get("market"))]
 
 
+DATA_COLLECTION = "DATA_COLLECTION"
+
+
+def split_tiers(rows):
+    """(qualified, data_collection). DATA_COLLECTION picks are a research tier
+    (daily_runner.data_collection_bets): issued as BETs whatever the qualification
+    rules say, so they measure the raw model, not a qualified edge, and never count
+    toward promotion. Rows from before tiers existed were all qualified."""
+    data = [r for r in rows if r.get("bet_tier") == DATA_COLLECTION]
+    return [r for r in rows if r.get("bet_tier") != DATA_COLLECTION], data
+
+
 def main():
     player=load_json(DATA/"player_features_status.json")
     team=load_json(DATA/"team_features_status.json")
@@ -86,9 +98,12 @@ def main():
     active_families = {kind: model_family_id(MODELS / filename) for kind, filename in
                        (("SPREAD", "spread_model.pkl"), ("TOTAL", "totals_model.pkl"), ("PROP", "props_models.pkl"))}
     scoped_rows = current_model_rows(read_ledger(), active_families)
-    perf = performance(scoped_rows)
+    qualified_rows, data_rows = split_tiers(scoped_rows)
+    perf = performance(qualified_rows)
+    data_perf = performance(data_rows)
     all_clv = load_json(TRACK/"nba_prop_clv_report.json")
-    clv = ((all_clv.get("by_model_family") or {}).get(active_families.get("PROP")) or {}) if all_clv.get("evidence_epoch") == EVIDENCE_EPOCH else {}
+    # Qualified-tier closes only; a report built before the split has none (counts as 0).
+    clv = ((all_clv.get("by_model_family_qualified") or {}).get(active_families.get("PROP")) or {}) if all_clv.get("evidence_epoch") == EVIDENCE_EPOCH else {}
 
     models={name:model_meta(name) for name in ("spread","totals","props")}
     models["spread"]["lag_days"]=lag_days(models["spread"].get("trained_through"),team.get("max_game_date"))
@@ -158,6 +173,7 @@ def main():
         },
         "forward_evidence":{
             "scope": "CURRENT_ALGORITHM_AND_FEATURE_FAMILIES_ONLY",
+            "tier": "QUALIFIED_ONLY",
             "active_artifact_ids": active_ids,
             "active_family_ids": active_families,
             "bet_rows":forward_bets,
@@ -173,6 +189,12 @@ def main():
             "clv_by_sportsbook":clv.get("by_sportsbook",{}),
             "clv_by_stat":clv.get("by_stat",{}),
             "evidence_checks":evidence_checks,
+            "data_collection":{
+                "note":"Research-tier BETs (raw-edge top 10, flat 1u). Reported for reference; never counted toward promotion.",
+                "bet_rows":int(data_perf.get("bet_rows") or 0),
+                "roi":data_perf.get("roi"),
+                "brier":(data_perf.get("probability_calibration") or {}).get("brier"),
+            },
         },
         "promotion_policy":{
             "min_forward_bets":MIN_FORWARD_BETS,
