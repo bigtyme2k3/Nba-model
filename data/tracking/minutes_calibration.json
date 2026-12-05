@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-04",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-05T16:47:46.149593+00:00",
+  "generated_at_utc": "2026-12-05T19:15:59.258209+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -154,8 +154,8 @@
       },
       "PRA": {
         "n": 2256,
-        "original_mae": 6.6041,
-        "actual_minutes_scaled_mae": 5.2647
+        "original_mae": 6.6046,
+        "actual_minutes_scaled_mae": 5.2652
       },
       "PTS": {
         "n": 2256,
@@ -164,8 +164,8 @@
       },
       "REB": {
         "n": 2256,
-        "original_mae": 2.0719,
-        "actual_minutes_scaled_mae": 1.8781
+        "original_mae": 2.0715,
+        "actual_minutes_scaled_mae": 1.8776
       },
       "THREES": {
         "n": 2256,
@@ -325,8 +325,8 @@
       },
       "PRA": {
         "n": 1348,
-        "original_mae": 6.4316,
-        "actual_minutes_scaled_mae": 5.3226
+        "original_mae": 6.4324,
+        "actual_minutes_scaled_mae": 5.3234
       },
       "PTS": {
         "n": 1630,
