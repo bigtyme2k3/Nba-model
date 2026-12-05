@@ -1,9 +1,3 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-01,401910068,STATUS_FINAL,True,False,Cleveland Cavaliers,Indiana Pacers,107,124,-17,231,31.0,32.0,28.0,16.0,20.0,35.0,38.0,31.0,,,Rocket Arena,19432,2026-12-05T19:14:55.027404
-2026-12-01,401910069,STATUS_FINAL,True,False,Philadelphia 76ers,Memphis Grizzlies,103,97,6,200,30.0,22.0,28.0,23.0,25.0,33.0,27.0,12.0,,,Xfinity Mobile Arena,21022,2026-12-05T19:14:55.027424
-2026-12-01,401910070,STATUS_FINAL,True,False,Miami Heat,Atlanta Hawks,105,100,5,205,31.0,24.0,25.0,25.0,21.0,34.0,21.0,24.0,,,Kaseya Center,19727,2026-12-05T19:14:55.027436
-2026-12-01,401910071,STATUS_FINAL,True,False,Chicago Bulls,New York Knicks,123,117,6,240,36.0,26.0,24.0,37.0,31.0,37.0,22.0,27.0,,,United Center,18127,2026-12-05T19:14:55.027446
-2026-12-01,401910072,STATUS_FINAL,True,False,Houston Rockets,Toronto Raptors,119,114,5,233,32.0,26.0,32.0,29.0,33.0,27.0,23.0,31.0,,,Toyota Center (Houston),18055,2026-12-05T19:14:55.027457
-2026-12-01,401910073,STATUS_FINAL,True,False,Phoenix Suns,LA Clippers,94,104,-10,198,22.0,22.0,28.0,22.0,33.0,22.0,28.0,21.0,,,Mortgage Matchup Center,17071,2026-12-05T19:14:55.027467
-2026-12-01,401910075,STATUS_FINAL,True,False,Golden State Warriors,Utah Jazz,110,114,-4,224,34.0,26.0,14.0,36.0,18.0,29.0,27.0,40.0,,,Chase Center,18064,2026-12-05T19:14:55.027477
-2026-12-01,401910074,STATUS_FINAL,True,False,Portland Trail Blazers,Minnesota Timberwolves,104,113,-9,217,29.0,30.0,27.0,18.0,21.0,38.0,28.0,26.0,,,Moda Center,19599,2026-12-05T19:14:55.027495
+2026-12-05,401909452,STATUS_SCHEDULED,False,False,Detroit Pistons,Boston Celtics,0,0,0,0,,,,,,,,,BOS -5.5,206.5,Little Caesars Arena,0,2026-12-05T20:46:59.520295
+2026-12-05,401909453,STATUS_SCHEDULED,False,False,Portland Trail Blazers,Memphis Grizzlies,0,0,0,0,,,,,,,,,POR -4.5,223.5,Moda Center,0,2026-12-05T20:46:59.520315

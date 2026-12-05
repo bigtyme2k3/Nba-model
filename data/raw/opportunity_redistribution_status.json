@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-12-05",
-  "generated_at_utc": "2026-12-05T14:18:33.720699+00:00",
+  "generated_at_utc": "2026-12-05T20:47:40.596871+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 99,
+  "injury_rows": 95,
   "slate_teams": [
     "Boston Celtics",
     "Detroit Pistons",
@@ -17,5 +17,5 @@
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 24
+  "adjustment_rows": 23
 }
