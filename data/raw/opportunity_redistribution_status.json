@@ -1,21 +1,19 @@
 {
   "status": "READY",
   "target_date": "2026-12-04",
-  "generated_at_utc": "2026-12-04T22:51:51.127893+00:00",
+  "generated_at_utc": "2026-12-05T01:21:38.778351+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 98,
+  "injury_rows": 100,
   "slate_teams": [
-    "Atlanta Hawks",
     "Dallas Mavericks",
-    "Philadelphia 76ers",
     "San Antonio Spurs"
   ],
-  "teams_affected": 1,
-  "absences_modeled": 2,
-  "recipient_rows": 10,
-  "unallocated_minutes": -0.0,
+  "teams_affected": 0,
+  "absences_modeled": 0,
+  "recipient_rows": 0,
+  "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 19
+  "adjustment_rows": 4
 }
