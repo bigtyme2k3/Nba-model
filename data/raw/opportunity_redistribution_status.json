@@ -1,19 +1,21 @@
 {
   "status": "READY",
-  "target_date": "2026-12-04",
-  "generated_at_utc": "2026-12-05T01:21:38.778351+00:00",
+  "target_date": "2026-12-05",
+  "generated_at_utc": "2026-12-05T14:18:33.720699+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 100,
+  "injury_rows": 99,
   "slate_teams": [
-    "Dallas Mavericks",
-    "San Antonio Spurs"
+    "Boston Celtics",
+    "Detroit Pistons",
+    "Memphis Grizzlies",
+    "Portland Trail Blazers"
   ],
-  "teams_affected": 0,
-  "absences_modeled": 0,
-  "recipient_rows": 0,
-  "unallocated_minutes": 0.0,
+  "teams_affected": 1,
+  "absences_modeled": 3,
+  "recipient_rows": 9,
+  "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 4
+  "adjustment_rows": 24
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T08:05:15.062495+00:00",
+  "generated_at_utc": "2026-12-05T14:19:25.295999+00:00",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "ledger_rows": 7702,
   "certified_rows": 7346,
@@ -324,9 +324,9 @@
     }
   },
   "policy": "ONLY_FORWARD_ROWS_WITH_DECISION_BET_COUNT; ROI_USES_RECORDED_BOOK_PRICE; PROBABILITY_CALIBRATION_USES_FORWARD_WIN_LOSS_ROWS_ONLY; EXACT_BOOK_SIDE_QUOTES_ONLY; LEGACY_CONSENSUS_GAME_ROWS_EXCLUDED; PROP_PERFORMANCE_IS_SPLIT_BY_EXACT_SPORTSBOOK_AND_STAT",
-  "status": "NO_EXECUTION_SNAPSHOTS",
-  "target_date": "2026-11-14",
-  "selected_execution_rows": 0,
+  "status": "READY",
+  "target_date": "2026-12-04",
+  "selected_execution_rows": 127,
   "selection_policy": "CLOSEST_POSITIVE_MINUTES_TO_TIP_PER_RANKING_KEY",
   "promotion_evidence": false
 }

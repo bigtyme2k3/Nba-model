@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "target_date": "2026-12-04",
+  "target_date": "2026-12-05",
   "markets_requested": [
     "spreads_q1",
     "totals_q1",
@@ -14,11 +14,11 @@
   ],
   "events_found": 2,
   "events_queried": 2,
-  "rows": 28,
+  "rows": 26,
   "http_calls": 2,
-  "generated_at_utc": "2026-12-04T21:05:11.921764+00:00",
+  "generated_at_utc": "2026-12-05T14:17:55.006261+00:00",
   "error": null,
-  "api_requests_remaining": 19077,
+  "api_requests_remaining": 18832,
   "api_requests_last": "3",
   "markets_returned": [
     "h2h_q1",
