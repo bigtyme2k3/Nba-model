@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-05T20:48:44.844719Z",
+  "generated_at_utc": "2026-12-06T02:41:21.341679Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,10 +96,10 @@
     "prop_bets": 211,
     "roi": -0.1635,
     "brier": 0.23999,
-    "clv_matched": 5,
-    "beat_close_rate": 1.0,
-    "avg_line_clv": 0.4,
-    "avg_same_line_price_clv_probability": 0.04516,
+    "clv_matched": 13,
+    "beat_close_rate": 0.7692,
+    "avg_line_clv": 0.3077,
+    "avg_same_line_price_clv_probability": 0.02854,
     "by_sportsbook": {
       "draftkings": {
         "bets": 160,

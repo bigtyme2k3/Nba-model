@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "target_date": "2026-11-23",
+  "target_date": "2026-12-05",
   "bookmakers_requested": [
     "fanduel",
     "draftkings",
@@ -14,12 +14,12 @@
     "player_threes",
     "player_points_rebounds_assists"
   ],
-  "events_found": 2,
-  "events_queried": 2,
+  "events_found": 1,
+  "events_queried": 1,
   "min_minutes_to_tip": 1.0,
   "max_minutes_to_tip": 30.0,
-  "rows": 1752,
-  "unique_players": 29,
+  "rows": 893,
+  "unique_players": 15,
   "books_returned": [
     "draftkings",
     "fanatics",
@@ -33,11 +33,11 @@
     "player_rebounds",
     "player_threes"
   ],
-  "http_calls": 2,
-  "api_requests_used": "12469",
-  "api_requests_remaining": "7531",
+  "http_calls": 1,
+  "api_requests_used": "1365",
+  "api_requests_remaining": "18635",
   "api_requests_last": "5",
   "error": null,
   "output_prefix": "sportsbook_props_closing",
-  "generated_at_utc": "2026-11-24T00:07:05.733438+00:00"
+  "generated_at_utc": "2026-12-06T02:40:20.546111+00:00"
 }

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "generated_at_utc": "2026-12-06T02:40:07.405207+00:00",
+  "games": [
+    {
+      "event_id": "401909452",
+      "commence_time": "2026-12-06T00:30Z",
+      "game": "Boston Celtics @ Detroit Pistons",
+      "minutes_to_tip": -130.12,
+      "eligible": false
+    },
+    {
+      "event_id": "401909453",
+      "commence_time": "2026-12-06T03:00Z",
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "minutes_to_tip": 19.88,
+      "eligible": true
+    }
+  ]
+}

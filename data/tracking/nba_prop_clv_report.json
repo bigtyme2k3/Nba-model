@@ -482,36 +482,35 @@
     },
     "2026-12-05": {
       "observed_games": 2,
-      "captured_games": 0,
+      "captured_games": 1,
       "missing_games": [
-        "boston celtics @ detroit pistons",
-        "memphis grizzlies @ portland trail blazers"
+        "boston celtics @ detroit pistons"
       ]
     }
   },
-  "generated_at_utc": "2026-12-05T19:15:04.958544+00:00",
+  "generated_at_utc": "2026-12-06T02:41:20.002560+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 284,
-  "matched_closes": 5,
-  "match_rate": 0.0176,
-  "avg_line_clv": 0.4,
-  "positive_line_clv_rate": 0.2,
-  "same_line_price_rows": 4,
-  "avg_same_line_price_clv_probability": 0.04516,
-  "beat_close_rows": 5,
-  "beat_close_rate": 1.0,
+  "forward_prop_bets": 285,
+  "matched_closes": 13,
+  "match_rate": 0.0456,
+  "avg_line_clv": 0.3077,
+  "positive_line_clv_rate": 0.2308,
+  "same_line_price_rows": 8,
+  "avg_same_line_price_clv_probability": 0.02854,
+  "beat_close_rows": 13,
+  "beat_close_rate": 0.7692,
   "by_sportsbook": {
     "draftkings": {
       "entries": 197,
-      "matched_closes": 4,
-      "match_rate": 0.0203,
-      "avg_line_clv": 0.0,
-      "positive_line_clv_rate": 0.0,
-      "same_line_price_rows": 4,
-      "avg_same_line_price_clv_probability": 0.04516,
-      "beat_close_rows": 4,
-      "beat_close_rate": 1.0
+      "matched_closes": 9,
+      "match_rate": 0.0457,
+      "avg_line_clv": 0.1111,
+      "positive_line_clv_rate": 0.1111,
+      "same_line_price_rows": 7,
+      "avg_same_line_price_clv_probability": 0.0306,
+      "beat_close_rows": 9,
+      "beat_close_rate": 0.7778
     },
     "fanatics": {
       "entries": 4,
@@ -525,15 +524,15 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 83,
-      "matched_closes": 1,
-      "match_rate": 0.012,
-      "avg_line_clv": 2.0,
-      "positive_line_clv_rate": 1.0,
-      "same_line_price_rows": 0,
-      "avg_same_line_price_clv_probability": null,
-      "beat_close_rows": 1,
-      "beat_close_rate": 1.0
+      "entries": 84,
+      "matched_closes": 4,
+      "match_rate": 0.0476,
+      "avg_line_clv": 0.75,
+      "positive_line_clv_rate": 0.5,
+      "same_line_price_rows": 1,
+      "avg_same_line_price_clv_probability": 0.01418,
+      "beat_close_rows": 4,
+      "beat_close_rate": 0.75
     }
   },
   "by_stat": {
@@ -549,48 +548,48 @@
       "beat_close_rate": 1.0
     },
     "PRA": {
-      "entries": 27,
-      "matched_closes": 0,
-      "match_rate": 0.0,
-      "avg_line_clv": null,
-      "positive_line_clv_rate": null,
+      "entries": 28,
+      "matched_closes": 2,
+      "match_rate": 0.0714,
+      "avg_line_clv": 0.5,
+      "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 0,
       "avg_same_line_price_clv_probability": null,
-      "beat_close_rows": 0,
-      "beat_close_rate": null
+      "beat_close_rows": 2,
+      "beat_close_rate": 0.5
     },
     "PTS": {
       "entries": 63,
-      "matched_closes": 2,
-      "match_rate": 0.0317,
-      "avg_line_clv": 1.0,
-      "positive_line_clv_rate": 0.5,
+      "matched_closes": 3,
+      "match_rate": 0.0476,
+      "avg_line_clv": 1.3333,
+      "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
       "avg_same_line_price_clv_probability": 0.02291,
-      "beat_close_rows": 2,
+      "beat_close_rows": 3,
       "beat_close_rate": 1.0
     },
     "REB": {
       "entries": 55,
-      "matched_closes": 1,
-      "match_rate": 0.0182,
-      "avg_line_clv": 0.0,
+      "matched_closes": 3,
+      "match_rate": 0.0545,
+      "avg_line_clv": -0.3333,
       "positive_line_clv_rate": 0.0,
-      "same_line_price_rows": 1,
-      "avg_same_line_price_clv_probability": 0.05782,
-      "beat_close_rows": 1,
-      "beat_close_rate": 1.0
+      "same_line_price_rows": 2,
+      "avg_same_line_price_clv_probability": 0.05625,
+      "beat_close_rows": 3,
+      "beat_close_rate": 0.6667
     },
     "THREES": {
       "entries": 59,
-      "matched_closes": 1,
-      "match_rate": 0.0169,
+      "matched_closes": 4,
+      "match_rate": 0.0678,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
-      "same_line_price_rows": 1,
-      "avg_same_line_price_clv_probability": 0.02785,
-      "beat_close_rows": 1,
-      "beat_close_rate": 1.0
+      "same_line_price_rows": 4,
+      "avg_same_line_price_clv_probability": 0.00522,
+      "beat_close_rows": 4,
+      "beat_close_rate": 0.75
     }
   },
   "by_model_artifact": {
@@ -617,15 +616,15 @@
       "beat_close_rate": null
     },
     "682cec67e1fc51e5fa2364de882ab28df5f61be0b39b1faa481221c8ca75fe93": {
-      "entries": 61,
-      "matched_closes": 0,
-      "match_rate": 0.0,
-      "avg_line_clv": null,
-      "positive_line_clv_rate": null,
-      "same_line_price_rows": 0,
-      "avg_same_line_price_clv_probability": null,
-      "beat_close_rows": 0,
-      "beat_close_rate": null
+      "entries": 62,
+      "matched_closes": 8,
+      "match_rate": 0.129,
+      "avg_line_clv": 0.25,
+      "positive_line_clv_rate": 0.25,
+      "same_line_price_rows": 4,
+      "avg_same_line_price_clv_probability": 0.01193,
+      "beat_close_rows": 8,
+      "beat_close_rate": 0.625
     },
     "751f1649faf96a8fb7083f6657be2bee96ff38dac2dbd8ebadad83bd9460cd8c": {
       "entries": 16,
@@ -663,15 +662,15 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 227,
-      "matched_closes": 5,
-      "match_rate": 0.022,
-      "avg_line_clv": 0.4,
-      "positive_line_clv_rate": 0.2,
-      "same_line_price_rows": 4,
-      "avg_same_line_price_clv_probability": 0.04516,
-      "beat_close_rows": 5,
-      "beat_close_rate": 1.0
+      "entries": 228,
+      "matched_closes": 13,
+      "match_rate": 0.057,
+      "avg_line_clv": 0.3077,
+      "positive_line_clv_rate": 0.2308,
+      "same_line_price_rows": 8,
+      "avg_same_line_price_clv_probability": 0.02854,
+      "beat_close_rows": 13,
+      "beat_close_rate": 0.7692
     },
     "UNKNOWN": {
       "entries": 57,
