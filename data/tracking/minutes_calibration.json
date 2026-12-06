@@ -1,264 +1,264 @@
 {
-  "through_date": "2026-12-04",
+  "through_date": "2026-12-05",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-05T19:15:59.258209+00:00",
+  "generated_at_utc": "2026-12-06T08:05:39.010343+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
-      "predicted": 2343,
-      "matched": 2256,
+      "predicted": 2345,
+      "matched": 2257,
       "dnp": 24,
-      "missing": 63,
-      "mae": 4.5039,
-      "bias_projected_minus_actual": 1.1933,
-      "rmse": 5.8756,
-      "within_3": 0.4335,
-      "within_5": 0.652,
-      "baseline_matched": 2256,
-      "baseline_mae": 4.2785,
-      "adjusted_mae_on_baseline_sample": 4.5039
+      "missing": 64,
+      "mae": 4.5065,
+      "bias_projected_minus_actual": 1.1811,
+      "rmse": 5.8812,
+      "within_3": 0.4333,
+      "within_5": 0.6518,
+      "baseline_matched": 2257,
+      "baseline_mae": 4.2876,
+      "adjusted_mae_on_baseline_sample": 4.5065
     },
     "splits": {
       "actual_role:BENCH": {
-        "predicted": 581,
-        "matched": 581,
+        "predicted": 582,
+        "matched": 582,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.9737,
-        "bias_projected_minus_actual": 2.7534,
-        "rmse": 6.2886,
-        "within_3": 0.3649,
-        "within_5": 0.599,
-        "baseline_matched": 581,
-        "baseline_mae": 4.4105,
-        "adjusted_mae_on_baseline_sample": 4.9737
+        "mae": 4.9708,
+        "bias_projected_minus_actual": 2.734,
+        "rmse": 6.2806,
+        "within_3": 0.3643,
+        "within_5": 0.5997,
+        "baseline_matched": 582,
+        "baseline_mae": 4.4143,
+        "adjusted_mae_on_baseline_sample": 4.9708
       },
       "actual_role:STARTER": {
         "predicted": 1675,
         "matched": 1675,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.341,
-        "bias_projected_minus_actual": 0.6521,
-        "rmse": 5.7254,
+        "mae": 4.3451,
+        "bias_projected_minus_actual": 0.6415,
+        "rmse": 5.736,
         "within_3": 0.4573,
-        "within_5": 0.6704,
+        "within_5": 0.6699,
         "baseline_matched": 1675,
-        "baseline_mae": 4.2328,
-        "adjusted_mae_on_baseline_sample": 4.341
+        "baseline_mae": 4.2436,
+        "adjusted_mae_on_baseline_sample": 4.3451
       },
       "opportunity:UNCHANGED": {
-        "predicted": 1330,
-        "matched": 1254,
+        "predicted": 1340,
+        "matched": 1263,
         "dnp": 16,
-        "missing": 60,
-        "mae": 4.2762,
-        "bias_projected_minus_actual": 0.017,
-        "rmse": 5.5214,
+        "missing": 61,
+        "mae": 4.2665,
+        "bias_projected_minus_actual": 0.0036,
+        "rmse": 5.5084,
         "within_3": 0.4418,
-        "within_5": 0.6746,
-        "baseline_matched": 1254,
-        "baseline_mae": 4.2568,
-        "adjusted_mae_on_baseline_sample": 4.2762
+        "within_5": 0.6762,
+        "baseline_matched": 1263,
+        "baseline_mae": 4.2461,
+        "adjusted_mae_on_baseline_sample": 4.2665
       },
       "opportunity:UP": {
-        "predicted": 1013,
-        "matched": 1002,
+        "predicted": 1005,
+        "matched": 994,
         "dnp": 8,
         "missing": 3,
-        "mae": 4.7889,
-        "bias_projected_minus_actual": 2.6654,
-        "rmse": 6.2908,
-        "within_3": 0.4232,
-        "within_5": 0.6238,
-        "baseline_matched": 1002,
-        "baseline_mae": 4.3058,
-        "adjusted_mae_on_baseline_sample": 4.7889
+        "mae": 4.8114,
+        "bias_projected_minus_actual": 2.6772,
+        "rmse": 6.3233,
+        "within_3": 0.4225,
+        "within_5": 0.6207,
+        "baseline_matched": 994,
+        "baseline_mae": 4.3404,
+        "adjusted_mae_on_baseline_sample": 4.8114
       },
       "projected_role:BENCH": {
-        "predicted": 610,
-        "matched": 598,
+        "predicted": 612,
+        "matched": 599,
         "dnp": 3,
-        "missing": 9,
-        "mae": 5.058,
-        "bias_projected_minus_actual": 1.538,
-        "rmse": 6.4622,
-        "within_3": 0.3696,
-        "within_5": 0.602,
-        "baseline_matched": 598,
-        "baseline_mae": 4.9453,
-        "adjusted_mae_on_baseline_sample": 5.058
+        "missing": 10,
+        "mae": 5.0663,
+        "bias_projected_minus_actual": 1.4997,
+        "rmse": 6.4615,
+        "within_3": 0.3656,
+        "within_5": 0.601,
+        "baseline_matched": 599,
+        "baseline_mae": 4.9613,
+        "adjusted_mae_on_baseline_sample": 5.0663
       },
       "projected_role:MIXED": {
-        "predicted": 131,
-        "matched": 127,
+        "predicted": 128,
+        "matched": 124,
         "dnp": 3,
         "missing": 1,
-        "mae": 4.6496,
-        "bias_projected_minus_actual": 1.215,
-        "rmse": 5.9904,
-        "within_3": 0.4488,
-        "within_5": 0.6457,
-        "baseline_matched": 127,
-        "baseline_mae": 4.6228,
-        "adjusted_mae_on_baseline_sample": 4.6496
+        "mae": 4.6661,
+        "bias_projected_minus_actual": 1.3403,
+        "rmse": 6.0137,
+        "within_3": 0.4516,
+        "within_5": 0.6452,
+        "baseline_matched": 124,
+        "baseline_mae": 4.6371,
+        "adjusted_mae_on_baseline_sample": 4.6661
       },
       "projected_role:STARTER": {
-        "predicted": 1602,
-        "matched": 1531,
+        "predicted": 1605,
+        "matched": 1534,
         "dnp": 18,
         "missing": 53,
-        "mae": 4.2754,
-        "bias_projected_minus_actual": 1.0568,
-        "rmse": 5.6198,
-        "within_3": 0.4572,
+        "mae": 4.275,
+        "bias_projected_minus_actual": 1.0438,
+        "rmse": 5.6271,
+        "within_3": 0.4583,
         "within_5": 0.6721,
-        "baseline_matched": 1531,
-        "baseline_mae": 3.9895,
-        "adjusted_mae_on_baseline_sample": 4.2754
+        "baseline_matched": 1534,
+        "baseline_mae": 3.9963,
+        "adjusted_mae_on_baseline_sample": 4.275
       },
       "risk:MODERATE": {
-        "predicted": 62,
-        "matched": 60,
+        "predicted": 59,
+        "matched": 57,
         "dnp": 1,
         "missing": 1,
-        "mae": 5.99,
-        "bias_projected_minus_actual": -0.7833,
-        "rmse": 7.9305,
-        "within_3": 0.3333,
-        "within_5": 0.5667,
-        "baseline_matched": 60,
-        "baseline_mae": 6.05,
-        "adjusted_mae_on_baseline_sample": 5.99
+        "mae": 6.107,
+        "bias_projected_minus_actual": -0.7175,
+        "rmse": 8.0848,
+        "within_3": 0.3509,
+        "within_5": 0.5439,
+        "baseline_matched": 57,
+        "baseline_mae": 6.2053,
+        "adjusted_mae_on_baseline_sample": 6.107
       },
       "risk:STABLE": {
-        "predicted": 2281,
-        "matched": 2196,
+        "predicted": 2286,
+        "matched": 2200,
         "dnp": 23,
-        "missing": 62,
-        "mae": 4.4633,
-        "bias_projected_minus_actual": 1.2473,
-        "rmse": 5.8092,
-        "within_3": 0.4362,
-        "within_5": 0.6544,
-        "baseline_matched": 2196,
-        "baseline_mae": 4.2301,
-        "adjusted_mae_on_baseline_sample": 4.4633
+        "missing": 63,
+        "mae": 4.465,
+        "bias_projected_minus_actual": 1.2303,
+        "rmse": 5.813,
+        "within_3": 0.4355,
+        "within_5": 0.6545,
+        "baseline_matched": 2200,
+        "baseline_mae": 4.238,
+        "adjusted_mae_on_baseline_sample": 4.465
       }
     },
     "stat_diagnostic": {
       "AST": {
-        "n": 2256,
-        "original_mae": 1.6198,
-        "actual_minutes_scaled_mae": 1.5246
+        "n": 2257,
+        "original_mae": 1.6142,
+        "actual_minutes_scaled_mae": 1.5204
       },
       "PRA": {
-        "n": 2256,
-        "original_mae": 6.6046,
-        "actual_minutes_scaled_mae": 5.2652
+        "n": 2257,
+        "original_mae": 6.6037,
+        "actual_minutes_scaled_mae": 5.2607
       },
       "PTS": {
-        "n": 2256,
-        "original_mae": 5.2221,
-        "actual_minutes_scaled_mae": 4.4219
+        "n": 2257,
+        "original_mae": 5.2148,
+        "actual_minutes_scaled_mae": 4.4103
       },
       "REB": {
-        "n": 2256,
-        "original_mae": 2.0715,
-        "actual_minutes_scaled_mae": 1.8776
+        "n": 2257,
+        "original_mae": 2.0689,
+        "actual_minutes_scaled_mae": 1.8728
       },
       "THREES": {
-        "n": 2256,
-        "original_mae": 1.0603,
-        "actual_minutes_scaled_mae": 1.0015
+        "n": 2257,
+        "original_mae": 1.0613,
+        "actual_minutes_scaled_mae": 1.0023
       }
     }
   },
   "adjusted": {
     "overall": {
-      "predicted": 1660,
-      "matched": 1635,
+      "predicted": 1688,
+      "matched": 1663,
       "dnp": 11,
       "missing": 14,
-      "mae": 4.4879,
-      "bias_projected_minus_actual": 1.729,
-      "rmse": 5.8877,
-      "within_3": 0.4428,
-      "within_5": 0.6593,
-      "baseline_matched": 1635,
-      "baseline_mae": 4.1397,
-      "adjusted_mae_on_baseline_sample": 4.4879
+      "mae": 4.4781,
+      "bias_projected_minus_actual": 1.7011,
+      "rmse": 5.8757,
+      "within_3": 0.4426,
+      "within_5": 0.6609,
+      "baseline_matched": 1663,
+      "baseline_mae": 4.1328,
+      "adjusted_mae_on_baseline_sample": 4.4781
     },
     "splits": {
       "actual_role:BENCH": {
-        "predicted": 463,
-        "matched": 463,
+        "predicted": 471,
+        "matched": 471,
         "dnp": 0,
         "missing": 0,
-        "mae": 5.3475,
-        "bias_projected_minus_actual": 3.5609,
-        "rmse": 6.7776,
-        "within_3": 0.3521,
-        "within_5": 0.5724,
-        "baseline_matched": 463,
-        "baseline_mae": 4.408,
-        "adjusted_mae_on_baseline_sample": 5.3475
+        "mae": 5.3321,
+        "bias_projected_minus_actual": 3.4968,
+        "rmse": 6.7475,
+        "within_3": 0.3503,
+        "within_5": 0.5732,
+        "baseline_matched": 471,
+        "baseline_mae": 4.4062,
+        "adjusted_mae_on_baseline_sample": 5.3321
       },
       "actual_role:STARTER": {
-        "predicted": 1172,
-        "matched": 1172,
+        "predicted": 1192,
+        "matched": 1192,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.1483,
-        "bias_projected_minus_actual": 1.0053,
-        "rmse": 5.4966,
-        "within_3": 0.4787,
-        "within_5": 0.6937,
-        "baseline_matched": 1172,
-        "baseline_mae": 4.0337,
-        "adjusted_mae_on_baseline_sample": 4.1483
+        "mae": 4.1406,
+        "bias_projected_minus_actual": 0.9916,
+        "rmse": 5.4933,
+        "within_3": 0.479,
+        "within_5": 0.6955,
+        "baseline_matched": 1192,
+        "baseline_mae": 4.0248,
+        "adjusted_mae_on_baseline_sample": 4.1406
       },
       "opportunity:UNCHANGED": {
-        "predicted": 802,
-        "matched": 783,
+        "predicted": 824,
+        "matched": 805,
         "dnp": 7,
         "missing": 12,
-        "mae": 3.8922,
-        "bias_projected_minus_actual": 0.3244,
-        "rmse": 5.1105,
-        "within_3": 0.4943,
-        "within_5": 0.7292,
-        "baseline_matched": 783,
-        "baseline_mae": 3.8625,
-        "adjusted_mae_on_baseline_sample": 3.8922
+        "mae": 3.8755,
+        "bias_projected_minus_actual": 0.273,
+        "rmse": 5.0791,
+        "within_3": 0.4932,
+        "within_5": 0.7317,
+        "baseline_matched": 805,
+        "baseline_mae": 3.8466,
+        "adjusted_mae_on_baseline_sample": 3.8755
       },
       "opportunity:UP": {
-        "predicted": 858,
-        "matched": 852,
+        "predicted": 864,
+        "matched": 858,
         "dnp": 4,
         "missing": 2,
-        "mae": 5.0353,
-        "bias_projected_minus_actual": 3.0198,
-        "rmse": 6.5208,
-        "within_3": 0.3955,
-        "within_5": 0.5951,
-        "baseline_matched": 852,
-        "baseline_mae": 4.3945,
-        "adjusted_mae_on_baseline_sample": 5.0353
+        "mae": 5.0434,
+        "bias_projected_minus_actual": 3.041,
+        "rmse": 6.5355,
+        "within_3": 0.3951,
+        "within_5": 0.5944,
+        "baseline_matched": 858,
+        "baseline_mae": 4.4014,
+        "adjusted_mae_on_baseline_sample": 5.0434
       },
       "projected_role:BENCH": {
-        "predicted": 480,
-        "matched": 477,
+        "predicted": 488,
+        "matched": 485,
         "dnp": 1,
         "missing": 2,
-        "mae": 5.1736,
-        "bias_projected_minus_actual": 2.3757,
-        "rmse": 6.6347,
-        "within_3": 0.3711,
-        "within_5": 0.5996,
-        "baseline_matched": 477,
-        "baseline_mae": 4.9476,
-        "adjusted_mae_on_baseline_sample": 5.1736
+        "mae": 5.1637,
+        "bias_projected_minus_actual": 2.3307,
+        "rmse": 6.6081,
+        "within_3": 0.367,
+        "within_5": 0.6,
+        "baseline_matched": 485,
+        "baseline_mae": 4.9392,
+        "adjusted_mae_on_baseline_sample": 5.1637
       },
       "projected_role:MIXED": {
         "predicted": 95,
@@ -275,171 +275,108 @@
         "adjusted_mae_on_baseline_sample": 5.1936
       },
       "projected_role:STARTER": {
-        "predicted": 1085,
-        "matched": 1064,
+        "predicted": 1105,
+        "matched": 1084,
         "dnp": 9,
         "missing": 12,
-        "mae": 4.1181,
-        "bias_projected_minus_actual": 1.3918,
-        "rmse": 5.4475,
-        "within_3": 0.4793,
-        "within_5": 0.6917,
-        "baseline_matched": 1064,
-        "baseline_mae": 3.7438,
-        "adjusted_mae_on_baseline_sample": 4.1181
+        "mae": 4.1092,
+        "bias_projected_minus_actual": 1.3707,
+        "rmse": 5.4442,
+        "within_3": 0.4806,
+        "within_5": 0.6937,
+        "baseline_matched": 1084,
+        "baseline_mae": 3.7384,
+        "adjusted_mae_on_baseline_sample": 4.1092
       },
       "risk:MODERATE": {
-        "predicted": 29,
-        "matched": 29,
+        "predicted": 31,
+        "matched": 31,
         "dnp": 0,
         "missing": 0,
-        "mae": 6.9828,
-        "bias_projected_minus_actual": 0.7138,
-        "rmse": 8.8249,
-        "within_3": 0.3103,
-        "within_5": 0.4828,
-        "baseline_matched": 29,
-        "baseline_mae": 7.2862,
-        "adjusted_mae_on_baseline_sample": 6.9828
+        "mae": 6.7677,
+        "bias_projected_minus_actual": 0.4645,
+        "rmse": 8.6229,
+        "within_3": 0.3226,
+        "within_5": 0.4839,
+        "baseline_matched": 31,
+        "baseline_mae": 7.0516,
+        "adjusted_mae_on_baseline_sample": 6.7677
       },
       "risk:STABLE": {
-        "predicted": 1631,
-        "matched": 1606,
+        "predicted": 1657,
+        "matched": 1632,
         "dnp": 11,
         "missing": 14,
-        "mae": 4.4428,
-        "bias_projected_minus_actual": 1.7473,
-        "rmse": 5.8211,
-        "within_3": 0.4452,
-        "within_5": 0.6625,
-        "baseline_matched": 1606,
-        "baseline_mae": 4.0829,
-        "adjusted_mae_on_baseline_sample": 4.4428
+        "mae": 4.4346,
+        "bias_projected_minus_actual": 1.7246,
+        "rmse": 5.811,
+        "within_3": 0.4449,
+        "within_5": 0.6642,
+        "baseline_matched": 1632,
+        "baseline_mae": 4.0774,
+        "adjusted_mae_on_baseline_sample": 4.4346
       }
     },
     "stat_diagnostic": {
       "AST": {
-        "n": 1243,
-        "original_mae": 1.7695,
-        "actual_minutes_scaled_mae": 1.704
+        "n": 1263,
+        "original_mae": 1.7694,
+        "actual_minutes_scaled_mae": 1.7045
       },
       "PRA": {
-        "n": 1348,
-        "original_mae": 6.4324,
-        "actual_minutes_scaled_mae": 5.3234
+        "n": 1369,
+        "original_mae": 6.421,
+        "actual_minutes_scaled_mae": 5.3087
       },
       "PTS": {
-        "n": 1630,
-        "original_mae": 5.1786,
-        "actual_minutes_scaled_mae": 4.3629
+        "n": 1658,
+        "original_mae": 5.1691,
+        "actual_minutes_scaled_mae": 4.3539
       },
       "REB": {
-        "n": 1514,
-        "original_mae": 2.1663,
-        "actual_minutes_scaled_mae": 1.9771
+        "n": 1542,
+        "original_mae": 2.1614,
+        "actual_minutes_scaled_mae": 1.9729
       },
       "THREES": {
-        "n": 1309,
-        "original_mae": 1.1987,
-        "actual_minutes_scaled_mae": 1.1214
+        "n": 1332,
+        "original_mae": 1.1997,
+        "actual_minutes_scaled_mae": 1.123
       }
     }
   },
   "paired": {
-    "n": 1395,
+    "n": 1421,
     "morning": {
-      "predicted": 1395,
-      "matched": 1395,
+      "predicted": 1421,
+      "matched": 1421,
       "dnp": 0,
       "missing": 0,
-      "mae": 4.3249,
-      "bias_projected_minus_actual": 1.2894,
-      "rmse": 5.7079,
-      "within_3": 0.4602,
-      "within_5": 0.6724,
-      "baseline_matched": 1395,
-      "baseline_mae": 4.0702,
-      "adjusted_mae_on_baseline_sample": 4.3249
+      "mae": 4.3101,
+      "bias_projected_minus_actual": 1.2639,
+      "rmse": 5.6901,
+      "within_3": 0.4609,
+      "within_5": 0.6749,
+      "baseline_matched": 1421,
+      "baseline_mae": 4.0613,
+      "adjusted_mae_on_baseline_sample": 4.3101
     },
     "adjusted": {
-      "predicted": 1395,
-      "matched": 1395,
+      "predicted": 1421,
+      "matched": 1421,
       "dnp": 0,
       "missing": 0,
-      "mae": 4.4338,
-      "bias_projected_minus_actual": 1.6515,
-      "rmse": 5.8339,
-      "within_3": 0.4459,
-      "within_5": 0.6624,
-      "baseline_matched": 1395,
-      "baseline_mae": 4.069,
-      "adjusted_mae_on_baseline_sample": 4.4338
+      "mae": 4.4216,
+      "bias_projected_minus_actual": 1.6244,
+      "rmse": 5.8209,
+      "within_3": 0.4462,
+      "within_5": 0.6643,
+      "baseline_matched": 1421,
+      "baseline_mae": 4.0602,
+      "adjusted_mae_on_baseline_sample": 4.4216
     }
   },
   "daily": [
-    {
-      "date": "2026-11-05",
-      "status": "GRADED",
-      "morning": {
-        "predicted": 26,
-        "matched": 26,
-        "dnp": 0,
-        "missing": 0,
-        "mae": 3.1462,
-        "bias_projected_minus_actual": 0.9385,
-        "rmse": 3.7964,
-        "within_3": 0.5385,
-        "within_5": 0.8462,
-        "baseline_matched": 26,
-        "baseline_mae": 2.6615,
-        "adjusted_mae_on_baseline_sample": 3.1462
-      },
-      "adjusted": {
-        "predicted": 0,
-        "matched": 0,
-        "dnp": 0,
-        "missing": 0,
-        "mae": null,
-        "bias_projected_minus_actual": null,
-        "rmse": null,
-        "within_3": null,
-        "within_5": null,
-        "baseline_matched": 0,
-        "baseline_mae": null,
-        "adjusted_mae_on_baseline_sample": null
-      },
-      "paired": {
-        "n": 0,
-        "morning": {
-          "predicted": 0,
-          "matched": 0,
-          "dnp": 0,
-          "missing": 0,
-          "mae": null,
-          "bias_projected_minus_actual": null,
-          "rmse": null,
-          "within_3": null,
-          "within_5": null,
-          "baseline_matched": 0,
-          "baseline_mae": null,
-          "adjusted_mae_on_baseline_sample": null
-        },
-        "adjusted": {
-          "predicted": 0,
-          "matched": 0,
-          "dnp": 0,
-          "missing": 0,
-          "mae": null,
-          "bias_projected_minus_actual": null,
-          "rmse": null,
-          "within_3": null,
-          "within_5": null,
-          "baseline_matched": 0,
-          "baseline_mae": null,
-          "adjusted_mae_on_baseline_sample": null
-        }
-      }
-    },
     {
       "date": "2026-11-06",
       "status": "GRADED",
@@ -2266,1512 +2203,1533 @@
           "adjusted_mae_on_baseline_sample": 5.3793
         }
       }
+    },
+    {
+      "date": "2026-12-05",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 28,
+        "matched": 27,
+        "dnp": 0,
+        "missing": 1,
+        "mae": 3.4111,
+        "bias_projected_minus_actual": -0.0704,
+        "rmse": 4.5515,
+        "within_3": 0.5185,
+        "within_5": 0.8148,
+        "baseline_matched": 27,
+        "baseline_mae": 3.4815,
+        "adjusted_mae_on_baseline_sample": 3.4111
+      },
+      "adjusted": {
+        "predicted": 28,
+        "matched": 28,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 3.9036,
+        "bias_projected_minus_actual": 0.075,
+        "rmse": 5.1271,
+        "within_3": 0.4286,
+        "within_5": 0.75,
+        "baseline_matched": 28,
+        "baseline_mae": 3.7321,
+        "adjusted_mae_on_baseline_sample": 3.9036
+      },
+      "paired": {
+        "n": 26,
+        "morning": {
+          "predicted": 26,
+          "matched": 26,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.5115,
+          "bias_projected_minus_actual": -0.1038,
+          "rmse": 4.6355,
+          "within_3": 0.5,
+          "within_5": 0.8077,
+          "baseline_matched": 26,
+          "baseline_mae": 3.5846,
+          "adjusted_mae_on_baseline_sample": 3.5115
+        },
+        "adjusted": {
+          "predicted": 26,
+          "matched": 26,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 3.7692,
+          "bias_projected_minus_actual": 0.1692,
+          "rmse": 5.0746,
+          "within_3": 0.4615,
+          "within_5": 0.7692,
+          "baseline_matched": 26,
+          "baseline_mae": 3.5846,
+          "adjusted_mae_on_baseline_sample": 3.7692
+        }
+      }
     }
   ],
   "latest_adjusted_players": [
     {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Luguentz Dort",
-      "projected": 27.6,
-      "base": 27.6,
-      "delta": 0.0,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 4.0,
-      "error": 23.6,
-      "actual_starter": false,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 12.2,
-          "actual": 3.0,
-          "at_actual_minutes": 1.7681,
-          "original_abs_error": 9.2,
-          "scaled_abs_error": 1.2318840579710146
-        },
-        {
-          "stat": "REB",
-          "projection": 3.66,
-          "actual": 0.0,
-          "at_actual_minutes": 0.5304,
-          "original_abs_error": 3.66,
-          "scaled_abs_error": 0.5304347826086957
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.89,
-          "actual": 1.0,
-          "at_actual_minutes": 0.2739,
-          "original_abs_error": 0.8899999999999999,
-          "scaled_abs_error": 0.7260869565217392
-        },
-        {
-          "stat": "PRA",
-          "projection": 17.71,
-          "actual": 3.0,
-          "at_actual_minutes": 2.5667,
-          "original_abs_error": 14.71,
-          "scaled_abs_error": 0.4333333333333331
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Naji Marshall",
-      "projected": 23.4,
-      "base": 23.4,
-      "delta": 0.0,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 5.0,
-      "error": 18.4,
-      "actual_starter": false,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 10.66,
-          "actual": 0.0,
-          "at_actual_minutes": 2.2778,
-          "original_abs_error": 10.66,
-          "scaled_abs_error": 2.2777777777777777
-        },
-        {
-          "stat": "REB",
-          "projection": 2.64,
-          "actual": 1.0,
-          "at_actual_minutes": 0.5641,
-          "original_abs_error": 1.6400000000000001,
-          "scaled_abs_error": 0.4358974358974358
-        },
-        {
-          "stat": "AST",
-          "projection": 2.48,
-          "actual": 0.0,
-          "at_actual_minutes": 0.5299,
-          "original_abs_error": 2.48,
-          "scaled_abs_error": 0.5299145299145299
-        },
-        {
-          "stat": "PRA",
-          "projection": 15.72,
-          "actual": 1.0,
-          "at_actual_minutes": 3.359,
-          "original_abs_error": 14.72,
-          "scaled_abs_error": 2.3589743589743595
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "P.J. Washington",
-      "projected": 27.5,
-      "base": 27.5,
-      "delta": 0.0,
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Sidy Cissoko",
+      "projected": 39.0,
+      "base": 29.4,
+      "delta": 9.55,
       "role": "STARTER",
       "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 39.0,
-      "error": -11.5,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 12.39,
-          "actual": 18.0,
-          "at_actual_minutes": 17.5713,
-          "original_abs_error": 5.609999999999999,
-          "scaled_abs_error": 0.4287272727272722
-        },
-        {
-          "stat": "REB",
-          "projection": 5.66,
-          "actual": 8.0,
-          "at_actual_minutes": 8.0269,
-          "original_abs_error": 2.34,
-          "scaled_abs_error": 0.02690909090909166
-        },
-        {
-          "stat": "AST",
-          "projection": 1.46,
-          "actual": 2.0,
-          "at_actual_minutes": 2.0705,
-          "original_abs_error": 0.54,
-          "scaled_abs_error": 0.07054545454545424
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.94,
-          "actual": 4.0,
-          "at_actual_minutes": 2.7513,
-          "original_abs_error": 2.06,
-          "scaled_abs_error": 1.248727272727273
-        },
-        {
-          "stat": "PRA",
-          "projection": 20.35,
-          "actual": 28.0,
-          "at_actual_minutes": 28.86,
-          "original_abs_error": 7.649999999999999,
-          "scaled_abs_error": 0.860000000000003
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Julian Champagnie",
-      "projected": 31.4,
-      "base": 31.4,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
       "status": "MATCHED",
       "actual": 21.0,
-      "error": 10.399999999999999,
+      "error": 18.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.66,
+          "actual": 2.0,
+          "at_actual_minutes": 6.2785,
+          "original_abs_error": 9.66,
+          "scaled_abs_error": 4.2784615384615385
+        },
+        {
+          "stat": "REB",
+          "projection": 4.15,
+          "actual": 4.0,
+          "at_actual_minutes": 2.2346,
+          "original_abs_error": 0.15000000000000036,
+          "scaled_abs_error": 1.7653846153846153
+        },
+        {
+          "stat": "AST",
+          "projection": 1.84,
+          "actual": 3.0,
+          "at_actual_minutes": 0.9908,
+          "original_abs_error": 1.16,
+          "scaled_abs_error": 2.0092307692307694
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.81,
+          "actual": 0.0,
+          "at_actual_minutes": 0.9746,
+          "original_abs_error": 1.81,
+          "scaled_abs_error": 0.9746153846153846
+        },
+        {
+          "stat": "PRA",
+          "projection": 17.3,
+          "actual": 9.0,
+          "at_actual_minutes": 9.3154,
+          "original_abs_error": 8.3,
+          "scaled_abs_error": 0.31538461538461604
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Jordan Walsh",
+      "projected": 12.2,
+      "base": 12.2,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "MODERATE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 19.0,
+      "error": -6.800000000000001,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 4.44,
+          "actual": 17.0,
+          "at_actual_minutes": 6.9148,
+          "original_abs_error": 12.559999999999999,
+          "scaled_abs_error": 10.085245901639343
+        },
+        {
+          "stat": "REB",
+          "projection": 2.7,
+          "actual": 5.0,
+          "at_actual_minutes": 4.2049,
+          "original_abs_error": 2.3,
+          "scaled_abs_error": 0.7950819672131137
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Sam Hauser",
+      "projected": 21.4,
+      "base": 21.4,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 15.0,
+      "error": 6.399999999999999,
       "actual_starter": false,
       "stat_diagnostic": [
         {
           "stat": "PTS",
-          "projection": 12.13,
-          "actual": 6.0,
-          "at_actual_minutes": 8.1124,
-          "original_abs_error": 6.130000000000001,
-          "scaled_abs_error": 2.112420382165606
+          "projection": 7.06,
+          "actual": 2.0,
+          "at_actual_minutes": 4.9486,
+          "original_abs_error": 5.06,
+          "scaled_abs_error": 2.9485981308411215
         },
         {
           "stat": "REB",
-          "projection": 4.96,
+          "projection": 2.74,
           "actual": 2.0,
-          "at_actual_minutes": 3.3172,
-          "original_abs_error": 2.96,
-          "scaled_abs_error": 1.3171974522292995
-        },
-        {
-          "stat": "AST",
-          "projection": 1.94,
-          "actual": 2.0,
-          "at_actual_minutes": 1.2975,
-          "original_abs_error": 0.06000000000000005,
-          "scaled_abs_error": 0.7025477707006369
+          "at_actual_minutes": 1.9206,
+          "original_abs_error": 0.7400000000000002,
+          "scaled_abs_error": 0.07943925233644844
         },
         {
           "stat": "THREES",
-          "projection": 2.03,
-          "actual": 2.0,
-          "at_actual_minutes": 1.3576,
-          "original_abs_error": 0.029999999999999805,
-          "scaled_abs_error": 0.6423566878980893
-        },
+          "projection": 1.63,
+          "actual": 0.0,
+          "at_actual_minutes": 1.1425,
+          "original_abs_error": 1.63,
+          "scaled_abs_error": 1.1425233644859814
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Neemias Queta",
+      "projected": 25.1,
+      "base": 25.1,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 19.0,
+      "error": 6.100000000000001,
+      "actual_starter": true,
+      "stat_diagnostic": [
         {
-          "stat": "PRA",
-          "projection": 18.78,
+          "stat": "PTS",
+          "projection": 11.58,
           "actual": 10.0,
-          "at_actual_minutes": 12.5599,
-          "original_abs_error": 8.780000000000001,
-          "scaled_abs_error": 2.559872611464968
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Kentavious Caldwell-Pope",
-      "projected": 33.2,
-      "base": 26.1,
-      "delta": 7.16,
-      "role": "MIXED",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 24.0,
-      "error": 9.200000000000003,
-      "actual_starter": false,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 9.52,
-          "actual": 4.0,
-          "at_actual_minutes": 6.8819,
-          "original_abs_error": 5.52,
-          "scaled_abs_error": 2.8819277108433727
+          "at_actual_minutes": 8.7657,
+          "original_abs_error": 1.58,
+          "scaled_abs_error": 1.2342629482071708
         },
         {
           "stat": "REB",
-          "projection": 3.03,
-          "actual": 0.0,
-          "at_actual_minutes": 2.1904,
-          "original_abs_error": 3.03,
-          "scaled_abs_error": 2.1903614457831324
+          "projection": 8.6,
+          "actual": 6.0,
+          "at_actual_minutes": 6.51,
+          "original_abs_error": 2.5999999999999996,
+          "scaled_abs_error": 0.5099601593625493
         },
         {
-          "stat": "THREES",
-          "projection": 1.58,
-          "actual": 1.0,
-          "at_actual_minutes": 1.1422,
-          "original_abs_error": 0.5800000000000001,
-          "scaled_abs_error": 0.14216867469879513
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Aaron Wiggins",
-      "projected": 22.6,
-      "base": 22.6,
-      "delta": 0.0,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 31.0,
-      "error": -8.399999999999999,
-      "actual_starter": false,
-      "stat_diagnostic": [
+          "stat": "AST",
+          "projection": 1.49,
+          "actual": 2.0,
+          "at_actual_minutes": 1.1279,
+          "original_abs_error": 0.51,
+          "scaled_abs_error": 0.8721115537848607
+        },
         {
-          "stat": "PTS",
-          "projection": 11.3,
+          "stat": "PRA",
+          "projection": 21.31,
           "actual": 18.0,
-          "at_actual_minutes": 15.5,
-          "original_abs_error": 6.699999999999999,
-          "scaled_abs_error": 2.5
-        },
-        {
-          "stat": "REB",
-          "projection": 2.86,
-          "actual": 7.0,
-          "at_actual_minutes": 3.923,
-          "original_abs_error": 4.140000000000001,
-          "scaled_abs_error": 3.076991150442478
-        },
-        {
-          "stat": "AST",
-          "projection": 1.94,
-          "actual": 3.0,
-          "at_actual_minutes": 2.6611,
-          "original_abs_error": 1.06,
-          "scaled_abs_error": 0.33893805309734537
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.05,
-          "actual": 2.0,
-          "at_actual_minutes": 2.8119,
-          "original_abs_error": 0.04999999999999982,
-          "scaled_abs_error": 0.8119469026548671
-        },
-        {
-          "stat": "PRA",
-          "projection": 16.89,
-          "actual": 28.0,
-          "at_actual_minutes": 23.1677,
-          "original_abs_error": 11.11,
-          "scaled_abs_error": 4.832300884955753
+          "at_actual_minutes": 16.1311,
+          "original_abs_error": 3.3099999999999987,
+          "scaled_abs_error": 1.8689243027888445
         }
       ]
     },
     {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Anfernee Simons",
-      "projected": 28.3,
-      "base": 21.0,
-      "delta": 7.33,
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Scoot Henderson",
+      "projected": 40.0,
+      "base": 29.1,
+      "delta": 10.94,
       "role": "BENCH",
       "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
       "status": "MATCHED",
-      "actual": 20.0,
-      "error": 8.3,
-      "actual_starter": false,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 11.8,
-          "actual": 0.0,
-          "at_actual_minutes": 8.3392,
-          "original_abs_error": 11.8,
-          "scaled_abs_error": 8.33922261484099
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.56,
-          "actual": 0.0,
-          "at_actual_minutes": 1.8092,
-          "original_abs_error": 2.56,
-          "scaled_abs_error": 1.8091872791519434
-        },
-        {
-          "stat": "PRA",
-          "projection": 14.63,
-          "actual": 2.0,
-          "at_actual_minutes": 10.3392,
-          "original_abs_error": 12.63,
-          "scaled_abs_error": 8.33922261484099
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Daniel Gafford",
-      "projected": 24.7,
-      "base": 24.7,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 33.0,
-      "error": -8.3,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 7.75,
-          "actual": 32.0,
-          "at_actual_minutes": 10.3543,
-          "original_abs_error": 24.25,
-          "scaled_abs_error": 21.64574898785425
-        },
-        {
-          "stat": "REB",
-          "projection": 5.76,
-          "actual": 11.0,
-          "at_actual_minutes": 7.6955,
-          "original_abs_error": 5.24,
-          "scaled_abs_error": 3.3044534412955473
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Cooper Flagg",
-      "projected": 34.5,
-      "base": 34.5,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 41.0,
-      "error": -6.5,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 25.16,
-          "actual": 38.0,
-          "at_actual_minutes": 29.9003,
-          "original_abs_error": 12.84,
-          "scaled_abs_error": 8.099710144927538
-        },
-        {
-          "stat": "REB",
-          "projection": 5.91,
-          "actual": 7.0,
-          "at_actual_minutes": 7.0235,
-          "original_abs_error": 1.0899999999999999,
-          "scaled_abs_error": 0.02347826086956495
-        },
-        {
-          "stat": "AST",
-          "projection": 6.93,
-          "actual": 8.0,
-          "at_actual_minutes": 8.2357,
-          "original_abs_error": 1.0700000000000003,
-          "scaled_abs_error": 0.23565217391304394
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.9,
-          "actual": 2.0,
-          "at_actual_minutes": 2.258,
-          "original_abs_error": 0.10000000000000009,
-          "scaled_abs_error": 0.25797101449275317
-        },
-        {
-          "stat": "PRA",
-          "projection": 37.83,
-          "actual": 53.0,
-          "at_actual_minutes": 44.9574,
-          "original_abs_error": 15.170000000000002,
-          "scaled_abs_error": 8.042608695652177
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Dylan Harper",
-      "projected": 29.8,
-      "base": 29.8,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 36.0,
-      "error": -6.199999999999999,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 19.76,
-          "actual": 31.0,
-          "at_actual_minutes": 23.8711,
-          "original_abs_error": 11.239999999999998,
-          "scaled_abs_error": 7.128859060402686
-        },
-        {
-          "stat": "REB",
-          "projection": 5.24,
-          "actual": 3.0,
-          "at_actual_minutes": 6.3302,
-          "original_abs_error": 2.24,
-          "scaled_abs_error": 3.33020134228188
-        },
-        {
-          "stat": "AST",
-          "projection": 3.84,
-          "actual": 4.0,
-          "at_actual_minutes": 4.6389,
-          "original_abs_error": 0.16000000000000014,
-          "scaled_abs_error": 0.6389261744966444
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.2,
-          "actual": 2.0,
-          "at_actual_minutes": 1.4497,
-          "original_abs_error": 0.8,
-          "scaled_abs_error": 0.5503355704697988
-        },
-        {
-          "stat": "PRA",
-          "projection": 28.91,
-          "actual": 38.0,
-          "at_actual_minutes": 34.9248,
-          "original_abs_error": 9.09,
-          "scaled_abs_error": 3.0751677852349033
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Morez Johnson Jr.",
-      "projected": 20.0,
-      "base": 20.0,
-      "delta": 0.0,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 14.0,
+      "actual": 34.0,
       "error": 6.0,
       "actual_starter": false,
       "stat_diagnostic": [
         {
           "stat": "PTS",
-          "projection": 7.96,
-          "actual": 4.0,
-          "at_actual_minutes": 5.572,
-          "original_abs_error": 3.96,
-          "scaled_abs_error": 1.572
-        },
-        {
-          "stat": "REB",
-          "projection": 4.75,
-          "actual": 2.0,
-          "at_actual_minutes": 3.325,
-          "original_abs_error": 2.75,
-          "scaled_abs_error": 1.3250000000000002
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Kingston Flemings",
-      "projected": 25.2,
-      "base": 25.2,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 31.0,
-      "error": -5.800000000000001,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 8.27,
-          "actual": 4.0,
-          "at_actual_minutes": 10.1734,
-          "original_abs_error": 4.27,
-          "scaled_abs_error": 6.173412698412699
-        },
-        {
-          "stat": "REB",
-          "projection": 3.47,
-          "actual": 6.0,
-          "at_actual_minutes": 4.2687,
-          "original_abs_error": 2.53,
-          "scaled_abs_error": 1.731349206349206
-        },
-        {
-          "stat": "AST",
-          "projection": 4.02,
-          "actual": 9.0,
-          "at_actual_minutes": 4.9452,
-          "original_abs_error": 4.98,
-          "scaled_abs_error": 4.054761904761905
-        },
-        {
-          "stat": "THREES",
-          "projection": 0.66,
-          "actual": 0.0,
-          "at_actual_minutes": 0.8119,
-          "original_abs_error": 0.66,
-          "scaled_abs_error": 0.8119047619047619
-        },
-        {
-          "stat": "PRA",
-          "projection": 15.56,
-          "actual": 19.0,
-          "at_actual_minutes": 19.1413,
-          "original_abs_error": 3.4399999999999995,
-          "scaled_abs_error": 0.14126984126984254
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "De'Aaron Fox",
-      "projected": 29.6,
-      "base": 29.6,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 34.0,
-      "error": -4.399999999999999,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 13.25,
-          "actual": 19.0,
-          "at_actual_minutes": 15.2196,
-          "original_abs_error": 5.75,
-          "scaled_abs_error": 3.7804054054054053
-        },
-        {
-          "stat": "REB",
-          "projection": 3.42,
-          "actual": 10.0,
-          "at_actual_minutes": 3.9284,
-          "original_abs_error": 6.58,
-          "scaled_abs_error": 6.071621621621622
-        },
-        {
-          "stat": "AST",
-          "projection": 4.81,
-          "actual": 13.0,
-          "at_actual_minutes": 5.525,
-          "original_abs_error": 8.190000000000001,
-          "scaled_abs_error": 7.4750000000000005
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.23,
-          "actual": 1.0,
-          "at_actual_minutes": 1.4128,
-          "original_abs_error": 0.22999999999999998,
-          "scaled_abs_error": 0.4128378378378377
-        },
-        {
-          "stat": "PRA",
-          "projection": 21.45,
-          "actual": 42.0,
-          "at_actual_minutes": 24.6385,
-          "original_abs_error": 20.55,
-          "scaled_abs_error": 17.361486486486488
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "VJ Edgecombe",
-      "projected": 40.0,
-      "base": 33.5,
-      "delta": 6.47,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 36.0,
-      "error": 4.0,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 17.71,
+          "projection": 22.1,
           "actual": 15.0,
-          "at_actual_minutes": 15.939,
-          "original_abs_error": 2.710000000000001,
-          "scaled_abs_error": 0.9390000000000018
+          "at_actual_minutes": 18.785,
+          "original_abs_error": 7.100000000000001,
+          "scaled_abs_error": 3.7850000000000037
         },
         {
           "stat": "REB",
-          "projection": 4.51,
-          "actual": 6.0,
-          "at_actual_minutes": 4.059,
-          "original_abs_error": 1.4900000000000002,
-          "scaled_abs_error": 1.9410000000000007
-        },
-        {
-          "stat": "AST",
-          "projection": 5.35,
-          "actual": 6.0,
-          "at_actual_minutes": 4.815,
-          "original_abs_error": 0.6500000000000004,
-          "scaled_abs_error": 1.1850000000000005
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.24,
-          "actual": 2.0,
-          "at_actual_minutes": 2.016,
-          "original_abs_error": 0.2400000000000002,
-          "scaled_abs_error": 0.01600000000000046
-        },
-        {
-          "stat": "PRA",
-          "projection": 26.44,
-          "actual": 27.0,
-          "at_actual_minutes": 23.796,
-          "original_abs_error": 0.5599999999999987,
-          "scaled_abs_error": 3.2040000000000006
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "LeBron James",
-      "projected": 39.5,
-      "base": 32.8,
-      "delta": 6.74,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 36.0,
-      "error": 3.5,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 22.21,
-          "actual": 28.0,
-          "at_actual_minutes": 20.242,
-          "original_abs_error": 5.789999999999999,
-          "scaled_abs_error": 7.757974683544301
-        },
-        {
-          "stat": "REB",
-          "projection": 6.69,
-          "actual": 4.0,
-          "at_actual_minutes": 6.0972,
-          "original_abs_error": 2.6900000000000004,
-          "scaled_abs_error": 2.0972151898734177
-        },
-        {
-          "stat": "AST",
-          "projection": 6.03,
-          "actual": 4.0,
-          "at_actual_minutes": 5.4957,
-          "original_abs_error": 2.0300000000000002,
-          "scaled_abs_error": 1.4956962025316463
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.31,
-          "actual": 5.0,
-          "at_actual_minutes": 2.1053,
-          "original_abs_error": 2.69,
-          "scaled_abs_error": 2.8946835443037977
-        },
-        {
-          "stat": "PRA",
-          "projection": 33.74,
-          "actual": 36.0,
-          "at_actual_minutes": 30.7504,
-          "original_abs_error": 2.259999999999998,
-          "scaled_abs_error": 5.249620253164554
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Onyeka Okongwu",
-      "projected": 31.4,
-      "base": 31.4,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 28.0,
-      "error": 3.3999999999999986,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 12.37,
-          "actual": 10.0,
-          "at_actual_minutes": 11.0306,
-          "original_abs_error": 2.369999999999999,
-          "scaled_abs_error": 1.0305732484076433
-        },
-        {
-          "stat": "REB",
-          "projection": 7.06,
-          "actual": 4.0,
-          "at_actual_minutes": 6.2955,
-          "original_abs_error": 3.0599999999999996,
-          "scaled_abs_error": 2.2955414012738853
-        },
-        {
-          "stat": "AST",
-          "projection": 2.28,
-          "actual": 2.0,
-          "at_actual_minutes": 2.0331,
-          "original_abs_error": 0.2799999999999998,
-          "scaled_abs_error": 0.03312101910828025
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.24,
-          "actual": 0.0,
-          "at_actual_minutes": 1.1057,
-          "original_abs_error": 1.24,
-          "scaled_abs_error": 1.105732484076433
-        },
-        {
-          "stat": "PRA",
-          "projection": 21.37,
-          "actual": 16.0,
-          "at_actual_minutes": 19.0561,
-          "original_abs_error": 5.370000000000001,
-          "scaled_abs_error": 3.0560509554140154
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Dyson Daniels",
-      "projected": 34.9,
-      "base": 34.9,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 38.0,
-      "error": -3.1000000000000014,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 9.95,
-          "actual": 17.0,
-          "at_actual_minutes": 10.8338,
-          "original_abs_error": 7.050000000000001,
-          "scaled_abs_error": 6.166189111747851
-        },
-        {
-          "stat": "REB",
-          "projection": 7.53,
-          "actual": 10.0,
-          "at_actual_minutes": 8.1989,
-          "original_abs_error": 2.4699999999999998,
-          "scaled_abs_error": 1.801146131805158
-        },
-        {
-          "stat": "AST",
-          "projection": 5.32,
+          "projection": 4.54,
           "actual": 3.0,
-          "at_actual_minutes": 5.7926,
-          "original_abs_error": 2.3200000000000003,
-          "scaled_abs_error": 2.7925501432664763
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.16,
-          "actual": 1.0,
-          "at_actual_minutes": 1.263,
-          "original_abs_error": 0.15999999999999992,
-          "scaled_abs_error": 0.2630372492836677
-        },
-        {
-          "stat": "PRA",
-          "projection": 23.14,
-          "actual": 30.0,
-          "at_actual_minutes": 25.1954,
-          "original_abs_error": 6.859999999999999,
-          "scaled_abs_error": 4.8045845272206265
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Victor Wembanyama",
-      "projected": 33.1,
-      "base": 33.1,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 36.0,
-      "error": -2.8999999999999986,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 30.39,
-          "actual": 40.0,
-          "at_actual_minutes": 33.0526,
-          "original_abs_error": 9.61,
-          "scaled_abs_error": 6.9474320241691885
-        },
-        {
-          "stat": "REB",
-          "projection": 11.83,
-          "actual": 6.0,
-          "at_actual_minutes": 12.8665,
-          "original_abs_error": 5.83,
-          "scaled_abs_error": 6.866465256797582
+          "at_actual_minutes": 3.859,
+          "original_abs_error": 1.54,
+          "scaled_abs_error": 0.8590000000000004
         },
         {
           "stat": "AST",
-          "projection": 4.23,
-          "actual": 2.0,
-          "at_actual_minutes": 4.6006,
-          "original_abs_error": 2.2300000000000004,
-          "scaled_abs_error": 2.600604229607251
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.25,
+          "projection": 3.66,
           "actual": 3.0,
-          "at_actual_minutes": 2.4471,
-          "original_abs_error": 0.75,
-          "scaled_abs_error": 0.5528700906344413
-        },
-        {
-          "stat": "PRA",
-          "projection": 45.87,
-          "actual": 48.0,
-          "at_actual_minutes": 49.8888,
-          "original_abs_error": 2.1300000000000026,
-          "scaled_abs_error": 1.888821752265855
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Kyrie Irving",
-      "projected": 32.3,
-      "base": 32.3,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 30.0,
-      "error": 2.299999999999997,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 18.91,
-          "actual": 16.0,
-          "at_actual_minutes": 17.5635,
-          "original_abs_error": 2.91,
-          "scaled_abs_error": 1.563467492260063
-        },
-        {
-          "stat": "REB",
-          "projection": 4.17,
-          "actual": 4.0,
-          "at_actual_minutes": 3.8731,
-          "original_abs_error": 0.16999999999999993,
-          "scaled_abs_error": 0.12693498452012353
-        },
-        {
-          "stat": "AST",
-          "projection": 5.25,
-          "actual": 8.0,
-          "at_actual_minutes": 4.8762,
-          "original_abs_error": 2.75,
-          "scaled_abs_error": 3.1238390092879254
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.14,
-          "actual": 2.0,
-          "at_actual_minutes": 1.9876,
-          "original_abs_error": 0.14000000000000012,
-          "scaled_abs_error": 0.012383900928792269
-        },
-        {
-          "stat": "PRA",
-          "projection": 27.95,
-          "actual": 28.0,
-          "at_actual_minutes": 25.9598,
-          "original_abs_error": 0.05000000000000071,
-          "scaled_abs_error": 2.0402476780185737
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Max Christie",
-      "projected": 15.0,
-      "base": 15.0,
-      "delta": 0.0,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 17.0,
-      "error": -2.0,
-      "actual_starter": false,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 6.86,
-          "actual": 3.0,
-          "at_actual_minutes": 7.7747,
-          "original_abs_error": 3.8600000000000003,
-          "scaled_abs_error": 4.774666666666667
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.07,
-          "actual": 1.0,
-          "at_actual_minutes": 1.2127,
-          "original_abs_error": 0.07000000000000006,
-          "scaled_abs_error": 0.21266666666666678
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Dominick Barlow",
-      "projected": 23.1,
-      "base": 17.0,
-      "delta": 6.1,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 25.0,
-      "error": -1.8999999999999986,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 9.26,
-          "actual": 8.0,
-          "at_actual_minutes": 10.0216,
-          "original_abs_error": 1.2599999999999998,
-          "scaled_abs_error": 2.0216450216450212
-        },
-        {
-          "stat": "REB",
-          "projection": 6.34,
-          "actual": 5.0,
-          "at_actual_minutes": 6.8615,
-          "original_abs_error": 1.3399999999999999,
-          "scaled_abs_error": 1.8614718614718608
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Zaccharie Risacher",
-      "projected": 24.9,
-      "base": 24.9,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 23.0,
-      "error": 1.8999999999999986,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 10.25,
-          "actual": 6.0,
-          "at_actual_minutes": 9.4679,
-          "original_abs_error": 4.25,
-          "scaled_abs_error": 3.4678714859437765
-        },
-        {
-          "stat": "REB",
-          "projection": 4.64,
-          "actual": 4.0,
-          "at_actual_minutes": 4.2859,
-          "original_abs_error": 0.6399999999999997,
-          "scaled_abs_error": 0.28594377510040214
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.04,
-          "actual": 0.0,
-          "at_actual_minutes": 0.9606,
-          "original_abs_error": 1.04,
-          "scaled_abs_error": 0.9606425702811247
-        },
-        {
-          "stat": "PRA",
-          "projection": 16.44,
-          "actual": 12.0,
-          "at_actual_minutes": 15.1855,
-          "original_abs_error": 4.440000000000001,
-          "scaled_abs_error": 3.185542168674699
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Keldon Johnson",
-      "projected": 22.7,
-      "base": 22.7,
-      "delta": 0.0,
-      "role": "BENCH",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 21.0,
-      "error": 1.6999999999999993,
-      "actual_starter": false,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 8.22,
-          "actual": 8.0,
-          "at_actual_minutes": 7.6044,
-          "original_abs_error": 0.22000000000000064,
-          "scaled_abs_error": 0.3955947136563873
-        },
-        {
-          "stat": "REB",
-          "projection": 4.48,
-          "actual": 5.0,
-          "at_actual_minutes": 4.1445,
-          "original_abs_error": 0.5199999999999996,
-          "scaled_abs_error": 0.8555066079295148
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Joel Embiid",
-      "projected": 36.1,
-      "base": 32.3,
-      "delta": 3.78,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 35.0,
-      "error": 1.1000000000000014,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 25.97,
-          "actual": 24.0,
-          "at_actual_minutes": 25.1787,
-          "original_abs_error": 1.9699999999999989,
-          "scaled_abs_error": 1.1786703601108002
-        },
-        {
-          "stat": "REB",
-          "projection": 9.58,
-          "actual": 7.0,
-          "at_actual_minutes": 9.2881,
-          "original_abs_error": 2.58,
-          "scaled_abs_error": 2.2880886426592806
-        },
-        {
-          "stat": "AST",
-          "projection": 5.77,
-          "actual": 9.0,
-          "at_actual_minutes": 5.5942,
-          "original_abs_error": 3.2300000000000004,
-          "scaled_abs_error": 3.405817174515236
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.24,
-          "actual": 2.0,
-          "at_actual_minutes": 1.2022,
-          "original_abs_error": 0.76,
-          "scaled_abs_error": 0.7977839335180057
-        },
-        {
-          "stat": "PRA",
-          "projection": 40.74,
-          "actual": 40.0,
-          "at_actual_minutes": 39.4986,
-          "original_abs_error": 0.740000000000002,
-          "scaled_abs_error": 0.5013850415512451
-        }
-      ]
-    },
-    {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Devin Vassell",
-      "projected": 32.7,
-      "base": 32.7,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 32.0,
-      "error": 0.7000000000000028,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 12.03,
-          "actual": 7.0,
-          "at_actual_minutes": 11.7725,
-          "original_abs_error": 5.029999999999999,
-          "scaled_abs_error": 4.7724770642201815
-        },
-        {
-          "stat": "REB",
-          "projection": 3.61,
-          "actual": 2.0,
-          "at_actual_minutes": 3.5327,
-          "original_abs_error": 1.6099999999999999,
-          "scaled_abs_error": 1.5327217125382258
-        },
-        {
-          "stat": "AST",
-          "projection": 3.6,
-          "actual": 2.0,
-          "at_actual_minutes": 3.5229,
-          "original_abs_error": 1.6,
-          "scaled_abs_error": 1.5229357798165135
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.25,
-          "actual": 1.0,
-          "at_actual_minutes": 2.2018,
-          "original_abs_error": 1.25,
-          "scaled_abs_error": 1.2018348623853208
-        },
-        {
-          "stat": "PRA",
-          "projection": 19.2,
-          "actual": 11.0,
-          "at_actual_minutes": 18.789,
-          "original_abs_error": 8.2,
-          "scaled_abs_error": 7.788990825688071
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Jalen Johnson",
-      "projected": 33.8,
-      "base": 33.8,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 34.0,
-      "error": -0.20000000000000284,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 22.55,
-          "actual": 23.0,
-          "at_actual_minutes": 22.6834,
-          "original_abs_error": 0.4499999999999993,
-          "scaled_abs_error": 0.31656804733727384
-        },
-        {
-          "stat": "REB",
-          "projection": 9.44,
-          "actual": 9.0,
-          "at_actual_minutes": 9.4959,
-          "original_abs_error": 0.4399999999999995,
-          "scaled_abs_error": 0.49585798816567994
-        },
-        {
-          "stat": "AST",
-          "projection": 4.45,
-          "actual": 6.0,
-          "at_actual_minutes": 4.4763,
-          "original_abs_error": 1.5499999999999998,
-          "scaled_abs_error": 1.5236686390532537
-        },
-        {
-          "stat": "THREES",
-          "projection": 1.35,
-          "actual": 0.0,
-          "at_actual_minutes": 1.358,
-          "original_abs_error": 1.35,
-          "scaled_abs_error": 1.3579881656804738
-        },
-        {
-          "stat": "PRA",
-          "projection": 35.69,
-          "actual": 38.0,
-          "at_actual_minutes": 35.9012,
-          "original_abs_error": 2.3100000000000023,
-          "scaled_abs_error": 2.098816568047333
-        }
-      ]
-    },
-    {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Nickeil Alexander-Walker",
-      "projected": 30.8,
-      "base": 30.8,
-      "delta": 0.0,
-      "role": "STARTER",
-      "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
-      "status": "MATCHED",
-      "actual": 31.0,
-      "error": -0.1999999999999993,
-      "actual_starter": true,
-      "stat_diagnostic": [
-        {
-          "stat": "PTS",
-          "projection": 18.78,
-          "actual": 21.0,
-          "at_actual_minutes": 18.9019,
-          "original_abs_error": 2.219999999999999,
-          "scaled_abs_error": 2.098051948051946
-        },
-        {
-          "stat": "REB",
-          "projection": 3.19,
-          "actual": 3.0,
-          "at_actual_minutes": 3.2107,
-          "original_abs_error": 0.18999999999999995,
-          "scaled_abs_error": 0.21071428571428585
-        },
-        {
-          "stat": "AST",
-          "projection": 2.98,
-          "actual": 2.0,
-          "at_actual_minutes": 2.9994,
-          "original_abs_error": 0.98,
-          "scaled_abs_error": 0.999350649350649
+          "at_actual_minutes": 3.111,
+          "original_abs_error": 0.6600000000000001,
+          "scaled_abs_error": 0.11099999999999977
         },
         {
           "stat": "THREES",
           "projection": 2.62,
           "actual": 3.0,
-          "at_actual_minutes": 2.637,
+          "at_actual_minutes": 2.227,
           "original_abs_error": 0.3799999999999999,
-          "scaled_abs_error": 0.3629870129870132
+          "scaled_abs_error": 0.7730000000000001
         },
         {
           "stat": "PRA",
-          "projection": 24.91,
-          "actual": 26.0,
-          "at_actual_minutes": 25.0718,
-          "original_abs_error": 1.0899999999999999,
-          "scaled_abs_error": 0.9282467532467535
+          "projection": 28.55,
+          "actual": 21.0,
+          "at_actual_minutes": 24.2675,
+          "original_abs_error": 7.550000000000001,
+          "scaled_abs_error": 3.267500000000002
         }
       ]
     },
     {
-      "game": "San Antonio Spurs @ Dallas Mavericks",
-      "player": "Stephon Castle",
-      "projected": 34.1,
-      "base": 34.1,
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Donovan Clingan",
+      "projected": 34.0,
+      "base": 30.3,
+      "delta": 3.65,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 6.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.01,
+          "actual": 12.0,
+          "at_actual_minutes": 11.5376,
+          "original_abs_error": 2.01,
+          "scaled_abs_error": 0.4623529411764711
+        },
+        {
+          "stat": "REB",
+          "projection": 10.18,
+          "actual": 6.0,
+          "at_actual_minutes": 8.3835,
+          "original_abs_error": 4.18,
+          "scaled_abs_error": 2.3835294117647052
+        },
+        {
+          "stat": "AST",
+          "projection": 2.05,
+          "actual": 2.0,
+          "at_actual_minutes": 1.6882,
+          "original_abs_error": 0.04999999999999982,
+          "scaled_abs_error": 0.31176470588235317
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.74,
+          "actual": 2.0,
+          "at_actual_minutes": 0.6094,
+          "original_abs_error": 1.26,
+          "scaled_abs_error": 1.3905882352941177
+        },
+        {
+          "stat": "PRA",
+          "projection": 25.23,
+          "actual": 20.0,
+          "at_actual_minutes": 20.7776,
+          "original_abs_error": 5.23,
+          "scaled_abs_error": 0.7776470588235327
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Cam Spencer",
+      "projected": 26.8,
+      "base": 26.8,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": -5.199999999999999,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.85,
+          "actual": 24.0,
+          "at_actual_minutes": 15.3433,
+          "original_abs_error": 11.15,
+          "scaled_abs_error": 8.656716417910449
+        },
+        {
+          "stat": "REB",
+          "projection": 3.5,
+          "actual": 5.0,
+          "at_actual_minutes": 4.1791,
+          "original_abs_error": 1.5,
+          "scaled_abs_error": 0.8208955223880601
+        },
+        {
+          "stat": "AST",
+          "projection": 4.24,
+          "actual": 7.0,
+          "at_actual_minutes": 5.0627,
+          "original_abs_error": 2.76,
+          "scaled_abs_error": 1.937313432835821
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.56,
+          "actual": 5.0,
+          "at_actual_minutes": 1.8627,
+          "original_abs_error": 3.44,
+          "scaled_abs_error": 3.137313432835821
+        },
+        {
+          "stat": "PRA",
+          "projection": 20.9,
+          "actual": 36.0,
+          "at_actual_minutes": 24.9552,
+          "original_abs_error": 15.100000000000001,
+          "scaled_abs_error": 11.044776119402986
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Mitchell Robinson",
+      "projected": 17.2,
+      "base": 17.2,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 22.0,
+      "error": -4.800000000000001,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 4.35,
+          "actual": 4.0,
+          "at_actual_minutes": 5.564,
+          "original_abs_error": 0.34999999999999964,
+          "scaled_abs_error": 1.5639534883720927
+        },
+        {
+          "stat": "REB",
+          "projection": 5.4,
+          "actual": 5.0,
+          "at_actual_minutes": 6.907,
+          "original_abs_error": 0.40000000000000036,
+          "scaled_abs_error": 1.9069767441860472
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Derrick White",
+      "projected": 29.4,
+      "base": 29.4,
       "delta": 0.0,
       "role": "STARTER",
       "risk": "STABLE",
-      "generated": "2026-12-05T01:21:39.112707+00:00",
-      "tip": "2026-12-05T02:30Z",
-      "date": "2026-12-04",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
       "status": "MATCHED",
       "actual": 34.0,
-      "error": 0.10000000000000142,
+      "error": -4.600000000000001,
       "actual_starter": true,
       "stat_diagnostic": [
         {
           "stat": "PTS",
-          "projection": 21.36,
-          "actual": 14.0,
-          "at_actual_minutes": 21.2974,
-          "original_abs_error": 7.359999999999999,
-          "scaled_abs_error": 7.297360703812316
+          "projection": 13.13,
+          "actual": 12.0,
+          "at_actual_minutes": 15.1844,
+          "original_abs_error": 1.1300000000000008,
+          "scaled_abs_error": 3.1843537414966008
         },
         {
           "stat": "REB",
-          "projection": 5.91,
-          "actual": 9.0,
-          "at_actual_minutes": 5.8927,
-          "original_abs_error": 3.09,
-          "scaled_abs_error": 3.1073313782991203
+          "projection": 3.66,
+          "actual": 6.0,
+          "at_actual_minutes": 4.2327,
+          "original_abs_error": 2.34,
+          "scaled_abs_error": 1.7673469387755096
         },
         {
           "stat": "AST",
-          "projection": 8.34,
-          "actual": 4.0,
-          "at_actual_minutes": 8.3155,
-          "original_abs_error": 4.34,
-          "scaled_abs_error": 4.315542521994134
+          "projection": 3.92,
+          "actual": 8.0,
+          "at_actual_minutes": 4.5333,
+          "original_abs_error": 4.08,
+          "scaled_abs_error": 3.466666666666667
         },
         {
           "stat": "THREES",
-          "projection": 2.7,
-          "actual": 3.0,
-          "at_actual_minutes": 2.6921,
-          "original_abs_error": 0.2999999999999998,
-          "scaled_abs_error": 0.3079178885630496
+          "projection": 2.22,
+          "actual": 2.0,
+          "at_actual_minutes": 2.5673,
+          "original_abs_error": 0.2200000000000002,
+          "scaled_abs_error": 0.5673469387755103
         },
         {
           "stat": "PRA",
-          "projection": 34.17,
-          "actual": 27.0,
-          "at_actual_minutes": 34.0698,
-          "original_abs_error": 7.170000000000002,
-          "scaled_abs_error": 7.069794721407625
+          "projection": 20.34,
+          "actual": 26.0,
+          "at_actual_minutes": 23.5224,
+          "original_abs_error": 5.66,
+          "scaled_abs_error": 2.477551020408164
         }
       ]
     },
     {
-      "game": "Philadelphia 76ers @ Atlanta Hawks",
-      "player": "Tyrese Maxey",
-      "projected": 40.0,
-      "base": 33.1,
-      "delta": 6.91,
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Taylor Hendricks",
+      "projected": 22.5,
+      "base": 22.5,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 18.0,
+      "error": 4.5,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.1,
+          "actual": 8.0,
+          "at_actual_minutes": 7.28,
+          "original_abs_error": 1.0999999999999996,
+          "scaled_abs_error": 0.7200000000000006
+        },
+        {
+          "stat": "REB",
+          "projection": 3.13,
+          "actual": 5.0,
+          "at_actual_minutes": 2.504,
+          "original_abs_error": 1.87,
+          "scaled_abs_error": 2.496
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.66,
+          "actual": 1.0,
+          "at_actual_minutes": 1.328,
+          "original_abs_error": 0.6599999999999999,
+          "scaled_abs_error": 0.32799999999999985
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Payton Pritchard",
+      "projected": 28.6,
+      "base": 28.6,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 33.0,
+      "error": -4.399999999999999,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.39,
+          "actual": 23.0,
+          "at_actual_minutes": 14.2962,
+          "original_abs_error": 10.61,
+          "scaled_abs_error": 8.703846153846154
+        },
+        {
+          "stat": "REB",
+          "projection": 3.06,
+          "actual": 1.0,
+          "at_actual_minutes": 3.5308,
+          "original_abs_error": 2.06,
+          "scaled_abs_error": 2.5307692307692307
+        },
+        {
+          "stat": "AST",
+          "projection": 3.96,
+          "actual": 5.0,
+          "at_actual_minutes": 4.5692,
+          "original_abs_error": 1.04,
+          "scaled_abs_error": 0.430769230769231
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.32,
+          "actual": 1.0,
+          "at_actual_minutes": 2.6769,
+          "original_abs_error": 1.3199999999999998,
+          "scaled_abs_error": 1.6769230769230763
+        },
+        {
+          "stat": "PRA",
+          "projection": 19.49,
+          "actual": 29.0,
+          "at_actual_minutes": 22.4885,
+          "original_abs_error": 9.510000000000002,
+          "scaled_abs_error": 6.511538461538464
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Ausar Thompson",
+      "projected": 30.9,
+      "base": 30.9,
+      "delta": 0.0,
       "role": "STARTER",
       "risk": "STABLE",
-      "generated": "2026-12-04T22:51:51.403336+00:00",
-      "tip": "2026-12-05T00:00Z",
-      "date": "2026-12-04",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
       "status": "MATCHED",
-      "actual": 40.0,
-      "error": 0.0,
+      "actual": 35.0,
+      "error": -4.100000000000001,
       "actual_starter": true,
       "stat_diagnostic": [
         {
           "stat": "PTS",
-          "projection": 25.63,
-          "actual": 15.0,
-          "at_actual_minutes": 25.63,
-          "original_abs_error": 10.629999999999999,
-          "scaled_abs_error": 10.630000000000003
+          "projection": 11.16,
+          "actual": 18.0,
+          "at_actual_minutes": 12.6408,
+          "original_abs_error": 6.84,
+          "scaled_abs_error": 5.359223300970873
         },
         {
           "stat": "REB",
-          "projection": 4.57,
-          "actual": 4.0,
-          "at_actual_minutes": 4.57,
-          "original_abs_error": 0.5700000000000003,
-          "scaled_abs_error": 0.5700000000000003
+          "projection": 6.59,
+          "actual": 13.0,
+          "at_actual_minutes": 7.4644,
+          "original_abs_error": 6.41,
+          "scaled_abs_error": 5.535598705501617
         },
         {
           "stat": "AST",
-          "projection": 6.06,
-          "actual": 4.0,
-          "at_actual_minutes": 6.06,
-          "original_abs_error": 2.0599999999999996,
-          "scaled_abs_error": 2.0599999999999996
-        },
-        {
-          "stat": "THREES",
-          "projection": 2.18,
-          "actual": 0.0,
-          "at_actual_minutes": 2.18,
-          "original_abs_error": 2.18,
-          "scaled_abs_error": 2.18
+          "projection": 5.23,
+          "actual": 10.0,
+          "at_actual_minutes": 5.9239,
+          "original_abs_error": 4.77,
+          "scaled_abs_error": 4.076051779935274
         },
         {
           "stat": "PRA",
-          "projection": 36.28,
+          "projection": 22.69,
+          "actual": 41.0,
+          "at_actual_minutes": 25.7006,
+          "original_abs_error": 18.31,
+          "scaled_abs_error": 15.299352750809057
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Ja Morant",
+      "projected": 36.7,
+      "base": 27.5,
+      "delta": 9.21,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 33.0,
+      "error": 3.700000000000003,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 22.66,
+          "actual": 26.0,
+          "at_actual_minutes": 20.3755,
+          "original_abs_error": 3.34,
+          "scaled_abs_error": 5.624523160762944
+        },
+        {
+          "stat": "REB",
+          "projection": 3.31,
+          "actual": 3.0,
+          "at_actual_minutes": 2.9763,
+          "original_abs_error": 0.31000000000000005,
+          "scaled_abs_error": 0.02370572207084498
+        },
+        {
+          "stat": "AST",
+          "projection": 5.4,
+          "actual": 1.0,
+          "at_actual_minutes": 4.8556,
+          "original_abs_error": 4.4,
+          "scaled_abs_error": 3.8555858310626707
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.59,
+          "actual": 4.0,
+          "at_actual_minutes": 2.3289,
+          "original_abs_error": 1.4100000000000001,
+          "scaled_abs_error": 1.6711171662125341
+        },
+        {
+          "stat": "PRA",
+          "projection": 30.5,
+          "actual": 30.0,
+          "at_actual_minutes": 27.4251,
+          "original_abs_error": 0.5,
+          "scaled_abs_error": 2.574931880108995
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Zach Edey",
+      "projected": 18.4,
+      "base": 18.4,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 22.0,
+      "error": -3.6000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.21,
+          "actual": 9.0,
+          "at_actual_minutes": 8.6207,
+          "original_abs_error": 1.79,
+          "scaled_abs_error": 0.3793478260869563
+        },
+        {
+          "stat": "REB",
+          "projection": 5.37,
+          "actual": 7.0,
+          "at_actual_minutes": 6.4207,
+          "original_abs_error": 1.63,
+          "scaled_abs_error": 0.5793478260869556
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Daniss Jenkins",
+      "projected": 33.7,
+      "base": 33.7,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 37.0,
+      "error": -3.299999999999997,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 15.12,
+          "actual": 22.0,
+          "at_actual_minutes": 16.6006,
+          "original_abs_error": 6.880000000000001,
+          "scaled_abs_error": 5.399406528189914
+        },
+        {
+          "stat": "REB",
+          "projection": 3.86,
+          "actual": 2.0,
+          "at_actual_minutes": 4.238,
+          "original_abs_error": 1.8599999999999999,
+          "scaled_abs_error": 2.2379821958456967
+        },
+        {
+          "stat": "AST",
+          "projection": 4.33,
+          "actual": 3.0,
+          "at_actual_minutes": 4.754,
+          "original_abs_error": 1.33,
+          "scaled_abs_error": 1.7540059347181005
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.88,
+          "actual": 4.0,
+          "at_actual_minutes": 2.0641,
+          "original_abs_error": 2.12,
+          "scaled_abs_error": 1.935905044510386
+        },
+        {
+          "stat": "PRA",
+          "projection": 23.29,
+          "actual": 27.0,
+          "at_actual_minutes": 25.5706,
+          "original_abs_error": 3.710000000000001,
+          "scaled_abs_error": 1.4293768545994077
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Isaiah Joe",
+      "projected": 28.8,
+      "base": 28.8,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": -3.1999999999999993,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.53,
+          "actual": 21.0,
+          "at_actual_minutes": 16.1444,
+          "original_abs_error": 6.470000000000001,
+          "scaled_abs_error": 4.855555555555558
+        },
+        {
+          "stat": "REB",
+          "projection": 3.45,
+          "actual": 1.0,
+          "at_actual_minutes": 3.8333,
+          "original_abs_error": 2.45,
+          "scaled_abs_error": 2.8333333333333335
+        },
+        {
+          "stat": "AST",
+          "projection": 3.35,
+          "actual": 0.0,
+          "at_actual_minutes": 3.7222,
+          "original_abs_error": 3.35,
+          "scaled_abs_error": 3.7222222222222223
+        },
+        {
+          "stat": "THREES",
+          "projection": 3.0,
+          "actual": 5.0,
+          "at_actual_minutes": 3.3333,
+          "original_abs_error": 2.0,
+          "scaled_abs_error": 1.666666666666667
+        },
+        {
+          "stat": "PRA",
+          "projection": 22.32,
+          "actual": 22.0,
+          "at_actual_minutes": 24.8,
+          "original_abs_error": 0.3200000000000003,
+          "scaled_abs_error": 2.8000000000000007
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Paul George",
+      "projected": 31.0,
+      "base": 31.0,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": -3.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.71,
+          "actual": 16.0,
+          "at_actual_minutes": 19.4239,
+          "original_abs_error": 1.7100000000000009,
+          "scaled_abs_error": 3.4238709677419337
+        },
+        {
+          "stat": "REB",
+          "projection": 4.11,
+          "actual": 10.0,
+          "at_actual_minutes": 4.5077,
+          "original_abs_error": 5.89,
+          "scaled_abs_error": 5.492258064516129
+        },
+        {
+          "stat": "AST",
+          "projection": 4.73,
+          "actual": 3.0,
+          "at_actual_minutes": 5.1877,
+          "original_abs_error": 1.7300000000000004,
+          "scaled_abs_error": 2.1877419354838716
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.48,
+          "actual": 0.0,
+          "at_actual_minutes": 2.72,
+          "original_abs_error": 2.48,
+          "scaled_abs_error": 2.7199999999999998
+        },
+        {
+          "stat": "PRA",
+          "projection": 26.82,
+          "actual": 29.0,
+          "at_actual_minutes": 29.4155,
+          "original_abs_error": 2.1799999999999997,
+          "scaled_abs_error": 0.41548387096774064
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Toumani Camara",
+      "projected": 40.0,
+      "base": 33.2,
+      "delta": 6.84,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 37.0,
+      "error": 3.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 15.93,
+          "actual": 5.0,
+          "at_actual_minutes": 14.7352,
+          "original_abs_error": 10.93,
+          "scaled_abs_error": 9.735249999999999
+        },
+        {
+          "stat": "REB",
+          "projection": 5.15,
+          "actual": 6.0,
+          "at_actual_minutes": 4.7637,
+          "original_abs_error": 0.8499999999999996,
+          "scaled_abs_error": 1.23625
+        },
+        {
+          "stat": "AST",
+          "projection": 1.87,
+          "actual": 3.0,
+          "at_actual_minutes": 1.7297,
+          "original_abs_error": 1.13,
+          "scaled_abs_error": 1.27025
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.57,
+          "actual": 1.0,
+          "at_actual_minutes": 2.3772,
+          "original_abs_error": 1.5699999999999998,
+          "scaled_abs_error": 1.3772499999999996
+        },
+        {
+          "stat": "PRA",
+          "projection": 21.91,
+          "actual": 14.0,
+          "at_actual_minutes": 20.2667,
+          "original_abs_error": 7.91,
+          "scaled_abs_error": 6.266749999999998
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "John Collins",
+      "projected": 25.4,
+      "base": 25.4,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": -2.6000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.43,
+          "actual": 14.0,
+          "at_actual_minutes": 12.6,
+          "original_abs_error": 2.5700000000000003,
+          "scaled_abs_error": 1.4000000000000004
+        },
+        {
+          "stat": "REB",
+          "projection": 4.29,
+          "actual": 3.0,
+          "at_actual_minutes": 4.7291,
+          "original_abs_error": 1.29,
+          "scaled_abs_error": 1.7291338582677174
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.6,
+          "actual": 2.0,
+          "at_actual_minutes": 1.7638,
+          "original_abs_error": 0.3999999999999999,
+          "scaled_abs_error": 0.23622047244094468
+        },
+        {
+          "stat": "PRA",
+          "projection": 17.39,
+          "actual": 17.0,
+          "at_actual_minutes": 19.1701,
+          "original_abs_error": 0.39000000000000057,
+          "scaled_abs_error": 2.170078740157482
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Kevin Huerter",
+      "projected": 28.9,
+      "base": 28.9,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 31.0,
+      "error": -2.1000000000000014,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.38,
+          "actual": 9.0,
+          "at_actual_minutes": 11.1343,
+          "original_abs_error": 1.3800000000000008,
+          "scaled_abs_error": 2.1342560553633234
+        },
+        {
+          "stat": "REB",
+          "projection": 4.12,
+          "actual": 4.0,
+          "at_actual_minutes": 4.4194,
+          "original_abs_error": 0.1200000000000001,
+          "scaled_abs_error": 0.41937716262975755
+        },
+        {
+          "stat": "AST",
+          "projection": 3.5,
+          "actual": 3.0,
+          "at_actual_minutes": 3.7543,
+          "original_abs_error": 0.5,
+          "scaled_abs_error": 0.754325259515571
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.24,
+          "actual": 1.0,
+          "at_actual_minutes": 1.3301,
+          "original_abs_error": 0.24,
+          "scaled_abs_error": 0.33010380622837365
+        },
+        {
+          "stat": "PRA",
+          "projection": 18.34,
+          "actual": 16.0,
+          "at_actual_minutes": 19.6727,
+          "original_abs_error": 2.34,
+          "scaled_abs_error": 3.6726643598615922
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Isaiah Stewart",
+      "projected": 18.9,
+      "base": 18.9,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 21.0,
+      "error": -2.1000000000000014,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.01,
+          "actual": 13.0,
+          "at_actual_minutes": 10.0111,
+          "original_abs_error": 3.99,
+          "scaled_abs_error": 2.988888888888887
+        },
+        {
+          "stat": "REB",
+          "projection": 4.78,
+          "actual": 7.0,
+          "at_actual_minutes": 5.3111,
+          "original_abs_error": 2.2199999999999998,
+          "scaled_abs_error": 1.6888888888888882
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.03,
+          "actual": 0.0,
+          "at_actual_minutes": 1.1444,
+          "original_abs_error": 1.03,
+          "scaled_abs_error": 1.1444444444444444
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Jayson Tatum",
+      "projected": 35.5,
+      "base": 35.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 37.0,
+      "error": -1.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.32,
+          "actual": 27.0,
+          "at_actual_minutes": 26.3899,
+          "original_abs_error": 1.6799999999999997,
+          "scaled_abs_error": 0.610140845070422
+        },
+        {
+          "stat": "REB",
+          "projection": 7.32,
+          "actual": 6.0,
+          "at_actual_minutes": 7.6293,
+          "original_abs_error": 1.3200000000000003,
+          "scaled_abs_error": 1.629295774647888
+        },
+        {
+          "stat": "AST",
+          "projection": 6.51,
+          "actual": 6.0,
+          "at_actual_minutes": 6.7851,
+          "original_abs_error": 0.5099999999999998,
+          "scaled_abs_error": 0.7850704225352114
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.34,
+          "actual": 4.0,
+          "at_actual_minutes": 2.4389,
+          "original_abs_error": 1.6600000000000001,
+          "scaled_abs_error": 1.5611267605633805
+        },
+        {
+          "stat": "PRA",
+          "projection": 38.84,
+          "actual": 39.0,
+          "at_actual_minutes": 40.4811,
+          "original_abs_error": 0.1599999999999966,
+          "scaled_abs_error": 1.4811267605633844
+        }
+      ]
+    },
+    {
+      "game": "Boston Celtics @ Detroit Pistons",
+      "player": "Duncan Robinson",
+      "projected": 28.5,
+      "base": 28.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-05T23:21:39.547156+00:00",
+      "tip": "2026-12-06T00:30Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": -1.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.63,
+          "actual": 10.0,
+          "at_actual_minutes": 13.2947,
+          "original_abs_error": 2.630000000000001,
+          "scaled_abs_error": 3.294736842105264
+        },
+        {
+          "stat": "REB",
+          "projection": 2.84,
+          "actual": 1.0,
+          "at_actual_minutes": 2.9895,
+          "original_abs_error": 1.8399999999999999,
+          "scaled_abs_error": 1.9894736842105258
+        },
+        {
+          "stat": "AST",
+          "projection": 1.77,
+          "actual": 3.0,
+          "at_actual_minutes": 1.8632,
+          "original_abs_error": 1.23,
+          "scaled_abs_error": 1.1368421052631579
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.19,
+          "actual": 1.0,
+          "at_actual_minutes": 2.3053,
+          "original_abs_error": 1.19,
+          "scaled_abs_error": 1.305263157894737
+        },
+        {
+          "stat": "PRA",
+          "projection": 16.93,
+          "actual": 14.0,
+          "at_actual_minutes": 17.8211,
+          "original_abs_error": 2.9299999999999997,
+          "scaled_abs_error": 3.8210526315789473
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Cedric Coward",
+      "projected": 29.2,
+      "base": 29.2,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 1.1999999999999993,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.42,
+          "actual": 9.0,
+          "at_actual_minutes": 16.7041,
+          "original_abs_error": 8.420000000000002,
+          "scaled_abs_error": 7.704109589041099
+        },
+        {
+          "stat": "REB",
+          "projection": 7.33,
+          "actual": 8.0,
+          "at_actual_minutes": 7.0288,
+          "original_abs_error": 0.6699999999999999,
+          "scaled_abs_error": 0.9712328767123282
+        },
+        {
+          "stat": "AST",
+          "projection": 3.06,
+          "actual": 2.0,
+          "at_actual_minutes": 2.9342,
+          "original_abs_error": 1.06,
+          "scaled_abs_error": 0.934246575342466
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.61,
+          "actual": 1.0,
+          "at_actual_minutes": 1.5438,
+          "original_abs_error": 0.6100000000000001,
+          "scaled_abs_error": 0.5438356164383564
+        },
+        {
+          "stat": "PRA",
+          "projection": 28.5,
+          "actual": 19.0,
+          "at_actual_minutes": 27.3288,
+          "original_abs_error": 9.5,
+          "scaled_abs_error": 8.328767123287673
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Kris Murray",
+      "projected": 27.5,
+      "base": 27.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "MODERATE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 27.0,
+      "error": 0.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 8.28,
+          "actual": 9.0,
+          "at_actual_minutes": 8.1295,
+          "original_abs_error": 0.7200000000000006,
+          "scaled_abs_error": 0.8705454545454554
+        },
+        {
+          "stat": "REB",
+          "projection": 4.64,
+          "actual": 7.0,
+          "at_actual_minutes": 4.5556,
+          "original_abs_error": 2.3600000000000003,
+          "scaled_abs_error": 2.4443636363636365
+        },
+        {
+          "stat": "AST",
+          "projection": 2.05,
+          "actual": 4.0,
+          "at_actual_minutes": 2.0127,
+          "original_abs_error": 1.9500000000000002,
+          "scaled_abs_error": 1.9872727272727273
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.75,
+          "actual": 1.0,
+          "at_actual_minutes": 0.7364,
+          "original_abs_error": 0.25,
+          "scaled_abs_error": 0.26363636363636367
+        },
+        {
+          "stat": "PRA",
+          "projection": 15.46,
+          "actual": 20.0,
+          "at_actual_minutes": 15.1789,
+          "original_abs_error": 4.539999999999999,
+          "scaled_abs_error": 4.821090909090909
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Deni Avdija",
+      "projected": 38.6,
+      "base": 31.6,
+      "delta": 7.05,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 39.0,
+      "error": -0.3999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 28.05,
           "actual": 23.0,
-          "at_actual_minutes": 36.28,
-          "original_abs_error": 13.280000000000001,
-          "scaled_abs_error": 13.280000000000001
+          "at_actual_minutes": 28.3407,
+          "original_abs_error": 5.050000000000001,
+          "scaled_abs_error": 5.340673575129532
+        },
+        {
+          "stat": "REB",
+          "projection": 10.06,
+          "actual": 9.0,
+          "at_actual_minutes": 10.1642,
+          "original_abs_error": 1.0600000000000005,
+          "scaled_abs_error": 1.1642487046632137
+        },
+        {
+          "stat": "AST",
+          "projection": 6.4,
+          "actual": 5.0,
+          "at_actual_minutes": 6.4663,
+          "original_abs_error": 1.4000000000000004,
+          "scaled_abs_error": 1.4663212435233168
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.76,
+          "actual": 4.0,
+          "at_actual_minutes": 1.7782,
+          "original_abs_error": 2.24,
+          "scaled_abs_error": 2.221761658031088
+        },
+        {
+          "stat": "PRA",
+          "projection": 43.99,
+          "actual": 37.0,
+          "at_actual_minutes": 44.4459,
+          "original_abs_error": 6.990000000000002,
+          "scaled_abs_error": 7.445854922279793
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Jaylen Wells",
+      "projected": 25.6,
+      "base": 25.6,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 26.0,
+      "error": -0.3999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 8.9,
+          "actual": 9.0,
+          "at_actual_minutes": 9.0391,
+          "original_abs_error": 0.09999999999999964,
+          "scaled_abs_error": 0.0390625
+        },
+        {
+          "stat": "REB",
+          "projection": 3.69,
+          "actual": 6.0,
+          "at_actual_minutes": 3.7477,
+          "original_abs_error": 2.31,
+          "scaled_abs_error": 2.25234375
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.65,
+          "actual": 2.0,
+          "at_actual_minutes": 1.6758,
+          "original_abs_error": 0.3500000000000001,
+          "scaled_abs_error": 0.3242187500000002
+        }
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "player": "Ty Jerome",
+      "projected": 27.3,
+      "base": 27.3,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-06T01:51:38.732294+00:00",
+      "tip": "2026-12-06T03:00Z",
+      "date": "2026-12-05",
+      "status": "MATCHED",
+      "actual": 27.0,
+      "error": 0.3000000000000007,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.52,
+          "actual": 15.0,
+          "at_actual_minutes": 17.3275,
+          "original_abs_error": 2.5199999999999996,
+          "scaled_abs_error": 2.3274725274725263
+        },
+        {
+          "stat": "REB",
+          "projection": 3.77,
+          "actual": 3.0,
+          "at_actual_minutes": 3.7286,
+          "original_abs_error": 0.77,
+          "scaled_abs_error": 0.7285714285714286
+        },
+        {
+          "stat": "AST",
+          "projection": 4.65,
+          "actual": 3.0,
+          "at_actual_minutes": 4.5989,
+          "original_abs_error": 1.6500000000000004,
+          "scaled_abs_error": 1.5989010989010994
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.63,
+          "actual": 1.0,
+          "at_actual_minutes": 1.6121,
+          "original_abs_error": 0.6299999999999999,
+          "scaled_abs_error": 0.6120879120879119
+        },
+        {
+          "stat": "PRA",
+          "projection": 26.13,
+          "actual": 21.0,
+          "at_actual_minutes": 25.8429,
+          "original_abs_error": 5.129999999999999,
+          "scaled_abs_error": 4.842857142857142
         }
       ]
     }
