@@ -1,0 +1,8 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-06,401937096,STATUS_SCHEDULED,False,False,Houston Rockets,Phoenix Suns,0,0,0,0,,,,,,,,,HOU -9.5,220.5,Toyota Center (Houston),0,2026-12-06T14:17:51.993694
+2026-12-06,401937097,STATUS_SCHEDULED,False,False,Utah Jazz,Milwaukee Bucks,0,0,0,0,,,,,,,,,UTAH -2.5,230.5,Delta Center,0,2026-12-06T14:17:51.993711
+2026-12-06,401937098,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,Orlando Magic,0,0,0,0,,,,,,,,,CLE -1.5,224.5,Rocket Arena,0,2026-12-06T14:17:51.993721
+2026-12-06,401937099,STATUS_SCHEDULED,False,False,New York Knicks,Washington Wizards,0,0,0,0,,,,,,,,,NY -10.5,216.5,Madison Square Garden,0,2026-12-06T14:17:51.993729
+2026-12-06,401937100,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,LA Clippers,0,0,0,0,,,,,,,,,MIN -8.5,217.5,Target Center,0,2026-12-06T14:17:51.993738
+2026-12-06,401937101,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Los Angeles Lakers,0,0,0,0,,,,,,,,,LAL -2.5,224.5,Paycom Center,0,2026-12-06T14:17:51.993746
+2026-12-06,401937102,STATUS_SCHEDULED,False,False,Denver Nuggets,Sacramento Kings,0,0,0,0,,,,,,,,,DEN -13.5,228.5,Ball Arena,0,2026-12-06T14:17:51.993754

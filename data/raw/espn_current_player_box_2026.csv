@@ -6646,7 +6646,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910038,2026,2026-11-23,Pacers,Indiana,IND,home,2580365,Larry Nance Jr.,F,False,False,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,espn_api
 401910038,2026,2026-11-23,Pacers,Indiana,IND,home,4278355,Obi Toppin,F,False,False,24.0,17.0,6.0,4.0,0.0,0.0,2.0,0.0,6.0,6.0,14.0,2.0,8.0,3.0,3.0,5.0,espn_api
 401910038,2026,2026-11-23,Pacers,Indiana,IND,home,4398207,Jalen Slawson,F,False,False,20.0,16.0,10.0,2.0,1.0,4.0,1.0,4.0,6.0,5.0,9.0,3.0,3.0,3.0,4.0,6.0,espn_api
-401910038,2026,2026-11-23,Pacers,Indiana,IND,home,5106060,Jarace Walker,F,False,False,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,espn_api
+401910038,2026,2026-11-23,Pacers,Indiana,IND,home,5106060,Jarace Walker,F,False,False,14.0,4.0,8.0,3.0,0.0,1.0,0.0,3.0,5.0,1.0,6.0,0.0,2.0,2.0,2.0,5.0,espn_api
 401910038,2026,2026-11-23,Pacers,Indiana,IND,home,4431752,Kobe Brown,G,False,False,7.0,4.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,0.0,0.0,0.0,3.0,espn_api
 401910038,2026,2026-11-23,Pacers,Indiana,IND,home,4592829,Quenton Jackson,G,False,False,20.0,9.0,3.0,0.0,0.0,0.0,1.0,0.0,3.0,4.0,9.0,1.0,4.0,0.0,0.0,4.0,espn_api
 401910038,2026,2026-11-23,Pacers,Indiana,IND,home,4065731,Jay Huff,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
@@ -8613,3 +8613,55 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909451,2026,2026-12-04,Mavericks,Dallas,DAL,home,5106040,Tobi Lawal,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909451,2026,2026-12-04,Mavericks,Dallas,DAL,home,4701208,Moussa Cisse,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909451,2026,2026-12-04,Mavericks,Dallas,DAL,home,5105806,Jett Howard,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4251,Paul George,F,True,False,34.0,16.0,10.0,3.0,0.0,0.0,3.0,1.0,9.0,5.0,12.0,0.0,5.0,6.0,7.0,10.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4065648,Jayson Tatum,F,True,False,37.0,27.0,6.0,6.0,0.0,3.0,3.0,2.0,4.0,10.0,20.0,4.0,6.0,3.0,4.0,10.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4397424,Neemias Queta,C,True,False,19.0,10.0,6.0,2.0,1.0,0.0,3.0,1.0,5.0,4.0,7.0,1.0,1.0,1.0,1.0,12.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,3078576,Derrick White,G,True,False,34.0,12.0,6.0,8.0,2.0,1.0,0.0,2.0,4.0,4.0,6.0,2.0,2.0,2.0,2.0,19.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4683689,Jordan Walsh,G,True,False,19.0,17.0,5.0,0.0,1.0,2.0,0.0,2.0,3.0,7.0,9.0,3.0,3.0,0.0,0.0,2.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4065804,Sam Hauser,F,False,False,15.0,2.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,1.0,3.0,0.0,2.0,0.0,0.0,2.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4277951,Luka Garza,C,False,False,4.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,3.0,0.0,2.0,0.0,0.0,-5.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4351852,Mitchell Robinson,C,False,False,22.0,4.0,5.0,0.0,0.0,0.0,1.0,1.0,4.0,2.0,2.0,0.0,0.0,0.0,3.0,1.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4066354,Payton Pritchard,G,False,False,33.0,23.0,1.0,5.0,1.0,0.0,2.0,0.0,1.0,11.0,18.0,1.0,6.0,0.0,0.0,6.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4397251,Ron Harper Jr.,G,False,False,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,4593841,Baylor Scheierman,G,False,False,16.0,4.0,5.0,3.0,0.0,0.0,1.0,2.0,3.0,0.0,3.0,0.0,2.0,4.0,4.0,16.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,5175647,Hugo Gonzalez,G,False,False,7.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,-3.0,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,5142621,Chris Cenac Jr.,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401909452,2026,2026-12-05,Celtics,Boston,BOS,away,3195,Mike Conley,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,3157465,Duncan Robinson,F,True,False,30.0,10.0,1.0,3.0,2.0,0.0,1.0,0.0,1.0,4.0,9.0,1.0,5.0,1.0,1.0,-7.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,3908845,John Collins,F,True,False,28.0,14.0,3.0,0.0,0.0,1.0,1.0,0.0,3.0,5.0,13.0,2.0,7.0,2.0,4.0,-18.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4395702,Isaiah Joe,G,True,False,32.0,21.0,1.0,0.0,3.0,0.0,1.0,0.0,1.0,8.0,16.0,5.0,9.0,0.0,0.0,-20.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4684742,Ausar Thompson,G,True,False,35.0,18.0,13.0,10.0,1.0,2.0,2.0,4.0,9.0,7.0,13.0,0.0,0.0,4.0,5.0,-16.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,5107199,Daniss Jenkins,G,True,False,37.0,22.0,2.0,3.0,2.0,1.0,1.0,0.0,2.0,8.0,12.0,4.0,7.0,2.0,2.0,-3.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4278562,Paul Reed,F,False,False,12.0,2.0,1.0,2.0,1.0,0.0,0.0,0.0,1.0,1.0,3.0,0.0,0.0,0.0,0.0,11.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4397882,Tolu Smith,F,False,False,4.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,-10.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4683771,Ronald Holland II,F,False,False,14.0,6.0,3.0,1.0,0.0,0.0,0.0,3.0,0.0,3.0,4.0,0.0,0.0,0.0,0.0,1.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,2596112,Javonte Green,G,False,False,3.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,2.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4066372,Kevin Huerter,G,False,False,31.0,9.0,4.0,3.0,1.0,0.0,0.0,0.0,4.0,4.0,10.0,1.0,2.0,0.0,0.0,-4.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4397449,Elijah Harkless,G,False,False,13.0,0.0,1.0,2.0,2.0,1.0,2.0,1.0,0.0,0.0,5.0,0.0,2.0,0.0,0.0,-2.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,4700852,Chaz Lanier,G,False,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,-4.0,espn_api
+401909452,2026,2026-12-05,Pistons,Detroit,DET,home,5258459,Ebuka Okorie,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4594326,Kris Murray,F,True,False,27.0,9.0,7.0,4.0,1.0,1.0,1.0,3.0,4.0,4.0,9.0,1.0,5.0,0.0,0.0,15.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4903027,Cedric Coward,F,True,False,28.0,9.0,8.0,2.0,1.0,0.0,4.0,1.0,7.0,4.0,9.0,1.0,2.0,0.0,0.0,5.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,5112087,Jaylen Wells,F,True,False,26.0,9.0,6.0,1.0,0.0,0.0,0.0,2.0,4.0,3.0,5.0,2.0,3.0,1.0,2.0,5.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4600663,Zach Edey,C,True,False,22.0,9.0,7.0,1.0,0.0,0.0,0.0,2.0,5.0,3.0,8.0,0.0,0.0,3.0,4.0,12.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4065733,Ty Jerome,G,True,False,27.0,15.0,3.0,3.0,0.0,0.0,0.0,0.0,3.0,7.0,17.0,1.0,5.0,0.0,0.0,16.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4595400,Olivier-Maxence Prosper,F,False,False,6.0,0.0,2.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4684806,Taylor Hendricks,F,False,False,18.0,8.0,5.0,0.0,2.0,0.0,1.0,0.0,5.0,2.0,4.0,1.0,2.0,3.0,3.0,13.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4432810,Isaiah Stewart,C,False,False,21.0,13.0,7.0,2.0,0.0,3.0,0.0,2.0,5.0,5.0,12.0,0.0,3.0,3.0,4.0,0.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4593016,Quinten Post,C,False,False,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,-3.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4596528,Lawson Lovering,C,False,False,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,-3.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4433083,Cam Spencer,G,False,False,32.0,24.0,5.0,7.0,0.0,0.0,2.0,1.0,4.0,8.0,16.0,5.0,8.0,3.0,3.0,7.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4683934,Jahmai Mashack,G,False,False,23.0,0.0,4.0,0.0,1.0,1.0,0.0,0.0,4.0,0.0,2.0,0.0,1.0,0.0,0.0,-2.0,espn_api
+401909453,2026,2026-12-05,Grizzlies,Memphis,MEM,away,4781746,Javon Small,G,False,False,8.0,6.0,3.0,1.0,0.0,0.0,0.0,0.0,3.0,3.0,3.0,0.0,0.0,0.0,0.0,5.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4431736,Toumani Camara,F,True,False,37.0,5.0,6.0,3.0,0.0,0.0,2.0,3.0,3.0,2.0,10.0,1.0,6.0,0.0,2.0,-13.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4683021,Deni Avdija,F,True,False,39.0,23.0,9.0,5.0,1.0,0.0,2.0,2.0,7.0,9.0,20.0,4.0,7.0,1.0,6.0,-7.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,5105565,Donovan Clingan,C,True,False,28.0,12.0,6.0,2.0,1.0,1.0,0.0,3.0,3.0,5.0,8.0,2.0,4.0,0.0,0.0,-9.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4279888,Ja Morant,G,True,False,33.0,26.0,3.0,1.0,1.0,0.0,0.0,0.0,3.0,10.0,21.0,4.0,8.0,2.0,3.0,-14.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,5081727,Sidy Cissoko,G,True,False,21.0,2.0,4.0,3.0,0.0,0.0,2.0,2.0,2.0,1.0,8.0,0.0,5.0,0.0,0.0,-14.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4593043,John Tonje,F,False,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4066211,Robert Williams III,C,False,False,17.0,0.0,10.0,1.0,0.0,1.0,0.0,3.0,7.0,0.0,5.0,0.0,1.0,0.0,0.0,-7.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4066399,Micah Potter,C,False,False,10.0,0.0,2.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,3.0,0.0,3.0,0.0,0.0,3.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4592435,Branden Carlson,C,False,False,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,2.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4683678,Scoot Henderson,G,False,False,34.0,15.0,3.0,3.0,0.0,0.0,3.0,0.0,3.0,5.0,12.0,3.0,7.0,2.0,3.0,-8.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4703889,Jayson Kent,G,False,False,7.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,-2.0,espn_api
+401909453,2026,2026-12-05,Trail Blazers,Portland,POR,home,4706557,Chris Youngblood,G,False,False,8.0,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,4.0,1.0,3.0,0.0,0.0,-3.0,espn_api
