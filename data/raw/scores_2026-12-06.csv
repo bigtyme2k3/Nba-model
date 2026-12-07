@@ -1,8 +1,8 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-06,401937096,STATUS_IN_PROGRESS,False,True,Houston Rockets,Phoenix Suns,8,8,0,16,8.0,,,,8.0,,,,,,Toyota Center (Houston),0,2026-12-06T20:48:24.458877
-2026-12-06,401937097,STATUS_SCHEDULED,False,False,Utah Jazz,Milwaukee Bucks,0,0,0,0,,,,,,,,,UTAH -2.5,231.5,Delta Center,0,2026-12-06T20:48:24.458893
-2026-12-06,401937098,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,Orlando Magic,0,0,0,0,,,,,,,,,CLE -1.5,221.5,Rocket Arena,0,2026-12-06T20:48:24.458904
-2026-12-06,401937099,STATUS_SCHEDULED,False,False,New York Knicks,Washington Wizards,0,0,0,0,,,,,,,,,NY -10.5,216.5,Madison Square Garden,0,2026-12-06T20:48:24.458914
-2026-12-06,401937100,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,LA Clippers,0,0,0,0,,,,,,,,,MIN -7.5,217.5,Target Center,0,2026-12-06T20:48:24.458924
-2026-12-06,401937101,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Los Angeles Lakers,0,0,0,0,,,,,,,,,OKC -1.5,224.5,Paycom Center,0,2026-12-06T20:48:24.458934
-2026-12-06,401937102,STATUS_SCHEDULED,False,False,Denver Nuggets,Sacramento Kings,0,0,0,0,,,,,,,,,DEN -14.5,230.5,Ball Arena,0,2026-12-06T20:48:24.458944
+2026-12-06,401937096,STATUS_FINAL,True,False,Houston Rockets,Phoenix Suns,121,110,11,231,31.0,41.0,22.0,27.0,25.0,26.0,26.0,33.0,,,Toyota Center (Houston),18055,2026-12-07T08:04:21.010380
+2026-12-06,401937097,STATUS_FINAL,True,False,Utah Jazz,Milwaukee Bucks,136,109,27,245,30.0,32.0,30.0,44.0,32.0,27.0,24.0,26.0,,,Delta Center,17867,2026-12-07T08:04:21.010397
+2026-12-06,401937098,STATUS_FINAL,True,False,Cleveland Cavaliers,Orlando Magic,105,118,-13,223,21.0,22.0,29.0,33.0,18.0,29.0,31.0,40.0,,,Rocket Arena,19432,2026-12-07T08:04:21.010406
+2026-12-06,401937099,STATUS_FINAL,True,False,New York Knicks,Washington Wizards,112,115,-3,227,25.0,31.0,27.0,29.0,29.0,26.0,32.0,28.0,,,Madison Square Garden,19812,2026-12-07T08:04:21.010413
+2026-12-06,401937100,STATUS_FINAL,True,False,Minnesota Timberwolves,LA Clippers,105,104,1,209,25.0,25.0,30.0,25.0,21.0,23.0,33.0,27.0,,,Target Center,14115,2026-12-07T08:04:21.010420
+2026-12-06,401937101,STATUS_FINAL,True,False,Oklahoma City Thunder,Los Angeles Lakers,113,117,-4,230,38.0,20.0,28.0,27.0,34.0,27.0,23.0,33.0,,,Paycom Center,18203,2026-12-07T08:04:21.010428
+2026-12-06,401937102,STATUS_FINAL,True,False,Denver Nuggets,Sacramento Kings,115,102,13,217,34.0,24.0,27.0,30.0,21.0,17.0,35.0,29.0,,,Ball Arena,19520,2026-12-07T08:04:21.010436
