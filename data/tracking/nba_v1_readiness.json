@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-07T08:04:41.811462Z",
+  "generated_at_utc": "2026-12-07T14:21:20.798578Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -18,28 +18,28 @@
     "spread": {
       "name": "spread",
       "status": "trained",
-      "trained_through": "2026-11-30",
-      "trained_rows": 6857,
+      "trained_through": "2026-12-06",
+      "trained_rows": 6895,
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge (Baseline)",
-      "lag_days": 5
+      "lag_days": 0
     },
     "totals": {
       "name": "totals",
       "status": "trained",
-      "trained_through": "2026-11-30",
-      "trained_rows": 6857,
+      "trained_through": "2026-12-06",
+      "trained_rows": 6895,
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge",
-      "lag_days": 5
+      "lag_days": 0
     },
     "props": {
       "name": "props",
       "status": "trained",
-      "trained_through": "2026-11-30",
-      "trained_rows": 146411,
+      "trained_through": "2026-12-06",
+      "trained_rows": 147209,
       "validation": "expanding_date_groups_fold_imputation",
       "markets": [
         "ast",
@@ -49,14 +49,14 @@
         "threes"
       ],
       "model_name": null,
-      "lag_days": 5
+      "lag_days": 0
     }
   },
   "feature_stores": {
     "player": {
       "status": "READY",
-      "max_game_date": "2026-12-05",
-      "rows": 147055,
+      "max_game_date": "2026-12-06",
+      "rows": 147209,
       "seasons": [
         2021,
         2022,
@@ -68,7 +68,7 @@
     },
     "team": {
       "status": "READY",
-      "max_game_date": "2026-12-05",
+      "max_game_date": "2026-12-06",
       "teams": 30,
       "seasons": [
         2021,
@@ -83,9 +83,9 @@
   "forward_evidence": {
     "scope": "CURRENT_ALGORITHM_AND_FEATURE_FAMILIES_ONLY",
     "active_artifact_ids": {
-      "SPREAD": "a77dff74e7e6decec7d571c833c89bc0e92e133fdd9b48b21fdadb8df6c99edb",
-      "TOTAL": "e4401b7f6452bb815d09e0ad4494405b68754e83170b6bbb426fd810ee92e8b8",
-      "PROP": "682cec67e1fc51e5fa2364de882ab28df5f61be0b39b1faa481221c8ca75fe93"
+      "SPREAD": "ae480a08cf629b2423a5463c533e4bb6ed7c0894d3b95f24c8000854fa19063b",
+      "TOTAL": "99093920bc5c9b865de0ec6c699397fae203ca6cd9534f7f519414c4d68efebc",
+      "PROP": "9e65f729f9d27975d3cf4f735b87fb56e1b07d6a96833f441b7ca875ce07646e"
     },
     "active_family_ids": {
       "SPREAD": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",

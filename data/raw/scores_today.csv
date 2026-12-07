@@ -1,4 +1,5 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-10-29,401909893,STATUS_FINAL,True,False,Atlanta Hawks,Cleveland Cavaliers,114,111,3,225,16.0,30.0,43.0,25.0,28.0,16.0,38.0,29.0,,,State Farm Arena,15025,2026-12-07T08:04:33.048474
-2026-10-29,401909894,STATUS_FINAL,True,False,New Orleans Pelicans,Sacramento Kings,132,120,12,252,24.0,39.0,39.0,30.0,30.0,31.0,27.0,32.0,,,Smoothie King Center,15442,2026-12-07T08:04:33.048487
-2026-10-29,401909895,STATUS_FINAL,True,False,Portland Trail Blazers,Memphis Grizzlies,103,124,-21,227,25.0,33.0,25.0,20.0,25.0,33.0,33.0,33.0,,,Moda Center,19367,2026-12-07T08:04:33.048494
+2026-12-07,401937103,STATUS_SCHEDULED,False,False,Indiana Pacers,Miami Heat,0,0,0,0,,,,,,,,,IND -1.5,235.5,Gainbridge Fieldhouse,0,2026-12-07T14:17:57.911360
+2026-12-07,401937104,STATUS_SCHEDULED,False,False,Toronto Raptors,Charlotte Hornets,0,0,0,0,,,,,,,,,TOR -6.5,208.5,Scotiabank Arena,0,2026-12-07T14:17:57.911382
+2026-12-07,401937105,STATUS_SCHEDULED,False,False,Chicago Bulls,Brooklyn Nets,0,0,0,0,,,,,,,,,CHI -3.5,230.5,United Center,0,2026-12-07T14:17:57.911396
+2026-12-07,401937106,STATUS_SCHEDULED,False,False,New Orleans Pelicans,Golden State Warriors,0,0,0,0,,,,,,,,,GS -3.5,231.5,Smoothie King Center,0,2026-12-07T14:17:57.911408

@@ -1,7 +1,7 @@
 {
   "status": "READY",
-  "rows": 147055,
-  "players": 1092,
+  "rows": 147209,
+  "players": 1093,
   "seasons": [
     2021,
     2022,
@@ -11,7 +11,7 @@
     2026
   ],
   "min_game_date": "2021-10-19",
-  "max_game_date": "2026-12-05",
+  "max_game_date": "2026-12-06",
   "profile_rows": 586,
   "rotation_rows": 586,
   "leakage_policy": "ROLLING_FEATURES_SHIFTED_ONE_GAME",
