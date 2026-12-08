@@ -3,7 +3,7 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from minutes_v2_study import eligible, metrics, projection, run
+from minutes_v2_study import date_block_bootstrap, eligible, metrics, projection, run
 
 
 class MinutesV2Tests(unittest.TestCase):
@@ -29,6 +29,29 @@ class MinutesV2Tests(unittest.TestCase):
     def test_no_mixed_periods(self):
         with self.assertRaises(ValueError):
             run(date(2026, 12, 8), date(2026, 12, 9))
+
+    def test_bootstrap_needs_two_dates(self):
+        rows = [dict(self.row, date="2026-12-09")]
+        self.assertEqual(date_block_bootstrap(rows, .25, 1)["status"], "INSUFFICIENT_DATES")
+
+    def test_bootstrap_paired_and_deterministic(self):
+        # Candidate (.25 -> 30) is exact on every date; V1 (36) misses by 6.
+        rows = [dict(self.row, date=d) for d in ("2026-12-09", "2026-12-10", "2026-12-11")]
+        result = date_block_bootstrap(rows, .25, 1, draws=200)
+        self.assertEqual(result["status"], "OK")
+        self.assertEqual(result["mae_diff"], -6)
+        self.assertEqual(result["ci95"], [-6, -6])
+        self.assertEqual(result["share_candidate_better"], 1)
+        self.assertEqual(result, date_block_bootstrap(rows, .25, 1, draws=200))
+
+    def test_bootstrap_keeps_dates_whole(self):
+        # One date favours the candidate by 6 on 3 rows; another favours the control by 2 on 1 row.
+        good = [dict(self.row, date="2026-12-09") for _ in range(3)]
+        bad = [dict(self.row, date="2026-12-10", actual=36)]
+        result = date_block_bootstrap(good + bad, .25, 1, draws=500)
+        self.assertAlmostEqual(result["mae_diff"], (-18 + 6) / 4)
+        self.assertLessEqual(result["ci95"][0], -6 + 1e-9)
+        self.assertGreaterEqual(result["ci95"][1], 6 - 1e-9)
 
     def test_missing_input_read_only(self):
         with TemporaryDirectory() as tmp:

@@ -26,6 +26,15 @@ projected role and opportunity-up subsets. No historical confirmed-lineup
 assumptions. This is a replay of a frozen deterministic transformation, not a
 claim that separate V2 live forecasts were actually recorded.
 
+Uncertainty (frozen before Dec 9): paired date-block bootstrap of the MAE
+difference, candidate .25 minus each control (0 and 1), resampling whole slate
+dates with replacement (2,000 draws, seed 20261209), reported overall and per
+subset under `date_bootstrap`. Negative favours the candidate. Report the
+observed difference, the 2.5–97.5 percentile interval and the share of draws
+favouring the candidate. With fewer than about ten dates the interval is coarse
+and only descriptive. Retrospective check, Dec 4–7 (4 dates): vs baseline
+-0.009 [-0.171, 0.062]; vs V1 -0.246 [-0.338, -0.187].
+
 Proposed review gate (not an automatic promotion): at least 14 populated
 prospective dates and 500 eligible player-games; compare both controls,
 require meaningful improvement against both with date-block uncertainty,

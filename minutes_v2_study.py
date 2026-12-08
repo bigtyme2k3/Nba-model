@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import math
+import random
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -14,6 +15,9 @@ WEIGHTS = (0.0, 0.25, 1.0)
 DISCOVERY_WEIGHTS = (0.0, 0.25, 0.5, 0.75, 1.0)
 FROZEN_WEIGHT = 0.25
 PROSPECTIVE_FROM = date(2026, 12, 9)
+CONTROLS = (0.0, 1.0)
+BOOTSTRAP_DRAWS = 2000
+BOOTSTRAP_SEED = 20261209
 
 
 def eligible(rows):
@@ -41,11 +45,47 @@ def compare(rows, weights=WEIGHTS):
     return {str(w): metrics(rows, w) for w in weights}
 
 
+def date_block_bootstrap(rows, candidate, control, draws=BOOTSTRAP_DRAWS, seed=BOOTSTRAP_SEED):
+    """Paired MAE difference (candidate - control), resampling whole slate dates.
+
+    Negative favours the candidate. Dates are resampled with replacement, keeping
+    every player-game of a drawn date together, so same-slate dependence is kept.
+    """
+    blocks = {}
+    for r in rows:
+        diff = abs(projection(r, candidate) - r["actual"]) - abs(projection(r, control) - r["actual"])
+        total, n = blocks.get(r["date"], (0.0, 0))
+        blocks[r["date"]] = (total + diff, n + 1)
+    dates = sorted(blocks)
+    result = {"candidate": candidate, "control": control, "dates": len(dates), "n": len(rows),
+              "draws": draws, "seed": seed}
+    if len(dates) < 2:
+        return {**result, "status": "INSUFFICIENT_DATES"}
+    observed = sum(t for t, _ in blocks.values()) / len(rows)
+    rng = random.Random(seed)
+    stats = []
+    for _ in range(draws):
+        picks = [blocks[rng.choice(dates)] for _ in dates]
+        stats.append(sum(t for t, _ in picks) / sum(n for _, n in picks))
+    stats.sort()
+    return {**result, "status": "OK", "mae_diff": observed,
+            "ci95": [stats[int(.025 * draws)], stats[int(.975 * draws) - 1]],
+            "share_candidate_better": sum(s < 0 for s in stats) / draws}
+
+
+def uncertainty(rows, candidate=FROZEN_WEIGHT, controls=CONTROLS):
+    return {str(c): date_block_bootstrap(rows, candidate, c) for c in controls}
+
+
+def groups(rows):
+    return {"overall": rows,
+            "opportunity_up": [r for r in rows if r["projected"] > r["base"] + .01],
+            "projected_starter": [r for r in rows if r.get("role") == "STARTER"],
+            "projected_bench": [r for r in rows if r.get("role") == "BENCH"]}
+
+
 def summarize(rows, weights=WEIGHTS):
-    return {"overall": compare(rows, weights),
-            "opportunity_up": compare([r for r in rows if r["projected"] > r["base"] + .01], weights),
-            "projected_starter": compare([r for r in rows if r.get("role") == "STARTER"], weights),
-            "projected_bench": compare([r for r in rows if r.get("role") == "BENCH"], weights)}
+    return {name: compare(g, weights) for name, g in groups(rows).items()}
 
 
 def collect(start, end, root):
@@ -81,6 +121,7 @@ def run(start, end, root=Path(".")):
             "start": start.isoformat(), "end": end.isoformat(),
             "frozen_weight": FROZEN_WEIGHT,
             "coverage": coverage, "summary": summarize(rows, weights),
+            "date_bootstrap": {name: uncertainty(g) for name, g in groups(rows).items()},
             "limitations": ["Retained pre-tip execution sample, not the full team rotation.",
                             "Historical results are exploratory; dates and player games are dependent.",
                             "No probability, pricing, availability or live model changes.",
