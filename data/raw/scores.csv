@@ -367,3 +367,5 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-30,401910065,STATUS_FINAL,True,False,Dallas Mavericks,Boston Celtics,101,125,-24,226,23.0,26.0,22.0,30.0,26.0,33.0,36.0,30.0,,,American Airlines Center,19702,2026-12-08T08:04:51.548366
 2026-11-30,401910066,STATUS_FINAL,True,False,Milwaukee Bucks,San Antonio Spurs,132,125,7,257,43.0,29.0,30.0,30.0,29.0,30.0,23.0,43.0,,,Fiserv Forum,14865,2026-12-08T08:04:51.548376
 2026-11-30,401910067,STATUS_FINAL,True,False,Sacramento Kings,New Orleans Pelicans,105,113,-8,218,22.0,21.0,28.0,34.0,30.0,22.0,27.0,34.0,,,Golden 1 Center,13147,2026-12-08T08:04:51.548385
+2026-12-08,401937079,STATUS_SCHEDULED,False,False,Atlanta Hawks,Boston Celtics,0,0,0,0,,,,,,,,,BOS -5.5,217.5,State Farm Arena,0,2026-12-08T14:17:22.222131
+2026-12-08,401937080,STATUS_SCHEDULED,False,False,Memphis Grizzlies,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -8.5,219.5,FedExForum,0,2026-12-08T14:17:22.222150
