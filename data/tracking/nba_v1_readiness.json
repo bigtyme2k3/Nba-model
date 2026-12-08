@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-08T00:30:04.223612Z",
+  "generated_at_utc": "2026-12-08T02:29:53.615851Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -83,9 +83,9 @@
   "forward_evidence": {
     "scope": "CURRENT_ALGORITHM_AND_FEATURE_FAMILIES_ONLY",
     "active_artifact_ids": {
-      "SPREAD": "ae480a08cf629b2423a5463c533e4bb6ed7c0894d3b95f24c8000854fa19063b",
-      "TOTAL": "99093920bc5c9b865de0ec6c699397fae203ca6cd9534f7f519414c4d68efebc",
-      "PROP": "9e65f729f9d27975d3cf4f735b87fb56e1b07d6a96833f441b7ca875ce07646e"
+      "SPREAD": "ba6162a8165bfb409b7fcb204f10b406d31f4ed6388ecf98e6b3f9489141ef65",
+      "TOTAL": "4d813dd948aa14ff0c47c2c8d0ccb0b8451e35eb093a2247bd721425bc9bc04d",
+      "PROP": "3c57f7abf01e515214dcb77dfcf6628d37ca9104df0b92ce22e16bd1c7fd48d9"
     },
     "active_family_ids": {
       "SPREAD": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
