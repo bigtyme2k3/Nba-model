@@ -1,0 +1,105 @@
+game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,player_name,position,starter,did_not_play,minutes,pts,reb,ast,stl,blk,tov,oreb,dreb,fg_made,fg_att,threes_made,threes_att,ft_made,ft_att,plus_minus,source
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,3064482,Bobby Portis,F,True,False,17.0,11.0,6.0,0.0,0.0,1.0,0.0,1.0,5.0,4.0,8.0,1.0,2.0,2.0,2.0,0.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4066261,Bam Adebayo,C,True,False,34.0,20.0,1.0,1.0,2.0,1.0,2.0,0.0,1.0,7.0,14.0,1.0,1.0,5.0,5.0,-26.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,6475,Klay Thompson,G,True,False,19.0,6.0,1.0,4.0,0.0,1.0,1.0,1.0,0.0,3.0,8.0,0.0,4.0,0.0,0.0,-14.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4278053,Davion Mitchell,G,True,False,34.0,11.0,2.0,8.0,0.0,0.0,4.0,1.0,1.0,3.0,11.0,1.0,3.0,4.0,6.0,-17.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4601025,Pelle Larsson,G,True,False,29.0,14.0,6.0,2.0,2.0,0.0,1.0,5.0,1.0,4.0,9.0,0.0,3.0,6.0,6.0,-9.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,3059319,Andrew Wiggins,F,False,False,21.0,10.0,5.0,2.0,1.0,0.0,0.0,2.0,3.0,3.0,9.0,2.0,5.0,2.0,2.0,-26.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,3899664,Simone Fontecchio,F,False,False,17.0,10.0,3.0,1.0,0.0,0.0,1.0,1.0,2.0,4.0,5.0,2.0,3.0,0.0,0.0,-11.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4431772,Myron Gardner,F,False,False,15.0,6.0,4.0,0.0,0.0,1.0,1.0,2.0,2.0,3.0,9.0,0.0,4.0,0.0,0.0,-14.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4997528,Nikola Jovic,F,False,False,27.0,12.0,5.0,9.0,0.0,0.0,0.0,1.0,4.0,5.0,10.0,2.0,6.0,0.0,1.0,-16.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4278076,Nick Richards,C,False,False,4.0,2.0,2.0,0.0,1.0,1.0,2.0,0.0,2.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4066993,Dru Smith,G,False,False,3.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,5107157,Ryan Conwell,G,False,False,20.0,8.0,3.0,1.0,1.0,0.0,2.0,1.0,2.0,2.0,4.0,2.0,4.0,2.0,2.0,-7.0,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,3032977,Giannis Antetokounmpo,F,False,True,,,,,,,,,,,,,,,,,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,4700818,Vladislav Goldin,C,False,True,,,,,,,,,,,,,,,,,espn_api
+401937103,2026,2026-12-07,Heat,Miami,MIA,away,2528210,Tim Hardaway Jr.,G,False,True,,,,,,,,,,,,,,,,,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,3149673,Pascal Siakam,F,True,False,25.0,22.0,1.0,4.0,0.0,0.0,1.0,1.0,0.0,7.0,12.0,3.0,6.0,5.0,6.0,22.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4017837,Ivica Zubac,C,True,False,24.0,16.0,12.0,4.0,0.0,1.0,2.0,5.0,7.0,5.0,5.0,0.0,0.0,6.0,6.0,9.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4395712,Andrew Nembhard,G,True,False,27.0,5.0,2.0,6.0,2.0,0.0,1.0,1.0,1.0,2.0,4.0,1.0,3.0,0.0,0.0,25.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4396909,Aaron Nesmith,G,True,False,30.0,17.0,2.0,4.0,0.0,0.0,1.0,0.0,2.0,6.0,9.0,2.0,4.0,3.0,3.0,28.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4396993,Tyrese Haliburton,G,True,False,21.0,33.0,3.0,4.0,1.0,1.0,2.0,0.0,3.0,11.0,15.0,6.0,8.0,5.0,5.0,23.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,2580365,Larry Nance Jr.,F,False,False,19.0,7.0,4.0,1.0,0.0,0.0,1.0,0.0,4.0,3.0,4.0,1.0,2.0,0.0,0.0,16.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4278355,Obi Toppin,F,False,False,24.0,13.0,6.0,1.0,1.0,1.0,2.0,1.0,5.0,4.0,8.0,2.0,5.0,3.0,4.0,9.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4398207,Jalen Slawson,F,False,False,4.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,1.0,1.0,1.0,0.0,0.0,1.0,2.0,0.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,5106060,Jarace Walker,F,False,False,8.0,1.0,3.0,0.0,2.0,0.0,2.0,0.0,3.0,0.0,3.0,0.0,0.0,1.0,4.0,-3.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,4065731,Jay Huff,C,False,False,3.0,0.0,2.0,1.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,2530530,T.J. McConnell,G,False,False,17.0,5.0,1.0,6.0,1.0,0.0,1.0,0.0,1.0,2.0,7.0,1.0,1.0,0.0,0.0,-4.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,3133603,Kelly Oubre Jr.,G,False,False,32.0,16.0,5.0,1.0,0.0,0.0,1.0,1.0,4.0,6.0,12.0,4.0,8.0,0.0,1.0,15.0,espn_api
+401937103,2026,2026-12-07,Pacers,Indiana,IND,home,5105854,Braden Smith,G,False,False,4.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4433249,Moussa Diabate,F,True,False,31.0,19.0,11.0,2.0,2.0,1.0,2.0,8.0,3.0,5.0,10.0,0.0,0.0,9.0,12.0,6.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4433287,Brandon Miller,F,True,False,29.0,18.0,4.0,2.0,2.0,0.0,4.0,2.0,2.0,5.0,12.0,2.0,7.0,6.0,6.0,0.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4396971,Naz Reid,C,True,False,40.0,24.0,14.0,1.0,1.0,1.0,1.0,5.0,9.0,8.0,18.0,3.0,4.0,5.0,7.0,9.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,3135045,Grayson Allen,G,True,False,35.0,13.0,4.0,3.0,4.0,0.0,2.0,1.0,3.0,3.0,8.0,2.0,4.0,5.0,7.0,2.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4395651,Coby White,G,True,False,31.0,20.0,2.0,3.0,0.0,0.0,5.0,1.0,1.0,8.0,22.0,4.0,9.0,0.0,0.0,3.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4066218,Grant Williams,F,False,False,19.0,0.0,4.0,1.0,1.0,0.0,0.0,2.0,2.0,0.0,5.0,0.0,4.0,0.0,0.0,-12.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,5211176,Tidjane Salaun,F,False,False,5.0,2.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,-9.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4576060,Ryan Kalkbrenner,C,False,False,11.0,0.0,2.0,2.0,0.0,2.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,3032979,Dennis Schroder,G,False,False,16.0,8.0,2.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,6.0,1.0,2.0,3.0,4.0,-9.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,4602025,Sion James,G,False,False,13.0,4.0,2.0,0.0,0.0,0.0,2.0,2.0,0.0,2.0,3.0,0.0,0.0,0.0,0.0,-11.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,5060701,Christian Anderson,G,False,False,9.0,3.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,3.0,1.0,2.0,0.0,0.0,-10.0,espn_api
+401937104,2026,2026-12-07,Hornets,Charlotte,CHA,away,2583632,Royce O'Neale,F,False,True,,,,,,,,,,,,,,,,,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4433134,Scottie Barnes,F,True,False,39.0,54.0,7.0,7.0,1.0,0.0,3.0,2.0,5.0,23.0,38.0,1.0,3.0,7.0,10.0,22.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,5149115,Allen Graves,F,True,False,20.0,0.0,4.0,0.0,2.0,0.0,1.0,0.0,4.0,0.0,2.0,0.0,2.0,0.0,0.0,-3.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,3134908,Jakob Poeltl,C,True,False,34.0,18.0,10.0,2.0,1.0,3.0,4.0,8.0,2.0,8.0,11.0,0.0,0.0,2.0,3.0,-7.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4395724,Immanuel Quickley,G,True,False,32.0,8.0,4.0,10.0,0.0,0.0,2.0,1.0,3.0,3.0,13.0,1.0,7.0,1.0,1.0,-8.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4684272,Ja'Kobe Walter,G,True,False,30.0,5.0,4.0,1.0,1.0,0.0,2.0,2.0,2.0,1.0,4.0,1.0,2.0,2.0,2.0,-5.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4431893,Jamison Battle,F,False,False,25.0,14.0,5.0,2.0,0.0,0.0,1.0,2.0,3.0,5.0,7.0,3.0,4.0,1.0,1.0,7.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,5093267,Collin Murray-Boyles,F,False,False,14.0,6.0,4.0,2.0,1.0,2.0,1.0,0.0,4.0,2.0,5.0,1.0,2.0,1.0,2.0,0.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4432241,Jamal Shead,G,False,False,26.0,3.0,3.0,8.0,1.0,0.0,2.0,1.0,2.0,0.0,2.0,0.0,2.0,3.0,4.0,14.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4702656,Alijah Martin,G,False,False,19.0,9.0,1.0,1.0,2.0,0.0,2.0,0.0,1.0,3.0,5.0,0.0,1.0,3.0,4.0,10.0,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,2993874,Kyle Anderson,F,False,True,,,,,,,,,,,,,,,,,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4432586,Nate Bittle,C,False,True,,,,,,,,,,,,,,,,,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4397784,Malachi Smith,G,False,True,,,,,,,,,,,,,,,,,espn_api
+401937104,2026,2026-12-07,Raptors,Toronto,TOR,home,4432737,Jaden Bradley,G,False,True,,,,,,,,,,,,,,,,,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,3064514,Julius Randle,F,True,False,31.0,24.0,8.0,4.0,3.0,0.0,4.0,3.0,5.0,6.0,18.0,2.0,5.0,10.0,10.0,25.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,4278104,Michael Porter Jr.,F,True,False,32.0,21.0,6.0,1.0,2.0,0.0,0.0,0.0,6.0,8.0,14.0,5.0,8.0,0.0,0.0,26.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,5107173,Danny Wolf,F,True,False,26.0,22.0,10.0,4.0,0.0,0.0,2.0,2.0,8.0,8.0,12.0,6.0,8.0,0.0,0.0,24.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,4432194,Day'Ron Sharpe,C,True,False,28.0,4.0,9.0,5.0,1.0,2.0,3.0,2.0,7.0,2.0,4.0,0.0,0.0,0.0,0.0,30.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,5101761,Mikel Brown Jr.,G,True,False,29.0,12.0,1.0,3.0,3.0,0.0,3.0,0.0,1.0,4.0,8.0,2.0,4.0,2.0,2.0,25.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,4687718,Josh Minott,F,False,False,5.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,2.0,0.0,0.0,2.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,4702670,Grant Nelson,F,False,False,15.0,6.0,3.0,3.0,1.0,0.0,0.0,2.0,1.0,3.0,4.0,0.0,0.0,0.0,0.0,2.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,4712896,Noah Clowney,F,False,False,27.0,9.0,4.0,1.0,0.0,0.0,0.0,0.0,4.0,2.0,8.0,0.0,4.0,5.0,6.0,2.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,5105626,Tyler Bilodeau,F,False,False,5.0,3.0,2.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,2.0,1.0,1.0,0.0,0.0,2.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,3907823,Terance Mann,G,False,False,5.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,-6.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,4702177,Keon Ellis,G,False,False,18.0,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,5.0,1.0,4.0,4.0,5.0,-2.0,espn_api
+401937105,2026,2026-12-07,Nets,Brooklyn,BKN,away,5175643,Egor Demin,G,False,False,20.0,6.0,3.0,3.0,0.0,0.0,2.0,1.0,2.0,2.0,4.0,0.0,2.0,2.0,2.0,5.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4397189,Jalen Smith,F,True,False,18.0,2.0,5.0,1.0,0.0,1.0,3.0,0.0,5.0,1.0,8.0,0.0,5.0,0.0,0.0,-15.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4432822,Isaac Okoro,F,True,False,19.0,1.0,4.0,2.0,0.0,0.0,0.0,4.0,0.0,0.0,3.0,0.0,0.0,1.0,2.0,-17.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4711294,Matas Buzelis,F,True,False,21.0,8.0,4.0,3.0,0.0,1.0,3.0,0.0,4.0,2.0,7.0,2.0,4.0,2.0,2.0,-19.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,2990984,Buddy Hield,G,True,False,16.0,11.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,4.0,8.0,3.0,6.0,0.0,0.0,-11.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4395626,Tre Jones,G,True,False,24.0,10.0,5.0,6.0,3.0,0.0,1.0,2.0,3.0,4.0,12.0,0.0,2.0,2.0,2.0,-11.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4066650,Zach Collins,F,False,False,12.0,7.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,3.0,5.0,1.0,2.0,0.0,0.0,4.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4431687,Patrick Williams,F,False,False,18.0,5.0,1.0,2.0,1.0,1.0,4.0,1.0,0.0,2.0,4.0,1.0,2.0,0.0,0.0,-23.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,5044385,Leonard Miller,F,False,False,12.0,2.0,2.0,1.0,0.0,1.0,0.0,0.0,2.0,0.0,2.0,0.0,1.0,2.0,2.0,4.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,5242496,Noa Essengue,F,False,False,19.0,6.0,3.0,1.0,0.0,0.0,3.0,0.0,3.0,2.0,6.0,2.0,4.0,0.0,0.0,-1.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4278067,Nic Claxton,C,False,False,18.0,11.0,3.0,0.0,0.0,0.0,0.0,2.0,1.0,5.0,7.0,0.0,0.0,1.0,1.0,-16.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4683750,Jordan Hawkins,G,False,False,12.0,3.0,1.0,3.0,0.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0,1.0,1.0,1.0,-7.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4848625,Dailyn Swain,G,False,False,24.0,12.0,2.0,3.0,1.0,0.0,3.0,0.0,2.0,5.0,6.0,2.0,2.0,0.0,0.0,-16.0,espn_api
+401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4898010,Jaylin Sellers,G,False,False,26.0,13.0,0.0,3.0,3.0,0.0,0.0,0.0,0.0,4.0,11.0,3.0,7.0,2.0,2.0,-7.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,26.0,5.0,10.0,9.0,0.0,0.0,4.0,2.0,8.0,2.0,4.0,0.0,0.0,1.0,4.0,-1.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,22.0,13.0,8.0,1.0,0.0,0.0,2.0,3.0,5.0,3.0,9.0,2.0,4.0,5.0,6.0,-4.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,26.0,8.0,9.0,4.0,0.0,0.0,2.0,3.0,6.0,3.0,13.0,0.0,1.0,2.0,4.0,1.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,31.0,47.0,2.0,3.0,0.0,0.0,2.0,0.0,2.0,14.0,21.0,9.0,12.0,10.0,11.0,12.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4709138,Brandin Podziemski,G,True,False,37.0,12.0,9.0,1.0,1.0,0.0,0.0,2.0,7.0,4.0,11.0,3.0,8.0,1.0,4.0,0.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,2990969,Georges Niang,F,False,False,25.0,2.0,4.0,0.0,0.0,1.0,1.0,1.0,3.0,1.0,7.0,0.0,5.0,0.0,0.0,17.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4703396,Graham Ike,F,False,False,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,-2.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,3213,Al Horford,C,False,False,7.0,0.0,3.0,0.0,0.0,2.0,0.0,2.0,1.0,0.0,4.0,0.0,1.0,0.0,0.0,-1.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,False,False,18.0,14.0,11.0,1.0,0.0,1.0,1.0,5.0,6.0,6.0,11.0,0.0,0.0,2.0,2.0,-3.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,False,False,22.0,6.0,5.0,3.0,3.0,0.0,2.0,3.0,2.0,3.0,9.0,0.0,2.0,0.0,0.0,-4.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4397040,Brandon Williams,G,False,False,15.0,13.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,4.0,7.0,0.0,1.0,5.0,6.0,-6.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4897262,Will Richard,G,False,False,9.0,0.0,0.0,3.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,-4.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4897449,Malevy Leons,F,False,True,,,,,,,,,,,,,,,,,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4433149,LJ Cryer,G,False,True,,,,,,,,,,,,,,,,,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4277813,Herbert Jones,F,True,False,15.0,3.0,3.0,1.0,3.0,0.0,0.0,0.0,3.0,1.0,6.0,1.0,4.0,0.0,0.0,4.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4395628,Zion Williamson,F,True,False,32.0,29.0,9.0,3.0,1.0,1.0,3.0,3.0,6.0,10.0,17.0,2.0,4.0,7.0,10.0,-5.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4397688,Trey Murphy III,F,True,False,30.0,12.0,2.0,2.0,4.0,1.0,2.0,0.0,2.0,3.0,9.0,1.0,5.0,5.0,5.0,-6.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,5061589,Yves Missi,C,True,False,13.0,2.0,5.0,0.0,0.0,0.0,0.0,1.0,4.0,1.0,2.0,0.0,0.0,0.0,2.0,-11.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,5144091,Jeremiah Fears,G,True,False,25.0,14.0,4.0,3.0,0.0,3.0,0.0,1.0,3.0,5.0,13.0,2.0,5.0,2.0,2.0,-5.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4397136,Saddiq Bey,F,False,False,27.0,7.0,3.0,4.0,0.0,0.0,1.0,0.0,3.0,2.0,7.0,2.0,4.0,1.0,2.0,-3.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4431675,Trendon Watford,F,False,False,18.0,3.0,5.0,2.0,0.0,1.0,1.0,0.0,5.0,1.0,4.0,0.0,1.0,1.0,1.0,8.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4869780,Derik Queen,C,False,False,15.0,7.0,4.0,2.0,0.0,1.0,1.0,0.0,4.0,1.0,5.0,0.0,1.0,5.0,5.0,-1.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4277956,Jordan Poole,G,False,False,21.0,13.0,1.0,3.0,1.0,0.0,1.0,0.0,1.0,5.0,8.0,3.0,5.0,0.0,0.0,7.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4437244,Jalen Green,G,False,False,28.0,19.0,2.0,1.0,1.0,0.0,1.0,0.0,2.0,7.0,12.0,3.0,6.0,2.0,2.0,4.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,4576086,Bryce McGowens,G,False,False,15.0,10.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,3.0,5.0,2.0,4.0,2.0,2.0,3.0,espn_api
+401937106,2026,2026-12-07,Pelicans,New Orleans,NO,home,3442,DeAndre Jordan,C,False,True,,,,,,,,,,,,,,,,,espn_api
