@@ -205,6 +205,7 @@ jobs:
                    data/consistency/consistency_${{ env.TARGET }}.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
+          if [ -d data/raw/injury_snapshots ]; then git add data/raw/injury_snapshots; fi
           git diff --cached --quiet || git commit -m "⏱️ NBA pre-tip refresh — ${{ env.TARGET }}"
           git reset --hard HEAD
           git clean -fd

@@ -120,6 +120,7 @@ jobs:
             data/raw/opportunity_redistribution_status.json \
             predictions/v1_smoke_${{ env.TARGET }}.json \
             models/props_models.pkl
+          if [ -d data/raw/injury_snapshots ]; then git add data/raw/injury_snapshots; fi
           git diff --cached --quiet || git commit -m "🧪 NBA V1 live sportsbook/opportunity smoke — ${{ env.TARGET }}"
           # Discard generated files intentionally excluded from the evidence commit
           # so rebase cannot be blocked by an unstaged working tree.

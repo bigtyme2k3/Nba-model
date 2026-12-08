@@ -94,6 +94,7 @@ jobs:
             data/raw/opportunity_redistribution_status.json \
             predictions/v1_research_${{ env.TARGET }}.json \
             data/tracking/nba_v1_readiness.json
+          if [ -d data/raw/injury_snapshots ]; then git add data/raw/injury_snapshots; fi
           git diff --cached --quiet || git commit -m "🧪 NBA V1 research prediction smoke — ${{ env.TARGET }}"
           git reset --hard HEAD
           git clean -fd

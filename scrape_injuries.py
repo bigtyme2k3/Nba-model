@@ -137,6 +137,21 @@ def load_overrides(out_dir:str,target_date:str)->list:
     return rows
 
 
+def archive_snapshot(df:pd.DataFrame,out_dir:str,target_date:str,taken:datetime|None=None)->str:
+    """Keep every scrape, immutably, so research can use only reports published before a forecast.
+
+    Path: <out>/injury_snapshots/<date>/injuries_<UTC write time>.csv.gz. The write time is at or
+    after every row's scraped_at, so selecting snapshots by file time never leaks later news.
+    Empty scrapes are archived too: they record that the feed was checked.
+    """
+    taken=(taken or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    folder=os.path.join(out_dir,"injury_snapshots",target_date);os.makedirs(folder,exist_ok=True)
+    stem=f"injuries_{taken.strftime('%Y%m%dT%H%M%SZ')}";path=os.path.join(folder,stem+".csv.gz");n=1
+    while os.path.exists(path):
+        path=os.path.join(folder,f"{stem}_{n}.csv.gz");n+=1
+    df.to_csv(path,index=False,compression="gzip");return path
+
+
 def fetch_all_injuries(out_dir:str,target_date:str)->pd.DataFrame:
     print(f"Fetching injury reports for {target_date}...")
     rows,league_error=fetch_league_injuries()
@@ -159,7 +174,8 @@ def fetch_all_injuries(out_dir:str,target_date:str)->pd.DataFrame:
             if "game_date" in hist.columns:hist=hist[hist["game_date"]!=target_date]
             pd.concat([hist,df],ignore_index=True).to_csv(hist_path,index=False)
         else:df.to_csv(hist_path,index=False)
-    print(f"  Saved → {today_path} ({len(df)} rows)");print(f"  Saved → {dated_path}");return df
+    archived=archive_snapshot(df,out_dir,target_date)
+    print(f"  Saved → {today_path} ({len(df)} rows)");print(f"  Saved → {dated_path}");print(f"  Archived → {archived}");return df
 
 
 def reallocate_minutes(injuries_df:pd.DataFrame,games:list,default_minutes:dict|None=None,bench_depth:dict|None=None)->dict:
