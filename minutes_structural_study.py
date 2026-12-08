@@ -15,7 +15,7 @@ import math
 import random
 import tempfile
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -85,16 +85,40 @@ class TeamHistory:
         return sum((g, key) in self.played for g in games) / len(games) if games else 0.0
 
 
-def read_snapshot(root, day):
-    path = root / "data/raw" / f"injuries_{day}.csv"
-    if not path.exists():
-        return None, None
+def load_snapshot(path):
     snap = pd.read_csv(path)
-    taken = {stamp(x) for x in snap.get("scraped_at", pd.Series(dtype=str)).dropna()}
-    if len(taken) != 1 or None in taken:
-        return None, None
     snap["key"] = snap["player"].map(norm)
-    return snap, next(iter(taken))
+    return snap
+
+
+def list_snapshots(root, day):
+    """Injury snapshots for `day`, oldest first, as (taken_utc, path).
+
+    Archived scrapes (data/raw/injury_snapshots/<day>/injuries_<UTC write time>.csv.gz) are
+    timed by their write time, which is at or after every row's scraped_at. The daily file
+    (data/raw/injuries_<day>.csv, overwritten by each scrape) is timed by its single scraped_at.
+    """
+    found = []
+    for path in sorted((root / "data/raw/injury_snapshots" / day).glob("injuries_*.csv.gz")):
+        stem = path.name[len("injuries_"):].split(".")[0].split("_")[0]
+        try:
+            taken = datetime.strptime(stem, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        found.append((taken, path))
+    daily = root / "data/raw" / f"injuries_{day}.csv"
+    if daily.exists():
+        taken = {stamp(x) for x in pd.read_csv(daily, usecols=lambda c: c == "scraped_at")
+                 .get("scraped_at", pd.Series(dtype=str)).dropna()}
+        if len(taken) == 1 and None not in taken:
+            found.append((next(iter(taken)), daily))
+    return sorted(found, key=lambda x: (x[0], str(x[1])))
+
+
+def pick_snapshot(snapshots, generated):
+    """Latest snapshot taken at or before the forecast time, or None."""
+    usable = [s for s in snapshots if snapshot_usable(s[0], generated)]
+    return usable[-1] if usable else None
 
 
 def snapshot_usable(taken, generated):
@@ -232,8 +256,8 @@ def evaluate_date(day, root, logs):
     cov = {"date": ds}
     if not box_path.exists() or not ex_path.exists():
         return {**cov, "status": "MISSING_INPUT"}, [], []
-    snapshot, taken = read_snapshot(root, ds)
-    if snapshot is None:
+    snapshots = list_snapshots(root, ds)
+    if not snapshots:
         return {**cov, "status": "NO_INJURY_SNAPSHOT"}, [], []
 
     raw = read_json(ex_path).get("rows", [])
@@ -244,22 +268,29 @@ def evaluate_date(day, root, logs):
     slate = {t for r in raw if r.get("date") == ds and r.get("game") for t in r["game"].split(" @ ")}
     profiles = prior_profiles(logs, ds)
     history = TeamHistory(logs, ds)
-    out = out_keys(snapshot)
     team_of = dict(zip(profiles["key"], profiles["team"]))
-    d1 = v1_deltas(profiles, snapshot, ds, slate)
-    d3 = v1_deltas(m3_profiles(profiles, snapshot, history), snapshot, ds, slate)
-    m5 = {t: m5_adds(profiles, out, history, ds, t) for t in slate}
-    sit = {t: situation(t, out, profiles, history) for t in slate}
     base_r = dict(zip(profiles["key"], pd.to_numeric(profiles["projected_minutes"], errors="coerce")))
+    states = {}
 
-    def build(key, base, v1, actual, role, tag):
+    def state(snap):
+        """Model adjustments given one injury snapshot (computed once per snapshot)."""
+        if snap[1] not in states:
+            frame = load_snapshot(snap[1])
+            out = out_keys(frame)
+            m5 = {t: m5_adds(profiles, out, history, ds, t) for t in slate}
+            states[snap[1]] = {
+                "taken": snap[0], "out": out, "d1": v1_deltas(profiles, frame, ds, slate),
+                "d3": v1_deltas(m3_profiles(profiles, frame, history), frame, ds, slate), "m5": m5,
+                "sit": {t: situation(t, out, profiles, history) for t in slate}}
+        return states[snap[1]]
+
+    def build(st, key, base, v1, actual, role, tag):
         team = team_of.get(key)
-        row = {"date": ds, "player": key, "team": team, "role": role, "actual": actual, "set": tag,
-               "situation": sit.get(team, "UNKNOWN"),
-               "M0": base, "M1": v1, "M2": base + SHRINK_WEIGHT * (v1 - base),
-               "M3": base + d3.get(key, 0.0), "M5": base + m5[team][0].get(key, 0.0),
-               "M1r": base + d1.get(key, 0.0)}
-        return row
+        return {"date": ds, "player": key, "team": team, "role": role, "actual": actual, "set": tag,
+                "situation": st["sit"].get(team, "UNKNOWN"), "snapshot_utc": st["taken"].isoformat(),
+                "M0": base, "M1": v1, "M2": base + SHRINK_WEIGHT * (v1 - base),
+                "M3": base + st["d3"].get(key, 0.0), "M5": base + st["m5"][team][0].get(key, 0.0),
+                "M1r": base + st["d1"].get(key, 0.0)}
 
     # Primary: the archived, matched prop sample (identical to the minutes V2 study rows).
     prop, excl = [], defaultdict(int)
@@ -268,28 +299,32 @@ def evaluate_date(day, root, logs):
         key = norm(r["player"])
         by_game_ref[norm(r["game"])].append(stamp(r["generated"]))
         box = actuals.get(game_key(r["game"], r["player"]))
-        if not snapshot_usable(taken, r["generated"]):
+        snap = pick_snapshot(snapshots, r["generated"])
+        if snap is None:
             excl["SNAPSHOT_AFTER_PREDICTION"] += 1
             continue
+        st = state(snap)
         if team_of.get(key) not in slate:
             excl["NO_PRIOR_PROFILE_ON_SLATE_TEAM"] += 1
             continue
-        if key in out:
+        if key in st["out"]:
             excl["LISTED_OUT_BUT_PLAYED"] += 1
             continue
-        row = build(key, r["base"], r["projected"], r["actual"], r.get("role"), "PROP")
+        row = build(st, key, r["base"], r["projected"], r["actual"], r.get("role"), "PROP")
         row["overtime"] = totals.get((box["game_id"], box.get("team_abbr")), 0) > REGULATION_MAX
         row["recon_base"] = base_r.get(key)
         prop.append(row)
 
-    # Secondary: every player who played on a team whose snapshot predates that game's
-    # latest archived pre-tip prediction, including players without props. Reconstructed bases.
+    # Secondary: every player who played, including players without props, using the latest
+    # snapshot taken before that game's latest archived pre-tip prediction. Reconstructed bases.
     full = []
     for (game_n, player_n), box in actuals.items():
         if box is None or not by_game_ref.get(game_n):
             continue
-        if not snapshot_usable(taken, max(by_game_ref[game_n]).isoformat()):
+        snap = pick_snapshot(snapshots, max(by_game_ref[game_n]).isoformat())
+        if snap is None:
             continue
+        st = state(snap)
         try:
             actual = float(box.get("minutes") or 0)
         except ValueError:
@@ -298,18 +333,19 @@ def evaluate_date(day, root, logs):
             continue
         key = player_n
         base = base_r.get(key)
-        if base is None or pd.isna(base) or team_of.get(key) not in slate or key in out:
+        if base is None or pd.isna(base) or team_of.get(key) not in slate or key in st["out"]:
             continue
         prof = profiles[profiles["key"] == key].iloc[0]
-        v1 = base + d1.get(key, 0.0)
-        row = build(key, float(base), v1, actual, prof["projected_role"], "FULL")
+        v1 = base + st["d1"].get(key, 0.0)
+        row = build(st, key, float(base), v1, actual, prof["projected_role"], "FULL")
         row["overtime"] = totals.get((box["game_id"], box.get("team_abbr")), 0) > REGULATION_MAX
         full.append(row)
 
     cov.update({"status": "GRADED" if prop or full else "NO_ELIGIBLE_ROWS",
-                "snapshot_utc": taken.isoformat(), "prop_rows": len(prop), "full_rows": len(full),
-                "excluded": dict(excl), "overtime_prop_rows": sum(r["overtime"] for r in prop),
-                "m5_room": {t: round(v[1]["room"], 2) for t, v in m5.items()}})
+                "snapshots_available": len(snapshots),
+                "snapshots_used": sorted(v["taken"].isoformat() for v in states.values()),
+                "prop_rows": len(prop), "full_rows": len(full),
+                "excluded": dict(excl), "overtime_prop_rows": sum(r["overtime"] for r in prop)})
     return cov, prop, full
 
 
@@ -351,7 +387,7 @@ def run(start, end, root=Path(".")):
             "secondary_full_rotation_regulation": report(
                 [dict(r, M1=r["M1r"]) for r in full if not r["overtime"]]),
             "limitations": [
-                "One injury snapshot per date; rows predicted before it are excluded, not imputed.",
+                "Each row uses the latest injury snapshot taken at or before its forecast; rows with none are excluded.",
                 "M3 and M5 deltas come from reconstructed prior-only profiles; M0/M1/M2 are archived.",
                 "M5 never subtracts minutes and ignores QUESTIONABLE/DOUBTFUL uncertainty.",
                 "Retrospective dates informed the design; they are exploratory, not confirmation.",

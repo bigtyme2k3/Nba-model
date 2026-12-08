@@ -5,8 +5,8 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
-from minutes_structural_study import (TeamHistory, date_bootstrap, m3_profiles, m5_adds, metrics,
-                                      run, situation, snapshot_usable)
+from minutes_structural_study import (TeamHistory, date_bootstrap, list_snapshots, m3_profiles, m5_adds,
+                                      metrics, pick_snapshot, run, situation, snapshot_usable)
 
 DAY = "2026-12-10"
 
@@ -35,6 +35,27 @@ class StructuralStudyTests(unittest.TestCase):
         self.assertTrue(snapshot_usable(taken, "2026-12-07T00:52:30+00:00"))
         self.assertFalse(snapshot_usable(taken, "2026-12-06T19:21:39+00:00"))
         self.assertFalse(snapshot_usable(None, "2026-12-07T00:52:30+00:00"))
+
+    def test_latest_snapshot_before_forecast_is_used(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            arch = root / "data/raw/injury_snapshots" / DAY
+            arch.mkdir(parents=True)
+            for name in ("injuries_20261210T180000Z.csv.gz", "injuries_20261210T230000Z.csv.gz",
+                         "injuries_20261210T230000Z_1.csv.gz"):
+                snapshot(["x"]).drop(columns=["key"]).to_csv(arch / name, index=False, compression="gzip")
+            snapshot(["x"]).drop(columns=["key"]).assign(scraped_at="2026-12-11T01:00:00+00:00").to_csv(
+                root / "data/raw" / f"injuries_{DAY}.csv", index=False)
+            snaps = list_snapshots(root, DAY)
+            self.assertEqual([s[1].name for s in snaps],
+                             ["injuries_20261210T180000Z.csv.gz", "injuries_20261210T230000Z.csv.gz",
+                              "injuries_20261210T230000Z_1.csv.gz", f"injuries_{DAY}.csv"])
+            self.assertIsNone(pick_snapshot(snaps, "2026-12-10T17:59:59+00:00"))
+            self.assertEqual(pick_snapshot(snaps, "2026-12-10T22:00:00+00:00")[1].name,
+                             "injuries_20261210T180000Z.csv.gz")
+            self.assertEqual(pick_snapshot(snaps, "2026-12-10T23:30:00+00:00")[1].name,
+                             "injuries_20261210T230000Z_1.csv.gz")
+            self.assertEqual(pick_snapshot(snaps, "2026-12-11T02:00:00+00:00")[1].name, f"injuries_{DAY}.csv")
 
     def test_previous_game_rule(self):
         h = TeamHistory(logs(), DAY)

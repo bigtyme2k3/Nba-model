@@ -22,10 +22,12 @@
 - **Data provenance / leakage rules:**
   - Baselines and profiles are rebuilt with V1's `build_profiles` from box scores dated before the
     slate only. Team history and participation are also prior-only.
-  - Pregame OUT lists come only from the archived daily injury snapshot
-    (`data/raw/injuries_<date>.csv`), and only when its `scraped_at` is at or before the archived
-    prediction time of the row (prop sample) or of the game's latest pre-tip prediction (full
-    rotation). Otherwise the row is excluded and counted as `SNAPSHOT_AFTER_PREDICTION`.
+  - Pregame OUT lists come only from archived injury snapshots: every scrape in
+    `data/raw/injury_snapshots/<date>/` (timed by write time, from PR #37) plus the daily
+    `data/raw/injuries_<date>.csv` (timed by its `scraped_at`). Each row uses the latest snapshot
+    taken at or before its archived prediction time (prop sample) or the game's latest pre-tip
+    prediction (full rotation). Rows with none are excluded and counted as
+    `SNAPSHOT_AFTER_PREDICTION`.
     Actual postgame participation is never used for availability.
   - Overtime games (team box minutes > 242) are graded separately.
 - **Metrics:** MAE, RMSE, signed bias, within 3 and within 5 minutes. Paired date-block bootstrap
@@ -70,8 +72,8 @@ players outside its pool (call-ups, players returning after more than 14 days), 
 That is a candidate revision for a separate, newly frozen version; it is not changed here.
 
 ## Known limitations
-- One injury snapshot per date; most early-game rows are unusable retrospectively and prospectively
-  until each injury scrape is archived with its timestamp (a collector change needing owner approval).
+- Retrospective dates have one injury snapshot each, so most early-game rows are unusable. From the
+  date the snapshot archive (PR #37) is live, each forecast can use the report published just before it.
 - M3 and M5 deltas come from reconstructed profiles; M0, M1 and M2 are archived values.
 - Small deep-reserve prop sample (n = 4); use the secondary evaluation for reserves.
 - Dates and players are dependent; retrospective results are exploratory, not confirmation.
