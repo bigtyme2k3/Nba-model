@@ -1,0 +1,371 @@
+"""Read-only structural minutes study: M3 (newly absent donors) and M5-lite (team budget).
+
+Research only. No V1, calibration, availability, publication, workflow or paid-API changes.
+V1's own redistribution code is called unchanged on reconstructed prior-only inputs written
+to a temporary directory. See research/MINUTES_STRUCTURAL_STUDY.md for the frozen protocol.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import csv
+import io
+import json
+import math
+import random
+import tempfile
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+import pandas as pd
+
+from build_player_features import build_profiles
+from minutes_calibration import adjusted_rows, box_index, game_key, grade, norm, read_json, stamp
+from minutes_v2_study import eligible
+from opportunity_redistribution import build_opportunity_adjustments
+
+PROSPECTIVE_FROM = date(2026, 12, 10)
+SHRINK_WEIGHT = 0.25          # M2, unchanged from the minutes V2 study
+TEAM_BUDGET = 240.0           # regulation team minutes
+MAX_MINUTES = 40.0            # V1's individual cap, reused as M5 headroom ceiling
+RECENT_DAYS = 14              # V1's recent-rotation window for recipients
+PARTICIPATION_GAMES = 10      # team games used for each player's participation rate
+REGULATION_MAX = 242.0        # team box minutes above this = overtime game
+DEEP_RESERVE_MINUTES = 15.0   # baseline below this = deep reserve
+HISTORY_DAYS = 300            # profile lookback (V1 profiles drop players idle > 240 days)
+MODELS = ("M0", "M1", "M2", "M3", "M5")
+BOOTSTRAP_DRAWS = 2000
+BOOTSTRAP_SEED = 20261210
+LOG_COLUMNS = ["game_id", "game_date", "player", "player_id", "team", "position", "starter",
+               "actual_minutes", "usage_actual", "ts_pct_actual", "pts", "reb", "ast", "threes", "pra"]
+
+
+# ---------------------------------------------------------------- prior-only state
+
+def load_logs(root):
+    logs = pd.read_csv(root / "data/processed/player_logs.csv", usecols=LOG_COLUMNS, low_memory=False)
+    logs["game_date"] = pd.to_datetime(logs["game_date"], errors="coerce")
+    logs["starter"] = logs["starter"].astype(str).str.lower().isin({"true", "1", "yes"})
+    logs["actual_minutes"] = pd.to_numeric(logs["actual_minutes"], errors="coerce")
+    logs = logs[logs["game_date"].notna() & logs["actual_minutes"].fillna(0).gt(0)].copy()
+    logs["key"] = logs["player"].map(norm)
+    return logs
+
+
+def prior_profiles(logs, day):
+    """V1's own profile builder, fed only box scores dated before `day`."""
+    d = pd.Timestamp(day)
+    prior = logs[(logs["game_date"] < d) & (logs["game_date"] >= d - pd.Timedelta(days=HISTORY_DAYS))]
+    profiles, _ = build_profiles(prior.drop(columns=["key"]))
+    if not profiles.empty:
+        profiles["key"] = profiles["player"].map(norm)
+    return profiles
+
+
+class TeamHistory:
+    """Team game order and participation, prior to `day` only."""
+
+    def __init__(self, logs, day):
+        d = pd.Timestamp(day)
+        prior = logs[(logs["game_date"] < d) & (logs["game_date"] >= d - pd.Timedelta(days=HISTORY_DAYS))]
+        games = prior[["team", "game_id", "game_date"]].drop_duplicates()
+        self.order = {t: g.sort_values(["game_date", "game_id"])["game_id"].tolist()
+                      for t, g in games.groupby("team")}
+        self.played = set(zip(prior["game_id"], prior["key"]))
+        last = {t: g[-1] for t, g in self.order.items() if g}
+        self.last_players = {t: set(prior.loc[(prior["team"] == t) & (prior["game_id"] == gid), "key"])
+                             for t, gid in last.items()}
+
+    def previous_game_players(self, team):
+        return self.last_players.get(team, set())
+
+    def participation(self, team, key):
+        games = self.order.get(team, [])[-PARTICIPATION_GAMES:]
+        return sum((g, key) in self.played for g in games) / len(games) if games else 0.0
+
+
+def read_snapshot(root, day):
+    path = root / "data/raw" / f"injuries_{day}.csv"
+    if not path.exists():
+        return None, None
+    snap = pd.read_csv(path)
+    taken = {stamp(x) for x in snap.get("scraped_at", pd.Series(dtype=str)).dropna()}
+    if len(taken) != 1 or None in taken:
+        return None, None
+    snap["key"] = snap["player"].map(norm)
+    return snap, next(iter(taken))
+
+
+def snapshot_usable(taken, generated):
+    """Leakage guard: an injury snapshot may inform a forecast only if taken at or before it."""
+    g = stamp(generated)
+    return taken is not None and g is not None and taken <= g
+
+
+def out_keys(snapshot):
+    return set(snapshot.loc[snapshot["severity"].astype(str).str.upper().eq("OUT"), "key"])
+
+
+# ---------------------------------------------------------------- models
+
+def v1_deltas(profiles, snapshot, day, slate_teams):
+    """Run V1's unchanged redistribution on the given inputs; return key -> minutes delta."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        prof_path, inj_path = tmp / "profiles.csv", tmp / "injuries.csv"
+        profiles.drop(columns=["key"]).to_csv(prof_path, index=False)
+        snapshot.drop(columns=["key"]).to_csv(inj_path, index=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            mapping = build_opportunity_adjustments(day, prof_path, inj_path, tmp, set(slate_teams))
+    return {norm(p): float(r["adjusted_minutes"]) - float(r["base_minutes"]) for p, r in mapping.items()}
+
+
+def m3_profiles(profiles, snapshot, history):
+    """M3: an OUT player donates only if he played his team's previous game.
+
+    Implemented by aging other OUT players' last_game_date past V1's 10-day donor window,
+    so V1 still zeroes them but treats their absence as already in the baselines.
+    """
+    out = out_keys(snapshot)
+    p = profiles.copy()
+    stale = [i for i, r in p.iterrows()
+             if r["key"] in out and r["key"] not in history.previous_game_players(r["team"])]
+    p.loc[stale, "last_game_date"] = "1900-01-01"
+    return p
+
+
+def m5_adds(profiles, out, history, day, team):
+    """M5-lite: fill only the real room in a 240-minute budget.
+
+    Pool = recent-rotation players of `team` with a baseline who are not OUT (props or not).
+    Expected team minutes = sum(baseline * participation over last 10 team games).
+    Room = max(0, 240 - expected). Room goes to the pool in proportion to
+    participation * headroom (40 - baseline), capped at headroom. Never subtracts minutes.
+    """
+    d = pd.Timestamp(day)
+    pool = profiles[(profiles["team"] == team) & ~profiles["key"].isin(out)
+                    & pd.to_numeric(profiles["projected_minutes"], errors="coerce").notna()]
+    pool = pool[(d - pd.to_datetime(pool["last_game_date"])).dt.days.between(0, RECENT_DAYS)]
+    base = {r["key"]: float(r["projected_minutes"]) for _, r in pool.iterrows()}
+    part = {k: history.participation(team, k) for k in base}
+    expected = sum(base[k] * part[k] for k in base)
+    room = max(0.0, TEAM_BUDGET - expected)
+    weight = {k: part[k] * max(0.0, MAX_MINUTES - base[k]) for k in base}
+    total = sum(weight.values())
+    adds = {k: min(room * weight[k] / total, max(0.0, MAX_MINUTES - base[k])) if total > 0 else 0.0
+            for k in base}
+    return adds, {"pool": len(base), "expected": expected, "room": room}
+
+
+# ---------------------------------------------------------------- evaluation
+
+def metrics(rows, model):
+    errors = [r[model] - r["actual"] for r in rows]
+    n = len(errors)
+    if not n:
+        return {"n": 0}
+    return {"n": n, "mae": sum(map(abs, errors)) / n, "rmse": math.sqrt(sum(e * e for e in errors) / n),
+            "bias": sum(errors) / n, "within_3": sum(abs(e) <= 3 for e in errors) / n,
+            "within_5": sum(abs(e) <= 5 for e in errors) / n}
+
+
+def date_bootstrap(rows, candidate, control, draws=BOOTSTRAP_DRAWS, seed=BOOTSTRAP_SEED):
+    """Paired MAE difference (candidate - control), resampling whole slate dates."""
+    blocks = defaultdict(lambda: [0.0, 0])
+    for r in rows:
+        b = blocks[r["date"]]
+        b[0] += abs(r[candidate] - r["actual"]) - abs(r[control] - r["actual"])
+        b[1] += 1
+    dates = sorted(blocks)
+    out = {"candidate": candidate, "control": control, "dates": len(dates), "n": len(rows)}
+    if len(dates) < 2:
+        return {**out, "status": "INSUFFICIENT_DATES"}
+    rng = random.Random(seed)
+    stats = sorted(sum(blocks[d][0] for d in picks) / sum(blocks[d][1] for d in picks)
+                   for picks in ([rng.choice(dates) for _ in dates] for _ in range(draws)))
+    return {**out, "status": "OK", "mae_diff": sum(b[0] for b in blocks.values()) / len(rows),
+            "ci95": [stats[int(.025 * draws)], stats[int(.975 * draws) - 1]],
+            "share_candidate_better": sum(s < 0 for s in stats) / draws}
+
+
+def group_rows(rows):
+    return {"all": rows,
+            "starter": [r for r in rows if r["role"] == "STARTER"],
+            "bench_or_mixed": [r for r in rows if r["role"] in {"BENCH", "MIXED"}],
+            "deep_reserve": [r for r in rows if r["M0"] < DEEP_RESERVE_MINUTES],
+            "new_absence_team": [r for r in rows if r["situation"] == "NEW_ABSENCE"],
+            "prolonged_absence_only": [r for r in rows if r["situation"] == "PROLONGED_ONLY"],
+            "no_absence_team": [r for r in rows if r["situation"] == "NO_ABSENCE"]}
+
+
+def report(rows, models=MODELS):
+    out = {}
+    for name, g in group_rows(rows).items():
+        out[name] = {"metrics": {m: metrics(g, m) for m in models},
+                     "vs_M0": {m: date_bootstrap(g, m, "M0") for m in models if m != "M0"},
+                     "vs_M1": {m: date_bootstrap(g, m, "M1") for m in models if m not in {"M0", "M1"}}}
+    return out
+
+
+def situation(team, out, profiles, history):
+    on_team = set(profiles.loc[profiles["team"] == team, "key"]) & out
+    if on_team & history.previous_game_players(team):
+        return "NEW_ABSENCE"
+    return "PROLONGED_ONLY" if on_team else "NO_ABSENCE"
+
+
+def team_totals(box_rows):
+    totals = defaultdict(float)
+    for r in box_rows:
+        try:
+            totals[(r["game_id"], r.get("team_abbr"))] += float(r.get("minutes") or 0)
+        except ValueError:
+            pass
+    return totals
+
+
+def evaluate_date(day, root, logs):
+    ds = day.isoformat()
+    box_path = root / "data/raw" / f"result_player_box_{ds}.csv"
+    ex_path = root / "data/tracking/execution_daily" / f"{ds}.json"
+    cov = {"date": ds}
+    if not box_path.exists() or not ex_path.exists():
+        return {**cov, "status": "MISSING_INPUT"}, [], []
+    snapshot, taken = read_snapshot(root, ds)
+    if snapshot is None:
+        return {**cov, "status": "NO_INJURY_SNAPSHOT"}, [], []
+
+    raw = read_json(ex_path).get("rows", [])
+    with box_path.open(newline="", encoding="utf-8") as f:
+        box_rows = list(csv.DictReader(f))
+    actuals = box_index(box_rows, ds)
+    totals = team_totals(box_rows)
+    slate = {t for r in raw if r.get("date") == ds and r.get("game") for t in r["game"].split(" @ ")}
+    profiles = prior_profiles(logs, ds)
+    history = TeamHistory(logs, ds)
+    out = out_keys(snapshot)
+    team_of = dict(zip(profiles["key"], profiles["team"]))
+    d1 = v1_deltas(profiles, snapshot, ds, slate)
+    d3 = v1_deltas(m3_profiles(profiles, snapshot, history), snapshot, ds, slate)
+    m5 = {t: m5_adds(profiles, out, history, ds, t) for t in slate}
+    sit = {t: situation(t, out, profiles, history) for t in slate}
+    base_r = dict(zip(profiles["key"], pd.to_numeric(profiles["projected_minutes"], errors="coerce")))
+
+    def build(key, base, v1, actual, role, tag):
+        team = team_of.get(key)
+        row = {"date": ds, "player": key, "team": team, "role": role, "actual": actual, "set": tag,
+               "situation": sit.get(team, "UNKNOWN"),
+               "M0": base, "M1": v1, "M2": base + SHRINK_WEIGHT * (v1 - base),
+               "M3": base + d3.get(key, 0.0), "M5": base + m5[team][0].get(key, 0.0),
+               "M1r": base + d1.get(key, 0.0)}
+        return row
+
+    # Primary: the archived, matched prop sample (identical to the minutes V2 study rows).
+    prop, excl = [], defaultdict(int)
+    by_game_ref = defaultdict(list)
+    for r in eligible(grade(adjusted_rows(raw, ds), actuals, ds)):
+        key = norm(r["player"])
+        by_game_ref[norm(r["game"])].append(stamp(r["generated"]))
+        box = actuals.get(game_key(r["game"], r["player"]))
+        if not snapshot_usable(taken, r["generated"]):
+            excl["SNAPSHOT_AFTER_PREDICTION"] += 1
+            continue
+        if team_of.get(key) not in slate:
+            excl["NO_PRIOR_PROFILE_ON_SLATE_TEAM"] += 1
+            continue
+        if key in out:
+            excl["LISTED_OUT_BUT_PLAYED"] += 1
+            continue
+        row = build(key, r["base"], r["projected"], r["actual"], r.get("role"), "PROP")
+        row["overtime"] = totals.get((box["game_id"], box.get("team_abbr")), 0) > REGULATION_MAX
+        row["recon_base"] = base_r.get(key)
+        prop.append(row)
+
+    # Secondary: every player who played on a team whose snapshot predates that game's
+    # latest archived pre-tip prediction, including players without props. Reconstructed bases.
+    full = []
+    for (game_n, player_n), box in actuals.items():
+        if box is None or not by_game_ref.get(game_n):
+            continue
+        if not snapshot_usable(taken, max(by_game_ref[game_n]).isoformat()):
+            continue
+        try:
+            actual = float(box.get("minutes") or 0)
+        except ValueError:
+            continue
+        if actual <= 0 or str(box.get("did_not_play")).lower() == "true":
+            continue
+        key = player_n
+        base = base_r.get(key)
+        if base is None or pd.isna(base) or team_of.get(key) not in slate or key in out:
+            continue
+        prof = profiles[profiles["key"] == key].iloc[0]
+        v1 = base + d1.get(key, 0.0)
+        row = build(key, float(base), v1, actual, prof["projected_role"], "FULL")
+        row["overtime"] = totals.get((box["game_id"], box.get("team_abbr")), 0) > REGULATION_MAX
+        full.append(row)
+
+    cov.update({"status": "GRADED" if prop or full else "NO_ELIGIBLE_ROWS",
+                "snapshot_utc": taken.isoformat(), "prop_rows": len(prop), "full_rows": len(full),
+                "excluded": dict(excl), "overtime_prop_rows": sum(r["overtime"] for r in prop),
+                "m5_room": {t: round(v[1]["room"], 2) for t, v in m5.items()}})
+    return cov, prop, full
+
+
+def fidelity(rows):
+    """How closely reconstruction reproduces archived V1 (base and redistribution delta)."""
+    pairs = [(r["recon_base"], r["M0"]) for r in rows if r.get("recon_base") is not None
+             and not pd.isna(r["recon_base"])]
+    deltas = [(r["M1r"] - r["M0"], r["M1"] - r["M0"]) for r in rows]
+    mean_abs = lambda xs: sum(abs(a - b) for a, b in xs) / len(xs) if xs else None
+    return {"base_mae_recon_vs_archived": mean_abs(pairs), "base_pairs": len(pairs),
+            "delta_mae_recon_vs_archived": mean_abs(deltas),
+            "delta_mean_recon": sum(a for a, _ in deltas) / len(deltas) if deltas else None,
+            "delta_mean_archived": sum(b for _, b in deltas) / len(deltas) if deltas else None}
+
+
+def run(start, end, root=Path(".")):
+    if end < start or (end - start).days > 119:
+        raise ValueError("Require an ordered range of at most 120 calendar days")
+    if start < PROSPECTIVE_FROM <= end:
+        raise ValueError("Do not mix retrospective and prospective dates")
+    logs = load_logs(root)
+    coverage, prop, full = [], [], []
+    for i in range((end - start).days + 1):
+        cov, p, f = evaluate_date(start + timedelta(days=i), root, logs)
+        coverage.append(cov)
+        prop.extend(p)
+        full.extend(f)
+    reg = [r for r in prop if not r["overtime"]]
+    return {"policy": "READ_ONLY_RESEARCH_NO_LIVE_CHANGES",
+            "period": "PROSPECTIVE" if start >= PROSPECTIVE_FROM else "RETROSPECTIVE",
+            "start": start.isoformat(), "end": end.isoformat(), "models": {
+                "M0": "archived baseline", "M1": "archived V1", "M2": "baseline + .25 x V1 delta",
+                "M3": "baseline + V1 code with donors limited to players in team's previous game",
+                "M5": "baseline + share of real room in a 240-minute team budget"},
+            "coverage": coverage, "fidelity": fidelity(prop),
+            "primary_props_regulation": report(reg),
+            "props_m1_reconstructed_check": report(reg, ("M0", "M1", "M1r", "M3")).get("all"),
+            "props_overtime": {m: metrics([r for r in prop if r["overtime"]], m) for m in MODELS},
+            "secondary_full_rotation_regulation": report(
+                [dict(r, M1=r["M1r"]) for r in full if not r["overtime"]]),
+            "limitations": [
+                "One injury snapshot per date; rows predicted before it are excluded, not imputed.",
+                "M3 and M5 deltas come from reconstructed prior-only profiles; M0/M1/M2 are archived.",
+                "M5 never subtracts minutes and ignores QUESTIONABLE/DOUBTFUL uncertainty.",
+                "Retrospective dates informed the design; they are exploratory, not confirmation.",
+                "Actual minutes are used only to grade fixed forecasts."]}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--start", required=True, type=date.fromisoformat)
+    p.add_argument("--end", required=True, type=date.fromisoformat)
+    p.add_argument("--root", type=Path, default=Path("."))
+    a = p.parse_args()
+    print(json.dumps(run(a.start, a.end, a.root), indent=2, allow_nan=False, default=str))
+
+
+if __name__ == "__main__":
+    main()
