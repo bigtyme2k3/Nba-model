@@ -90,6 +90,23 @@ class StructuralStudyTests(unittest.TestCase):
         self.assertGreater(adds["b1"], adds["s2"])        # more headroom, more minutes
         self.assertGreater(adds["s2"], adds["star"])      # higher participation, more minutes
 
+    def test_m5b_counts_previous_game_players_as_active(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"star": 34, "s2": 34, "s3": 34, "s4": 34, "s5": 34, "b1": 20, "b2": 30, "new": 30})
+        adds, info = m5_adds(p, set(), h, DAY, "A", active_last_game=True)
+        # b2 and new played the previous game (g2): participation 1. star missed it: stays 1/2.
+        self.assertAlmostEqual(info["expected"], 233.0)
+        self.assertAlmostEqual(info["room"], 7.0)
+        self.assertAlmostEqual(sum(adds.values()), 7.0)
+        self.assertAlmostEqual(adds["b2"], adds["new"])
+        self.assertGreater(adds["b2"], adds["star"])
+
+    def test_m5b_equals_m5_when_everyone_played_last_game(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"s2": 30, "s3": 30, "s4": 30, "s5": 30, "b1": 20})
+        self.assertEqual(m5_adds(p, set(), h, DAY, "A"),
+                         m5_adds(p, set(), h, DAY, "A", active_last_game=True))
+
     def test_m5_never_subtracts_over_budget(self):
         h = TeamHistory(logs(), DAY)
         p = profiles({k: 40 for k in ("s2", "s3", "s4", "s5", "b1", "b2", "new")})
@@ -116,19 +133,31 @@ class StructuralStudyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(date(2026, 12, 9), date(2026, 12, 10))
 
+    @staticmethod
+    def empty_root(tmp):
+        root = Path(tmp)
+        (root / "data/processed").mkdir(parents=True)
+        pd.DataFrame(columns=["game_id", "game_date", "player", "player_id", "team", "position",
+                              "starter", "actual_minutes", "usage_actual", "ts_pct_actual",
+                              "pts", "reb", "ast", "threes", "pra"]).to_csv(
+            root / "data/processed/player_logs.csv", index=False)
+        return root
+
     def test_missing_inputs_are_counted_and_nothing_written(self):
         with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "data/processed").mkdir(parents=True)
-            pd.DataFrame(columns=["game_id", "game_date", "player", "player_id", "team", "position",
-                                  "starter", "actual_minutes", "usage_actual", "ts_pct_actual",
-                                  "pts", "reb", "ast", "threes", "pra"]).to_csv(
-                root / "data/processed/player_logs.csv", index=False)
+            root = self.empty_root(tmp)
             before = sorted(root.rglob("*"))
             result = run(date(2026, 12, 10), date(2026, 12, 10), root)
             self.assertEqual(result["period"], "PROSPECTIVE")
             self.assertEqual(result["coverage"][0]["status"], "MISSING_INPUT")
             self.assertEqual(sorted(root.rglob("*")), before)
+
+    def test_m5b_reported_only_from_its_own_start(self):
+        with TemporaryDirectory() as tmp:
+            root = self.empty_root(tmp)
+            self.assertNotIn("M5b", run(date(2026, 12, 10), date(2026, 12, 11), root)["models_reported"])
+            self.assertIn("M5b", run(date(2026, 12, 11), date(2026, 12, 11), root)["models_reported"])
+            self.assertIn("M5b", run(date(2026, 11, 1), date(2026, 11, 1), root)["models_reported"])
 
 
 if __name__ == "__main__":
