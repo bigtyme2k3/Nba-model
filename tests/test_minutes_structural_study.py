@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 
 from minutes_structural_study import (TeamHistory, date_bootstrap, list_snapshots, m3_profiles, m5_adds,
-                                      metrics, pick_snapshot, run, situation, snapshot_usable)
+                                      m5c_deltas, OVER_BUDGET_DAMPING, budget_summary,
+                                      m5c_evidence_start, report,                                      metrics, pick_snapshot, run, situation, snapshot_usable)
 
 DAY = "2026-12-10"
 
@@ -114,6 +115,42 @@ class StructuralStudyTests(unittest.TestCase):
         self.assertEqual(info["room"], 0.0)
         self.assertTrue(all(v == 0 for v in adds.values()))
 
+    def test_m5c_fills_room_like_m5b(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"star": 34, "s2": 34, "s3": 34, "s4": 34, "s5": 34, "b1": 20, "b2": 30, "new": 30})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        adds, _ = m5_adds(p, set(), h, DAY, "A", active_last_game=True)
+        self.assertAlmostEqual(info["gap"], 7.0)
+        self.assertEqual(deltas.keys(), adds.keys())
+        for k in adds:
+            self.assertAlmostEqual(deltas[k], adds[k])
+
+    def test_m5c_scales_down_over_budget_damped(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({k: 36 for k in ("s2", "s3", "s4", "s5", "b1", "b2", "new")})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], -12.0)
+        self.assertAlmostEqual(sum(deltas.values()), -12.0 * OVER_BUDGET_DAMPING)
+
+    def test_m5c_cuts_bench_more_than_starters(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"star": 38, "s2": 38, "s3": 38, "s4": 38, "s5": 38, "b1": 36, "b2": 36, "new": 30})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], -33.0)
+        # star missed g2, the previous game (participation 1/2). Weight = p * (40 - baseline).
+        self.assertLess(deltas["new"], deltas["b2"])
+        self.assertLess(deltas["b2"], deltas["s2"])
+        self.assertAlmostEqual(deltas["star"], deltas["s2"] / 2)
+        self.assertAlmostEqual(sum(deltas.values()), -33.0 * OVER_BUDGET_DAMPING)
+        self.assertTrue(all(d <= 0 for d in deltas.values()))
+
+    def test_m5c_rotation_is_team_game_window_without_out_players(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"s2": 30, "s3": 30, "ghost": 30, "b1": 20})   # ghost played no team-A game
+        deltas, info = m5c_deltas(p, {"s3"}, h, "A")
+        self.assertEqual(set(deltas), {"s2", "b1"})
+        self.assertEqual(info["pool"], 2)
+
     def test_situation(self):
         h = TeamHistory(logs(), DAY)
         p = profiles({"star": 34, "s2": 30, "new": 10})
@@ -158,6 +195,143 @@ class StructuralStudyTests(unittest.TestCase):
             self.assertNotIn("M5b", run(date(2026, 12, 10), date(2026, 12, 11), root)["models_reported"])
             self.assertIn("M5b", run(date(2026, 12, 11), date(2026, 12, 11), root)["models_reported"])
             self.assertIn("M5b", run(date(2026, 11, 1), date(2026, 11, 1), root)["models_reported"])
+
+    def test_m5c_evidence_start_is_dec_12_or_day_after_merge(self):
+        self.assertIsNone(m5c_evidence_start(None))
+        self.assertEqual(m5c_evidence_start(date(2026, 12, 9)), date(2026, 12, 12))
+        self.assertEqual(m5c_evidence_start(date(2026, 12, 11)), date(2026, 12, 12))
+        self.assertEqual(m5c_evidence_start(date(2026, 12, 12)), date(2026, 12, 13))
+        self.assertEqual(m5c_evidence_start(date(2026, 12, 20)), date(2026, 12, 21))
+
+    def test_m5c_not_reported_prospectively_until_merge_recorded(self):
+        with TemporaryDirectory() as tmp:
+            root = self.empty_root(tmp)
+            result = run(date(2027, 1, 5), date(2027, 1, 5), root)      # merge date unknown
+            self.assertNotIn("M5c", result["models_reported"])
+            self.assertIsNone(result["model_evidence_start"]["M5c"])
+            self.assertIn("M5b", result["models_reported"])
+            self.assertIn("M5c", run(date(2026, 11, 1), date(2026, 11, 1), root)["models_reported"])
+
+    def test_m5c_delayed_activation_after_late_merge(self):
+        with TemporaryDirectory() as tmp:
+            root = self.empty_root(tmp)
+            merged = date(2026, 12, 15)
+            for day in (date(2026, 12, 12), date(2026, 12, 15)):
+                self.assertNotIn("M5c", run(day, day, root, m5c_merged_on=merged)["models_reported"])
+            late = run(date(2026, 12, 16), date(2026, 12, 16), root, m5c_merged_on=merged)
+            self.assertIn("M5c", late["models_reported"])
+            self.assertEqual(late["model_evidence_start"]["M5c"], "2026-12-16")
+            # A range starting before activation leaves M5c out even if it ends after.
+            self.assertNotIn("M5c", run(date(2026, 12, 15), date(2026, 12, 16), root,
+                                        m5c_merged_on=merged)["models_reported"])
+
+    def test_m5c_early_merge_still_waits_for_dec_12(self):
+        with TemporaryDirectory() as tmp:
+            root = self.empty_root(tmp)
+            merged = date(2026, 12, 10)
+            self.assertNotIn("M5c", run(date(2026, 12, 11), date(2026, 12, 11), root,
+                                        m5c_merged_on=merged)["models_reported"])
+            self.assertIn("M5c", run(date(2026, 12, 12), date(2026, 12, 12), root,
+                                     m5c_merged_on=merged)["models_reported"])
+
+    # ---- budget accounting
+
+    def test_m5c_partial_participation_weights_and_expected(self):
+        h = TeamHistory(logs(), DAY)
+        # star missed g2, the previous game: participation 1/2 of the two team games.
+        p = profiles({"star": 30, "s2": 30, "s3": 30, "s4": 30, "s5": 30, "b1": 20})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["before"], 0.5 * 30 + 4 * 30 + 20)       # 155
+        self.assertAlmostEqual(info["gap"], 85.0)
+        # weight = p * (40 - baseline): star 0.5 * 10 = 5, s2-s5 10 each, b1 20; total 65.
+        star = 85 * 5 / 65                                    # 6.54, under his 10-minute cap
+        self.assertAlmostEqual(deltas["star"], star)
+        self.assertAlmostEqual(deltas["s2"], 10.0)            # 13.1 share, capped at headroom
+        self.assertAlmostEqual(deltas["b1"], 20.0)            # 26.2 share, capped at headroom
+        # Capped excess is not passed on to other players: it stays unallocated.
+        self.assertAlmostEqual(info["unallocated"], 85 - (star + 40 + 20))
+        # A partly available player's minutes count only at p in the team total.
+        self.assertAlmostEqual(info["after"], info["before"] + 0.5 * star + 40 + 20)
+
+    def test_m5c_partial_participation_leaves_residual_without_caps(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"star": 30, "s2": 34, "s3": 34, "s4": 34, "s5": 34, "b1": 30, "b2": 30, "new": 20})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], 9.0)                  # 240 - (15 + 136 + 80)
+        self.assertAlmostEqual(info["applied"], 9.0)              # no cap binds
+        self.assertAlmostEqual(info["unallocated"], 0.0)
+        # star gets minutes but counts at 1/2, so the team total stays short of 240.
+        self.assertGreater(deltas["star"], 0)
+        self.assertAlmostEqual(info["residual"], -0.5 * deltas["star"])
+        self.assertLess(info["residual"], 0)
+
+    def test_m5c_full_availability_hits_budget_exactly(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"s2": 34, "s3": 34, "s4": 34, "s5": 34, "b1": 30, "b2": 30, "new": 20})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], 24.0)
+        self.assertAlmostEqual(info["residual"], 0.0)
+        self.assertAlmostEqual(info["after"], 240.0)
+
+    def test_m5c_add_caps_leave_unallocated_minutes(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"s2": 30, "s3": 30, "s4": 30, "s5": 30, "b1": 20})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["requested"], 100.0)          # 240 - 140
+        self.assertEqual(deltas, {"s2": 10, "s3": 10, "s4": 10, "s5": 10, "b1": 20})
+        self.assertAlmostEqual(info["applied"], 60.0)
+        self.assertAlmostEqual(info["unallocated"], 40.0)
+        self.assertAlmostEqual(info["residual"], -40.0)
+        self.assertTrue(all(p_ + d <= 40 for p_, d in zip([30, 30, 30, 30, 20], deltas.values())))
+
+    def test_m5c_cut_floor_at_zero_leaves_unallocated_minutes(self):
+        h = TeamHistory(logs(), DAY)
+        # 4 x 40 + 40 + 38 + 2 + star (40 at p 1/2) = 260: over by 20, so 30% = 6 to remove.
+        # Weights p * (40 - b): b2 2, new 38, everyone else 0. new's share 5.7 > his 2 minutes.
+        p = profiles({"star": 40, "s2": 40, "s3": 40, "s4": 40, "s5": 40, "b1": 40, "b2": 38, "new": 2})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], -20.0)
+        self.assertAlmostEqual(info["requested"], -20.0 * OVER_BUDGET_DAMPING)
+        self.assertAlmostEqual(deltas["new"], -2.0)                 # floored: never below zero
+        self.assertAlmostEqual(deltas["b2"], -6.0 * 2 / 40)
+        self.assertAlmostEqual(info["applied"], -2.3)
+        self.assertAlmostEqual(info["unallocated"], 3.7)
+        self.assertAlmostEqual(info["residual"], 20.0 - 2.3)        # all cut players have p = 1
+        self.assertEqual(deltas["s2"], 0.0)
+
+    def test_budget_summary(self):
+        rows = [{"before": 250, "after": 247, "residual": 7, "requested": -3, "applied": -3, "unallocated": 0},
+                {"before": 200, "after": 230, "residual": -10, "requested": 40, "applied": 30, "unallocated": 10}]
+        b = budget_summary(rows)
+        self.assertEqual(b["team_states"], 2)
+        self.assertAlmostEqual(b["mean_residual"], -1.5)
+        self.assertAlmostEqual(b["mean_abs_residual"], 8.5)
+        self.assertAlmostEqual(b["total_unallocated"], 10)
+        self.assertAlmostEqual(b["share_with_unallocated"], 0.5)
+        self.assertEqual(budget_summary([]), {"team_states": 0})
+
+    def test_report_has_direct_m5c_comparisons(self):
+        rows = [{"date": d, "actual": 30, "role": "STARTER", "situation": "NO_ABSENCE",
+                 "M0": 28, "M1": 36, "M2": 29, "M5b": 31, "M5c": 30} for d in ("a", "b", "c")]
+        out = report(rows, ("M0", "M1", "M2", "M5b", "M5c"))["all"]["pairwise"]
+        self.assertEqual(set(out), {"M5c_vs_M5b", "M5c_vs_M2"})
+        self.assertAlmostEqual(out["M5c_vs_M5b"]["mae_diff"], -1.0)
+        self.assertAlmostEqual(out["M5c_vs_M2"]["mae_diff"], -1.0)
+        self.assertEqual(report(rows, ("M0", "M1", "M2"))["all"]["pairwise"], {})
+
+
+class BudgetGapCheckCliTests(unittest.TestCase):
+    def test_step_must_be_positive(self):
+        from research.minutes_budget_gap_check import main, positive_int
+        self.assertEqual(positive_int("2"), 2)
+        for bad in ("0", "-1", "1.5", "x"):
+            with self.assertRaises(SystemExit):
+                main(["--start", "2026-12-01", "--end", "2026-12-02", "--step", bad])
+
+    def test_end_before_start_is_rejected(self):
+        from research.minutes_budget_gap_check import main
+        with self.assertRaises(SystemExit):
+            main(["--start", "2026-12-02", "--end", "2026-12-01"])
 
 
 if __name__ == "__main__":
