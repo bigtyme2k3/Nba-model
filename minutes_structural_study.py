@@ -1,4 +1,5 @@
-"""Read-only structural minutes study: M3 (newly absent donors) and M5-lite (team budget).
+"""Read-only structural minutes study: M3 (newly absent donors), M5-lite/M5b (team budget)
+and M5c (two-sided rotation allocation).
 
 Research only. No V1, calibration, availability, publication, workflow or paid-API changes.
 V1's own redistribution code is called unchanged on reconstructed prior-only inputs written
@@ -26,8 +27,10 @@ from minutes_v2_study import eligible
 from opportunity_redistribution import build_opportunity_adjustments
 
 PROSPECTIVE_FROM = date(2026, 12, 10)
-M5B_FROM = date(2026, 12, 11)     # M5b frozen later than M3/M5; its prospective evidence starts here
-EVIDENCE_START = {"M2": "2026-12-09", "M3": "2026-12-10", "M5": "2026-12-10", "M5b": "2026-12-11"}
+M5B_FROM = date(2026, 12, 11)     # M5b frozen later than M3/M5 (kept for reference; see EVIDENCE_START)
+M5C_FROM = date(2026, 12, 12)     # M5c frozen after M5b; its prospective evidence starts here
+EVIDENCE_START = {"M2": "2026-12-09", "M3": "2026-12-10", "M5": "2026-12-10", "M5b": "2026-12-11",
+                  "M5c": "2026-12-12"}
 SHRINK_WEIGHT = 0.25          # M2, unchanged from the minutes V2 study
 TEAM_BUDGET = 240.0           # regulation team minutes
 MAX_MINUTES = 40.0            # V1's individual cap, reused as M5 headroom ceiling
@@ -35,8 +38,9 @@ RECENT_DAYS = 14              # V1's recent-rotation window for recipients
 PARTICIPATION_GAMES = 10      # team games used for each player's participation rate
 REGULATION_MAX = 242.0        # team box minutes above this = overtime game
 DEEP_RESERVE_MINUTES = 15.0   # baseline below this = deep reserve
+OVER_BUDGET_DAMPING = 0.30    # M5c: share of an over-budget excess that is removed (see protocol)
 HISTORY_DAYS = 300            # profile lookback (V1 profiles drop players idle > 240 days)
-MODELS = ("M0", "M1", "M2", "M3", "M5", "M5b")
+MODELS = ("M0", "M1", "M2", "M3", "M5", "M5b", "M5c")
 BOOTSTRAP_DRAWS = 2000
 BOOTSTRAP_SEED = 20261210
 LOG_COLUMNS = ["game_id", "game_date", "player", "player_id", "team", "position", "starter",
@@ -189,6 +193,42 @@ def m5_adds(profiles, out, history, day, team, active_last_game=False):
     return adds, {"pool": len(base), "expected": expected, "room": room}
 
 
+def m5c_deltas(profiles, out, history, team):
+    """M5c, true rotation allocation: allocate the whole 240-minute budget, adding or removing.
+
+    Rotation = the team's players with a baseline, not OUT, who played at least one of the
+    team's last 10 games (a team-game window, so deep reserves count and calendar gaps don't).
+    Availability p = 1 if he played the team's previous game (as M5b), else his share of those
+    10 games. Expected = sum(p * baseline). Gap = 240 - expected.
+    Both directions use the same elasticity weight, p * headroom (40 - baseline): low-minute
+    players absorb most changes, starters little (as in outside with/without studies).
+      gap > 0: as M5b, capped at headroom.
+      gap < 0: only OVER_BUDGET_DAMPING (30%) of the excess is removed, capped at the
+               baseline so nobody goes below zero. Most of an excess is phantom: it comes
+               from rotation players who unexpectedly don't play, not from the ones who do playing
+               less. In the Oct 27-Dec 7 diagnostic, real slack was 0.88x a positive gap but only
+               0.30x a negative one. That constant was fitted on retrospective data.
+    Returns key -> minutes delta (positive or negative) and a summary.
+    """
+    games = history.order.get(team, [])[-PARTICIPATION_GAMES:]
+    last = history.previous_game_players(team)
+    pool = profiles[(profiles["team"] == team) & ~profiles["key"].isin(out)]
+    base = {}
+    for _, r in pool.iterrows():
+        b = pd.to_numeric(r["projected_minutes"], errors="coerce")
+        if pd.notna(b) and any((g, r["key"]) in history.played for g in games):
+            base[r["key"]] = float(b)
+    part = {k: 1.0 if k in last else history.participation(team, k) for k in base}
+    expected = sum(base[k] * part[k] for k in base)
+    gap = TEAM_BUDGET - expected
+    weight = {k: part[k] * max(0.0, MAX_MINUTES - base[k]) for k in base}
+    caps = {k: max(0.0, MAX_MINUTES - base[k]) for k in base} if gap >= 0 else dict(base)
+    total = sum(weight.values())
+    sign, move = (1.0, gap) if gap >= 0 else (-1.0, -gap * OVER_BUDGET_DAMPING)
+    deltas = {k: sign * min(move * weight[k] / total, caps[k]) if total > 0 else 0.0 for k in base}
+    return deltas, {"pool": len(base), "expected": expected, "gap": gap}
+
+
 # ---------------------------------------------------------------- evaluation
 
 def metrics(rows, model):
@@ -286,9 +326,10 @@ def evaluate_date(day, root, logs):
             out = out_keys(frame)
             m5 = {t: m5_adds(profiles, out, history, ds, t) for t in slate}
             m5b = {t: m5_adds(profiles, out, history, ds, t, active_last_game=True) for t in slate}
+            m5c = {t: m5c_deltas(profiles, out, history, t) for t in slate}
             states[snap[1]] = {
                 "taken": snap[0], "out": out, "d1": v1_deltas(profiles, frame, ds, slate),
-                "d3": v1_deltas(m3_profiles(profiles, frame, history), frame, ds, slate), "m5": m5, "m5b": m5b,
+                "d3": v1_deltas(m3_profiles(profiles, frame, history), frame, ds, slate), "m5": m5, "m5b": m5b, "m5c": m5c,
                 "sit": {t: situation(t, out, profiles, history) for t in slate}}
         return states[snap[1]]
 
@@ -299,6 +340,7 @@ def evaluate_date(day, root, logs):
                 "M0": base, "M1": v1, "M2": base + SHRINK_WEIGHT * (v1 - base),
                 "M3": base + st["d3"].get(key, 0.0), "M5": base + st["m5"][team][0].get(key, 0.0),
                 "M5b": base + st["m5b"][team][0].get(key, 0.0),
+                "M5c": max(0.0, base + st["m5c"][team][0].get(key, 0.0)),
                 "M1r": base + st["d1"].get(key, 0.0)}
 
     # Primary: the archived, matched prop sample (identical to the minutes V2 study rows).
@@ -384,8 +426,9 @@ def run(start, end, root=Path(".")):
         full.extend(f)
     reg = [r for r in prop if not r["overtime"]]
     prospective = start >= PROSPECTIVE_FROM
-    # M5b's prospective evidence starts later; keep it out of prospective ranges that begin earlier.
-    models = MODELS if not prospective or start >= M5B_FROM else tuple(m for m in MODELS if m != "M5b")
+    # Each challenger is reported prospectively only from its own evidence start.
+    models = MODELS if not prospective else tuple(
+        m for m in MODELS if start >= date.fromisoformat(EVIDENCE_START.get(m, start.isoformat())))
     return {"policy": "READ_ONLY_RESEARCH_NO_LIVE_CHANGES",
             "period": "PROSPECTIVE" if prospective else "RETROSPECTIVE",
             "models_reported": list(models), "model_evidence_start": EVIDENCE_START,
@@ -393,7 +436,8 @@ def run(start, end, root=Path(".")):
                 "M0": "archived baseline", "M1": "archived V1", "M2": "baseline + .25 x V1 delta",
                 "M3": "baseline + V1 code with donors limited to players in team's previous game",
                 "M5": "baseline + share of real room in a 240-minute team budget",
-                "M5b": "M5 with players from the team's previous game counted as fully active"},
+                "M5b": "M5 with players from the team's previous game counted as fully active",
+                "M5c": "baseline + delta from a two-sided 240-minute rotation allocation"},
             "coverage": coverage, "fidelity": fidelity(prop),
             "primary_props_regulation": report(reg, models),
             "props_m1_reconstructed_check": report(reg, ("M0", "M1", "M1r", "M3")).get("all"),
@@ -403,7 +447,7 @@ def run(start, end, root=Path(".")):
             "limitations": [
                 "Each row uses the latest injury snapshot taken at or before its forecast; rows with none are excluded.",
                 "M3 and M5 deltas come from reconstructed prior-only profiles; M0/M1/M2 are archived.",
-                "M5 and M5b never subtract minutes and ignore QUESTIONABLE/DOUBTFUL uncertainty.",
+                "M5 and M5b never subtract minutes; M5c can. All ignore QUESTIONABLE/DOUBTFUL uncertainty.",
                 "Retrospective dates informed the design; they are exploratory, not confirmation.",
                 "Actual minutes are used only to grade fixed forecasts."]}
 

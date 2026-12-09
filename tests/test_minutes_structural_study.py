@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 
 from minutes_structural_study import (TeamHistory, date_bootstrap, list_snapshots, m3_profiles, m5_adds,
-                                      metrics, pick_snapshot, run, situation, snapshot_usable)
+                                      m5c_deltas, OVER_BUDGET_DAMPING,                                      metrics, pick_snapshot, run, situation, snapshot_usable)
 
 DAY = "2026-12-10"
 
@@ -114,6 +114,42 @@ class StructuralStudyTests(unittest.TestCase):
         self.assertEqual(info["room"], 0.0)
         self.assertTrue(all(v == 0 for v in adds.values()))
 
+    def test_m5c_fills_room_like_m5b(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"star": 34, "s2": 34, "s3": 34, "s4": 34, "s5": 34, "b1": 20, "b2": 30, "new": 30})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        adds, _ = m5_adds(p, set(), h, DAY, "A", active_last_game=True)
+        self.assertAlmostEqual(info["gap"], 7.0)
+        self.assertEqual(deltas.keys(), adds.keys())
+        for k in adds:
+            self.assertAlmostEqual(deltas[k], adds[k])
+
+    def test_m5c_scales_down_over_budget_damped(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({k: 36 for k in ("s2", "s3", "s4", "s5", "b1", "b2", "new")})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], -12.0)
+        self.assertAlmostEqual(sum(deltas.values()), -12.0 * OVER_BUDGET_DAMPING)
+
+    def test_m5c_cuts_bench_more_than_starters(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"star": 38, "s2": 38, "s3": 38, "s4": 38, "s5": 38, "b1": 36, "b2": 36, "new": 30})
+        deltas, info = m5c_deltas(p, set(), h, "A")
+        self.assertAlmostEqual(info["gap"], -33.0)
+        # star missed g2, the previous game (participation 1/2). Weight = p * (40 - baseline).
+        self.assertLess(deltas["new"], deltas["b2"])
+        self.assertLess(deltas["b2"], deltas["s2"])
+        self.assertAlmostEqual(deltas["star"], deltas["s2"] / 2)
+        self.assertAlmostEqual(sum(deltas.values()), -33.0 * OVER_BUDGET_DAMPING)
+        self.assertTrue(all(d <= 0 for d in deltas.values()))
+
+    def test_m5c_rotation_is_team_game_window_without_out_players(self):
+        h = TeamHistory(logs(), DAY)
+        p = profiles({"s2": 30, "s3": 30, "ghost": 30, "b1": 20})   # ghost played no team-A game
+        deltas, info = m5c_deltas(p, {"s3"}, h, "A")
+        self.assertEqual(set(deltas), {"s2", "b1"})
+        self.assertEqual(info["pool"], 2)
+
     def test_situation(self):
         h = TeamHistory(logs(), DAY)
         p = profiles({"star": 34, "s2": 30, "new": 10})
@@ -158,6 +194,14 @@ class StructuralStudyTests(unittest.TestCase):
             self.assertNotIn("M5b", run(date(2026, 12, 10), date(2026, 12, 11), root)["models_reported"])
             self.assertIn("M5b", run(date(2026, 12, 11), date(2026, 12, 11), root)["models_reported"])
             self.assertIn("M5b", run(date(2026, 11, 1), date(2026, 11, 1), root)["models_reported"])
+
+    def test_m5c_reported_only_from_its_own_start(self):
+        with TemporaryDirectory() as tmp:
+            root = self.empty_root(tmp)
+            self.assertNotIn("M5c", run(date(2026, 12, 11), date(2026, 12, 12), root)["models_reported"])
+            self.assertIn("M5b", run(date(2026, 12, 11), date(2026, 12, 12), root)["models_reported"])
+            self.assertIn("M5c", run(date(2026, 12, 12), date(2026, 12, 12), root)["models_reported"])
+            self.assertIn("M5c", run(date(2026, 11, 1), date(2026, 11, 1), root)["models_reported"])
 
 
 if __name__ == "__main__":

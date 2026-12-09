@@ -1,4 +1,4 @@
-# Experiment: structural minutes challengers M3 and M5-lite (research only)
+# Experiment: structural minutes challengers M3, M5-lite, M5b and M5c (research only)
 
 - **Owner / version / preregistration date:** repository owner; v0.1; frozen December 8, 2026.
 - **Hypothesis and rationale:** V1 injury redistribution over-projects. Two archived diagnostics
@@ -18,11 +18,20 @@
   - **M5b** (added Dec 9, 2026) — M5-lite, except a pool player who played his team's previous
     game counts as fully active (participation 1) in both the expected-minutes sum and the
     allocation weights. Everyone else keeps the last-10-game participation rate.
+  - **M5c — true rotation allocation** (added Dec 9, 2026). Allocates the whole 240-minute
+    budget in both directions. Rotation = the team's players with a baseline, not OUT, who played
+    at least one of the team's last 10 games (a team-game window, not 14 calendar days).
+    Availability p is as in M5b. Gap = 240 − Σ p × baseline. Every change, up or down, is
+    weighted by p × (40 − baseline), so low-minute players absorb most of it and starters little.
+    A positive gap is filled in full, capped at headroom. For a negative gap only 30% of the
+    excess is removed (`OVER_BUDGET_DAMPING`), capped so nobody goes below zero.
 - **Discovery period (excluded from confirmation):** Oct 27–Dec 9, 2026. The designs were chosen
   after seeing the Oct 27–Dec 7 diagnostics.
 - **Prospective start:** **Dec 10, 2026** for M3 and M5-lite; **Dec 11, 2026** for M5b, which
-  was designed after M3/M5 were frozen and with hindsight diagnostics on the discovery dates.
-  Prospective runs starting before Dec 11 omit M5b. No tuning on prospective dates. M2's own
+  was designed after M3/M5 were frozen and with hindsight diagnostics on the discovery dates;
+  **Dec 12, 2026** for M5c, frozen when its PR is merged (if that is after Dec 11, its start
+  moves to the day after the merge). Each model is reported prospectively only from its own
+  start. M0–M5b are unchanged by M5c (their retrospective numbers reproduce exactly). No tuning on prospective dates. M2's own
   Dec 9 protocol is unchanged.
 - **Data provenance / leakage rules:**
   - Baselines and profiles are rebuilt with V1's `build_profiles` from box scores dated before the
@@ -87,10 +96,49 @@ room 18 after new absences, about 1 with only prolonged absences and 0 with none
 with this hindsight on the same dates, so its retrospective numbers are optimistic; only
 prospective evidence from Dec 11 counts.
 
+## M5c development (Dec 9, exploratory)
+
+Three versions were run on the same Oct 27–Dec 7 rows. Only the last one is kept.
+
+1. **As first specified:** symmetric two-sided allocation. When the team was over budget,
+   every rotation player was scaled by 240 / expected. **Failed:** prop MAE 4.510 (bias −1.57),
+   +0.172 vs M0. Starters were worst at +0.51 [+0.29, +0.74].
+2. **Diagnostic** (`research/minutes_budget_gap_check.py`, hindsight). The baselines of the
+   pool players who actually played sum to 239.6 on average, so baselines are well calibrated.
+   But Σ p ≈ 12 while 11 play, so expected averages 252 and 71% of team-games look over budget.
+   Over 576 team-games, real slack is 0.92 × a positive gap (corr 0.66), but only 0.28 × a
+   negative one (corr 0.29). A shortfall is real room; most of an excess is a rotation player who
+   unexpectedly sits, not the others playing less. With 30% damping and the cut weighted by
+   p × baseline, M5c was 4.196: still worse than M5b (+0.04). Against M5b it helped bench
+   players by 0.05 and hurt starters by 0.09; both ranges excluded zero.
+3. **Kept:** 30% damping, with cuts and adds using the same elasticity weight
+   p × (40 − baseline).
+
+The damping constant (from alternate dates) and the weighting were both chosen with this
+hindsight on the same rows. The retrospective numbers below are therefore in-sample and
+optimistic.
+
+| Kept M5c, Oct 27–Dec 7 | MAE (bias) | vs M0 | vs M1 | vs M5b |
+|---|---|---|---|---|
+| Prop rows, regulation (n = 568) | 4.149 (−0.45) | −0.189 [−0.36, −0.07] | −0.316 [−0.59, −0.10] | −0.006 [−0.03, +0.02] |
+| Every player who played (n = 927) | 4.460 (+0.12) | −0.193 [−0.34, −0.08] | −0.479 [−0.69, −0.27] | −0.030 [−0.06, −0.00] |
+
+By role, all players: starters 4.013 (−0.34) vs M5b 3.994 (−0.16); bench/mixed 4.779 (+0.46)
+vs 4.843 (+0.78); deep reserves 4.918 (+0.03) vs 4.967 (+0.37). M5c gives back about 0.02 on
+starters for about 0.06 on bench players and removes most of M5b's positive bias on reserves.
+Unlike M5b, it also changes teams with no listed absence (all players 4.217 vs 4.315).
+
+Reading: M5c is essentially tied with M5b on prop rows and slightly ahead on all players, with
+less bias. That is a small in-sample edge, not evidence. If frozen, the prospective comparison
+that matters is M5c vs M5b, not only vs M0.
+
 ## Known limitations
 - Retrospective dates have one injury snapshot each, so most early-game rows are unusable. From the
   date the snapshot archive (PR #37) is live, each forecast can use the report published just before it.
 - M3 and M5 deltas come from reconstructed profiles; M0, M1 and M2 are archived values.
+- M5c's over-budget cut is a fitted constant. The real lever is availability: which non-OUT
+  rotation players actually play (Day-To-Day status, coach's decisions). That needs historical
+  pregame injury data and is not modelled.
 - Small deep-reserve prop sample (n = 4); use the secondary evaluation for reserves.
 - Dates and players are dependent; retrospective results are exploratory, not confirmation.
 
@@ -98,5 +146,7 @@ prospective evidence from Dec 11 counts.
 ```bash
 python minutes_structural_study.py --start 2026-10-27 --end 2026-12-07
 python -m unittest discover -s tests -p test_minutes_structural_study.py
+python research/minutes_budget_gap_check.py --start 2026-10-27 --end 2026-12-07
 ```
-For prospective evidence, set start to 2026-12-10 and end to a completed slate date.
+For prospective evidence, set start to 2026-12-10 (2026-12-11 to include M5b, 2026-12-12 for M5c)
+and end to a completed slate date.
