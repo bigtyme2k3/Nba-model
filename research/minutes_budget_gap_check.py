@@ -1,4 +1,4 @@
-"""Read-only diagnostic: is a team's predicted 240-minute gap real? (Behind M5c's damping.)
+"""Read-only diagnostic: is a team's predicted 240-minute gap real? (Behind M5c's 30% damping.)
 
 For each team-game with an archived injury snapshot, compute M5c's rotation pool, the expected
 team minutes (sum of availability x baseline) and the gap (240 - expected). Then compare it
@@ -21,6 +21,17 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import minutes_structural_study as m  # noqa: E402
+
+
+def positive_int(text):
+    """argparse type: a whole number of days, at least 1."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"--step must be a whole number of days, got {text!r}")
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"--step must be at least 1, got {value}")
+    return value
 
 
 def team_rows(root, day, logs):
@@ -62,13 +73,15 @@ def summarise(df):
               f"slope {(x * y).sum() / (x * x).sum():.2f} corr {x.corr(y):.2f}")
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--start", required=True, type=date.fromisoformat)
     p.add_argument("--end", required=True, type=date.fromisoformat)
-    p.add_argument("--step", type=int, default=1, help="days between sampled dates")
+    p.add_argument("--step", type=positive_int, default=1, help="days between sampled dates (>= 1)")
     p.add_argument("--root", type=Path, default=Path("."))
-    a = p.parse_args()
+    a = p.parse_args(argv)
+    if a.end < a.start:
+        p.error("--end must not be before --start")
     logs = m.load_logs(a.root)
     rows = []
     d = a.start
