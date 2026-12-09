@@ -1,21 +1,19 @@
 {
   "status": "READY",
   "target_date": "2026-12-08",
-  "generated_at_utc": "2026-12-08T23:43:16.167117+00:00",
+  "generated_at_utc": "2026-12-09T01:21:42.408088+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 95,
   "slate_teams": [
-    "Atlanta Hawks",
-    "Boston Celtics",
     "Memphis Grizzlies",
     "San Antonio Spurs"
   ],
-  "teams_affected": 3,
-  "absences_modeled": 3,
-  "recipient_rows": 30,
+  "teams_affected": 2,
+  "absences_modeled": 2,
+  "recipient_rows": 20,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 41
+  "adjustment_rows": 27
 }
