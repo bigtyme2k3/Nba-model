@@ -29,8 +29,8 @@ from opportunity_redistribution import build_opportunity_adjustments
 PROSPECTIVE_FROM = date(2026, 12, 10)
 M5B_FROM = date(2026, 12, 11)     # M5b frozen later than M3/M5 (kept for reference; see EVIDENCE_START)
 M5C_EARLIEST = date(2026, 12, 12)  # M5c's prospective evidence never starts before this date
-M5C_MERGED_ON = None               # set to the merge date of PR #40 in a follow-up commit; until
-                                   # then M5c is never reported prospectively (fail-safe)
+M5C_MERGED_ON = date(2026, 12, 9)  # PR #40 merged 2026-12-09T02:05:28Z (Dec 8, 21:05 US Eastern);
+                                   # either date gives the same start: Dec 12
 EVIDENCE_START = {"M2": "2026-12-09", "M3": "2026-12-10", "M5": "2026-12-10", "M5b": "2026-12-11"}
 PAIRWISE = (("M5c", "M5b"), ("M5c", "M2"))  # direct challenger comparisons, beyond M0 and M1
 SHRINK_WEIGHT = 0.25          # M2, unchanged from the minutes V2 study

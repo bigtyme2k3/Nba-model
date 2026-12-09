@@ -33,9 +33,10 @@
   after seeing the Oct 27–Dec 7 diagnostics.
 - **Prospective start:** **Dec 10, 2026** for M3 and M5-lite; **Dec 11, 2026** for M5b, which
   was designed after M3/M5 were frozen and with hindsight diagnostics on the discovery dates;
-  for M5c, **Dec 12, 2026 or the day after PR #40 is merged, whichever is later**. The merge
-  date is recorded in `M5C_MERGED_ON` by a follow-up commit. Until it is set, M5c is not
-  reported prospectively at all, so it can never start early. Each model is reported
+  for M5c, **Dec 12, 2026 or the day after PR #40 is merged, whichever is later**. PR #40 was
+  merged 2026-12-09T02:05:28Z (Dec 8 US Eastern), recorded in `M5C_MERGED_ON`, so **M5c's
+  prospective evidence starts Dec 12, 2026**. With no merge date recorded, M5c would not be
+  reported prospectively at all. Each model is reported
   prospectively only from its own start, and a range starting earlier leaves it out.
   M0–M5b formulas and evidence periods are unchanged by M5c; their retrospective output
   reproduces exactly. No tuning on prospective dates. M2's own Dec 9 protocol is unchanged.
@@ -192,5 +193,5 @@ python minutes_structural_study.py --start 2026-10-27 --end 2026-12-07
 python -m unittest discover -s tests -p test_minutes_structural_study.py
 python research/minutes_budget_gap_check.py --start 2026-10-27 --end 2026-12-07
 ```
-For prospective evidence, set start to 2026-12-10 (2026-12-11 to include M5b; for M5c, its
-recorded evidence start) and end to a completed slate date. `--step` must be at least 1.
+For prospective evidence, set start to 2026-12-10 (2026-12-11 to include M5b, 2026-12-12 to
+include M5c) and end to a completed slate date. `--step` must be at least 1.
