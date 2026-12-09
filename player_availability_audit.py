@@ -1,4 +1,7 @@
-"""Read-only audit of listed-player injury availability; no model fitting or writes."""
+"""Read-only audit of listed-player injury availability; no model fitting.
+
+Prints JSON to stdout. Writes nothing unless --rows-out names a CSV file for per-record output.
+"""
 from __future__ import annotations
 
 import argparse
@@ -64,6 +67,24 @@ def status(row):
     return raw or "UNKNOWN"
 
 
+def return_timing(row, day):
+    """ESPN's estimated return date relative to the game date, kept separate from status.
+
+    A row listed Out with a return date on the game date is effectively "expected back";
+    a return date before the game date is a stale estimate.
+    """
+    raw = str(row.get("return_date") or "").strip()
+    if not raw:
+        return "NO_RETURN_DATE"
+    try:
+        back = date.fromisoformat(raw[:10])
+    except ValueError:
+        return "INVALID_RETURN_DATE"
+    if back < day:
+        return "RETURN_BEFORE_GAME_DATE"
+    return "RETURN_ON_GAME_DATE" if back == day else "RETURN_AFTER_GAME_DATE"
+
+
 def prior_index(logs, day):
     """Latest prior appearance, never the target game's roster or outcomes."""
     latest = {}
@@ -99,11 +120,16 @@ def resolve(row, index, day):
     if p not in latest:
         return None, "NO_PRIOR_TEAM"
     d, teams = latest[p]
-    if len(teams) != 1 or (day - date.fromisoformat(d)).days > PRIOR_DAYS:
-        return None, "STALE_OR_AMBIGUOUS_TEAM"
+    if len(teams) != 1:
+        return None, "AMBIGUOUS_PRIOR_TEAM"
+    if (day - date.fromisoformat(d)).days > PRIOR_DAYS:
+        return None, "STALE_PRIOR_TEAM"
     t = next(iter(teams))
-    if row.get("team") and team(row["team"]) != t:
-        return None, "TEAM_CONFLICT"
+    if str(row.get("team") or "").strip():
+        if not team(row["team"]):
+            return None, "UNKNOWN_SOURCE_TEAM"
+        if team(row["team"]) != t:
+            return None, "TEAM_CONFLICT"
     return (p, t), method
 
 
@@ -165,6 +191,10 @@ def box_index(box):
     return index
 
 
+def box_minutes(matches):
+    return number(matches[0].get("minutes")) if len(matches) == 1 else None
+
+
 def outcome(matches):
     if len(matches) != 1:
         return "UNKNOWN_BOX_MATCH"
@@ -201,15 +231,17 @@ def audit_day(root, day, logs):
                         "raw_status": dict(Counter(status(r) for r in data))})
     result = {"date": d, "snapshot_quality": quality, "invalid_snapshots": invalid,
               "missing_execution": not execution.exists(), "missing_box": not box_path.exists(),
-              "games": [], "identity_exclusions": {}}
+              "games": [], "identity_exclusions": {}, "identity_resolved": {}, "records": []}
     if not execution.exists():
         return result
     games = schedule(json.loads(execution.read_text(encoding="utf-8")).get("rows", []), day)
     prior = prior_index(logs, day)
     box = box_index(rows(box_path)) if box_path.exists() else {}
-    # Count identity failures once per chosen snapshot, rather than once per game.
+    # Identity resolution is counted once per chosen snapshot over all of its rows, league-wide
+    # (an unresolved row has no team, so it cannot be attributed to a game). Resolved and
+    # excluded counts share that basis; outcome counts cover only the slate games' teams.
     seen_snapshots = set()
-    exclusions = Counter()
+    exclusions, resolved = Counter(), Counter()
     for pair, tip in sorted(games.items()):
         for horizon in HORIZONS:
             chosen, coverage = choose(snapshots, tip - timedelta(minutes=horizon))
@@ -220,27 +252,51 @@ def audit_day(root, day, logs):
                 continue
             taken, data = chosen
             item["snapshot"] = taken.isoformat()
-            candidates = defaultdict(list)
+            first_use = taken not in seen_snapshots
+            seen_snapshots.add(taken)
+            candidates, names = defaultdict(list), {}
             for r in data:
                 key, reason = resolve(r, prior, day)
-                if not key:
-                    if taken not in seen_snapshots:
-                        exclusions[reason] += 1
-                elif key[1] in pair:
-                    candidates[key].append((status(r), str(r.get("source") or "UNKNOWN"), reason))
-            seen_snapshots.add(taken)
+                if first_use:
+                    (exclusions if not key else resolved)[reason] += 1
+                if key and key[1] in pair:
+                    candidates[key].append((status(r), return_timing(r, day),
+                                            str(r.get("source") or "UNKNOWN"), reason))
+                    names[key] = (str(r.get("player") or ""), str(r.get("return_date") or ""))
             counts = Counter()
             for key, labels in candidates.items():
                 if len(set(labels)) != 1:
-                    counts["UNKNOWN", "UNKNOWN", "CONFLICTING_RECORDS", "UNRESOLVED"] += 1
-                    continue
-                label, source, method = labels[0]
-                counts[label, source, method, outcome(box.get(key, []))] += 1
+                    label = ("UNKNOWN", "UNKNOWN", "UNKNOWN", "CONFLICTING_RECORDS")
+                    result_ = "UNRESOLVED"
+                else:
+                    label, result_ = labels[0], outcome(box.get(key, []))
+                counts[(*label, result_)] += 1
+                result["records"].append({
+                    "date": d, "game": item["game"], "tip": item["tip"], "horizon": horizon,
+                    "snapshot": item["snapshot"], "player": names[key][0], "player_id": key[0],
+                    "team": key[1], "status": label[0], "return_date": names[key][1],
+                    "return_timing": label[1], "source": label[2], "identity": label[3],
+                    "outcome": result_, "box_minutes": box_minutes(box.get(key, []))})
             item["counts"] = [
-                {"status": s, "source": src, "identity": method, "outcome": o, "n": n}
-                for (s, src, method, o), n in sorted(counts.items())]
+                {"status": s, "return_timing": rt, "source": src, "identity": method, "outcome": o, "n": n}
+                for (s, rt, src, method, o), n in sorted(counts.items())]
     result["identity_exclusions"] = dict(exclusions)
+    result["identity_resolved"] = dict(resolved)
     return result
+
+
+def outcome_coverage(counts):
+    """Per horizon and raw status: how many listed records have an explicit box outcome."""
+    table = defaultdict(Counter)
+    for r in counts:
+        table[r["horizon"], r["status"]][r["outcome"]] += r["n"]
+    out = []
+    for (h, s), c in sorted(table.items()):
+        total = sum(c.values())
+        labelled = c["PLAYED"] + c["DNP"]
+        out.append({"horizon": h, "status": s, "records": total, "played": c["PLAYED"], "dnp": c["DNP"],
+                    "unknown": total - labelled, "labelled_share": labelled / total if total else None})
+    return out
 
 
 def run(start, end, root=Path(".")):
@@ -249,34 +305,68 @@ def run(start, end, root=Path(".")):
     logs = rows(root / "data/processed/player_logs.csv")
     dates = [audit_day(root, start + timedelta(days=i), logs)
              for i in range((end - start).days + 1)]
-    summary = Counter()
-    coverage = Counter()
+    summary, coverage, excluded, resolved = Counter(), Counter(), Counter(), Counter()
+    shared = 0
     for day in dates:
+        excluded.update(day["identity_exclusions"])
+        resolved.update(day["identity_resolved"])
+        used = defaultdict(dict)
         for game in day["games"]:
             h = game["horizon"]
             coverage[h, game["coverage"]] += 1
+            if "snapshot" in game:
+                used[game["game"]][h] = game["snapshot"]
             for r in game["counts"]:
-                summary[h, r["status"], r["source"], r["identity"], r["outcome"]] += r["n"]
+                summary[h, r["status"], r["return_timing"], r["source"], r["identity"], r["outcome"]] += r["n"]
+        shared += sum(len(v) == len(HORIZONS) and len(set(v.values())) == 1 for v in used.values())
+    counts = [{"horizon": h, "status": s, "return_timing": rt, "source": src, "identity": method,
+               "outcome": o, "n": n} for (h, s, rt, src, method, o), n in sorted(summary.items())]
     return {"policy": "READ_ONLY_DATA_QUALITY_NO_MODEL_FIT", "start": start.isoformat(),
             "end": end.isoformat(), "days": dates,
             "coverage": [{"horizon": h, "status": s, "games": n} for (h, s), n in sorted(coverage.items())],
-            "counts": [{"horizon": h, "status": s, "source": src, "identity": method,
-                        "outcome": o, "n": n} for (h, s, src, method, o), n in sorted(summary.items())],
+            "games_with_same_snapshot_at_both_horizons": shared,
+            "identity_resolution_per_chosen_snapshot": {"resolved": dict(resolved), "excluded": dict(excluded)},
+            "counts": counts,
+            "outcome_coverage": outcome_coverage(counts),
             "limitations": ["Listed players only; not a roster census.",
                             "Latest prior team is inferred, not confirmed current roster membership.",
                             "Missing box rows are unknown, never DNP.",
+                            "Identity counts are league-wide per chosen snapshot; outcome counts cover slate teams only.",
+                            "Both horizons may use the same snapshot; they are not independent observations.",
                             "Explicit box matches are selected; do not estimate population play probabilities.",
                             "Snapshot timestamp is collection time, not official status publication time.",
                             "Coverage counts archived execution games, not the complete NBA schedule."]}
 
 
-def main():
+RECORD_FIELDS = ["date", "game", "tip", "horizon", "snapshot", "player", "player_id", "team", "status",
+                 "return_date", "return_timing", "source", "identity", "outcome", "box_minutes"]
+
+
+def write_records(report, path):
+    """Per-record rows for tracing anomalies; written only when explicitly requested."""
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=RECORD_FIELDS)
+        w.writeheader()
+        for day in report["days"]:
+            w.writerows(day["records"])
+
+
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--start", required=True, type=date.fromisoformat)
     p.add_argument("--end", required=True, type=date.fromisoformat)
     p.add_argument("--root", type=Path, default=Path("."))
-    a = p.parse_args()
-    print(json.dumps(run(a.start, a.end, a.root), indent=2, allow_nan=False))
+    p.add_argument("--rows-out", type=Path, help="optional CSV of per-record rows (the only write)")
+    p.add_argument("--include-records", action="store_true",
+                   help="also keep per-record rows in the JSON (omitted by default)")
+    a = p.parse_args(argv)
+    report = run(a.start, a.end, a.root)
+    if a.rows_out:
+        write_records(report, a.rows_out)
+    if not a.include_records:
+        for day in report["days"]:
+            day.pop("records", None)
+    print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

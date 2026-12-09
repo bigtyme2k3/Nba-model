@@ -2,26 +2,19 @@
 
 Review date: December 8, 2026 (Eastern slate date). Companion to [the audit protocol](PLAYER_AVAILABILITY_AUDIT.md). No production changes, paid calls, downloaded archives or fitted probabilities.
 
-## Expanded discovery: retained ESPN daily files
+## Coverage of retained ESPN files
 
-Read-only inspection of `data/raw/injuries_<date>.csv` and `data/tracking/execution_daily/<date>.json`. Deduplicate game labels with a parseable scheduled tip and an archived execution/prediction timestamp strictly before tip. For each game compare scheduled tip to the maximum row scraped_at of the retained daily file. Coverage at a horizon means the file was available by that cutoff, not that a fresh scrape actually happened then. The 24-hour freshness bound is relative to the cutoff. This is a selected nine-date sample and only execution-represented games, not the full NBA schedule or the new script's complete output. It does not inspect compressed snapshot history.
+An earlier hand inspection of nine selected dates has been replaced by the full script run. See [the audit protocol](PLAYER_AVAILABILITY_AUDIT.md#full-audit-run-oct-27--dec-8-2026) for its results. In summary:
+- 144 execution games over Oct 27 – Dec 8.
+- A timely snapshot by 60 minutes before tip for 37 games (26%), and by 15 minutes for 47 (33%).
+- No source team or player ID in any row; raw statuses are only Out and Day-To-Day.
+- ESPN's `return_date` separates "Out" records that are expected back that day from the rest.
 
-| Eastern date | Injury rows | Execution games | Before tip | By T-60 | By T-15 |
-|---|---:|---:|---:|---:|---:|
-| 2026-10-27 | 95 | 0 | 0 | 0 | 0 |
-| 2026-11-10 | 90 | 1 | 1 | 0 | 1 |
-| 2026-11-20 | 108 | 9 | 3 | 3 | 3 |
-| 2026-11-24 | 94 | 3 | 1 | 1 | 1 |
-| 2026-11-27 | 100 | 11 | 10 | 6 | 7 |
-| 2026-12-04 | 100 | 2 | 1 | 1 | 1 |
-| 2026-12-05 | 90 | 2 | 1 | 1 | 1 |
-| 2026-12-06 | 90 | 7 | 1 | 1 | 1 |
-| 2026-12-07 | 92 | 4 | 0 | 0 | 0 |
-| Total | 859 | 39 | 18 | 13 | 15 |
-
-All 859 injury rows lacked a source team and player ID. Raw statuses: 713 Out, 146 Day-To-Day. These are repeated league report rows, not 859 unique players or player-games. No explicit Questionable, Doubtful, Probable or Available rows in the sampled files. Oct 27 had no qualifying execution game in the inspected file. The 60-minute and 15-minute coverage rates are 33.3% and 38.5%, respectively. This historical limitation predates the new per-scrape archive; do not infer current archive reliability.
+These rates describe the overwritten daily files kept before the per-scrape archive (PR #37, from Dec 8). They do not measure the archive's reliability.
 
 ## Source verification
+
+The claims in this section come from the original author's review. They were not re-verified in the repository checkout that ran the audit, which made no network calls to these sources.
 
 - [Official NBA injury report, 2026-27](https://www.nba.com/players/injury-report): reporting deadlines and continual updates.
 - [Official NBA PDF, Nov 20 2026 at 08:45 AM ET](https://official.nba.com/referee/injury/Injury-Report_2026-11-20_08_45AM.pdf): inspected actual document, including page 1 image. It contains game date/time, matchup, team, player name (surname first), status and reason, and a report header timestamp. Player IDs are not provided. Distinguish injury, rest, G League assignment, suspension and other reasons. Do not infer an unlisted player is active. Two additional guessed historical PDF URLs could not be retrieved in this review; archive coverage is not verified.
@@ -38,6 +31,8 @@ Pilot on selected 2026-27 dates before attempting 2021-22 onward. Measure expect
 
 ## Validation
 
-GitHub Actions [NBA Architecture Validation run 48212700217](https://github.com/bigtyme2k3/Nba-model/actions/runs/48212700217) succeeded at PR #42 code head `72fcb2794b162e4679bcf477d126e4a240f40ce9`. The workflow compiles Python, runs dashboard checks, discovers all unittest tests and imports core pipeline modules. This is verified CI status, not an independent local test run or a full historical audit. Local checkout could not resolve github.com; full historical join and official parser execution remain unverified. No production promotion or merge authorization.
+- CI (NBA Architecture Validation) passed on PR #42, most recently at commit 863b55a. It compiles Python, runs dashboard checks, discovers all unittest tests and imports core pipeline modules.
+- The full historical audit (Oct 27 – Dec 8) and `tests/test_player_availability_audit.py` were run in a repository checkout; see the audit protocol for results.
+- Official-report parsing and historical archive coverage remain unverified. This is not a production promotion or a merge authorization.
 
-Next: run the full audit in a checkout, validate source/parser and roster pilot, then preregister availability probability baselines and holdout methodology. Keep M2/M3/M5-lite/M5b/M5c unchanged.
+Next: validate the official-report source and parser on a small pilot, plus a roster pilot. Then preregister availability probability baselines and the holdout method. Keep M2/M3/M5-lite/M5b/M5c unchanged.
