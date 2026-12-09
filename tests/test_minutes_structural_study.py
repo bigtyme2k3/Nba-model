@@ -206,11 +206,23 @@ class StructuralStudyTests(unittest.TestCase):
     def test_m5c_not_reported_prospectively_until_merge_recorded(self):
         with TemporaryDirectory() as tmp:
             root = self.empty_root(tmp)
-            result = run(date(2027, 1, 5), date(2027, 1, 5), root)      # merge date unknown
+            result = run(date(2027, 1, 5), date(2027, 1, 5), root, m5c_merged_on=None)  # unknown
             self.assertNotIn("M5c", result["models_reported"])
             self.assertIsNone(result["model_evidence_start"]["M5c"])
             self.assertIn("M5b", result["models_reported"])
-            self.assertIn("M5c", run(date(2026, 11, 1), date(2026, 11, 1), root)["models_reported"])
+            self.assertIn("M5c", run(date(2026, 11, 1), date(2026, 11, 1), root,
+                                     m5c_merged_on=None)["models_reported"])
+
+    def test_m5c_recorded_merge_activates_on_dec_12(self):
+        from minutes_structural_study import M5C_MERGED_ON
+        self.assertEqual(M5C_MERGED_ON, date(2026, 12, 9))
+        self.assertEqual(m5c_evidence_start(M5C_MERGED_ON), date(2026, 12, 12))
+        with TemporaryDirectory() as tmp:
+            root = self.empty_root(tmp)
+            self.assertNotIn("M5c", run(date(2026, 12, 11), date(2026, 12, 11), root)["models_reported"])
+            active = run(date(2026, 12, 12), date(2026, 12, 12), root)
+            self.assertIn("M5c", active["models_reported"])
+            self.assertEqual(active["model_evidence_start"]["M5c"], "2026-12-12")
 
     def test_m5c_delayed_activation_after_late_merge(self):
         with TemporaryDirectory() as tmp:
