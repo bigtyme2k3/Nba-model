@@ -26,6 +26,8 @@ from minutes_v2_study import eligible
 from opportunity_redistribution import build_opportunity_adjustments
 
 PROSPECTIVE_FROM = date(2026, 12, 10)
+M5B_FROM = date(2026, 12, 11)     # M5b frozen later than M3/M5; its prospective evidence starts here
+EVIDENCE_START = {"M2": "2026-12-09", "M3": "2026-12-10", "M5": "2026-12-10", "M5b": "2026-12-11"}
 SHRINK_WEIGHT = 0.25          # M2, unchanged from the minutes V2 study
 TEAM_BUDGET = 240.0           # regulation team minutes
 MAX_MINUTES = 40.0            # V1's individual cap, reused as M5 headroom ceiling
@@ -34,7 +36,7 @@ PARTICIPATION_GAMES = 10      # team games used for each player's participation 
 REGULATION_MAX = 242.0        # team box minutes above this = overtime game
 DEEP_RESERVE_MINUTES = 15.0   # baseline below this = deep reserve
 HISTORY_DAYS = 300            # profile lookback (V1 profiles drop players idle > 240 days)
-MODELS = ("M0", "M1", "M2", "M3", "M5")
+MODELS = ("M0", "M1", "M2", "M3", "M5", "M5b")
 BOOTSTRAP_DRAWS = 2000
 BOOTSTRAP_SEED = 20261210
 LOG_COLUMNS = ["game_id", "game_date", "player", "player_id", "team", "position", "starter",
@@ -159,20 +161,25 @@ def m3_profiles(profiles, snapshot, history):
     return p
 
 
-def m5_adds(profiles, out, history, day, team):
+def m5_adds(profiles, out, history, day, team, active_last_game=False):
     """M5-lite: fill only the real room in a 240-minute budget.
 
     Pool = recent-rotation players of `team` with a baseline who are not OUT (props or not).
     Expected team minutes = sum(baseline * participation over last 10 team games).
     Room = max(0, 240 - expected). Room goes to the pool in proportion to
     participation * headroom (40 - baseline), capped at headroom. Never subtracts minutes.
+
+    M5b (`active_last_game=True`): a pool player who played the team's previous game counts
+    as fully active (participation 1), because his earlier missed games, e.g. an injury he
+    has returned from, do not lower his chance of playing tonight. Everything else is M5.
     """
     d = pd.Timestamp(day)
     pool = profiles[(profiles["team"] == team) & ~profiles["key"].isin(out)
                     & pd.to_numeric(profiles["projected_minutes"], errors="coerce").notna()]
     pool = pool[(d - pd.to_datetime(pool["last_game_date"])).dt.days.between(0, RECENT_DAYS)]
     base = {r["key"]: float(r["projected_minutes"]) for _, r in pool.iterrows()}
-    part = {k: history.participation(team, k) for k in base}
+    last = history.previous_game_players(team) if active_last_game else set()
+    part = {k: 1.0 if k in last else history.participation(team, k) for k in base}
     expected = sum(base[k] * part[k] for k in base)
     room = max(0.0, TEAM_BUDGET - expected)
     weight = {k: part[k] * max(0.0, MAX_MINUTES - base[k]) for k in base}
@@ -278,9 +285,10 @@ def evaluate_date(day, root, logs):
             frame = load_snapshot(snap[1])
             out = out_keys(frame)
             m5 = {t: m5_adds(profiles, out, history, ds, t) for t in slate}
+            m5b = {t: m5_adds(profiles, out, history, ds, t, active_last_game=True) for t in slate}
             states[snap[1]] = {
                 "taken": snap[0], "out": out, "d1": v1_deltas(profiles, frame, ds, slate),
-                "d3": v1_deltas(m3_profiles(profiles, frame, history), frame, ds, slate), "m5": m5,
+                "d3": v1_deltas(m3_profiles(profiles, frame, history), frame, ds, slate), "m5": m5, "m5b": m5b,
                 "sit": {t: situation(t, out, profiles, history) for t in slate}}
         return states[snap[1]]
 
@@ -290,6 +298,7 @@ def evaluate_date(day, root, logs):
                 "situation": st["sit"].get(team, "UNKNOWN"), "snapshot_utc": st["taken"].isoformat(),
                 "M0": base, "M1": v1, "M2": base + SHRINK_WEIGHT * (v1 - base),
                 "M3": base + st["d3"].get(key, 0.0), "M5": base + st["m5"][team][0].get(key, 0.0),
+                "M5b": base + st["m5b"][team][0].get(key, 0.0),
                 "M1r": base + st["d1"].get(key, 0.0)}
 
     # Primary: the archived, matched prop sample (identical to the minutes V2 study rows).
@@ -374,22 +383,27 @@ def run(start, end, root=Path(".")):
         prop.extend(p)
         full.extend(f)
     reg = [r for r in prop if not r["overtime"]]
+    prospective = start >= PROSPECTIVE_FROM
+    # M5b's prospective evidence starts later; keep it out of prospective ranges that begin earlier.
+    models = MODELS if not prospective or start >= M5B_FROM else tuple(m for m in MODELS if m != "M5b")
     return {"policy": "READ_ONLY_RESEARCH_NO_LIVE_CHANGES",
-            "period": "PROSPECTIVE" if start >= PROSPECTIVE_FROM else "RETROSPECTIVE",
+            "period": "PROSPECTIVE" if prospective else "RETROSPECTIVE",
+            "models_reported": list(models), "model_evidence_start": EVIDENCE_START,
             "start": start.isoformat(), "end": end.isoformat(), "models": {
                 "M0": "archived baseline", "M1": "archived V1", "M2": "baseline + .25 x V1 delta",
                 "M3": "baseline + V1 code with donors limited to players in team's previous game",
-                "M5": "baseline + share of real room in a 240-minute team budget"},
+                "M5": "baseline + share of real room in a 240-minute team budget",
+                "M5b": "M5 with players from the team's previous game counted as fully active"},
             "coverage": coverage, "fidelity": fidelity(prop),
-            "primary_props_regulation": report(reg),
+            "primary_props_regulation": report(reg, models),
             "props_m1_reconstructed_check": report(reg, ("M0", "M1", "M1r", "M3")).get("all"),
-            "props_overtime": {m: metrics([r for r in prop if r["overtime"]], m) for m in MODELS},
+            "props_overtime": {m: metrics([r for r in prop if r["overtime"]], m) for m in models},
             "secondary_full_rotation_regulation": report(
-                [dict(r, M1=r["M1r"]) for r in full if not r["overtime"]]),
+                [dict(r, M1=r["M1r"]) for r in full if not r["overtime"]], models),
             "limitations": [
                 "Each row uses the latest injury snapshot taken at or before its forecast; rows with none are excluded.",
                 "M3 and M5 deltas come from reconstructed prior-only profiles; M0/M1/M2 are archived.",
-                "M5 never subtracts minutes and ignores QUESTIONABLE/DOUBTFUL uncertainty.",
+                "M5 and M5b never subtract minutes and ignore QUESTIONABLE/DOUBTFUL uncertainty.",
                 "Retrospective dates informed the design; they are exploratory, not confirmation.",
                 "Actual minutes are used only to grade fixed forecasts."]}
 

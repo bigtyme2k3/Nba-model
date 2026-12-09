@@ -15,10 +15,15 @@
     Σ baseline × participation in the team's last 10 games. Room = max(0, 240 − expected).
     Room is shared in proportion to participation × (40 − baseline), capped at that headroom.
     Never subtracts minutes. QUESTIONABLE/DOUBTFUL players stay in the pool.
+  - **M5b** (added Dec 9, 2026) — M5-lite, except a pool player who played his team's previous
+    game counts as fully active (participation 1) in both the expected-minutes sum and the
+    allocation weights. Everyone else keeps the last-10-game participation rate.
 - **Discovery period (excluded from confirmation):** Oct 27–Dec 9, 2026. The designs were chosen
   after seeing the Oct 27–Dec 7 diagnostics.
-- **Prospective start:** **Dec 10, 2026.** No tuning on prospective dates. M2's own Dec 9 protocol
-  is unchanged.
+- **Prospective start:** **Dec 10, 2026** for M3 and M5-lite; **Dec 11, 2026** for M5b, which
+  was designed after M3/M5 were frozen and with hindsight diagnostics on the discovery dates.
+  Prospective runs starting before Dec 11 omit M5b. No tuning on prospective dates. M2's own
+  Dec 9 protocol is unchanged.
 - **Data provenance / leakage rules:**
   - Baselines and profiles are rebuilt with V1's `build_profiles` from box scores dated before the
     slate only. Team history and participation are also prior-only.
@@ -60,16 +65,27 @@ vs M0 with 95% date-block interval:
 | M2 | 4.187 (−0.20) | −0.151 [−0.24, −0.07] | −0.277 [−0.49, −0.10] |
 | M3 | 4.205 (+0.43) | −0.133 [−0.29, +0.03] | −0.259 [−0.46, −0.09] |
 | M5-lite | 4.164 (+0.71) | −0.174 [−0.38, +0.01] | −0.301 [−0.53, −0.12] |
+| M5b | 4.155 (−0.24) | −0.183 [−0.36, −0.06] | −0.310 [−0.57, −0.10] |
 
 Secondary, every player who played (n = 927): M0 4.652 (−0.23), M1 4.938 (+1.87),
-M2 4.540 (+0.29), M3 4.604 (+0.81), M5-lite 4.664 (+1.45). M5-lite over-projects bench players
-(+2.13) and adds a little on teams with no listed absence.
+M2 4.540 (+0.29), M3 4.604 (+0.81), M5-lite 4.664 (+1.45), M5b 4.490 (+0.39). M5-lite
+over-projects bench players (+2.13) and adds a little on teams with no listed absence; M5b's
+bench bias is +0.78 and it leaves no-absence teams unchanged. Against M0 on all players M5b is
+−0.163 [−0.31, −0.05]; on teams with a new absence −0.404 [−0.75, −0.12].
 
-Reading: all three challengers beat V1. Only M2 is separated from the baseline. M3 equals M0 when
-every absence is prolonged, by construction. M5-lite's budget is accurate for teams with no
-absence (expected 238.7 of 240), but the room it finds after a new absence is filled partly by
-players outside its pool (call-ups, players returning after more than 14 days), so it over-projects.
-That is a candidate revision for a separate, newly frozen version; it is not changed here.
+Reading: all challengers beat V1. M2 and M5b are separated from the baseline. M3 equals M0 when
+every absence is prolonged, by construction.
+
+Why M5-lite over-projects (hindsight diagnostic, 85 team-games with a usable snapshot; this
+corrects an earlier guess that players outside the pool were the main cause). After a new
+absence, M5-lite's expected team minutes averaged 199 (room 41), but the baselines of pool
+players who actually played summed to 220. Those players gained 15 minutes and players outside
+the pool 5, so the real room was about 20. Participation over the last 10 team games
+understates the chance of playing for regulars who missed earlier games, e.g. through an injury
+they have returned from. Counting previous-game players as active (M5b) gives expected 225 and
+room 18 after new absences, about 1 with only prolonged absences and 0 with none. M5b was chosen
+with this hindsight on the same dates, so its retrospective numbers are optimistic; only
+prospective evidence from Dec 11 counts.
 
 ## Known limitations
 - Retrospective dates have one injury snapshot each, so most early-game rows are unusable. From the
