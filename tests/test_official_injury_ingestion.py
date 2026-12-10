@@ -1,11 +1,15 @@
+import os
+import re
 import unittest
+from collections import Counter
+from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
 from datetime import datetime, timezone
 import sys
 
 from research.official_injury_ingestion import (
-    extract_pdf, ingest, parse_cells, report_time, roster_identity,
+    STATUSES, WORD_X_TOLERANCE, extract_pdf, ingest, parse_cells, report_time, roster_identity,
     schedule_index, schedule_join, stamp,
 )
 
@@ -100,7 +104,7 @@ class IngestionTests(unittest.TestCase):
                 ingest(b"fixture", URL, SCHEDULE, retrieved_at="2026-12-10T21:00:00Z")
 
 
-def fake_page(n, total, include_header, content):
+def fake_page(n, total, include_header, content, calls=None):
     """Synthetic geometry, not a copied NBA report. Horizontal rules delimit records."""
     words, edges = [], []
     anchors = [20, 100, 190, 250, 400, 550, 630]
@@ -121,8 +125,16 @@ def fake_page(n, total, include_header, content):
         y += 30
         edges.append({"orientation": "h", "top": y-4, "x0": 400, "x1": 790})
     add(f"Page {n} of {total}", 380, 460)
-    return SimpleNamespace(width=800, edges=edges, extract_words=lambda: words,
-                           extract_text=lambda: HEADER + f"\nPage {n} of {total}")
+    calls = [] if calls is None else calls
+
+    def extract_words(**kwargs):
+        calls.append(("words", kwargs))
+        return words
+
+    def extract_text(**kwargs):
+        calls.append(("text", kwargs))
+        return HEADER + f"\nPage {n} of {total}"
+    return SimpleNamespace(width=800, edges=edges, extract_words=extract_words, extract_text=extract_text)
 
 
 class GeometryTests(unittest.TestCase):
@@ -140,6 +152,98 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(records[0]["reason_raw"], "Synthetic reason second line")
         self.assertEqual(records[1]["page"], 2)
         self.assertEqual(groups[1]["submission"], "NOT_YET_SUBMITTED")
+
+    def test_extraction_uses_tight_word_spacing(self):
+        """Official PDFs have no space glyphs; the default tolerance merges words."""
+        calls = []
+        pages = [fake_page(1, 1, True, [FIRST], calls)]
+        class PDF:
+            def __enter__(self): return SimpleNamespace(pages=pages)
+            def __exit__(self, *args): pass
+        with patch.dict(sys.modules, {"pdfplumber": SimpleNamespace(open=lambda _: PDF())}):
+            extract_pdf(b"fixture")
+        self.assertEqual({kind for kind, _ in calls}, {"words", "text"})
+        self.assertTrue(all(kw.get("x_tolerance") == WORD_X_TOLERANCE == 1.5 for _, kw in calls))
+
+
+# Counts verified by hand against the original pages on Dec 10, 2026:
+# (pages, listed players, players by status, team groups by submission state).
+KNOWN_REPORTS = {
+    "Injury-Report_2026-11-20_08_45AM.pdf": (7, 95, {"OUT": 76, "QUESTIONABLE": 13, "PROBABLE": 4,
+                                                     "DOUBTFUL": 1, "AVAILABLE": 1},
+                                             {"LISTED_PLAYERS": 18, "NOT_YET_SUBMITTED": 12}),
+    "Injury-Report_2026-11-26_12_00PM.pdf": (2, 0, {}, {"NOT_YET_SUBMITTED": 22}),
+    "Injury-Report_2026-12-10_05_00PM.pdf": (8, 123, {"OUT": 99, "QUESTIONABLE": 14, "AVAILABLE": 7,
+                                                      "PROBABLE": 2, "DOUBTFUL": 1},
+                                             {"LISTED_PLAYERS": 26}),
+}
+PDF_DIR = os.environ.get("NBA_INJURY_PDF_DIR")
+
+
+@unittest.skipUnless(PDF_DIR, "set NBA_INJURY_PDF_DIR to a local folder of official report PDFs")
+class RealPdfTests(unittest.TestCase):
+    """Opt-in regression on real official PDFs kept outside the repository.
+
+    Files must keep their official names (Injury-Report_YYYY-MM-DD_HH_MMAM.pdf). Every file is
+    parsed and cross-checked against an independent count of status words in the status column;
+    the three hand-verified reports must also match their recorded counts exactly.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import pdfplumber
+        except ImportError:
+            raise unittest.SkipTest("pip install -r research/requirements-official-injury.txt")
+        cls.pdfplumber = pdfplumber
+        cls.files = sorted(Path(PDF_DIR).glob("Injury-Report_*.pdf"))
+        if not cls.files:
+            raise unittest.SkipTest(f"no Injury-Report_*.pdf files in {PDF_DIR}")
+
+    def status_words(self, blob):
+        """Status tokens between the Current Status and Reason column anchors, per page."""
+        import io
+        count, anchors = 0, None
+        with self.pdfplumber.open(io.BytesIO(blob)) as pdf:
+            for page in pdf.pages:
+                words = page.extract_words(x_tolerance=WORD_X_TOLERANCE)
+                head = {w["text"]: w["x0"] for w in words if w["text"] in ("Current", "Reason")}
+                if len(head) == 2:
+                    anchors = (head["Current"] - 3, head["Reason"] - 3)
+                count += sum(anchors[0] <= w["x0"] < anchors[1] and w["text"].upper() in STATUSES
+                             for w in words)
+        return count
+
+    def test_every_local_report_parses_completely(self):
+        for path in self.files:
+            with self.subTest(report=path.name):
+                blob = path.read_bytes()
+                url = "https://ak-static.cms.nba.com/referee/injury/" + path.name
+                header, pages = extract_pdf(blob)
+                with self.pdfplumber.open(path) as pdf:
+                    self.assertEqual(len(pages), len(pdf.pages))
+                when = re.search(r"(\d{4}-\d{2}-\d{2})_(\d{2})_(\d{2})([AP]M)", path.name)
+                published = report_time(header, url)        # header must agree with file name
+                self.assertEqual(published.tzinfo, timezone.utc)
+                records, groups = parse_cells(pages)
+                self.assertEqual(len(records), self.status_words(blob))
+                self.assertTrue(all(r["reason_raw"] for r in records))
+                self.assertTrue(all(g["submission"] for g in groups))
+                self.assertTrue(when)
+
+    def test_hand_verified_reports_match_recorded_counts(self):
+        known = [p for p in self.files if p.name in KNOWN_REPORTS]
+        if not known:
+            self.skipTest("none of the hand-verified reports are in NBA_INJURY_PDF_DIR")
+        for path in known:
+            with self.subTest(report=path.name):
+                n_pages, n_players, by_status, by_group = KNOWN_REPORTS[path.name]
+                header, pages = extract_pdf(path.read_bytes())
+                records, groups = parse_cells(pages)
+                self.assertEqual(len(pages), n_pages)
+                self.assertEqual(len(records), n_players)
+                self.assertEqual(dict(Counter(r["status"] for r in records)), by_status)
+                self.assertEqual(dict(Counter(g["submission"] for g in groups)), by_group)
 
 
 if __name__ == "__main__":

@@ -34,6 +34,10 @@ FILE = re.compile(r"/referee/injury/Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2})_(\
 CLOCK = re.compile(r"(\d{1,2}):(\d{2})\s*\(ET\)")
 MATCHUP = re.compile(r"([A-Z]{2,3})@([A-Z]{2,3})")
 CODES = set(TEAM_ABBR.values())
+# The official PDFs contain no space characters; pdfplumber's default x_tolerance (3) merges
+# words ("GameDate", "ChicagoBulls", "Page1of8"). 1.5 restores normal word breaks on the
+# Nov 20, Nov 26 and Dec 10, 2026 reports.
+WORD_X_TOLERANCE = 1.5
 ALIASES = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "BRK": "BKN",
            "PHO": "PHX", "WSH": "WAS", "UTAH": "UTA"}
 
@@ -182,8 +186,8 @@ def extract_pdf(blob):
     pages, headers, anchors, width = [], [], None, None
     with pdfplumber.open(io.BytesIO(blob)) as pdf:
         for i, page in enumerate(pdf.pages, 1):
-            words = page.extract_words()
-            text = page.extract_text() or ""
+            words = page.extract_words(x_tolerance=WORD_X_TOLERANCE)
+            text = page.extract_text(x_tolerance=WORD_X_TOLERANCE) or ""
             h, p = REPORT.search(text), PAGE.search(text)
             if not h or not p or (int(p[1]), int(p[2])) != (i, len(pdf.pages)):
                 raise ValueError(f"page {i}: missing report header/pagination")
