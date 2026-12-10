@@ -184,6 +184,7 @@ def main():
             "prediction_id":entry.get("prediction_id"),
             "model_artifact_id":entry.get("model_artifact_id"),
             "model_family_id":entry.get("model_family_id"),
+            "bet_tier":entry.get("bet_tier") or "QUALIFIED",
             "ranking_key":entry.get("ranking_key"),
             "date":entry.get("date"),
             "game":entry.get("game"),
@@ -288,6 +289,9 @@ def main():
         "by_stat":summarize(out,"stat"),
         "by_model_artifact":summarize(out,"model_artifact_id"),
         "by_model_family":summarize(out,"model_family_id"),
+        # readiness reads this one: DATA_COLLECTION research picks never count toward promotion
+        "by_model_family_qualified":summarize([r for r in out if r["bet_tier"]!="DATA_COLLECTION"],"model_family_id"),
+        "by_bet_tier":summarize(out,"bet_tier"),
         "output_csv":str(OUT_CSV),
         "policy":(
             "EXACT_SPORTSBOOK_MATCH_ONLY; CLOSEST_PRETIP_SNAPSHOT; "

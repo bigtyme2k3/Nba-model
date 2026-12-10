@@ -267,6 +267,15 @@ class ModelGovernanceTests(unittest.TestCase):
         rows = [{"market": "PROP", "model_family_id": fingerprint} for fingerprint in (None, "old", "active")]
         self.assertEqual(current_model_rows(rows, {"PROP": "active"}), [rows[2]])
 
+    def test_promotion_never_counts_data_collection_picks(self):
+        from nba_v1_readiness import split_tiers
+        rows = [{"market": "PROP", "decision": "BET", "outcome": "WIN", "odds": -110, "bet_tier": tier,
+                 "sportsbook_key": "draftkings", "market_probability": .5, "model_probability": .6}
+                for tier in ("QUALIFIED", None, "DATA_COLLECTION", "DATA_COLLECTION")]
+        qualified, data = split_tiers(rows)
+        self.assertEqual(qualified, rows[:2])          # rows from before tiers existed were qualified
+        self.assertEqual(data, rows[2:])
+
     def test_baseline_minutes_are_identical_for_training_and_live(self):
         prior = {"roll5_minutes": 35, "roll10_minutes": 30, "rest_days": 0, "usage": .2}
         training = build_features(prior)
