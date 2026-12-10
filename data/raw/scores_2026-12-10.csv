@@ -1,0 +1,14 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-10,401937107,STATUS_SCHEDULED,False,False,Charlotte Hornets,New York Knicks,0,0,0,0,,,,,,,,,NY -4.5,208.5,Spectrum Center,0,2026-12-10T14:18:25.894003
+2026-12-10,401937108,STATUS_SCHEDULED,False,False,Orlando Magic,Chicago Bulls,0,0,0,0,,,,,,,,,ORL -8.5,221.5,Kia Center,0,2026-12-10T14:18:25.894022
+2026-12-10,401937109,STATUS_SCHEDULED,False,False,Washington Wizards,Indiana Pacers,0,0,0,0,,,,,,,,,IND -4.5,232.5,Capital One Arena,0,2026-12-10T14:18:25.894035
+2026-12-10,401938680,STATUS_SCHEDULED,False,False,Philadelphia 76ers,Detroit Pistons,0,0,0,0,,,,,,,,,PHI -4.5,214.5,Xfinity Mobile Arena,0,2026-12-10T14:18:25.894045
+2026-12-10,401937110,STATUS_SCHEDULED,False,False,Brooklyn Nets,New Orleans Pelicans,0,0,0,0,,,,,,,,,BKN -1.5,231.5,Barclays Center,0,2026-12-10T14:18:25.894056
+2026-12-10,401937111,STATUS_SCHEDULED,False,False,Miami Heat,Cleveland Cavaliers,0,0,0,0,,,,,,,,,MIA -1.5,236.5,Kaseya Center,0,2026-12-10T14:18:25.894066
+2026-12-10,401937112,STATUS_SCHEDULED,False,False,Milwaukee Bucks,Toronto Raptors,0,0,0,0,,,,,,,,,TOR -6.5,226.5,Fiserv Forum,0,2026-12-10T14:18:25.894075
+2026-12-10,401938765,STATUS_SCHEDULED,False,False,Dallas Mavericks,Portland Trail Blazers,0,0,0,0,,,,,,,,,DAL -1.5,226.5,American Airlines Center,0,2026-12-10T14:18:25.894094
+2026-12-10,401937113,STATUS_SCHEDULED,False,False,Phoenix Suns,Oklahoma City Thunder,0,0,0,0,,,,,,,,,OKC -3.5,220.5,Mortgage Matchup Center,0,2026-12-10T14:18:25.894105
+2026-12-10,401937114,STATUS_SCHEDULED,False,False,Golden State Warriors,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -1.5,231.5,Chase Center,0,2026-12-10T14:18:25.894115
+2026-12-10,401937115,STATUS_SCHEDULED,False,False,Los Angeles Lakers,Utah Jazz,0,0,0,0,,,,,,,,,LAL -6.5,222.5,crypto.com Arena,0,2026-12-10T14:18:25.894123
+2026-12-10,401937116,STATUS_SCHEDULED,False,False,Sacramento Kings,Minnesota Timberwolves,0,0,0,0,,,,,,,,,MIN -9.5,216.5,Golden 1 Center,0,2026-12-10T14:18:25.894131
+2026-12-10,401937117,STATUS_SCHEDULED,False,False,LA Clippers,Houston Rockets,0,0,0,0,,,,,,,,,HOU -9.5,220.5,Intuit Dome,0,2026-12-10T14:18:25.894140

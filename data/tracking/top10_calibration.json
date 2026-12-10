@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-10T03:29:10.461345+00:00",
+  "generated_at_utc": "2026-12-10T14:20:35.115462+00:00",
   "research_only": true,
   "rule": "each date's 10 largest raw-model-minus-market gaps, one per player, FanDuel/DraftKings/Fanatics, current props model family, ranked among all priced rows before outcomes; no availability or portfolio guards",
   "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
-  "selected": 220,
+  "selected": 230,
   "selected_unsettled": {
     "VOID": 1,
-    "PENDING": 4
+    "PENDING": 14
   },
   "evidence": {
     "status": "SAMPLE_SUFFICIENT",
@@ -201,10 +201,10 @@
   },
   "live_data_collection": {
     "note": "DATA_COLLECTION BET rows actually issued (availability and one-prop-per-player guards applied). Not the same rows as the retrospective top 10.",
-    "issued": 262,
+    "issued": 272,
     "unsettled": {
       "VOID": 3,
-      "PENDING": 3
+      "PENDING": 13
     },
     "evidence": {
       "status": "SAMPLE_SUFFICIENT",
@@ -249,8 +249,8 @@
       }
     },
     "retrospective_overlap": {
-      "retrospective_rows_on_live_dates": 210,
-      "also_issued_live": 188
+      "retrospective_rows_on_live_dates": 220,
+      "also_issued_live": 198
     }
   },
   "note": "shrink 0 = market probability, 1 = raw model probability. A fitted shrink above 0 that also beats the market on later dates would mean the strongest opinions carry information. A win rate well under the market probability is the fade signal. Fade results use recorded opposite prices; reconstructed prices are reported separately. Intervals resample whole dates. EXPLORATORY means too few rows or dates to act on. Research only: does not change calibration, picks or BET decisions."
