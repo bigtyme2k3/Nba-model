@@ -1,19 +1,16 @@
 {
   "status": "READY",
-  "target_date": "2026-12-08",
-  "generated_at_utc": "2026-12-09T01:21:42.408088+00:00",
+  "target_date": "2026-12-09",
+  "generated_at_utc": "2026-12-10T03:28:40.958990+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 95,
-  "slate_teams": [
-    "Memphis Grizzlies",
-    "San Antonio Spurs"
-  ],
-  "teams_affected": 2,
-  "absences_modeled": 2,
-  "recipient_rows": 20,
+  "injury_rows": 94,
+  "slate_teams": [],
+  "teams_affected": 10,
+  "absences_modeled": 11,
+  "recipient_rows": 97,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 27
+  "adjustment_rows": 176
 }
