@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T14:20:35.115462+00:00",
+  "generated_at_utc": "2026-12-11T01:02:52.792112+00:00",
   "research_only": true,
   "rule": "each date's 10 largest raw-model-minus-market gaps, one per player, FanDuel/DraftKings/Fanatics, current props model family, ranked among all priced rows before outcomes; no availability or portfolio guards",
   "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
@@ -201,10 +201,10 @@
   },
   "live_data_collection": {
     "note": "DATA_COLLECTION BET rows actually issued (availability and one-prop-per-player guards applied). Not the same rows as the retrospective top 10.",
-    "issued": 272,
+    "issued": 275,
     "unsettled": {
       "VOID": 3,
-      "PENDING": 13
+      "PENDING": 16
     },
     "evidence": {
       "status": "SAMPLE_SUFFICIENT",
