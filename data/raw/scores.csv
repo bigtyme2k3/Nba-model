@@ -347,7 +347,6 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-12-02,401910088,STATUS_FINAL,True,False,San Antonio Spurs,Toronto Raptors,120,109,11,229,29.0,24.0,33.0,34.0,23.0,26.0,33.0,27.0,,,Frost Bank Center,18683,2026-12-11T04:23:00.633196
 2026-12-02,401910083,STATUS_FINAL,True,False,Phoenix Suns,Sacramento Kings,116,101,15,217,25.0,39.0,30.0,22.0,23.0,24.0,30.0,24.0,,,Mortgage Matchup Center,17071,2026-12-11T04:23:00.633206
 2026-12-02,401910084,STATUS_FINAL,True,False,LA Clippers,Minnesota Timberwolves,122,124,-2,246,36.0,37.0,26.0,23.0,19.0,31.0,42.0,32.0,,,Intuit Dome,17927,2026-12-11T04:23:00.633215
-2026-12-11,401909456,STATUS_SCHEDULED,False,False,Boston Celtics,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -1.5,211.5,Hinkle Fieldhouse,0,2026-12-11T06:03:48.250506
 2026-12-10,401937107,STATUS_FINAL,True,False,Charlotte Hornets,New York Knicks,103,114,-11,217,34.0,28.0,24.0,17.0,29.0,22.0,27.0,36.0,,,Spectrum Center,19491,2026-12-11T08:04:32.564185
 2026-12-10,401937108,STATUS_FINAL,True,False,Orlando Magic,Chicago Bulls,101,106,-5,207,24.0,29.0,22.0,26.0,27.0,27.0,28.0,24.0,,,Kia Center,18089,2026-12-11T08:04:32.564211
 2026-12-10,401937109,STATUS_FINAL,True,False,Washington Wizards,Indiana Pacers,106,105,1,211,22.0,32.0,24.0,28.0,28.0,26.0,26.0,25.0,,,Capital One Arena,14520,2026-12-11T08:04:32.564225
@@ -383,3 +382,4 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-15,401909991,STATUS_FINAL,True,False,Washington Wizards,Houston Rockets,119,147,-28,266,31.0,23.0,34.0,31.0,36.0,37.0,46.0,28.0,,,Capital One Arena,18041,2026-12-11T08:04:53.084705
 2026-11-15,401909992,STATUS_FINAL,True,False,Milwaukee Bucks,Atlanta Hawks,106,113,-7,219,37.0,16.0,27.0,26.0,18.0,37.0,32.0,26.0,,,Fiserv Forum,11474,2026-12-11T08:04:53.084727
 2026-11-15,401909993,STATUS_FINAL,True,False,Sacramento Kings,Oklahoma City Thunder,103,125,-22,228,24.0,26.0,30.0,23.0,32.0,30.0,32.0,31.0,,,Golden 1 Center,13021,2026-12-11T08:04:53.084739
+2026-12-11,401909456,STATUS_SCHEDULED,False,False,Boston Celtics,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -1.5,213.5,Hinkle Fieldhouse,0,2026-12-11T14:18:06.612744

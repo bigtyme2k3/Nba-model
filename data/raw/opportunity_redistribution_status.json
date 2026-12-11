@@ -1,7 +1,7 @@
 {
   "status": "READY",
   "target_date": "2026-12-11",
-  "generated_at_utc": "2026-12-11T06:04:16.068073+00:00",
+  "generated_at_utc": "2026-12-11T14:18:38.487878+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 86,
   "slate_teams": [
@@ -11,7 +11,7 @@
   "teams_affected": 1,
   "absences_modeled": 2,
   "recipient_rows": 8,
-  "unallocated_minutes": -0.0,
+  "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,

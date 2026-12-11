@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T08:05:10.732042+00:00",
+  "generated_at_utc": "2026-12-11T14:18:44.859110+00:00",
   "policy": "SHADOW_ONLY",
   "strict_gate_rules": {
     "min_holdout_dates": 7,
@@ -93,12 +93,12 @@
       },
       "calibration_diagnostics": {
         "market": {
-          "slope": 1.0954246173940088,
+          "slope": 1.0954246173940092,
           "mean_over_prob": 0.494423500956238,
           "over_rate": 0.49308133648329394
         },
         "v1": {
-          "slope": 0.11030147752034059,
+          "slope": 0.11030147752034057,
           "mean_over_prob": 0.5369703566205424,
           "over_rate": 0.49308133648329394,
           "weight_on_top_of_market": -0.018455060941032667,
@@ -106,7 +106,7 @@
           "abs_disagreement_vs_market": 0.10744904938688267
         },
         "mc_v1": {
-          "slope": 0.14243742504559115,
+          "slope": 0.14243742504559112,
           "mean_over_prob": 0.4959886488918889,
           "over_rate": 0.49308133648329394,
           "weight_on_top_of_market": -0.017335642797547287,
@@ -114,7 +114,7 @@
           "abs_disagreement_vs_market": 0.09224461694228822
         },
         "mc_v2": {
-          "slope": 0.15605337459037247,
+          "slope": 0.15605337459037252,
           "mean_over_prob": 0.48743955450556864,
           "over_rate": 0.49308133648329394,
           "weight_on_top_of_market": -0.0206129919441403,
@@ -907,7 +907,7 @@
           "over_rate": 0.49297041952536275
         },
         "v1": {
-          "slope": 0.10603821883111124,
+          "slope": 0.1060382188311112,
           "mean_over_prob": 0.5370650657968733,
           "over_rate": 0.49297041952536275,
           "weight_on_top_of_market": -0.022301307455991886,
@@ -915,7 +915,7 @@
           "abs_disagreement_vs_market": 0.10752947924867845
         },
         "mc_v1": {
-          "slope": 0.13821320144982766,
+          "slope": 0.1382132014498276,
           "mean_over_prob": 0.49608285907097066,
           "over_rate": 0.49297041952536275,
           "weight_on_top_of_market": -0.02148216012259678,
