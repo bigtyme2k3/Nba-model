@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-10",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-11T08:05:59.280162+00:00",
+  "generated_at_utc": "2026-12-12T01:07:37.879621+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -154,8 +154,8 @@
       },
       "PRA": {
         "n": 2097,
-        "original_mae": 6.4898,
-        "actual_minutes_scaled_mae": 5.2004
+        "original_mae": 6.4893,
+        "actual_minutes_scaled_mae": 5.2
       },
       "PTS": {
         "n": 2097,
@@ -164,8 +164,8 @@
       },
       "REB": {
         "n": 2097,
-        "original_mae": 2.0682,
-        "actual_minutes_scaled_mae": 1.8853
+        "original_mae": 2.0687,
+        "actual_minutes_scaled_mae": 1.8858
       },
       "THREES": {
         "n": 2097,
@@ -325,8 +325,8 @@
       },
       "PRA": {
         "n": 1651,
-        "original_mae": 6.3822,
-        "actual_minutes_scaled_mae": 5.2431
+        "original_mae": 6.3816,
+        "actual_minutes_scaled_mae": 5.2425
       },
       "PTS": {
         "n": 1985,
@@ -335,8 +335,8 @@
       },
       "REB": {
         "n": 1853,
-        "original_mae": 2.1386,
-        "actual_minutes_scaled_mae": 1.9641
+        "original_mae": 2.1391,
+        "actual_minutes_scaled_mae": 1.9646
       },
       "THREES": {
         "n": 1592,
@@ -4566,10 +4566,10 @@
         {
           "stat": "REB",
           "projection": 3.01,
-          "actual": 3.0,
+          "actual": 4.0,
           "at_actual_minutes": 2.5234,
-          "original_abs_error": 0.009999999999999787,
-          "scaled_abs_error": 0.47664670658682606
+          "original_abs_error": 0.9900000000000002,
+          "scaled_abs_error": 1.476646706586826
         },
         {
           "stat": "AST",
@@ -4590,10 +4590,10 @@
         {
           "stat": "PRA",
           "projection": 21.47,
-          "actual": 11.0,
+          "actual": 12.0,
           "at_actual_minutes": 17.9988,
-          "original_abs_error": 10.469999999999999,
-          "scaled_abs_error": 6.99880239520958
+          "original_abs_error": 9.469999999999999,
+          "scaled_abs_error": 5.99880239520958
         }
       ]
     },
