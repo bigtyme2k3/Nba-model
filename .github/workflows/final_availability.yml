@@ -72,6 +72,26 @@ jobs:
             cp -- "$SNAPSHOT" final-capture/
             echo "Final availability: snapshot captured; publication pending." >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Evaluate availability gate in shadow (no new quotes or bets)
+        if: steps.capture.outputs.found == 'true'
+        continue-on-error: true
+        env:
+          TARGET: ${{ steps.capture.outputs.target }}
+        run: |
+          PREDICTION="predictions/pretip_$TARGET.json"
+          if [ -f "$PREDICTION" ]; then
+            mkdir -p shadow-review
+            python3 final_availability_shadow.py --prediction "$PREDICTION" --audit final-capture/*.json > shadow-review/report.json
+          else
+            echo "Shadow review unavailable: no pre-tip forecast." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.capture.outputs.found == 'true'
+        with:
+          name: ${{ steps.capture.outputs.artifact }}-shadow-review
+          path: shadow-review/report.json
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: steps.capture.outputs.found == 'true'
         with:
