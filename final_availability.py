@@ -153,9 +153,48 @@ def read_baseline(target, raw=Path("data/raw")):
             rows = list(csv.DictReader(f))
         if not rows or any(r.get("game_date") != target for r in rows):
             return {}, None
-        return {(norm(r["team"]), norm(r["player"])): r["severity"] for r in rows}, captured
+        grouped = {}
+        for r in rows:
+            key = (norm(r["team"]), norm(r["player"]))
+            if key[1]:
+                grouped.setdefault(key, []).append(r["severity"])
+        return {k: v[0] for k, v in grouped.items() if len(v) == 1}, captured
     except (OSError, ValueError, TypeError, KeyError):
         return {}, None
+
+
+def reconcile_starters(starters, injuries, baseline, team):
+    """Confirmed lineup is positive evidence, never an automatic model override.
+
+    OUT conflicts and duplicate names remain unresolved. ESPN league rows can have
+    no team: use a blank-team baseline only when the name is unique in the report
+    and the official confirmed starting five supplies team identity.
+    """
+    if starters.get("status") != "CONFIRMED":
+        return []
+    result = []
+    for p in starters["players"]:
+        name = norm(p["name"])
+        matches = [r["status"] for r in injuries if norm(r["name"]) == name]
+        reported = matches[0] if len(matches) == 1 else None
+        before = baseline.get((norm(team["name"]), name))
+        keys = [k for k in baseline if k[1] == name]
+        if before is None and keys == [("", name)]:
+            before = baseline[keys[0]]
+        if len(matches) > 1:
+            effective = "UNRESOLVED_DUPLICATE"
+        elif reported == "OUT" or (before == "OUT" and reported != "AVAILABLE"):
+            effective = "UNRESOLVED_OUT_CONFLICT"
+        elif reported in {"QUESTIONABLE", "DOUBTFUL"} or before in {"QUESTIONABLE", "DOUBTFUL"}:
+            effective = "AVAILABLE_CONFIRMED_STARTER_REVIEW"
+        else:
+            effective = "CONFIRMED_STARTER"
+        result.append({"name": p["name"], "nba_player_id": p["player_id"],
+                       "reported_status": reported, "baseline_status": before,
+                       "advisory_status": effective,
+                       "source": "NBA_CONFIRMED_STARTING_FIVE",
+                       "model_override": False})
+    return result
 
 
 def audit_game(game, groups, lineup, baseline, baseline_time, checked):
@@ -182,7 +221,8 @@ def audit_game(game, groups, lineup, baseline, baseline_time, checked):
                      if current.get(norm(p["name"]), {}).get("status") in BLOCKING]
         teams[side] = {**team, "injury_status": "REPORTED" if group["verified"] else "UNVERIFIED",
                        "injuries": injuries, "changes": changes, "lineup": starters,
-                       "starter_injury_conflicts": conflicts}
+                       "starter_injury_conflicts": conflicts,
+                       "starter_reconciliation": reconcile_starters(starters, injuries, baseline, team)}
     warnings = []
     for t in teams.values():
         if t["injury_status"] != "REPORTED":
@@ -191,6 +231,8 @@ def audit_game(game, groups, lineup, baseline, baseline_time, checked):
             warnings.append(t["code"] + " starting five not confirmed")
         if t["starter_injury_conflicts"]:
             warnings.append(t["code"] + " starter/injury conflict")
+        if any(p["advisory_status"] != "CONFIRMED_STARTER" for p in t["starter_reconciliation"]):
+            warnings.append(t["code"] + " confirmed starter reconciliation requires review")
         if t["changes"]:
             warnings.append(t["code"] + " injury changes require review")
         if any(p["status"] in {"QUESTIONABLE", "DOUBTFUL", "UNKNOWN"} for p in t["injuries"]):
@@ -204,11 +246,16 @@ def audit_game(game, groups, lineup, baseline, baseline_time, checked):
             "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY"}
 
 
-def capture(target, minimum=5, maximum=20):
+def capture(target, minimum=5, maximum=20, tip_filter=None):
     if target != resolve_target_date() or not in_season(target):
         return None
     board = get_json(ESPN + "/scoreboard?dates=" + target.replace("-", "") + "&limit=30")
     games = eligible_games(board, utcnow(), minimum, maximum)
+    if tip_filter is not None:
+        wanted = stamp(tip_filter)
+        if wanted.tzinfo is None:
+            raise ValueError("Tip filter requires timezone")
+        games = [g for g in games if stamp(g["tip"]) == wanted]
     if not games:
         return None
     errors = {}
@@ -279,10 +326,14 @@ def publish(target, root=ROOT, public=PUBLIC):
             starters = ", ".join(p["name"] + " (" + p["status"] + ")" for p in t["lineup"]["players"])
             injuries = ", ".join(p["name"] + ": " + p["status"] for p in t["injuries"])
             changes = "; ".join(p["name"] + ": " + p["before"] + " → " + p["now"] for p in t["changes"])
+            reconciled = "; ".join(p["name"] + ": " + p["advisory_status"] for p in t.get("starter_reconciliation", [])
+                                   if p["advisory_status"] != "CONFIRMED_STARTER")
             teams.append("<h3>" + e(t["name"]) + "</h3><p>Lineup: <b>" + e(t["lineup"]["status"])
                          + "</b> — " + e(starters or "Not published") + "</p><p>Injuries: "
                          + e(t["injury_status"]) + " — " + e(injuries or "No entries returned; not proof of availability")
-                         + "</p><p>Changes: " + e(changes or "None detected (or no comparison)") + "</p>")
+                         + "</p><p>Changes: " + e(changes or "None detected (or no comparison)")
+                         + "</p><p>Confirmed starter reconciliation (advisory only): "
+                         + e(reconciled or "No conflicting confirmed starters recorded") + "</p>")
         cards.append("<section><h2>" + e(g["teams"]["away"]["code"] + " @ " + g["teams"]["home"]["code"])
                      + "</h2><p><b>" + e(g["status"]) + "</b> · " + e(g["minutes_to_tip"])
                      + " min before scheduled tip · " + e(g["checked_at_utc"]) + " UTC</p><p>"
@@ -309,12 +360,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["capture", "publish"])
     parser.add_argument("--date", default="")
+    parser.add_argument("--tip", default=None, help="Optional exact scheduled tip timestamp for a follow-up group")
     args = parser.parse_args()
     target = resolve_target_date(args.date)
     if args.mode == "publish":
         publish(target)
     else:
-        payload = capture(target)
+        payload = capture(target, tip_filter=args.tip)
         if payload:
             print(save_snapshot(payload))
         else:
