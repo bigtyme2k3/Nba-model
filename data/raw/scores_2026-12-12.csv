@@ -1,9 +1,9 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-12,401910090,STATUS_SCHEDULED,False,False,Memphis Grizzlies,Milwaukee Bucks,0,0,0,0,,,,,,,,,MEM -9.5,226.5,FedExForum,0,2026-12-12T06:02:57.845837
-2026-12-12,401910091,STATUS_SCHEDULED,False,False,Washington Wizards,Charlotte Hornets,0,0,0,0,,,,,,,,,WSH -1.5,216.5,Capital One Arena,0,2026-12-12T06:02:57.845859
-2026-12-12,401910092,STATUS_SCHEDULED,False,False,Philadelphia 76ers,Orlando Magic,0,0,0,0,,,,,,,,,PHI -3.5,215.5,Xfinity Mobile Arena,0,2026-12-12T06:02:57.845869
-2026-12-12,401910093,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,Golden State Warriors,0,0,0,0,,,,,,,,,CLE -3.5,233.5,Rocket Arena,0,2026-12-12T06:02:57.845877
-2026-12-12,401910094,STATUS_SCHEDULED,False,False,Miami Heat,New York Knicks,0,0,0,0,,,,,,,,,MIA -2.5,223.5,Kaseya Center,0,2026-12-12T06:02:57.845887
-2026-12-12,401910095,STATUS_SCHEDULED,False,False,Phoenix Suns,Minnesota Timberwolves,0,0,0,0,,,,,,,,,MIN -1.5,216.5,Mortgage Matchup Center,0,2026-12-12T06:02:57.845897
-2026-12-12,401910096,STATUS_SCHEDULED,False,False,Utah Jazz,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -5.5,235.5,Delta Center,0,2026-12-12T06:02:57.845906
-2026-12-12,401910097,STATUS_SCHEDULED,False,False,Portland Trail Blazers,Atlanta Hawks,0,0,0,0,,,,,,,,,POR -1.5,227.5,Moda Center,0,2026-12-12T06:02:57.845923
+2026-12-12,401910090,STATUS_SCHEDULED,False,False,Memphis Grizzlies,Milwaukee Bucks,0,0,0,0,,,,,,,,,MEM -8.5,226.5,FedExForum,0,2026-12-12T14:18:07.201061
+2026-12-12,401910091,STATUS_SCHEDULED,False,False,Washington Wizards,Charlotte Hornets,0,0,0,0,,,,,,,,,WSH -1.5,218.5,Capital One Arena,0,2026-12-12T14:18:07.201081
+2026-12-12,401910092,STATUS_SCHEDULED,False,False,Philadelphia 76ers,Orlando Magic,0,0,0,0,,,,,,,,,PHI -3.5,213.5,Xfinity Mobile Arena,0,2026-12-12T14:18:07.201090
+2026-12-12,401910093,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,Golden State Warriors,0,0,0,0,,,,,,,,,CLE -2.5,232.5,Rocket Arena,0,2026-12-12T14:18:07.201099
+2026-12-12,401910094,STATUS_SCHEDULED,False,False,Miami Heat,New York Knicks,0,0,0,0,,,,,,,,,MIA -2.5,223.5,Kaseya Center,0,2026-12-12T14:18:07.201108
+2026-12-12,401910095,STATUS_SCHEDULED,False,False,Phoenix Suns,Minnesota Timberwolves,0,0,0,0,,,,,,,,,MIN -1.5,216.5,Mortgage Matchup Center,0,2026-12-12T14:18:07.201116
+2026-12-12,401910096,STATUS_SCHEDULED,False,False,Utah Jazz,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -5.5,235.5,Delta Center,0,2026-12-12T14:18:07.201125
+2026-12-12,401910097,STATUS_SCHEDULED,False,False,Portland Trail Blazers,Atlanta Hawks,0,0,0,0,,,,,,,,,POR -1.5,228.5,Moda Center,0,2026-12-12T14:18:07.201141
