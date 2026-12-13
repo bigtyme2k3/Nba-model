@@ -558,12 +558,12 @@
       ]
     }
   },
-  "generated_at_utc": "2026-12-13T00:36:05.356784+00:00",
+  "generated_at_utc": "2026-12-13T02:50:29.888041+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 355,
+  "forward_prop_bets": 357,
   "matched_closes": 14,
-  "match_rate": 0.0394,
+  "match_rate": 0.0392,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -572,9 +572,9 @@
   "beat_close_rate": 0.7857,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 256,
+      "entries": 258,
       "matched_closes": 10,
-      "match_rate": 0.0391,
+      "match_rate": 0.0388,
       "avg_line_clv": 0.1,
       "positive_line_clv_rate": 0.1,
       "same_line_price_rows": 8,
@@ -640,9 +640,9 @@
       "beat_close_rate": 1.0
     },
     "REB": {
-      "entries": 70,
+      "entries": 71,
       "matched_closes": 4,
-      "match_rate": 0.0571,
+      "match_rate": 0.0563,
       "avg_line_clv": -0.25,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 3,
@@ -651,9 +651,9 @@
       "beat_close_rate": 0.75
     },
     "THREES": {
-      "entries": 76,
+      "entries": 77,
       "matched_closes": 4,
-      "match_rate": 0.0526,
+      "match_rate": 0.0519,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 4,
@@ -664,9 +664,9 @@
   },
   "by_model_artifact": {
     "3c57f7abf01e515214dcb77dfcf6628d37ca9104df0b92ce22e16bd1c7fd48d9": {
-      "entries": 48,
+      "entries": 50,
       "matched_closes": 1,
-      "match_rate": 0.0208,
+      "match_rate": 0.02,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 1,
@@ -754,9 +754,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 298,
+      "entries": 300,
       "matched_closes": 14,
-      "match_rate": 0.047,
+      "match_rate": 0.0467,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
