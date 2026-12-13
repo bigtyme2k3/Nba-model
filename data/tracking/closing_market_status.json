@@ -1,19 +1,19 @@
 {
   "status": "READY",
-  "date": "2026-12-05",
-  "input": "data/raw/sportsbook_props_closing_2026-12-05.csv",
-  "generated_at_utc": "2026-12-06T02:41:14.510101+00:00",
-  "candidate_rows": 893,
-  "new_rows": 893,
+  "date": "2026-12-12",
+  "input": "data/raw/sportsbook_props_closing_2026-12-12.csv",
+  "generated_at_utc": "2026-12-13T00:35:58.116582+00:00",
+  "candidate_rows": 834,
+  "new_rows": 834,
   "books": [
     "draftkings",
     "fanatics",
     "fanduel",
     "novig"
   ],
-  "players": 15,
-  "min_minutes_to_tip": 29.655,
-  "max_minutes_to_tip": 29.655,
+  "players": 14,
+  "min_minutes_to_tip": 4.924,
+  "max_minutes_to_tip": 4.924,
   "policy": "APPEND_ONLY_EXACT_BOOK_PROP_CLOSES",
   "ledger": "data/history/nba_prop_closing_snapshots.jsonl"
 }

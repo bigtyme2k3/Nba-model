@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "generated_at_utc": "2026-12-13T00:34:52.831494+00:00",
+  "games": [
+    {
+      "event_id": "401910090",
+      "commence_time": "2026-12-12T22:00Z",
+      "game": "Milwaukee Bucks @ Memphis Grizzlies",
+      "minutes_to_tip": -154.88,
+      "eligible": false
+    },
+    {
+      "event_id": "401910091",
+      "commence_time": "2026-12-13T00:00Z",
+      "game": "Charlotte Hornets @ Washington Wizards",
+      "minutes_to_tip": -34.88,
+      "eligible": false
+    },
+    {
+      "event_id": "401910092",
+      "commence_time": "2026-12-13T00:30Z",
+      "game": "Orlando Magic @ Philadelphia 76ers",
+      "minutes_to_tip": -4.88,
+      "eligible": false
+    },
+    {
+      "event_id": "401910093",
+      "commence_time": "2026-12-13T01:00Z",
+      "game": "Golden State Warriors @ Cleveland Cavaliers",
+      "minutes_to_tip": 25.12,
+      "eligible": true
+    },
+    {
+      "event_id": "401910094",
+      "commence_time": "2026-12-13T01:30Z",
+      "game": "New York Knicks @ Miami Heat",
+      "minutes_to_tip": 55.12,
+      "eligible": false
+    },
+    {
+      "event_id": "401910095",
+      "commence_time": "2026-12-13T02:00Z",
+      "game": "Minnesota Timberwolves @ Phoenix Suns",
+      "minutes_to_tip": 85.12,
+      "eligible": false
+    },
+    {
+      "event_id": "401910096",
+      "commence_time": "2026-12-13T02:30Z",
+      "game": "Denver Nuggets @ Utah Jazz",
+      "minutes_to_tip": 115.12,
+      "eligible": false
+    },
+    {
+      "event_id": "401910097",
+      "commence_time": "2026-12-13T03:00Z",
+      "game": "Atlanta Hawks @ Portland Trail Blazers",
+      "minutes_to_tip": 145.12,
+      "eligible": false
+    }
+  ]
+}
