@@ -391,3 +391,9 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-12,401909977,STATUS_FINAL,True,False,Washington Wizards,Detroit Pistons,140,144,-4,284,32.0,29.0,29.0,31.0,33.0,31.0,30.0,27.0,,,Capital One Arena,17443,2026-12-13T08:05:00.052715
 2026-11-12,401909978,STATUS_FINAL,True,False,Minnesota Timberwolves,Dallas Mavericks,133,94,39,227,34.0,33.0,36.0,30.0,26.0,26.0,17.0,25.0,,,Target Center,17856,2026-12-13T08:05:00.052728
 2026-11-12,401909979,STATUS_FINAL,True,False,Phoenix Suns,Charlotte Hornets,101,96,5,197,28.0,27.0,17.0,29.0,22.0,28.0,26.0,20.0,,,Mortgage Matchup Center,17071,2026-12-13T08:05:00.052739
+2026-12-13,401910098,STATUS_SCHEDULED,False,False,Brooklyn Nets,Boston Celtics,0,0,0,0,,,,,,,,,BOS -9.5,212.5,Barclays Center,0,2026-12-13T14:17:56.820612
+2026-12-13,401910099,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Toronto Raptors,0,0,0,0,,,,,,,,,OKC -4.5,223.5,Paycom Center,0,2026-12-13T14:17:56.820630
+2026-12-13,401910100,STATUS_SCHEDULED,False,False,Indiana Pacers,Detroit Pistons,0,0,0,0,,,,,,,,,IND -1.5,218.5,Gainbridge Fieldhouse,0,2026-12-13T14:17:56.820641
+2026-12-13,401910101,STATUS_SCHEDULED,False,False,Chicago Bulls,Houston Rockets,0,0,0,0,,,,,,,,,HOU -10.5,226.5,United Center,0,2026-12-13T14:17:56.820652
+2026-12-13,401910102,STATUS_SCHEDULED,False,False,San Antonio Spurs,LA Clippers,0,0,0,0,,,,,,,,,SA -6.5,220.5,Frost Bank Center,0,2026-12-13T14:17:56.820661
+2026-12-13,401910103,STATUS_SCHEDULED,False,False,Sacramento Kings,New Orleans Pelicans,0,0,0,0,,,,,,,,,NO -4.5,231.5,Golden 1 Center,0,2026-12-13T14:17:56.820670
