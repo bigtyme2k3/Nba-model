@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-12",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-13T08:06:21.665050+00:00",
+  "generated_at_utc": "2026-12-13T23:28:52.673912+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -325,8 +325,8 @@
       },
       "PRA": {
         "n": 1708,
-        "original_mae": 6.4252,
-        "actual_minutes_scaled_mae": 5.281
+        "original_mae": 6.4258,
+        "actual_minutes_scaled_mae": 5.2816
       },
       "PTS": {
         "n": 2049,
@@ -335,8 +335,8 @@
       },
       "REB": {
         "n": 1913,
-        "original_mae": 2.1497,
-        "actual_minutes_scaled_mae": 1.9693
+        "original_mae": 2.1503,
+        "actual_minutes_scaled_mae": 1.9698
       },
       "THREES": {
         "n": 1647,
@@ -6716,10 +6716,10 @@
         {
           "stat": "REB",
           "projection": 11.77,
-          "actual": 16.0,
+          "actual": 17.0,
           "at_actual_minutes": 11.4575,
-          "original_abs_error": 4.23,
-          "scaled_abs_error": 4.5424778761061955
+          "original_abs_error": 5.23,
+          "scaled_abs_error": 5.5424778761061955
         },
         {
           "stat": "AST",
@@ -6740,10 +6740,10 @@
         {
           "stat": "PRA",
           "projection": 43.36,
-          "actual": 46.0,
+          "actual": 47.0,
           "at_actual_minutes": 42.2088,
-          "original_abs_error": 2.6400000000000006,
-          "scaled_abs_error": 3.7911504424778784
+          "original_abs_error": 3.6400000000000006,
+          "scaled_abs_error": 4.791150442477878
         }
       ]
     },

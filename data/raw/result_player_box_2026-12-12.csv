@@ -112,15 +112,15 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910094,2026,2026-12-12,Knicks,New York,NY,away,5289900,Mohamed Diawara,F,False,False,11.0,3.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0,2.0,0.0,0.0,4.0,espn_api
 401910094,2026,2026-12-12,Knicks,New York,NY,away,6585,Andre Drummond,C,False,False,12.0,2.0,5.0,0.0,0.0,2.0,1.0,3.0,2.0,1.0,4.0,0.0,0.0,0.0,0.0,-21.0,espn_api
 401910094,2026,2026-12-12,Knicks,New York,NY,away,4432808,James Wiseman,C,False,False,6.0,1.0,3.0,0.0,0.0,0.0,1.0,0.0,3.0,0.0,1.0,0.0,0.0,1.0,2.0,4.0,espn_api
-401910094,2026,2026-12-12,Knicks,New York,NY,away,3914044,Landry Shamet,G,False,False,26.0,3.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,8.0,1.0,7.0,0.0,0.0,-16.0,espn_api
+401910094,2026,2026-12-12,Knicks,New York,NY,away,3914044,Landry Shamet,G,False,False,26.0,3.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,9.0,1.0,7.0,0.0,0.0,-16.0,espn_api
 401910094,2026,2026-12-12,Knicks,New York,NY,away,4277869,Jose Alvarado,G,False,False,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,2.0,0.0,0.0,-9.0,espn_api
 401910094,2026,2026-12-12,Knicks,New York,NY,away,4433225,Tyler Kolek,G,False,False,17.0,11.0,1.0,4.0,1.0,0.0,0.0,0.0,1.0,5.0,8.0,1.0,2.0,0.0,0.0,6.0,espn_api
 401910094,2026,2026-12-12,Knicks,New York,NY,away,4897943,Dalton Knecht,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910094,2026,2026-12-12,Knicks,New York,NY,away,5211983,Pacome Dadiet,F,False,True,,,,,,,,,,,,,,,,,espn_api
-401910094,2026,2026-12-12,Heat,Miami,MIA,home,3032977,Giannis Antetokounmpo,F,True,False,33.0,23.0,16.0,7.0,1.0,1.0,6.0,8.0,8.0,10.0,18.0,1.0,2.0,2.0,7.0,9.0,espn_api
+401910094,2026,2026-12-12,Heat,Miami,MIA,home,3032977,Giannis Antetokounmpo,F,True,False,33.0,23.0,17.0,7.0,1.0,1.0,6.0,9.0,8.0,10.0,19.0,1.0,2.0,2.0,7.0,9.0,espn_api
 401910094,2026,2026-12-12,Heat,Miami,MIA,home,4431772,Myron Gardner,F,True,False,27.0,0.0,7.0,3.0,0.0,1.0,0.0,3.0,4.0,0.0,2.0,0.0,2.0,0.0,0.0,-3.0,espn_api
-401910094,2026,2026-12-12,Heat,Miami,MIA,home,4066261,Bam Adebayo,C,True,False,31.0,11.0,14.0,2.0,0.0,1.0,2.0,1.0,13.0,3.0,9.0,0.0,3.0,5.0,6.0,5.0,espn_api
-401910094,2026,2026-12-12,Heat,Miami,MIA,home,6475,Klay Thompson,G,True,False,22.0,15.0,1.0,0.0,1.0,1.0,2.0,0.0,1.0,4.0,11.0,3.0,10.0,4.0,6.0,15.0,espn_api
+401910094,2026,2026-12-12,Heat,Miami,MIA,home,4066261,Bam Adebayo,C,True,False,31.0,11.0,14.0,2.0,0.0,0.0,2.0,1.0,13.0,3.0,9.0,0.0,3.0,5.0,6.0,5.0,espn_api
+401910094,2026,2026-12-12,Heat,Miami,MIA,home,6475,Klay Thompson,G,True,False,22.0,15.0,1.0,0.0,1.0,2.0,2.0,0.0,1.0,4.0,11.0,3.0,10.0,4.0,6.0,15.0,espn_api
 401910094,2026,2026-12-12,Heat,Miami,MIA,home,4278053,Davion Mitchell,G,True,False,38.0,15.0,1.0,7.0,2.0,1.0,2.0,0.0,1.0,6.0,14.0,1.0,6.0,2.0,2.0,12.0,espn_api
 401910094,2026,2026-12-12,Heat,Miami,MIA,home,3059319,Andrew Wiggins,F,False,False,19.0,5.0,0.0,0.0,3.0,0.0,1.0,0.0,0.0,2.0,5.0,1.0,3.0,0.0,0.0,5.0,espn_api
 401910094,2026,2026-12-12,Heat,Miami,MIA,home,3064482,Bobby Portis,F,False,False,15.0,12.0,7.0,0.0,0.0,0.0,1.0,2.0,5.0,4.0,8.0,4.0,6.0,0.0,0.0,-7.0,espn_api
