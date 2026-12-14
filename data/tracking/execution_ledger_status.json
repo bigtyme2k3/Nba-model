@@ -1,9 +1,9 @@
 {
   "status": "READY",
-  "generated_at_utc": "2026-12-13T22:51:43.903338+00:00",
+  "generated_at_utc": "2026-12-14T00:51:46.185475+00:00",
   "date": "2026-12-13",
-  "candidate_snapshots": 57,
-  "new_snapshots": 57,
+  "candidate_snapshots": 44,
+  "new_snapshots": 44,
   "ledger_path": "data/history/nba_pretip_execution_snapshots.jsonl",
   "policy": "APPEND_ALL_VALID_PRETIP_SNAPSHOTS; DO_NOT_REWRITE_FORWARD_LEDGER"
 }

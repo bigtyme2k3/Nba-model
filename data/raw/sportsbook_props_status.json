@@ -18,8 +18,8 @@
   "events_queried": 1,
   "min_minutes_to_tip": 20.0,
   "max_minutes_to_tip": 85.0,
-  "rows": 859,
-  "unique_players": 15,
+  "rows": 708,
+  "unique_players": 13,
   "books_returned": [
     "draftkings",
     "fanatics",
@@ -34,10 +34,10 @@
     "player_threes"
   ],
   "http_calls": 1,
-  "api_requests_used": "3571",
-  "api_requests_remaining": "16429",
+  "api_requests_used": "3672",
+  "api_requests_remaining": "16328",
   "api_requests_last": "5",
   "error": null,
   "output_prefix": "sportsbook_props",
-  "generated_at_utc": "2026-12-13T22:51:32.078376+00:00"
+  "generated_at_utc": "2026-12-14T00:51:29.101920+00:00"
 }
