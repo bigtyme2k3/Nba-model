@@ -4,38 +4,106 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Eastern slate date; blank=today'
+        required: false
+        type: string
+      tip:
+        description: 'Optional scheduled tip in ISO-8601 with offset; waits to T-13'
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      date:
+        required: true
+        type: string
+      tip:
+        required: true
+        type: string
+      forecast_ref:
+        description: 'Exact main commit verified by the follow-up planner'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: ${{ inputs.tip != '' && 95 || 3 }}
     permissions:
       contents: read
     outputs:
       found: ${{ steps.capture.outputs.found }}
       target: ${{ steps.capture.outputs.target }}
+      artifact: ${{ steps.capture.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.forecast_ref || github.sha }}
       - name: Check eligible games using only standard-library Python
         id: capture
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_TIP: ${{ inputs.tip }}
         run: |
           TARGET=$(python3 active_slate_date.py)
           echo "target=$TARGET" >> "$GITHUB_OUTPUT"
-          python3 final_availability.py capture --date "$TARGET"
+          if [ -n "$INPUT_DATE" ] && [ "$INPUT_DATE" != "$TARGET" ]; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "Final availability: requested date is not the active Eastern slate." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          SUFFIX=immediate
+          if [ -n "$INPUT_TIP" ]; then
+            SUFFIX=$(printf '%s' "$INPUT_TIP" | tr -cd '0-9')
+            RESULT=$(python3 final_availability_followup.py wait --tip "$INPUT_TIP")
+            if [ "$RESULT" != "eligible=true" ]; then
+              echo "found=false" >> "$GITHUB_OUTPUT"
+              echo "Final availability: scheduled tip outside bounded capture window." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python3 final_availability.py capture --date "$TARGET" --tip "$INPUT_TIP"
+          else
+            python3 final_availability.py capture --date "$TARGET"
+          fi
+          echo "artifact=final-availability-${{ github.run_id }}-${{ github.run_attempt }}-$SUFFIX" >> "$GITHUB_OUTPUT"
           # Only this job's new capture, not previously committed snapshots.
           SNAPSHOT=$(git ls-files --others --exclude-standard -- "data/tracking/final_availability/$TARGET/*.json")
           if [ -z "$SNAPSHOT" ]; then
             echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "Final availability: no eligible completed check; not a lineup clearance." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "found=true" >> "$GITHUB_OUTPUT"
             mkdir -p final-capture
-            cp "$SNAPSHOT" final-capture/
+            cp -- "$SNAPSHOT" final-capture/
+            echo "Final availability: snapshot captured; publication pending." >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: steps.capture.outputs.found == 'true'
         with:
-          name: final-availability-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.capture.outputs.artifact }}
           path: final-capture/*.json
+          retention-days: 7
+      - name: Evaluate availability gate in shadow (no new quotes or bets)
+        if: steps.capture.outputs.found == 'true'
+        continue-on-error: true
+        env:
+          TARGET: ${{ steps.capture.outputs.target }}
+        run: |
+          PREDICTION="predictions/pretip_$TARGET.json"
+          if [ -f "$PREDICTION" ]; then
+            mkdir -p shadow-review
+            python3 final_availability_shadow.py --prediction "$PREDICTION" --audit final-capture/*.json > shadow-review/report.json
+          else
+            echo "Shadow review unavailable: no pre-tip forecast." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.capture.outputs.found == 'true'
+        with:
+          name: ${{ steps.capture.outputs.artifact }}-shadow-review
+          path: shadow-review/report.json
+          if-no-files-found: ignore
           retention-days: 7
 
   publish:
@@ -56,7 +124,7 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          name: final-availability-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.capture.outputs.artifact }}
           path: final-capture
       - name: Append audit evidence and publish independent report
         run: |

@@ -1,9 +1,10 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from final_availability import (eligible_games, nba_lineups, injury_groups, audit_game,
-                                save_snapshot, latest_games, publish)
+                                save_snapshot, latest_games, publish, capture, read_baseline)
 
 NOW = datetime(2026, 12, 3, 0, 45, tzinfo=timezone.utc)
 TEAM = {"home": {"id": "1", "code": "ATL", "name": "Atlanta Hawks"},
@@ -53,6 +54,35 @@ class FinalAvailabilityTest(unittest.TestCase):
         self.assertEqual(row["teams"]["home"]["changes"][0]["now"], "OUT")
         self.assertIsNone(audit_game(g, groups, nba_lineups(feed(), "ATL", "BOS"), {},
                                      NOW.isoformat(), NOW + timedelta(minutes=14)))
+
+    def test_capture_rechecks_window_and_game_identity(self):
+        initial = {"events": [event()]}
+        injury = {"injuries": []}
+        for last, completed, should_capture in (
+            (initial, NOW + timedelta(minutes=1), True),
+            (initial, NOW + timedelta(minutes=9), False),
+            ({"events": [event(13, "in")]}, NOW + timedelta(minutes=1), False),
+            ({"events": [event(14)]}, NOW + timedelta(minutes=1), False),
+        ):
+            with self.subTest(last=last, completed=completed):
+                with patch("final_availability.resolve_target_date", return_value="2026-12-02"), \
+                     patch("final_availability.get_json", side_effect=[initial, injury, feed(), last]), \
+                     patch("final_availability.read_baseline", return_value=({}, None)), \
+                     patch("final_availability.utcnow", side_effect=[NOW, completed]):
+                    self.assertEqual(capture("2026-12-02") is not None, should_capture)
+
+    def test_read_baseline_preserves_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "injuries_status.json").write_text(
+                '{"target_date":"2026-12-02","status":"ok","completed_at_utc":"2026-12-03T00:40:00Z"}')
+            (root / "injuries_2026-12-02.csv").write_text(
+                "game_date,team,player,severity\n2026-12-02,Atlanta Hawks,Test Player,OUT\n"
+                "2026-12-02,Atlanta Hawks,Test Player,QUESTIONABLE\n")
+            with patch("final_availability.utcnow", return_value=NOW):
+                rows, captured = read_baseline("2026-12-02", root)
+            self.assertEqual(rows[("atlantahawks", "testplayer")], "AMBIGUOUS")
+            self.assertIsNotNone(captured)
 
     def test_append_and_latest_report(self):
         g = eligible_games({"events": [event()]}, NOW)[0]
