@@ -158,7 +158,7 @@ def read_baseline(target, raw=Path("data/raw")):
             key = (norm(r["team"]), norm(r["player"]))
             if key[1]:
                 grouped.setdefault(key, []).append(r["severity"])
-        return {k: v[0] for k, v in grouped.items() if len(v) == 1}, captured
+        return {k: v[0] if len(v) == 1 else "AMBIGUOUS" for k, v in grouped.items()}, captured
     except (OSError, ValueError, TypeError, KeyError):
         return {}, None
 
@@ -181,7 +181,7 @@ def reconcile_starters(starters, injuries, baseline, team):
         keys = [k for k in baseline if k[1] == name]
         if before is None and keys == [("", name)]:
             before = baseline[keys[0]]
-        if len(matches) > 1:
+        if len(matches) > 1 or len(keys) > 1 or before == "AMBIGUOUS":
             effective = "UNRESOLVED_DUPLICATE"
         elif reported == "OUT" or (before == "OUT" and reported != "AVAILABLE"):
             effective = "UNRESOLVED_OUT_CONFLICT"
@@ -249,7 +249,8 @@ def audit_game(game, groups, lineup, baseline, baseline_time, checked):
 def capture(target, minimum=5, maximum=20, tip_filter=None):
     if target != resolve_target_date() or not in_season(target):
         return None
-    board = get_json(ESPN + "/scoreboard?dates=" + target.replace("-", "") + "&limit=30")
+    board_url = ESPN + "/scoreboard?dates=" + target.replace("-", "") + "&limit=30"
+    board = get_json(board_url)
     games = eligible_games(board, utcnow(), minimum, maximum)
     if tip_filter is not None:
         wanted = stamp(tip_filter)
@@ -274,9 +275,19 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
         feed = {}
         errors["lineups"] = str(exc)
     baseline, baseline_time = read_baseline(target)
+    # Recheck schedule and pregame status after the slower injury/lineup requests.
+    # Never publish a completed check outside the configured capture window.
+    final_board = get_json(board_url)
     checked = utcnow()
+    initial = {(g["event_id"], stamp(g["tip"]), g["teams"]["home"]["id"],
+                g["teams"]["away"]["id"]) for g in games}
+    final_games = eligible_games(final_board, checked, minimum, maximum)
     rows = []
-    for game in games:
+    for game in final_games:
+        identity = (game["event_id"], stamp(game["tip"]), game["teams"]["home"]["id"],
+                    game["teams"]["away"]["id"])
+        if identity not in initial:
+            continue
         lineup = nba_lineups(feed, game["teams"]["home"]["code"], game["teams"]["away"]["code"])
         row = audit_game(game, groups, lineup, baseline, baseline_time, checked)
         if row:
