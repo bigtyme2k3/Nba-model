@@ -12,6 +12,7 @@
 - Monday training does not bypass artifact publication: all three entry points call [model_publication](../../model_publication.py). Spread/totals call game_model_promotion evaluation internally. The actual risk is an approved changed family losing comparable calibration evidence, not an ungated retrain. See [calibration](../05-calibration/CONTEXT.md).
 - Static MC studies/parameters and daily shadow evidence serve different purposes. Check their individual dates.
 - Documentation links now have a manual validation procedure; adding automatic CI is a separately scoped executable/workflow change.
+- 2026-12-05: readiness/promotion evidence counts QUALIFIED-tier BETs only. Before this, all 211 current-family BETs were DATA_COLLECTION picks and satisfied the bet-count and Brier checks with zero qualified bets. DATA_COLLECTION results stay reported separately (readiness `data_collection`, CLV `by_bet_tier`).
 
 ## Open work
 - Independent re-review of revised map and routing exercises; no merge until approved.
