@@ -1,0 +1,45 @@
+name: NBA Closing Market Follow-up
+
+on:
+  workflow_run:
+    workflows: ["NBA V1 Pre-Tip Refresh"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      found: ${{ steps.plan.outputs.found }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Plan distinct tips from the completed pre-tip forecast
+        id: plan
+        env:
+          RUN_STARTED: ${{ github.event.workflow_run.run_started_at }}
+          RUN_FINISHED: ${{ github.event.workflow_run.updated_at }}
+        run: |
+          python3 final_availability_followup.py plan --run-started "$RUN_STARTED" --run-finished "$RUN_FINISHED" >> "$GITHUB_OUTPUT"
+
+  follow-up:
+    needs: plan
+    if: needs.plan.outputs.found == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/closing_market.yml
+    with:
+      date: ${{ matrix.date }}
+      tip: ${{ matrix.tip }}
+    secrets: inherit
