@@ -25,14 +25,15 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
 from forward_ledger import EVIDENCE_EPOCH
-from game_markets import timestamp
+from game_markets import timestamp, number, valid_price
+from closing_capture import POLICY, MIN, MAX, MAX_TIP_DIFFERENCE
 from teams import normalize_team
 
 FORWARD = Path("data/history/nba_forward_predictions.jsonl")
@@ -46,12 +47,8 @@ def norm(value):
 
 
 def f(value, default=None):
-    try:
-        if pd.isna(value):
-            return default
-        return float(value)
-    except Exception:
-        return default
+    result = number(value)
+    return default if result is None else result
 
 
 def read_jsonl(path):
@@ -68,10 +65,15 @@ def read_jsonl(path):
     return rows
 
 
-def match_key(row):
-    raw_game = str(row.get("game") or "")
+def canonical_game(raw_game):
+    raw_game = str(raw_game or "")
     parts = raw_game.split(" @ ")
     game = " @ ".join(normalize_team(part.strip()) for part in parts) if len(parts) == 2 else raw_game
+    return norm(game)
+
+
+def match_key(row):
+    game = canonical_game(row.get("game"))
     return (
         str(row.get("date") or row.get("game_date") or ""),
         norm(game),
@@ -82,26 +84,75 @@ def match_key(row):
     )
 
 
-def select_close(candidates, entry_generated=None):
-    """Closest valid snapshot before tip (minimum positive minutes_to_tip)."""
-    valid=[]
-    for row in candidates:
-        mins=f(row.get("minutes_to_tip"))
-        if mins is None or mins <= 0 or mins > 30:
-            continue
-        if entry_generated:
-            entry_time, close_time = timestamp(entry_generated), timestamp(row.get("captured_at_utc"))
-            if not entry_time or not close_time or close_time < entry_time:
-                continue
-            update = timestamp(row.get("book_last_update"))
-            tip = timestamp(row.get("commence_time"))
-            if not update or not tip or close_time >= tip or not 0 <= (close_time-update).total_seconds() <= 1800:
-                continue
-        valid.append((mins,row))
-    if not valid:
-        return None
-    return min(valid,key=lambda x:x[0])[1]
+def close_rejection_reason(row, entry_generated=None):
+    """Legacy observations retain their historical rule; strict rows require both clocks."""
+    mins = f(row.get("minutes_to_tip"))
+    strict = row.get("capture_policy") == POLICY
+    if mins is None or not (MIN <= mins <= MAX if strict else 0 < mins <= 30):
+        return "CAPTURE_OUTSIDE_WINDOW"
+    if strict or entry_generated is not None:
+        cap = timestamp(row.get("captured_at_utc"))
+        tip = timestamp(row.get("commence_time"))
+        update = timestamp(row.get("book_last_update"))
+        if not cap or not tip or not update:
+            return "MISSING_OR_INVALID_CAPTURE_TIMESTAMP"
+        if cap >= tip:
+            return "CAPTURE_AT_OR_AFTER_TIP"
+        if not 0 <= (cap-update).total_seconds() <= 1800:
+            return "STALE_OR_FUTURE_MARKET_UPDATE"
+        if entry_generated is not None:
+            entry_time = timestamp(entry_generated)
+            if not entry_time:
+                return "MISSING_OR_INVALID_ENTRY_TIMESTAMP"
+            if cap < entry_time:
+                return "CAPTURE_BEFORE_ENTRY"
+        if strict:
+            espn = timestamp(row.get("schedule_commence_time"))
+            provider = timestamp(row.get("provider_commence_time"))
+            checked = timestamp(row.get("schedule_verified_at_utc"))
+            actual = (tip-cap).total_seconds()/60
+            if (not all((espn, provider, checked)) or not row.get("schedule_event_id")
+                    or tip != min(espn, provider)
+                    or abs((espn-provider).total_seconds()) > MAX_TIP_DIFFERENCE*60
+                    or not MIN <= actual <= MAX or abs(actual-mins) > 0.001
+                    or not cap <= checked or not MIN <= (tip-checked).total_seconds()/60 <= MAX):
+                return "INVALID_DUAL_SOURCE_CUTOFF"
+            if (f(row.get("line")) is None or not valid_price(row.get("price"))
+                    or f(row.get("no_vig_probability")) is None
+                    or not 0 < f(row.get("no_vig_probability")) < 1):
+                return "INVALID_PAIRED_QUOTE"
+    return None
 
+
+def select_close_detail(candidates, entry_generated=None):
+    rejected = Counter()
+    valid = []
+    for row in candidates:
+        reason = close_rejection_reason(row, entry_generated)
+        if reason:
+            rejected[reason] += 1
+        else:
+            valid.append(row)
+    if not valid:
+        reason = (next(iter(rejected)) if len(rejected) == 1
+                  else "MULTIPLE_INVALID_CAPTURE_REASONS" if rejected
+                  else "NO_EXACT_BOOK_PLAYER_STAT_SIDE")
+        return None, reason, rejected
+    # Prefer schedule-verified evidence to an older unverified observation.
+    strict = [row for row in valid if row.get("capture_policy") == POLICY]
+    pool = strict or valid
+    best = min(pool, key=lambda row: f(row.get("minutes_to_tip")))
+    nearest = [row for row in pool if f(row.get("minutes_to_tip")) == f(best.get("minutes_to_tip"))
+               and row.get("captured_at_utc") == best.get("captured_at_utc")]
+    if len({(f(row.get("line")), f(row.get("price"))) for row in nearest}) > 1:
+        rejected["AMBIGUOUS_LATEST_CLOSE"] += len(nearest)
+        return None, "AMBIGUOUS_LATEST_CLOSE", rejected
+    return best, None, rejected
+
+
+def select_close(candidates, entry_generated=None):
+    """Closest valid pre-tip snapshot; ambiguity never picks a convenient line."""
+    return select_close_detail(candidates, entry_generated)[0]
 
 def line_clv(entry_line, close_line, side):
     e=f(entry_line); c=f(close_line)
@@ -177,9 +228,19 @@ def main():
         close_map[match_key(row)].append(row)
 
     out=[]
+    game_keys = {match_key(row)[:2] for row in closes}
+    rejection_counts = Counter()
     for entry in entries:
         key=match_key(entry)
-        close=select_close(close_map.get(key,[]), entry.get("prediction_generated_at_utc"))
+        entry_generated = entry.get("prediction_generated_at_utc")
+        candidates = close_map.get(key, [])
+        if not timestamp(entry_generated):
+            close, reason, rejected = None, "MISSING_OR_INVALID_ENTRY_TIMESTAMP", Counter()
+        elif key[:2] not in game_keys:
+            close, reason, rejected = None, "NO_CAPTURE_FOR_GAME", Counter()
+        else:
+            close, reason, rejected = select_close_detail(candidates, entry_generated)
+        rejection_counts.update(rejected)
         base={
             "prediction_id":entry.get("prediction_id"),
             "model_artifact_id":entry.get("model_artifact_id"),
@@ -199,10 +260,11 @@ def main():
             "entry_ev":entry.get("ev"),
             "entry_generated_at_utc":entry.get("prediction_generated_at_utc"),
             "close_matched":bool(close),
-            "missing_close_reason": None if close else (
-                "NO_VALID_CAPTURE_FOR_GAME" if not any(
-                    match_key(c)[:2] == key[:2] for c in closes)
-                else "EXACT_BOOK_PLAYER_STAT_SIDE_OR_TIME_UNAVAILABLE"),
+            "missing_close_reason": None if close else reason,
+            "close_capture_policy": (close.get("capture_policy") or "LEGACY_PROVIDER_TIP_ONLY") if close else None,
+            "close_schedule_event_id": close.get("schedule_event_id") if close else None,
+            "close_schedule_commence_time": close.get("schedule_commence_time") if close else None,
+            "close_provider_commence_time": close.get("provider_commence_time") if close else None,
             "close_line":None,
             "close_odds":None,
             "close_market_probability":None,
@@ -262,7 +324,14 @@ def main():
     price_vals=[x for x in price_vals if x is not None]
     resolved=[r for r in matched if r.get("beat_close") in {True,False}]
 
+    verified = [r for r in out if r.get("close_capture_policy") == POLICY]
     report={
+        "verified_capture_policy": POLICY,
+        "verified_matched_closes": len(verified),
+        "legacy_matched_closes": len(matched) - len(verified),
+        "missing_reason_counts": dict(Counter(r["missing_close_reason"] for r in out if not r["close_matched"])),
+        "exact_candidate_rejection_counts": dict(rejection_counts),
+        "capture_receipt_status_counts": receipt_status_counts(args.date),
         "status":("READY" if matched else "NO_MATCHED_CLOSES") if entries else "NO_FORWARD_PROP_BETS",
         "coverage_by_slate": closing_coverage(read_jsonl(FORWARD), closes),
         "generated_at_utc":datetime.now(timezone.utc).isoformat(),
@@ -288,6 +357,7 @@ def main():
         "by_stat":summarize(out,"stat"),
         "by_model_artifact":summarize(out,"model_artifact_id"),
         "by_model_family":summarize(out,"model_family_id"),
+        "verified_by_model_family":verified_family_summary(out),
         "output_csv":str(OUT_CSV),
         "policy":(
             "EXACT_SPORTSBOOK_MATCH_ONLY; CLOSEST_PRETIP_SNAPSHOT; "
@@ -299,22 +369,60 @@ def main():
     print(json.dumps(report,indent=2))
 
 
+def verified_family_summary(rows):
+    """Keep the full forward denominator, but only strict matches count for promotion."""
+    scoped = []
+    for row in rows:
+        if row.get("close_capture_policy") == POLICY:
+            scoped.append(row)
+        else:
+            scoped.append({**row, "close_matched": False, "line_clv": None,
+                           "same_line_price_clv_probability": None, "beat_close": None})
+    result = summarize(scoped, "model_family_id")
+    groups = defaultdict(list)
+    for row in scoped:
+        groups[str(row.get("model_family_id") or "UNKNOWN")].append(row)
+    for family, vals in groups.items():
+        result[family]["by_sportsbook"] = summarize(vals, "sportsbook_key")
+        result[family]["by_stat"] = summarize(vals, "stat")
+    return result
+
+
+def receipt_status_counts(target=None, root=Path("data/tracking/closing_receipts")):
+    counts = Counter()
+    for path in root.glob("*/*.json"):
+        try:
+            receipt = json.loads(path.read_text())
+            if receipt.get("capture_policy") != POLICY or (target and receipt.get("date") != target):
+                continue
+            for attempt in receipt.get("attempts", []):
+                counts[str(attempt.get("status") or "UNKNOWN")] += 1
+        except (OSError, ValueError, TypeError):
+            counts["UNREADABLE_RECEIPT"] += 1
+    return dict(counts)
+
+
 def closing_coverage(entries, closes):
-    """Account for every observed game, including games with no selected BET."""
-    expected, captured = defaultdict(set), defaultdict(set)
+    """Distinguish observed coverage from independently schedule-verified coverage."""
+    expected, captured, verified = defaultdict(set), defaultdict(set), defaultdict(set)
     for path in Path("data/tracking/closing_schedule").glob("*.json"):
         schedule = json.loads(path.read_text())
-        expected[str(schedule["date"])].update(norm(g["game"]) for g in schedule.get("games", []))
+        expected[str(schedule["date"])].update(canonical_game(g["game"]) for g in schedule.get("games", []))
     for row in entries:
         if row.get("evidence_epoch") == EVIDENCE_EPOCH and row.get("date"):
-            expected[str(row["date"])].add(norm(row.get("game")))
+            expected[str(row["date"])].add(canonical_game(row.get("game")))
     for row in closes:
         if select_close([row]):
-            captured[str(row.get("game_date"))].add(norm(row.get("game")))
+            day, game = str(row.get("game_date")), canonical_game(row.get("game"))
+            captured[day].add(game)
+            if row.get("capture_policy") == POLICY:
+                verified[day].add(game)
     return {day: {"observed_games": len(games), "captured_games": len(games & captured[day]),
-                  "missing_games": sorted(games - captured[day])}
+                  "missing_games": sorted(games - captured[day]),
+                  "verified_captured_games": len(games & verified[day]),
+                  "legacy_only_captured_games": len((games & captured[day]) - verified[day]),
+                  "verified_missing_games": sorted(games - verified[day])}
             for day, games in sorted(expected.items())}
-
 
 if __name__=="__main__":
     main()
