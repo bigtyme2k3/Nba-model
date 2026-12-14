@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T23:28:20.946672+00:00",
+  "generated_at_utc": "2026-12-14T02:28:29.048929+00:00",
   "policy": "SHADOW_ONLY",
   "strict_gate_rules": {
     "min_holdout_dates": 7,
@@ -93,12 +93,12 @@
       },
       "calibration_diagnostics": {
         "market": {
-          "slope": 1.114032969596731,
+          "slope": 1.1140329695967306,
           "mean_over_prob": 0.4944048976995653,
           "over_rate": 0.49157214035831653
         },
         "v1": {
-          "slope": 0.10956809407260647,
+          "slope": 0.10956809407260652,
           "mean_over_prob": 0.5364952931198983,
           "over_rate": 0.49157214035831653,
           "weight_on_top_of_market": -0.02535383137558731,
@@ -106,7 +106,7 @@
           "abs_disagreement_vs_market": 0.10725274037951871
         },
         "mc_v1": {
-          "slope": 0.14370631434069547,
+          "slope": 0.1437063143406956,
           "mean_over_prob": 0.49559000318032437,
           "over_rate": 0.49157214035831653,
           "weight_on_top_of_market": -0.01991789781994847,
@@ -114,7 +114,7 @@
           "abs_disagreement_vs_market": 0.09222358740591541
         },
         "mc_v2": {
-          "slope": 0.158348444862056,
+          "slope": 0.15834844486205585,
           "mean_over_prob": 0.4872242446729566,
           "over_rate": 0.49157214035831653,
           "weight_on_top_of_market": -0.021250580579486044,
@@ -915,7 +915,7 @@
           "abs_disagreement_vs_market": 0.10732857445680977
         },
         "mc_v1": {
-          "slope": 0.13973156320258426,
+          "slope": 0.1397315632025844,
           "mean_over_prob": 0.49567886592474836,
           "over_rate": 0.49146793852676207,
           "weight_on_top_of_market": -0.02381767811534141,
