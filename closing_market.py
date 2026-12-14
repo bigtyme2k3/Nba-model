@@ -66,12 +66,14 @@ def verified_row(row, target):
     provider = timestamp(row.get("provider_commence_time"))
     cutoff = timestamp(row.get("commence_time"))
     update = timestamp(row.get("last_update"))
-    if not all((cap, espn, provider, cutoff, update)):
+    checked = timestamp(row.get("schedule_verified_at_utc"))
+    if not all((cap, espn, provider, cutoff, update, checked)):
         return None
     if (cutoff != min(espn, provider) or abs((espn-provider).total_seconds()) > MAX_TIP_DIFFERENCE * 60
             or not all(t.astimezone(ZoneInfo("America/New_York")).date().isoformat() == target
                        for t in (espn, provider))
             or not MIN <= (cutoff-cap).total_seconds()/60 <= MAX
+            or not cap <= checked or not MIN <= (cutoff-checked).total_seconds()/60 <= MAX
             or not 0 <= (cap-update).total_seconds() <= 1800):
         return None
     home, away = team(row["home_team"]), team(row["away_team"])
@@ -99,7 +101,7 @@ def verified_row(row, target):
            "captured_at_utc": cap.isoformat(), "minutes_to_tip": minutes_to_tip(cutoff, cap),
            "schedule_event_id": str(row["schedule_event_id"]),
            "schedule_commence_time": espn.isoformat(), "provider_commence_time": provider.isoformat(),
-           "capture_policy": POLICY}
+           "schedule_verified_at_utc": checked.isoformat(), "capture_policy": POLICY}
     out["closing_snapshot_id"] = snapshot_id(out)
     return out
 
