@@ -74,8 +74,11 @@ class FinalAvailabilityTest(unittest.TestCase):
     def test_read_baseline_preserves_duplicate_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "injuries_status.json").write_text(\n                '{"target_date":"2026-12-02","status":"ok","completed_at_utc":"2026-12-03T00:40:00Z"}')
-            (root / "injuries_2026-12-02.csv").write_text(\n                "game_date,team,player,severity\n2026-12-02,Atlanta Hawks,Test Player,OUT\n"\n                "2026-12-02,Atlanta Hawks,Test Player,QUESTIONABLE\n")
+            (root / "injuries_status.json").write_text(
+                '{"target_date":"2026-12-02","status":"ok","completed_at_utc":"2026-12-03T00:40:00Z"}')
+            (root / "injuries_2026-12-02.csv").write_text(
+                "game_date,team,player,severity\n2026-12-02,Atlanta Hawks,Test Player,OUT\n"
+                "2026-12-02,Atlanta Hawks,Test Player,QUESTIONABLE\n")
             with patch("final_availability.utcnow", return_value=NOW):
                 rows, captured = read_baseline("2026-12-02", root)
             self.assertEqual(rows[("atlantahawks", "testplayer")], "AMBIGUOUS")
