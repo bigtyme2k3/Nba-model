@@ -18,6 +18,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       found: ${{ steps.plan.outputs.found }}
+      forecast_ref: ${{ steps.plan.outputs.forecast_ref }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,8 +28,10 @@ jobs:
         env:
           RUN_STARTED: ${{ github.event.workflow_run.run_started_at }}
           RUN_FINISHED: ${{ github.event.workflow_run.updated_at }}
+        shell: bash
         run: |
-          python3 final_availability_followup.py plan --run-started "$RUN_STARTED" --run-finished "$RUN_FINISHED" | tee -a "$GITHUB_OUTPUT"
+          python3 final_availability_followup.py plan --run-started "$RUN_STARTED" --run-finished "$RUN_FINISHED" >> "$GITHUB_OUTPUT"
+          echo "forecast_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   follow-up:
     needs: plan
@@ -42,3 +45,4 @@ jobs:
     with:
       date: ${{ matrix.date }}
       tip: ${{ matrix.tip }}
+      forecast_ref: ${{ needs.plan.outputs.forecast_ref }}
