@@ -32,6 +32,14 @@ on:
       tip:
         type: string
         required: true
+      recover_run_id:
+        type: string
+        required: false
+        default: ''
+      recover_artifact:
+        type: string
+        required: false
+        default: ''
     secrets:
       ODDS_API_KEY:
         required: false
