@@ -21,6 +21,11 @@ on:
       tip:
         required: true
         type: string
+      forecast_ref:
+        description: 'Exact main commit verified by the follow-up planner'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   capture:
@@ -34,6 +39,8 @@ jobs:
       artifact: ${{ steps.capture.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.forecast_ref || github.sha }}
       - name: Check eligible games using only standard-library Python
         id: capture
         env:
@@ -72,6 +79,12 @@ jobs:
             cp -- "$SNAPSHOT" final-capture/
             echo "Final availability: snapshot captured; publication pending." >> "$GITHUB_STEP_SUMMARY"
           fi
+      - uses: actions/upload-artifact@v4
+        if: steps.capture.outputs.found == 'true'
+        with:
+          name: ${{ steps.capture.outputs.artifact }}
+          path: final-capture/*.json
+          retention-days: 7
       - name: Evaluate availability gate in shadow (no new quotes or bets)
         if: steps.capture.outputs.found == 'true'
         continue-on-error: true
@@ -91,12 +104,6 @@ jobs:
           name: ${{ steps.capture.outputs.artifact }}-shadow-review
           path: shadow-review/report.json
           if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@v4
-        if: steps.capture.outputs.found == 'true'
-        with:
-          name: ${{ steps.capture.outputs.artifact }}
-          path: final-capture/*.json
           retention-days: 7
 
   publish:
