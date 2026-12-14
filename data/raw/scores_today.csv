@@ -1,7 +1,6 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-13,401910098,STATUS_FINAL,True,False,Brooklyn Nets,Boston Celtics,105,115,-10,220,29.0,26.0,22.0,28.0,23.0,24.0,44.0,24.0,,,Barclays Center,17548,2026-12-14T03:57:08.933940
-2026-12-13,401910099,STATUS_FINAL,True,False,Oklahoma City Thunder,Toronto Raptors,116,110,6,226,27.0,32.0,26.0,31.0,26.0,28.0,34.0,22.0,,,Paycom Center,18203,2026-12-14T03:57:08.933958
-2026-12-13,401910100,STATUS_FINAL,True,False,Indiana Pacers,Detroit Pistons,122,108,14,230,23.0,41.0,29.0,29.0,24.0,29.0,28.0,27.0,,,Gainbridge Fieldhouse,17274,2026-12-14T03:57:08.933968
-2026-12-13,401910101,STATUS_FINAL,True,False,Chicago Bulls,Houston Rockets,115,107,8,222,25.0,30.0,35.0,25.0,29.0,24.0,36.0,18.0,,,United Center,18836,2026-12-14T03:57:08.933977
-2026-12-13,401910102,STATUS_FINAL,True,False,San Antonio Spurs,LA Clippers,111,106,5,217,15.0,29.0,26.0,27.0,36.0,26.0,15.0,20.0,,,Frost Bank Center,18481,2026-12-14T03:57:08.933986
-2026-12-13,401910103,STATUS_IN_PROGRESS,False,True,Sacramento Kings,New Orleans Pelicans,80,94,-14,174,27.0,27.0,24.0,2.0,27.0,41.0,24.0,2.0,,,Golden 1 Center,16244,2026-12-14T03:57:08.933994
+2026-11-28,401910046,STATUS_FINAL,True,False,Washington Wizards,Orlando Magic,91,116,-25,207,21.0,17.0,30.0,23.0,30.0,38.0,27.0,21.0,,,Capital One Arena,17216,2026-12-14T08:04:31.613511
+2026-11-28,401910047,STATUS_FINAL,True,False,Charlotte Hornets,Brooklyn Nets,116,118,-2,234,21.0,29.0,38.0,28.0,39.0,34.0,23.0,22.0,,,Spectrum Center,18795,2026-12-14T08:04:31.613533
+2026-11-28,401910048,STATUS_FINAL,True,False,Chicago Bulls,Indiana Pacers,108,107,1,215,21.0,29.0,28.0,30.0,32.0,26.0,26.0,23.0,,,United Center,19755,2026-12-14T08:04:31.613548
+2026-11-28,401910049,STATUS_FINAL,True,False,Milwaukee Bucks,Oklahoma City Thunder,119,111,8,230,27.0,31.0,34.0,27.0,26.0,38.0,18.0,29.0,,,Fiserv Forum,14878,2026-12-14T08:04:31.613558
+2026-11-28,401910050,STATUS_FINAL,True,False,Houston Rockets,Philadelphia 76ers,131,93,38,224,36.0,26.0,31.0,38.0,26.0,24.0,25.0,18.0,,,Toyota Center (Houston),18055,2026-12-14T08:04:31.613568

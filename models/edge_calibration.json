@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T02:28:24.874148+00:00",
+  "generated_at_utc": "2026-12-14T08:04:41.038430+00:00",
   "method": "earlier-date MLE fit; later-date Brier and log-loss nonregression versus market",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "min_graded": 200,
@@ -7,48 +7,48 @@
     "prop_price": {
       "status": "VALIDATED",
       "shrink": 0.0,
-      "graded": 8995,
+      "graded": 9297,
       "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
       "validation": "PASSED",
-      "dated_evidence_dates": 25,
+      "dated_evidence_dates": 26,
       "min_dated_evidence_dates": 5,
       "training_rows": 7343,
-      "holdout_rows": 1652,
+      "holdout_rows": 1954,
       "train_through": "2026-12-06",
       "holdout_from": "2026-12-07",
       "candidate_shrink": 0.0,
       "candidate_scores": {
-        "brier": 0.2465848651513322,
-        "log_loss": 0.6863731166674634
+        "brier": 0.24682870582395172,
+        "log_loss": 0.6868489275028778
       },
       "market_scores": {
-        "brier": 0.2465848651513322,
-        "log_loss": 0.6863731166674634
+        "brier": 0.24682870582395172,
+        "log_loss": 0.6868489275028778
       }
     },
     "spread": {
       "status": "MARKET_ONLY",
       "shrink": 0.0,
-      "graded": 129,
+      "graded": 135,
       "model_family_id": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
       "validation": "INSUFFICIENT_DATED_EVIDENCE",
-      "dated_evidence_dates": 20,
+      "dated_evidence_dates": 21,
       "min_dated_evidence_dates": 5,
       "training_rows": 105,
-      "holdout_rows": 24,
+      "holdout_rows": 30,
       "train_through": "2026-12-07",
       "holdout_from": "2026-12-08"
     },
     "totals": {
       "status": "MARKET_ONLY",
       "shrink": 0.0,
-      "graded": 127,
+      "graded": 133,
       "model_family_id": "4fd4d0311393439186a61dc101757b5b58a7489efbe7fc35089d56a7179cbb09",
       "validation": "INSUFFICIENT_DATED_EVIDENCE",
-      "dated_evidence_dates": 20,
+      "dated_evidence_dates": 21,
       "min_dated_evidence_dates": 5,
       "training_rows": 103,
-      "holdout_rows": 24,
+      "holdout_rows": 30,
       "train_through": "2026-12-07",
       "holdout_from": "2026-12-08"
     },
