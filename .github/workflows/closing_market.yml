@@ -184,15 +184,46 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m "NBA verified closing capture evidence"
-            git push
+            # Rebase onto any newer main before each push attempt. A conflict is
+            # not resolved automatically: the rebase is aborted and the job fails,
+            # leaving the artifact for the offline recovery path.
+            for attempt in 1 2 3; do
+              if ! git pull --rebase origin main; then
+                git rebase --abort || true
+                echo "Rebase onto main conflicted; use offline recovery" >&2
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = 3 ]; then
+                echo "Push failed after 3 attempts" >&2
+                exit 1
+              fi
+              sleep $((attempt * 10))
+            done
           fi
       - name: Reconcile exact-book evidence and update dashboard
         run: |
-          python3 clv_reconciler.py
-          python3 nba_v1_readiness.py
-          TARGET=$(python3 active_slate_date.py) python3 build_dashboard.py
-          git add data/tracking/nba_prop_clv* data/tracking/nba_v1_readiness.json docs/index.html
-          if ! git diff --cached --quiet; then
+          # Derived files are regenerated on top of the latest main for each
+          # attempt instead of rebasing, so they never merge stale outputs.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 clv_reconciler.py
+            python3 nba_v1_readiness.py
+            TARGET=$(python3 active_slate_date.py) python3 build_dashboard.py
+            git add data/tracking/nba_prop_clv* data/tracking/nba_v1_readiness.json docs/index.html
+            if git diff --cached --quiet; then
+              break
+            fi
             git commit -m "Reconcile NBA exact-book closing evidence"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              echo "Push failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 10))
+          done
