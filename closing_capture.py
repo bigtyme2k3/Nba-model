@@ -84,7 +84,10 @@ def selected(games, tip_filter=None):
     wanted = timestamp(tip_filter) if tip_filter else None
     if tip_filter and wanted is None:
         return []
-    return [g for g in games if g["eligible"]
+    ids = Counter(g["event_id"] for g in games)
+    matchups = Counter((g["home_team"], g["away_team"]) for g in games)
+    return [g for g in games if g["eligible"] and ids[g["event_id"]] == 1
+            and matchups[(g["home_team"], g["away_team"])] == 1
             and (wanted is None or timestamp(g["commence_time"]) == wanted)]
 
 
