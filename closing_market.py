@@ -1,192 +1,170 @@
-"""
-closing_market.py
------------------
-Append-only sportsbook-specific NBA prop closing snapshots.
+"""Append-only exact-book NBA closing evidence from schedule-verified captures.
 
-This script does not fetch markets itself. It consumes an isolated near-tip
-sportsbook prop CSV produced by scrape_sportsbook_props.py with
---output-prefix sportsbook_props_closing.
-
-The close ledger is immutable evidence. Each capture retains:
-- exact sportsbook
-- player/stat/side
-- line and American price
-- no-vig probability
-- market update time
-- capture time
-- minutes to scheduled tip
-
-Outputs
--------
-data/history/nba_prop_closing_snapshots.jsonl
-data/tracking/closing_market_status.json
+Existing ledger rows are preserved. New rows must carry the dual-source
+pregame cutoff and observed timestamps; no timestamp is synthesized on replay.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
+
+from closing_capture import BOOKS, MIN, MAX, POLICY, MAX_TIP_DIFFERENCE, team
+from game_markets import number, timestamp, valid_price
 
 OUT = Path("data/history/nba_prop_closing_snapshots.jsonl")
 STATUS = Path("data/tracking/closing_market_status.json")
 
 
 def clean(value):
-    if pd.isna(value):
-        return None
-    return value
+    return None if pd.isna(value) else value
 
 
 def snapshot_id(row: dict) -> str:
     raw = "|".join(map(str, [
-        row.get("game_date"),
-        row.get("event_id"),
-        row.get("player"),
-        row.get("stat"),
-        row.get("book_key"),
-        row.get("side"),
-        row.get("line"),
-        row.get("price"),
-        row.get("captured_at_utc"),
+        row.get("game_date"), row.get("event_id"), row.get("player"),
+        row.get("stat"), row.get("book_key"), row.get("side"),
+        row.get("line"), row.get("price"), row.get("captured_at_utc"),
     ]))
     return hashlib.sha256(raw.encode()).hexdigest()[:24]
 
 
-def existing_ids():
-    if not OUT.exists():
+def existing_ids(path=None):
+    path = path or OUT
+    if not path.exists():
         return set()
-    ids=set()
-    for line in OUT.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        try:
-            ids.add(json.loads(line).get("closing_snapshot_id"))
-        except Exception:
-            continue
+    ids = set()
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            # A damaged canonical ledger must not silently be extended.
+            ids.add(json.loads(line)["closing_snapshot_id"])
     return ids
 
 
 def minutes_to_tip(commence_time, captured):
-    try:
-        tip=datetime.fromisoformat(str(commence_time).replace("Z","+00:00")).astimezone(timezone.utc)
-        cap=datetime.fromisoformat(str(captured).replace("Z","+00:00")).astimezone(timezone.utc)
-        return round((tip-cap).total_seconds()/60.0, 3)
-    except Exception:
+    tip, cap = timestamp(commence_time), timestamp(captured)
+    return round((tip-cap).total_seconds()/60, 3) if tip and cap else None
+
+
+def verified_row(row, target):
+    from zoneinfo import ZoneInfo
+    required = ("event_id", "schedule_event_id", "player", "book_key",
+                "side", "stat", "market_key", "home_team", "away_team")
+    if any(not str(row.get(k) or "").strip() for k in required):
         return None
+    if row.get("capture_policy") != POLICY or str(row.get("game_date")) != target:
+        return None
+    cap = timestamp(row.get("scraped_at"))
+    espn = timestamp(row.get("schedule_commence_time"))
+    provider = timestamp(row.get("provider_commence_time"))
+    cutoff = timestamp(row.get("commence_time"))
+    update = timestamp(row.get("last_update"))
+    checked = timestamp(row.get("schedule_verified_at_utc"))
+    if not all((cap, espn, provider, cutoff, update, checked)):
+        return None
+    if (cutoff != min(espn, provider) or abs((espn-provider).total_seconds()) > MAX_TIP_DIFFERENCE * 60
+            or not all(t.astimezone(ZoneInfo("America/New_York")).date().isoformat() == target
+                       for t in (espn, provider))
+            or not MIN <= (cutoff-cap).total_seconds()/60 <= MAX
+            or not cap <= checked or not MIN <= (cutoff-checked).total_seconds()/60 <= MAX
+            or not 0 <= (cap-update).total_seconds() <= 1800):
+        return None
+    home, away = team(row["home_team"]), team(row["away_team"])
+    line, price = number(row.get("line")), number(row.get("price"))
+    probability = number(row.get("no_vig_probability"))
+    implied = number(row.get("implied_probability"))
+    overround = number(row.get("pair_overround"))
+    book, side, stat = row["book_key"], str(row["side"]).upper(), str(row["stat"]).upper()
+    if (not home or not away or home == away or line is None or not valid_price(price)
+            or probability is None or not 0 < probability < 1
+            or implied is None or not 0 < implied < 1 or overround is None
+            or book not in BOOKS or side not in {"OVER", "UNDER"}
+            or {"PTS": "player_points", "REB": "player_rebounds", "AST": "player_assists",
+                "THREES": "player_threes", "PRA": "player_points_rebounds_assists"}.get(stat) != row["market_key"]):
+        return None
+    out = {"capture_class": "SPORTSBOOK_PROP_CLOSE", "game_date": target,
+           "event_id": str(row["event_id"]), "commence_time": cutoff.isoformat(),
+           "game": away + " @ " + home, "home_team": home, "away_team": away,
+           "player": str(row["player"]), "stat": stat, "market_key": row["market_key"],
+           "side": side, "line": line, "price": int(price),
+           "book": str(row.get("book") or book), "book_key": book,
+           "implied_probability": implied, "no_vig_probability": probability,
+           "pair_overround": overround, "book_last_update": update.isoformat(),
+           "source": str(row.get("source") or "the-odds-api"),
+           "captured_at_utc": cap.isoformat(), "minutes_to_tip": minutes_to_tip(cutoff, cap),
+           "schedule_event_id": str(row["schedule_event_id"]),
+           "schedule_commence_time": espn.isoformat(), "provider_commence_time": provider.isoformat(),
+           "schedule_verified_at_utc": checked.isoformat(), "capture_policy": POLICY}
+    out["closing_snapshot_id"] = snapshot_id(out)
+    return out
+
+
+def append_verified(df, target, path):
+    groups = defaultdict(list)
+    rejected = 0
+    for raw in df.to_dict("records"):
+        row = verified_row({k: clean(v) for k, v in raw.items()}, target)
+        if row is None:
+            rejected += 1
+            continue
+        key = tuple(row[k] for k in ("event_id", "schedule_event_id", "player", "stat",
+                                    "book_key", "line", "captured_at_utc"))
+        groups[key].append(row)
+    rows = []
+    for pair in groups.values():
+        if len(pair) != 2 or {r["side"] for r in pair} != {"OVER", "UNDER"}:
+            rejected += len(pair)
+            continue
+        if abs(sum(r["no_vig_probability"] for r in pair) - 1) > 1e-6:
+            rejected += len(pair)
+            continue
+        rows.extend(pair)
+    seen = existing_ids(path)
+    new = []
+    for row in rows:
+        key = row["closing_snapshot_id"]
+        if key not in seen:
+            seen.add(key)
+            new.append(row)
+    if new:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fh:
+            for row in new:
+                fh.write(json.dumps(row, allow_nan=False) + "\n")
+    return rows, new, rejected
 
 
 def main():
-    parser=argparse.ArgumentParser()
+    parser = argparse.ArgumentParser()
     parser.add_argument("--date", required=True)
-    parser.add_argument(
-        "--input",
-        default=None,
-        help="Near-tip prop CSV; defaults to data/raw/sportsbook_props_closing_today.csv",
-    )
-    args=parser.parse_args()
-
-    path=Path(args.input) if args.input else Path("data/raw/sportsbook_props_closing_today.csv")
-    status={
-        "status":"unknown",
-        "date":args.date,
-        "input":str(path),
-        "generated_at_utc":datetime.now(timezone.utc).isoformat(),
-        "candidate_rows":0,
-        "new_rows":0,
-        "books":[],
-        "players":0,
-        "min_minutes_to_tip":None,
-        "max_minutes_to_tip":None,
-        "policy":"APPEND_ONLY_EXACT_BOOK_PROP_CLOSES",
+    parser.add_argument("--input", required=True, help="Verified capture CSV, not a legacy or current quote file")
+    args = parser.parse_args()
+    path = Path(args.input)
+    df = pd.read_csv(path, dtype={"event_id": str, "schedule_event_id": str})
+    rows, new, rejected = append_verified(df, args.date, OUT)
+    mins = [r["minutes_to_tip"] for r in rows]
+    status = {
+        "status": "READY" if rows else "NO_VALID_ROWS",
+        "date": args.date, "input": str(path),
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "candidate_rows": len(df), "accepted_rows": len(rows), "rejected_rows": rejected,
+        "new_rows": len(new), "books": sorted({r["book_key"] for r in rows}),
+        "players": len({r["player"] for r in rows}),
+        "min_minutes_to_tip": min(mins) if mins else None,
+        "max_minutes_to_tip": max(mins) if mins else None,
+        "ledger": str(OUT), "policy": POLICY,
     }
-
-    if not path.exists():
-        status["status"]="missing_input"
-        STATUS.parent.mkdir(parents=True,exist_ok=True)
-        STATUS.write_text(json.dumps(status,indent=2)+"\n",encoding="utf-8")
-        print(json.dumps(status,indent=2))
-        return
-
-    try:
-        df=pd.read_csv(path)
-    except Exception as exc:
-        status["status"]="read_error"
-        status["error"]=str(exc)
-        STATUS.parent.mkdir(parents=True,exist_ok=True)
-        STATUS.write_text(json.dumps(status,indent=2)+"\n",encoding="utf-8")
-        print(json.dumps(status,indent=2))
-        return
-
-    if "game_date" in df.columns:
-        df=df[df["game_date"].astype(str).eq(str(args.date))].copy()
-
-    if df.empty:
-        status["status"]="empty"
-        STATUS.parent.mkdir(parents=True,exist_ok=True)
-        STATUS.write_text(json.dumps(status,indent=2)+"\n",encoding="utf-8")
-        print(json.dumps(status,indent=2))
-        return
-
-    rows=[]
-    for _,r in df.iterrows():
-        captured=str(clean(r.get("scraped_at")) or datetime.now(timezone.utc).isoformat())
-        mins=minutes_to_tip(r.get("commence_time"),captured)
-        if mins is None or mins <= 0:
-            continue
-        row={
-            "capture_class":"SPORTSBOOK_PROP_CLOSE",
-            "game_date":str(r.get("game_date","")),
-            "event_id":str(r.get("event_id","")),
-            "commence_time":str(r.get("commence_time","")),
-            "game":f"{str(r.get('away_team','')).strip()} @ {str(r.get('home_team','')).strip()}",
-            "home_team":str(r.get("home_team","")),
-            "away_team":str(r.get("away_team","")),
-            "player":str(r.get("player","")),
-            "stat":str(r.get("stat","")).upper(),
-            "market_key":str(r.get("market_key","")),
-            "side":str(r.get("side","")).upper(),
-            "line":float(r.get("line")),
-            "price":int(float(r.get("price"))),
-            "book":str(r.get("book","")),
-            "book_key":str(r.get("book_key","")),
-            "implied_probability":clean(r.get("implied_probability")),
-            "no_vig_probability":clean(r.get("no_vig_probability")),
-            "pair_overround":clean(r.get("pair_overround")),
-            "book_last_update":str(clean(r.get("last_update")) or ""),
-            "source":str(r.get("source","the-odds-api")),
-            "captured_at_utc":captured,
-            "minutes_to_tip":mins,
-        }
-        row["closing_snapshot_id"]=snapshot_id(row)
-        rows.append(row)
-
-    seen=existing_ids()
-    new=[r for r in rows if r["closing_snapshot_id"] not in seen]
-    OUT.parent.mkdir(parents=True,exist_ok=True)
-    if new:
-        with OUT.open("a",encoding="utf-8") as fh:
-            for row in new:
-                fh.write(json.dumps(row,allow_nan=False)+"\n")
-
-    mins=[r["minutes_to_tip"] for r in rows if r.get("minutes_to_tip") is not None]
-    status.update({
-        "status":"READY",
-        "candidate_rows":len(rows),
-        "new_rows":len(new),
-        "books":sorted({r["book_key"] for r in rows if r.get("book_key")}),
-        "players":len({r["player"] for r in rows if r.get("player")}),
-        "min_minutes_to_tip":round(min(mins),3) if mins else None,
-        "max_minutes_to_tip":round(max(mins),3) if mins else None,
-        "ledger":str(OUT),
-    })
-    STATUS.parent.mkdir(parents=True,exist_ok=True)
-    STATUS.write_text(json.dumps(status,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps(status,indent=2))
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    STATUS.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(status, indent=2))
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

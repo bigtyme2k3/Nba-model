@@ -22,6 +22,7 @@ from pathlib import Path
 from forward_ledger import EVIDENCE_EPOCH
 from forward_reconciler import read_ledger, performance
 from model_publication import artifact_id, model_family_id
+from closing_capture import POLICY as VERIFIED_CLV_POLICY
 
 DATA=Path("data/processed")
 MODELS=Path("models")
@@ -78,6 +79,15 @@ def current_model_rows(rows, active_ids):
             and r["model_family_id"] == active_ids.get(r.get("market"))]
 
 
+def verified_clv_for_family(report, family):
+    """Legacy provider-only captures remain research diagnostics, not certification."""
+    if (report.get("evidence_epoch") != EVIDENCE_EPOCH
+            or report.get("verified_capture_policy") != VERIFIED_CLV_POLICY
+            or report.get("date_filter") is not None):
+        return {}
+    return (report.get("verified_by_model_family") or {}).get(family) or {}
+
+
 def main():
     player=load_json(DATA/"player_features_status.json")
     team=load_json(DATA/"team_features_status.json")
@@ -88,7 +98,8 @@ def main():
     scoped_rows = current_model_rows(read_ledger(), active_families)
     perf = performance(scoped_rows)
     all_clv = load_json(TRACK/"nba_prop_clv_report.json")
-    clv = ((all_clv.get("by_model_family") or {}).get(active_families.get("PROP")) or {}) if all_clv.get("evidence_epoch") == EVIDENCE_EPOCH else {}
+    historical_clv = ((all_clv.get("by_model_family") or {}).get(active_families.get("PROP")) or {}) if all_clv.get("evidence_epoch") == EVIDENCE_EPOCH else {}
+    clv = verified_clv_for_family(all_clv, active_families.get("PROP"))
 
     models={name:model_meta(name) for name in ("spread","totals","props")}
     models["spread"]["lag_days"]=lag_days(models["spread"].get("trained_through"),team.get("max_game_date"))
@@ -165,6 +176,8 @@ def main():
             "roi":roi,
             "brier":brier,
             "clv_matched":clv_matched,
+            "clv_capture_policy": VERIFIED_CLV_POLICY,
+            "historical_clv_matched_including_legacy": int(historical_clv.get("matched_closes") or 0),
             "beat_close_rate":beat_close_rate,
             "avg_line_clv":avg_line_clv,
             "avg_same_line_price_clv_probability":avg_price_clv,
@@ -180,6 +193,7 @@ def main():
             "min_price_aware_roi":MIN_ROI,
             "max_brier":MAX_BRIER,
             "min_matched_closes":MIN_CLV_MATCHED,
+            "closing_evidence_policy": VERIFIED_CLV_POLICY,
             "min_beat_close_rate":MIN_BEAT_CLOSE_RATE,
             "note":"Thresholds are governance gates, not proof of future profitability. Promotion still requires review of calibration stability, book/market splits, CLV distribution and drawdowns.",
         },

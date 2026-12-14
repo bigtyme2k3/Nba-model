@@ -12,54 +12,146 @@ on:
         description: 'Eastern slate date; blank=today'
         required: false
         default: ''
+      tip:
+        description: 'Optional exact ESPN scheduled tip ISO-8601; wait to T-18'
+        required: false
+        default: ''
+      recover_run_id:
+        description: 'Optional prior main workflow run ID for offline recovery'
+        required: false
+        default: ''
+      recover_artifact:
+        description: 'Exact closing-capture-v2 artifact name from that run'
+        required: false
+        default: ''
 
 jobs:
+  wait:
+    if: github.ref == 'refs/heads/main' && inputs.tip != '' && inputs.recover_run_id == '' && inputs.recover_artifact == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    permissions:
+      contents: read
+    outputs:
+      eligible: ${{ steps.wait.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wait independently until T-18
+        id: wait
+        env:
+          TIP: ${{ inputs.tip }}
+        run: python3 closing_capture.py wait --tip "$TIP" >> "$GITHUB_OUTPUT"
+
   capture:
+    needs: wait
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && inputs.recover_run_id == '' && inputs.recover_artifact == '' && (needs.wait.result == 'skipped' || needs.wait.outputs.eligible == 'true')
+    # Do not hold this lock while waiting for a future tip.
+    concurrency:
+      group: nba-closing-capture
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     outputs:
-      eligible: ${{ steps.window.outputs.ELIGIBLE }}
-      target: ${{ steps.target.outputs.date }}
+      found: ${{ steps.collect.outputs.found }}
+      artifact: ${{ steps.collect.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
-      - name: Resolve Eastern slate date
-        id: target
+        with:
+          ref: main
+      - name: Resolve active Eastern slate and check verified pregame schedule
+        id: window
         env:
           MANUAL_DATE: ${{ inputs.date }}
-        run: echo "date=$(python active_slate_date.py --date "$MANUAL_DATE")" >> "$GITHUB_OUTPUT"
-      - name: Check every scheduled game before dependency installation
-        id: window
-        run: python capture_window.py --date ${{ steps.target.outputs.date }} --min 5 --max 30 >> "$GITHUB_OUTPUT"
+          TIP: ${{ inputs.tip }}
+        run: |
+          TARGET=$(python3 active_slate_date.py --date "$MANUAL_DATE")
+          echo "date=$TARGET" >> "$GITHUB_OUTPUT"
+          python3 closing_capture.py check --date "$TARGET" --tip "$TIP" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        if: steps.window.outputs.ELIGIBLE == 'true'
+        if: steps.window.outputs.eligible == 'true'
         with:
           python-version: '3.11'
           cache: pip
       - name: Install capture dependencies
-        if: steps.window.outputs.ELIGIBLE == 'true'
+        if: steps.window.outputs.eligible == 'true'
         run: pip install requests==2.31.0 pandas==2.1.0 numpy==1.26.0
-      - name: Capture available exact-book markets immediately
-        if: steps.window.outputs.ELIGIBLE == 'true'
+      - name: Capture exact paired prop quotes using verified earlier cutoff
+        id: collect
+        if: steps.window.outputs.eligible == 'true'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          TARGET: ${{ steps.window.outputs.date }}
+          TIP: ${{ inputs.tip }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
-          python scrape_odds.py --date ${{ steps.target.outputs.date }} --out data/raw
-          python scrape_sportsbook_props.py --date ${{ steps.target.outputs.date }} --out data/raw --min-minutes-to-tip 1 --max-minutes-to-tip 30 --output-prefix sportsbook_props_closing
+          SUFFIX=immediate
+          if [ -n "$TIP" ]; then
+            SUFFIX=$(printf '%s' "$TIP" | tr -cd '0-9')
+          fi
+          RUN_KEY="$RUN_ID-$RUN_ATTEMPT-$SUFFIX"
+          python3 closing_capture.py capture --date "$TARGET" --tip "$TIP" --run-key "$RUN_KEY"
+          test -f closing_bundle/manifest.json
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "artifact=closing-capture-v2-$RUN_KEY" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: steps.window.outputs.ELIGIBLE == 'true'
+        if: steps.collect.outputs.found == 'true'
         with:
-          name: closing-capture-${{ github.run_id }}
+          name: ${{ steps.collect.outputs.artifact }}
           retention-days: 7
-          path: |
-            data/raw/sportsbook_props_closing*.csv
-            data/raw/sportsbook_props_closing_status.json
-            data/tracking/closing_schedule/
+          path: closing_bundle/
+          if-no-files-found: error
+
+  recover:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.recover_run_id != '' && inputs.recover_artifact != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      found: ${{ steps.recovered.outputs.found }}
+      artifact: ${{ steps.recovered.outputs.artifact }}
+    steps:
+      - name: Verify source artifact belongs to an allowed main-branch run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.recover_run_id }}
+          SOURCE_ARTIFACT: ${{ inputs.recover_artifact }}
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$SOURCE_ARTIFACT" =~ ^closing-capture-v2-$SOURCE_RUN-[0-9]+-(immediate|[0-9]+)$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_branch == "main" and .head_repository.full_name == $repo and
+            .status == "completed" and
+            (.path | split("@")[0]) == ".github/workflows/closing_market.yml" and
+            (.event == "schedule" or .event == "push" or .event == "workflow_dispatch")
+          ' >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.recover_artifact }}
+          run-id: ${{ inputs.recover_run_id }}
+          github-token: ${{ github.token }}
+          path: closing_bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closing-recovered-${{ github.run_id }}-${{ github.run_attempt }}
+          path: closing_bundle/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Record offline recovery
+        id: recovered
+        run: |
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "artifact=closing-recovered-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
 
   publish:
-    needs: capture
-    if: needs.capture.outputs.eligible == 'true'
+    needs: [capture, recover]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.capture.outputs.found == 'true' || needs.recover.outputs.found == 'true')
     concurrency:
       group: nba-model-publish
       cancel-in-progress: false
@@ -67,8 +159,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-    env:
-      CAPTURE_DATE: ${{ needs.capture.outputs.target }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,23 +172,58 @@ jobs:
         run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: closing-capture-${{ github.run_id }}
+          name: ${{ needs.capture.outputs.artifact || needs.recover.outputs.artifact }}
           path: capture_bundle
-      - name: Reconcile captured quotes against the latest evidence
+      - name: Validate, archive and publish raw evidence before derived reports
         run: |
-          cp capture_bundle/raw/sportsbook_props_closing* data/raw/
-          mkdir -p data/tracking/closing_schedule
-          cp capture_bundle/tracking/closing_schedule/*.json data/tracking/closing_schedule/
-          python closing_market.py --date "$CAPTURE_DATE" --input "data/raw/sportsbook_props_closing_${CAPTURE_DATE}.csv"
-          python clv_reconciler.py
-          python nba_v1_readiness.py
-          TARGET=$(python active_slate_date.py) python build_dashboard.py
-      - name: Publish captured evidence
-        run: |
+          python3 publish_closing_bundle.py --bundle capture_bundle
           git config user.name "NBA Model Bot"
           git config user.email "actions@github.com"
-          for f in data/raw/sportsbook_props_closing* data/history/nba_prop_closing_snapshots.jsonl data/tracking/closing_market_status.json data/tracking/closing_schedule data/tracking/nba_prop_clv* data/tracking/nba_v1_readiness.json docs/index.html; do
+          for f in data/raw/closing_captures data/tracking/closing_receipts data/tracking/closing_schedule data/history/nba_prop_closing_snapshots.jsonl data/tracking/closing_market_status.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
-          git diff --cached --quiet || git commit -m "NBA exact-book closing evidence — $CAPTURE_DATE"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "NBA verified closing capture evidence"
+            # Rebase onto any newer main before each push attempt. A conflict is
+            # not resolved automatically: the rebase is aborted and the job fails,
+            # leaving the artifact for the offline recovery path.
+            for attempt in 1 2 3; do
+              if ! git pull --rebase origin main; then
+                git rebase --abort || true
+                echo "Rebase onto main conflicted; use offline recovery" >&2
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" = 3 ]; then
+                echo "Push failed after 3 attempts" >&2
+                exit 1
+              fi
+              sleep $((attempt * 10))
+            done
+          fi
+      - name: Reconcile exact-book evidence and update dashboard
+        run: |
+          # Derived files are regenerated on top of the latest main for each
+          # attempt instead of rebasing, so they never merge stale outputs.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 clv_reconciler.py
+            python3 nba_v1_readiness.py
+            TARGET=$(python3 active_slate_date.py) python3 build_dashboard.py
+            git add data/tracking/nba_prop_clv* data/tracking/nba_v1_readiness.json docs/index.html
+            if git diff --cached --quiet; then
+              break
+            fi
+            git commit -m "Reconcile NBA exact-book closing evidence"
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              echo "Push failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 10))
+          done
