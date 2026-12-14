@@ -24,25 +24,6 @@ on:
         description: 'Exact closing-capture-v2 artifact name from that run'
         required: false
         default: ''
-  workflow_call:
-    inputs:
-      date:
-        type: string
-        required: true
-      tip:
-        type: string
-        required: true
-      recover_run_id:
-        type: string
-        required: false
-        default: ''
-      recover_artifact:
-        type: string
-        required: false
-        default: ''
-    secrets:
-      ODDS_API_KEY:
-        required: false
 
 jobs:
   wait:
@@ -147,9 +128,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" | jq -e --arg repo "$GITHUB_REPOSITORY" '
             .head_branch == "main" and .head_repository.full_name == $repo and
             .status == "completed" and
-            ((.path | split("@")[0]) == ".github/workflows/closing_market.yml" or
-             (.path | split("@")[0]) == ".github/workflows/closing_market_followup.yml") and
-            (.event == "schedule" or .event == "push" or .event == "workflow_run" or .event == "workflow_dispatch")
+            (.path | split("@")[0]) == ".github/workflows/closing_market.yml" and
+            (.event == "schedule" or .event == "push" or .event == "workflow_dispatch")
           ' >/dev/null
       - uses: actions/download-artifact@v4
         with:
