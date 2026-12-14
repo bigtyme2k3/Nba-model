@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 from active_slate_date import resolve_target_date, in_season
 from final_availability import ESPN, get_json
 from game_markets import timestamp, number, valid_price
-from teams import TEAM_NAMES, normalize_team
+from teams import TEAM_NAMES
 
 MIN = 8
 MAX = 25
@@ -27,7 +27,7 @@ MAX_TIP_DIFFERENCE = 30
 POLICY = "ESPN_AND_ODDS_EARLIEST_TIP_V1"
 BOOKS = {"draftkings", "fanduel", "fanatics", "novig"}
 EXTRA_COLUMNS = ["schedule_event_id", "schedule_commence_time",
-                 "provider_commence_time", "capture_policy"]
+                 "provider_commence_time", "schedule_verified_at_utc", "capture_policy"]
 
 
 def utcnow():
@@ -165,6 +165,7 @@ def accepted_rows(rows, game, provider, captured, checked):
                              "schedule_event_id": game["event_id"],
                              "schedule_commence_time": schedule_tip.isoformat(),
                              "provider_commence_time": provider_tip.isoformat(),
+                             "schedule_verified_at_utc": checked.isoformat(),
                              "capture_policy": POLICY})
     return accepted, dict(rejects)
 
@@ -292,6 +293,7 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
         except Exception as exc:
             receipt.update(status="SCHEDULE_RECHECK_FAILED_AFTER_REQUEST", error_type=type(exc).__name__)
             continue
+        receipt["schedule_verified_at_utc"] = checked.isoformat()
         accepted, rejected = accepted_rows(props.parse_event(data, target), game, event, captured, checked)
         receipt.update(status="CAPTURED" if accepted else "NO_VALID_PAIRED_QUOTES",
                        rows=len(accepted), rejected=rejected,
@@ -301,6 +303,11 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
     status["rows"] = len(rows)
     status["candidate_games"] = len(candidates)
     status["captured_games"] = sum(r["status"] == "CAPTURED" for r in status["attempts"])
+    attempted = {r["schedule_event_id"] for r in status["attempts"]}
+    for game in candidates:
+        if game["event_id"] not in attempted:
+            status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
+                                       "status": "NOT_ATTEMPTED_AFTER_PROVIDER_HALT"})
     return games, rows, status
 
 
