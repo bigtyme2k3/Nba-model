@@ -1,0 +1,12 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-14,401910104,STATUS_SCHEDULED,False,False,Charlotte Hornets,Toronto Raptors,0,0,0,0,,,,,,,,,TOR -1.5,212.5,Spectrum Center,0,2026-12-14T14:19:10.137302
+2026-12-14,401910105,STATUS_SCHEDULED,False,False,Detroit Pistons,Brooklyn Nets,0,0,0,0,,,,,,,,,DET -8.5,213.5,Little Caesars Arena,0,2026-12-14T14:19:10.137317
+2026-12-14,401910106,STATUS_SCHEDULED,False,False,Orlando Magic,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHI -1.5,210.5,Kia Center,0,2026-12-14T14:19:10.137325
+2026-12-14,401910107,STATUS_SCHEDULED,False,False,Boston Celtics,Washington Wizards,0,0,0,0,,,,,,,,,BOS -9.5,214.5,TD Garden,0,2026-12-14T14:19:10.137333
+2026-12-14,401910108,STATUS_SCHEDULED,False,False,Chicago Bulls,Miami Heat,0,0,0,0,,,,,,,,,MIA -8.5,235.5,United Center,0,2026-12-14T14:19:10.137340
+2026-12-14,401910109,STATUS_SCHEDULED,False,False,Dallas Mavericks,Milwaukee Bucks,0,0,0,0,,,,,,,,,DAL -7.5,231.5,American Airlines Center,0,2026-12-14T14:19:10.137347
+2026-12-14,401910110,STATUS_SCHEDULED,False,False,Memphis Grizzlies,Golden State Warriors,0,0,0,0,,,,,,,,,GS -1.5,223.5,FedExForum,0,2026-12-14T14:19:10.137353
+2026-12-14,401910111,STATUS_SCHEDULED,False,False,Houston Rockets,New York Knicks,0,0,0,0,,,,,,,,,HOU -4.5,212.5,Toyota Center (Houston),0,2026-12-14T14:19:10.137368
+2026-12-14,401910112,STATUS_SCHEDULED,False,False,Phoenix Suns,Atlanta Hawks,0,0,0,0,,,,,,,,,PHX -1.5,223.5,Mortgage Matchup Center,0,2026-12-14T14:19:10.137376
+2026-12-14,401910113,STATUS_SCHEDULED,False,False,Utah Jazz,Minnesota Timberwolves,0,0,0,0,,,,,,,,,MIN -4.5,225.5,Delta Center,0,2026-12-14T14:19:10.137383
+2026-12-14,401910114,STATUS_SCHEDULED,False,False,Los Angeles Lakers,New Orleans Pelicans,0,0,0,0,,,,,,,,,LAL -7.5,227.5,crypto.com Arena,0,2026-12-14T14:19:10.137389

@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-14T08:04:43.678964Z",
+  "generated_at_utc": "2026-12-14T14:22:01.723439Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -18,28 +18,28 @@
     "spread": {
       "name": "spread",
       "status": "trained",
-      "trained_through": "2026-12-06",
-      "trained_rows": 6895,
+      "trained_through": "2026-12-13",
+      "trained_rows": 6926,
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge (Baseline)",
-      "lag_days": 7
+      "lag_days": 0
     },
     "totals": {
       "name": "totals",
       "status": "trained",
-      "trained_through": "2026-12-06",
-      "trained_rows": 6895,
+      "trained_through": "2026-12-13",
+      "trained_rows": 6926,
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge",
-      "lag_days": 7
+      "lag_days": 0
     },
     "props": {
       "name": "props",
       "status": "trained",
-      "trained_through": "2026-12-06",
-      "trained_rows": 147209,
+      "trained_through": "2026-12-13",
+      "trained_rows": 147886,
       "validation": "expanding_date_groups_fold_imputation",
       "markets": [
         "ast",
@@ -49,14 +49,14 @@
         "threes"
       ],
       "model_name": null,
-      "lag_days": 7
+      "lag_days": 0
     }
   },
   "feature_stores": {
     "player": {
       "status": "READY",
       "max_game_date": "2026-12-13",
-      "rows": 147928,
+      "rows": 147886,
       "seasons": [
         2021,
         2022,
@@ -83,9 +83,9 @@
   "forward_evidence": {
     "scope": "CURRENT_ALGORITHM_AND_FEATURE_FAMILIES_ONLY",
     "active_artifact_ids": {
-      "SPREAD": "ba6162a8165bfb409b7fcb204f10b406d31f4ed6388ecf98e6b3f9489141ef65",
-      "TOTAL": "4d813dd948aa14ff0c47c2c8d0ccb0b8451e35eb093a2247bd721425bc9bc04d",
-      "PROP": "3c57f7abf01e515214dcb77dfcf6628d37ca9104df0b92ce22e16bd1c7fd48d9"
+      "SPREAD": "ac6f621bd3c75adc8b78bf47069fa5a84bf395cdeb2d04473f936b9ffb4b7dfe",
+      "TOTAL": "917ff73c65ee07343feb5b5bca726a14cfcb0c716ee365df93cfa38966ff5313",
+      "PROP": "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d"
     },
     "active_family_ids": {
       "SPREAD": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
