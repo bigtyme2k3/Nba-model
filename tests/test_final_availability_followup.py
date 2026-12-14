@@ -68,7 +68,14 @@ class FinalFollowupTest(unittest.TestCase):
         rows = reconcile_starters(starters, [], {("", "homeplayer0"): "OUT",
                                                    ("bostonceltics", "homeplayer0"): "OUT"}, TEAM["home"])
         self.assertIsNone(rows[0]["baseline_status"])
-        self.assertEqual(rows[0]["advisory_status"], "CONFIRMED_STARTER")
+        self.assertEqual(rows[0]["advisory_status"], "UNRESOLVED_DUPLICATE")
+
+    def test_duplicate_baseline_conflict_never_cleared(self):
+        starters = nba_lineups(feed(), "ATL", "BOS")["home"]
+        rows = reconcile_starters(starters, [{"name": "home player 0", "status": "QUESTIONABLE"}],
+                                  {("atlantahawks", "homeplayer0"): "AMBIGUOUS"}, TEAM["home"])
+        self.assertEqual(rows[0]["advisory_status"], "UNRESOLVED_DUPLICATE")
+        self.assertFalse(rows[0]["model_override"])
 
 
 if __name__ == "__main__":
