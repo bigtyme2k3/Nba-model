@@ -4,7 +4,6 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import yaml
 
 import closing_capture as cc
 import closing_slate as slate
