@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import os
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -23,7 +24,7 @@ POLICY = "HISTORICAL_ODDS_API_NEAR_TIP_RESEARCH_ONLY"
 EPOCH = "NBA_V1_CLEAN_2026-10-27"
 
 def iso(t):
-    return t.astimezone(timezone.utc).isoformat()
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 def norm(v):
     return " ".join(str(v or "").lower().replace("’", "'").split())
@@ -68,7 +69,19 @@ class Client:
                 return json.load(response)
         except HTTPError as exc:
             rec["http_status"]=exc.code
-            raise Halt("HTTP_"+str(exc.code)) from None
+            # Only expose structured machine error code and usage headers; never
+            # log the request URL, response message, or API key.
+            try:
+                code=json.loads(exc.read()).get("error_code")
+                if isinstance(code,str) and re.fullmatch(r"[A-Z0-9_]{1,80}",code):
+                    rec["provider_error_code"]=code
+            except Exception: pass
+            try:
+                self.remaining=int(exc.headers["x-requests-remaining"])
+                rec["charged"]=int(exc.headers["x-requests-last"])
+                self.confirmed+=rec["charged"]
+            except (TypeError, ValueError, KeyError): pass
+            raise Halt("HTTP_"+str(exc.code)+("_"+rec["provider_error_code"] if "provider_error_code" in rec else "")) from None
         except Halt: raise
         except Exception as exc:
             raise Halt("UNCERTAIN_REQUEST_"+type(exc).__name__) from None
