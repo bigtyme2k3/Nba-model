@@ -193,6 +193,37 @@ def published_games(path, target):
     return ids
 
 
+# Receipt statuses recorded only after a paid event-odds request was sent.
+PAID_STATUSES = {"CAPTURED", "NO_VALID_PAIRED_QUOTES", "QUOTE_REQUEST_FAILED",
+                 "NO_QUOTES_RETURNED", "PROVIDER_EVENT_CHANGED",
+                 "SCHEDULE_CHANGED_OR_LATE_AFTER_REQUEST",
+                 "SCHEDULE_RECHECK_FAILED_AFTER_REQUEST"}
+RECEIPTS = Path("data/tracking/closing_receipts")
+
+
+def paid_events(receipts, target):
+    """Schedule events that already had a paid request on this slate.
+
+    Any published receipt counts, whatever its outcome, so a game is never
+    paid for twice even when the first request returned nothing usable.
+    """
+    ids = set()
+    folder = Path(receipts) / target
+    if not folder.is_dir():
+        return ids
+    for path in sorted(folder.glob("*.json")):
+        try:
+            receipt = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if receipt.get("capture_policy") != POLICY or receipt.get("date") != target:
+            continue
+        for attempt in receipt.get("attempts", []):
+            if attempt.get("status") in PAID_STATUSES and attempt.get("schedule_event_id"):
+                ids.add(str(attempt["schedule_event_id"]))
+    return ids
+
+
 def discover_events(api_key, status):
     import requests
     from scrape_sportsbook_props import BASE, SPORT
@@ -207,7 +238,7 @@ def discover_events(api_key, status):
 
 
 def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
-            discover=discover_events, fetch=None):
+            discover=discover_events, fetch=None, receipts=RECEIPTS, skip=()):
     import scrape_sportsbook_props as props
     now = clock()
     games = schedule_games(schedule(target), now, target)
@@ -217,11 +248,15 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
     rows = []
     candidates = selected(games, tip_filter)
     previous = published_games(ledger, target)
+    requested = paid_events(receipts, target) | {str(x) for x in skip}
     pending = []
     for game in candidates:
         if game["event_id"] in previous:
             status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
                                        "status": "ALREADY_PUBLISHED"})
+        elif game["event_id"] in requested:
+            status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
+                                       "status": "ALREADY_REQUESTED"})
         else:
             pending.append(game)
     if pending:
