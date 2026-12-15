@@ -1,71 +1,71 @@
 {
-  "generated_at_utc": "2026-12-15T04:27:00.502907+00:00",
+  "generated_at_utc": "2026-12-15T08:06:12.676021+00:00",
   "research_only": true,
   "rule": "each date's 10 largest raw-model-minus-market gaps, one per player, FanDuel/DraftKings/Fanatics, current props model family, ranked among all priced rows before outcomes; no availability or portfolio guards",
   "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
   "selected": 270,
   "selected_unsettled": {
     "VOID": 3,
-    "PENDING": 14
+    "PENDING": 4
   },
   "evidence": {
     "status": "SAMPLE_SUFFICIENT",
-    "rows": 253,
-    "dates": 26,
+    "rows": 263,
+    "dates": 27,
     "min_rows": 200,
     "min_dates": 20
   },
   "top10": {
-    "n": 253,
-    "dates": 26,
-    "wins": 119,
-    "win_rate": 0.4704,
-    "mean_model_probability": 0.7847,
-    "mean_market_probability": 0.4893,
-    "mean_gap": 0.2954,
-    "follow_units": -22.45,
-    "follow_roi": -0.0887,
-    "fade_n_recorded": 234,
-    "fade_units": -4.98,
-    "fade_roi": -0.0213,
+    "n": 263,
+    "dates": 27,
+    "wins": 126,
+    "win_rate": 0.4791,
+    "mean_model_probability": 0.7855,
+    "mean_market_probability": 0.4875,
+    "mean_gap": 0.298,
+    "follow_units": -14.72,
+    "follow_roi": -0.056,
+    "fade_n_recorded": 244,
+    "fade_units": -9.34,
+    "fade_roi": -0.0383,
     "fade_n_reconstructed": 19,
-    "fade_units_incl_reconstructed": -5.06,
-    "fade_roi_incl_reconstructed": -0.02,
+    "fade_units_incl_reconstructed": -9.43,
+    "fade_roi_incl_reconstructed": -0.0358,
     "intervals_95": {
       "win_rate": [
-        0.4104,
-        0.5339
+        0.4189,
+        0.5417
       ],
       "follow_roi": [
-        -0.2135,
-        0.039
+        -0.1823,
+        0.0798
       ],
       "fade_roi_recorded": [
-        -0.1479,
-        0.0982
+        -0.1575,
+        0.0771
       ],
       "fade_roi_all": [
-        -0.133,
-        0.0877
+        -0.1481,
+        0.071
       ]
     }
   },
   "all_props_same_family": {
-    "n": 9297,
-    "dates": 26,
-    "wins": 4823,
-    "win_rate": 0.5188,
-    "mean_model_probability": 0.5457,
-    "mean_market_probability": 0.5161,
-    "mean_gap": 0.0296,
-    "follow_units": -539.5,
-    "follow_roi": -0.058,
-    "fade_n_recorded": 8975,
-    "fade_units": -620.52,
-    "fade_roi": -0.0691,
+    "n": 9913,
+    "dates": 27,
+    "wins": 5149,
+    "win_rate": 0.5194,
+    "mean_model_probability": 0.5462,
+    "mean_market_probability": 0.5162,
+    "mean_gap": 0.03,
+    "follow_units": -559.31,
+    "follow_roi": -0.0564,
+    "fade_n_recorded": 9591,
+    "fade_units": -670.69,
+    "fade_roi": -0.0699,
     "fade_n_reconstructed": 322,
-    "fade_units_incl_reconstructed": -634.76,
-    "fade_roi_incl_reconstructed": -0.0683
+    "fade_units_incl_reconstructed": -684.94,
+    "fade_roi_incl_reconstructed": -0.0691
   },
   "by_gap": {
     "0%-5%": {
@@ -106,97 +106,97 @@
       "fade_roi_incl_reconstructed": 0.2286
     },
     "15%+": {
-      "n": 244,
-      "dates": 26,
-      "wins": 115,
-      "win_rate": 0.4713,
-      "mean_model_probability": 0.7904,
-      "mean_market_probability": 0.4882,
-      "mean_gap": 0.3021,
-      "follow_units": -20.58,
-      "follow_roi": -0.0843,
-      "fade_n_recorded": 231,
-      "fade_units": -5.63,
-      "fade_roi": -0.0244,
+      "n": 254,
+      "dates": 27,
+      "wins": 122,
+      "win_rate": 0.4803,
+      "mean_model_probability": 0.791,
+      "mean_market_probability": 0.4864,
+      "mean_gap": 0.3045,
+      "follow_units": -12.85,
+      "follow_roi": -0.0506,
+      "fade_n_recorded": 241,
+      "fade_units": -10.0,
+      "fade_roi": -0.0415,
       "fade_n_reconstructed": 13,
-      "fade_units_incl_reconstructed": -5.83,
-      "fade_roi_incl_reconstructed": -0.0239
+      "fade_units_incl_reconstructed": -10.2,
+      "fade_roi_incl_reconstructed": -0.0402
     }
   },
   "by_side": {
     "OVER": {
-      "n": 174,
-      "dates": 26,
-      "wins": 80,
-      "win_rate": 0.4598,
-      "mean_model_probability": 0.7726,
-      "mean_market_probability": 0.4757,
-      "mean_gap": 0.2968,
-      "follow_units": -13.98,
-      "follow_roi": -0.0804,
-      "fade_n_recorded": 162,
-      "fade_units": -3.21,
-      "fade_roi": -0.0198,
+      "n": 180,
+      "dates": 27,
+      "wins": 85,
+      "win_rate": 0.4722,
+      "mean_model_probability": 0.7724,
+      "mean_market_probability": 0.4728,
+      "mean_gap": 0.2996,
+      "follow_units": -5.95,
+      "follow_roi": -0.0331,
+      "fade_n_recorded": 168,
+      "fade_units": -7.68,
+      "fade_roi": -0.0457,
       "fade_n_reconstructed": 12,
-      "fade_units_incl_reconstructed": -4.12,
-      "fade_roi_incl_reconstructed": -0.0237
+      "fade_units_incl_reconstructed": -8.58,
+      "fade_roi_incl_reconstructed": -0.0477
     },
     "UNDER": {
-      "n": 79,
-      "dates": 25,
-      "wins": 39,
-      "win_rate": 0.4937,
-      "mean_model_probability": 0.8114,
-      "mean_market_probability": 0.5192,
-      "mean_gap": 0.2922,
-      "follow_units": -8.46,
-      "follow_roi": -0.1071,
-      "fade_n_recorded": 72,
-      "fade_units": -1.76,
-      "fade_roi": -0.0245,
+      "n": 83,
+      "dates": 26,
+      "wins": 41,
+      "win_rate": 0.494,
+      "mean_model_probability": 0.8139,
+      "mean_market_probability": 0.5194,
+      "mean_gap": 0.2945,
+      "follow_units": -8.77,
+      "follow_roi": -0.1056,
+      "fade_n_recorded": 76,
+      "fade_units": -1.66,
+      "fade_roi": -0.0219,
       "fade_n_reconstructed": 7,
-      "fade_units_incl_reconstructed": -0.94,
-      "fade_roi_incl_reconstructed": -0.0119
+      "fade_units_incl_reconstructed": -0.84,
+      "fade_roi_incl_reconstructed": -0.0102
     }
   },
   "temporal": {
-    "dates": 26,
+    "dates": 27,
     "min_dates": 5,
     "status": "MARKET_AS_GOOD_OR_BETTER",
-    "train_through": "2026-12-06",
-    "holdout_from": "2026-12-07",
-    "training_rows": 195,
+    "train_through": "2026-12-07",
+    "holdout_from": "2026-12-08",
+    "training_rows": 205,
     "holdout_rows": 58,
     "full_sample_shrink": 0.0,
     "fitted_shrink": 0.0,
     "holdout_fitted": {
-      "brier": 0.26279,
-      "log_loss": 0.72339
+      "brier": 0.27722,
+      "log_loss": 0.75551
     },
     "holdout_market": {
-      "brier": 0.26279,
-      "log_loss": 0.72339
+      "brier": 0.27722,
+      "log_loss": 0.75551
     },
     "holdout_raw_model": {
-      "brier": 0.28419,
-      "log_loss": 0.79453
+      "brier": 0.30552,
+      "log_loss": 0.85726
     },
     "holdout_record": {
       "n": 58,
       "dates": 6,
-      "wins": 33,
-      "win_rate": 0.569,
-      "mean_model_probability": 0.7606,
-      "mean_market_probability": 0.4811,
-      "mean_gap": 0.2794,
-      "follow_units": 11.27,
-      "follow_roi": 0.1943,
+      "wins": 32,
+      "win_rate": 0.5517,
+      "mean_model_probability": 0.7589,
+      "mean_market_probability": 0.4684,
+      "mean_gap": 0.2904,
+      "follow_units": 14.45,
+      "follow_roi": 0.2491,
       "fade_n_recorded": 58,
-      "fade_units": -11.56,
-      "fade_roi": -0.1994,
+      "fade_units": -9.65,
+      "fade_roi": -0.1663,
       "fade_n_reconstructed": 0,
-      "fade_units_incl_reconstructed": -11.56,
-      "fade_roi_incl_reconstructed": -0.1994
+      "fade_units_incl_reconstructed": -9.65,
+      "fade_roi_incl_reconstructed": -0.1663
     }
   },
   "live_data_collection": {
@@ -204,47 +204,47 @@
     "issued": 332,
     "unsettled": {
       "VOID": 4,
-      "PENDING": 19
+      "PENDING": 3
     },
     "evidence": {
       "status": "SAMPLE_SUFFICIENT",
-      "rows": 309,
-      "dates": 25,
+      "rows": 325,
+      "dates": 26,
       "min_rows": 200,
       "min_dates": 20
     },
     "record": {
-      "n": 309,
-      "dates": 25,
-      "wins": 150,
-      "win_rate": 0.4854,
-      "mean_model_probability": 0.7766,
-      "mean_market_probability": 0.4958,
-      "mean_gap": 0.2808,
-      "follow_units": -23.11,
-      "follow_roi": -0.0748,
-      "fade_n_recorded": 309,
-      "fade_units": -12.29,
-      "fade_roi": -0.0398,
+      "n": 325,
+      "dates": 26,
+      "wins": 160,
+      "win_rate": 0.4923,
+      "mean_model_probability": 0.778,
+      "mean_market_probability": 0.4949,
+      "mean_gap": 0.2831,
+      "follow_units": -16.5,
+      "follow_roi": -0.0508,
+      "fade_n_recorded": 325,
+      "fade_units": -17.05,
+      "fade_roi": -0.0525,
       "fade_n_reconstructed": 0,
-      "fade_units_incl_reconstructed": -12.29,
-      "fade_roi_incl_reconstructed": -0.0398,
+      "fade_units_incl_reconstructed": -17.05,
+      "fade_roi_incl_reconstructed": -0.0525,
       "intervals_95": {
         "win_rate": [
-          0.4334,
-          0.5436
+          0.4377,
+          0.5461
         ],
         "follow_roi": [
-          -0.1781,
-          0.0419
+          -0.1646,
+          0.0669
         ],
         "fade_roi_recorded": [
-          -0.1447,
-          0.0536
+          -0.1502,
+          0.0429
         ],
         "fade_roi_all": [
-          -0.1447,
-          0.0536
+          -0.1502,
+          0.0429
         ]
       }
     },
