@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-14T14:22:01.723439Z",
+  "generated_at_utc": "2026-12-15T04:26:19.915654Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,10 +96,12 @@
     "prop_bets": 309,
     "roi": -0.0748,
     "brier": 0.24609,
-    "clv_matched": 14,
-    "beat_close_rate": 0.7857,
-    "avg_line_clv": 0.2857,
-    "avg_same_line_price_clv_probability": 0.029,
+    "clv_matched": 0,
+    "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+    "historical_clv_matched_including_legacy": 14,
+    "beat_close_rate": null,
+    "avg_line_clv": null,
+    "avg_same_line_price_clv_probability": null,
     "by_sportsbook": {
       "draftkings": {
         "bets": 238,
@@ -334,16 +336,106 @@
         }
       }
     },
-    "clv_by_sportsbook": {},
-    "clv_by_stat": {},
+    "clv_by_sportsbook": {
+      "draftkings": {
+        "entries": 256,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      },
+      "fanatics": {
+        "entries": 2,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      },
+      "fanduel": {
+        "entries": 74,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      }
+    },
+    "clv_by_stat": {
+      "AST": {
+        "entries": 98,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      },
+      "PRA": {
+        "entries": 31,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      },
+      "PTS": {
+        "entries": 70,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      },
+      "REB": {
+        "entries": 63,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      },
+      "THREES": {
+        "entries": 70,
+        "matched_closes": 0,
+        "match_rate": 0.0,
+        "avg_line_clv": null,
+        "positive_line_clv_rate": null,
+        "same_line_price_rows": 0,
+        "avg_same_line_price_clv_probability": null,
+        "beat_close_rows": 0,
+        "beat_close_rate": null
+      }
+    },
     "evidence_checks": {
       "forward_bets_at_least_200": true,
       "prop_forward_bets_at_least_100": true,
       "positive_price_aware_roi": false,
       "acceptable_brier": false,
       "clv_rows_at_least_100": false,
-      "beat_close_rate_at_least_50pct": true,
-      "nonnegative_clv_signal": true
+      "beat_close_rate_at_least_50pct": false,
+      "nonnegative_clv_signal": false
     }
   },
   "promotion_policy": {
@@ -352,6 +444,7 @@
     "min_price_aware_roi": 0.01,
     "max_brier": 0.245,
     "min_matched_closes": 100,
+    "closing_evidence_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
     "min_beat_close_rate": 0.5,
     "note": "Thresholds are governance gates, not proof of future profitability. Promotion still requires review of calibration stability, book/market splits, CLV distribution and drawdowns."
   }

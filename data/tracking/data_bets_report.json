@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T14:21:51.643484+00:00",
+  "generated_at_utc": "2026-12-15T04:26:58.081417+00:00",
   "rule": "top 10 per day by raw model probability minus no-vig market probability; flat 1 unit",
   "fade_break_even_note": "fading needs the model side to win less than ~47.6% at -110 both ways",
   "live": {
@@ -1297,11 +1297,11 @@
     }
   },
   "phase_changes": {
-    "dates_with_both": 24,
-    "early_picks": 240,
-    "kept_same_side": 95,
+    "dates_with_both": 25,
+    "early_picks": 250,
+    "kept_same_side": 99,
     "flipped_side": 0,
-    "dropped_after_report": 145
+    "dropped_after_report": 151
   },
   "graded_picks": [
     {

@@ -1,4 +1,12 @@
 {
+  "verified_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "verified_matched_closes": 0,
+  "legacy_matched_closes": 14,
+  "missing_reason_counts": {
+    "NO_CAPTURE_FOR_GAME": 375
+  },
+  "exact_candidate_rejection_counts": {},
+  "capture_receipt_status_counts": {},
   "status": "READY",
   "coverage_by_slate": {
     "2026-10-27": {
@@ -6,12 +14,33 @@
       "captured_games": 0,
       "missing_games": [
         "portland trail blazers @ los angeles lakers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "portland trail blazers @ los angeles lakers"
       ]
     },
     "2026-10-28": {
       "observed_games": 12,
       "captured_games": 0,
       "missing_games": [
+        "charlotte hornets @ detroit pistons",
+        "denver nuggets @ new orleans pelicans",
+        "golden state warriors @ minnesota timberwolves",
+        "houston rockets @ milwaukee bucks",
+        "los angeles lakers @ la clippers",
+        "miami heat @ atlanta hawks",
+        "new york knicks @ chicago bulls",
+        "oklahoma city thunder @ dallas mavericks",
+        "orlando magic @ toronto raptors",
+        "philadelphia 76ers @ indiana pacers",
+        "san antonio spurs @ utah jazz",
+        "washington wizards @ cleveland cavaliers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "charlotte hornets @ detroit pistons",
         "denver nuggets @ new orleans pelicans",
         "golden state warriors @ minnesota timberwolves",
@@ -33,12 +62,33 @@
         "cleveland cavaliers @ atlanta hawks",
         "memphis grizzlies @ portland trail blazers",
         "sacramento kings @ new orleans pelicans"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "cleveland cavaliers @ atlanta hawks",
+        "memphis grizzlies @ portland trail blazers",
+        "sacramento kings @ new orleans pelicans"
       ]
     },
     "2026-10-30": {
       "observed_games": 10,
       "captured_games": 0,
       "missing_games": [
+        "charlotte hornets @ washington wizards",
+        "chicago bulls @ boston celtics",
+        "denver nuggets @ phoenix suns",
+        "detroit pistons @ brooklyn nets",
+        "houston rockets @ dallas mavericks",
+        "indiana pacers @ miami heat",
+        "la clippers @ minnesota timberwolves",
+        "los angeles lakers @ golden state warriors",
+        "new york knicks @ philadelphia 76ers",
+        "orlando magic @ toronto raptors"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "charlotte hornets @ washington wizards",
         "chicago bulls @ boston celtics",
         "denver nuggets @ phoenix suns",
@@ -62,6 +112,17 @@
         "philadelphia 76ers @ charlotte hornets",
         "portland trail blazers @ utah jazz",
         "sacramento kings @ memphis grizzlies"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "atlanta hawks @ new orleans pelicans",
+        "cleveland cavaliers @ milwaukee bucks",
+        "minnesota timberwolves @ san antonio spurs",
+        "oklahoma city thunder @ houston rockets",
+        "philadelphia 76ers @ charlotte hornets",
+        "portland trail blazers @ utah jazz",
+        "sacramento kings @ memphis grizzlies"
       ]
     },
     "2026-11-01": {
@@ -72,12 +133,39 @@
         "brooklyn nets @ indiana pacers",
         "la clippers @ golden state warriors",
         "toronto raptors @ los angeles lakers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "boston celtics @ orlando magic",
+        "brooklyn nets @ indiana pacers",
+        "la clippers @ golden state warriors",
+        "toronto raptors @ los angeles lakers"
       ]
     },
     "2026-11-02": {
       "observed_games": 15,
       "captured_games": 0,
       "missing_games": [
+        "atlanta hawks @ indiana pacers",
+        "boston celtics @ houston rockets",
+        "brooklyn nets @ new york knicks",
+        "chicago bulls @ philadelphia 76ers",
+        "detroit pistons @ charlotte hornets",
+        "miami heat @ los angeles lakers",
+        "milwaukee bucks @ minnesota timberwolves",
+        "new orleans pelicans @ memphis grizzlies",
+        "oklahoma city thunder @ cleveland cavaliers",
+        "phoenix suns @ golden state warriors",
+        "portland trail blazers @ denver nuggets",
+        "sacramento kings @ dallas mavericks",
+        "toronto raptors @ la clippers",
+        "utah jazz @ san antonio spurs",
+        "washington wizards @ orlando magic"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "atlanta hawks @ indiana pacers",
         "boston celtics @ houston rockets",
         "brooklyn nets @ new york knicks",
@@ -113,6 +201,24 @@
         "portland trail blazers @ phoenix suns",
         "toronto raptors @ denver nuggets",
         "utah jazz @ new orleans pelicans"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "atlanta hawks @ washington wizards",
+        "charlotte hornets @ brooklyn nets",
+        "chicago bulls @ new york knicks",
+        "cleveland cavaliers @ oklahoma city thunder",
+        "dallas mavericks @ san antonio spurs",
+        "indiana pacers @ memphis grizzlies",
+        "los angeles lakers @ sacramento kings",
+        "miami heat @ la clippers",
+        "milwaukee bucks @ boston celtics",
+        "minnesota timberwolves @ houston rockets",
+        "philadelphia 76ers @ detroit pistons",
+        "portland trail blazers @ phoenix suns",
+        "toronto raptors @ denver nuggets",
+        "utah jazz @ new orleans pelicans"
       ]
     },
     "2026-11-05": {
@@ -121,12 +227,31 @@
       "missing_games": [
         "miami heat @ golden state warriors",
         "orlando magic @ phoenix suns"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "miami heat @ golden state warriors",
+        "orlando magic @ phoenix suns"
       ]
     },
     "2026-11-06": {
       "observed_games": 9,
       "captured_games": 0,
       "missing_games": [
+        "boston celtics @ charlotte hornets",
+        "minnesota timberwolves @ new orleans pelicans",
+        "oklahoma city thunder @ memphis grizzlies",
+        "philadelphia 76ers @ cleveland cavaliers",
+        "portland trail blazers @ los angeles lakers",
+        "san antonio spurs @ sacramento kings",
+        "toronto raptors @ milwaukee bucks",
+        "utah jazz @ dallas mavericks",
+        "washington wizards @ atlanta hawks"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "boston celtics @ charlotte hornets",
         "minnesota timberwolves @ new orleans pelicans",
         "oklahoma city thunder @ memphis grizzlies",
@@ -148,6 +273,17 @@
         "new york knicks @ cleveland cavaliers",
         "san antonio spurs @ portland trail blazers",
         "washington wizards @ oklahoma city thunder"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 1,
+      "verified_missing_games": [
+        "brooklyn nets @ atlanta hawks",
+        "denver nuggets @ indiana pacers",
+        "houston rockets @ phoenix suns",
+        "new york knicks @ cleveland cavaliers",
+        "orlando magic @ golden state warriors",
+        "san antonio spurs @ portland trail blazers",
+        "washington wizards @ oklahoma city thunder"
       ]
     },
     "2026-11-08": {
@@ -156,6 +292,17 @@
       "missing_games": [
         "boston celtics @ milwaukee bucks",
         "brooklyn nets @ dallas mavericks",
+        "miami heat @ sacramento kings",
+        "new orleans pelicans @ la clippers",
+        "philadelphia 76ers @ chicago bulls",
+        "utah jazz @ minnesota timberwolves"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 1,
+      "verified_missing_games": [
+        "boston celtics @ milwaukee bucks",
+        "brooklyn nets @ dallas mavericks",
+        "los angeles lakers @ detroit pistons",
         "miami heat @ sacramento kings",
         "new orleans pelicans @ la clippers",
         "philadelphia 76ers @ chicago bulls",
@@ -173,12 +320,34 @@
         "memphis grizzlies @ toronto raptors",
         "san antonio spurs @ phoenix suns",
         "washington wizards @ detroit pistons"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 1,
+      "verified_missing_games": [
+        "cleveland cavaliers @ charlotte hornets",
+        "denver nuggets @ houston rockets",
+        "indiana pacers @ dallas mavericks",
+        "los angeles lakers @ atlanta hawks",
+        "memphis grizzlies @ toronto raptors",
+        "new orleans pelicans @ golden state warriors",
+        "san antonio spurs @ phoenix suns",
+        "washington wizards @ detroit pistons"
       ]
     },
     "2026-11-10": {
       "observed_games": 6,
       "captured_games": 0,
       "missing_games": [
+        "boston celtics @ philadelphia 76ers",
+        "la clippers @ phoenix suns",
+        "miami heat @ utah jazz",
+        "milwaukee bucks @ new york knicks",
+        "oklahoma city thunder @ portland trail blazers",
+        "orlando magic @ sacramento kings"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "boston celtics @ philadelphia 76ers",
         "la clippers @ phoenix suns",
         "miami heat @ utah jazz",
@@ -201,6 +370,20 @@
         "orlando magic @ utah jazz",
         "san antonio spurs @ chicago bulls",
         "washington wizards @ indiana pacers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "boston celtics @ toronto raptors",
+        "brooklyn nets @ new orleans pelicans",
+        "cleveland cavaliers @ new york knicks",
+        "denver nuggets @ memphis grizzlies",
+        "golden state warriors @ houston rockets",
+        "los angeles lakers @ milwaukee bucks",
+        "oklahoma city thunder @ portland trail blazers",
+        "orlando magic @ utah jazz",
+        "san antonio spurs @ chicago bulls",
+        "washington wizards @ indiana pacers"
       ]
     },
     "2026-11-12": {
@@ -211,12 +394,33 @@
         "dallas mavericks @ minnesota timberwolves",
         "detroit pistons @ washington wizards",
         "toronto raptors @ philadelphia 76ers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "charlotte hornets @ phoenix suns",
+        "dallas mavericks @ minnesota timberwolves",
+        "detroit pistons @ washington wizards",
+        "toronto raptors @ philadelphia 76ers"
       ]
     },
     "2026-11-13": {
       "observed_games": 9,
       "captured_games": 0,
       "missing_games": [
+        "atlanta hawks @ chicago bulls",
+        "cleveland cavaliers @ miami heat",
+        "golden state warriors @ san antonio spurs",
+        "memphis grizzlies @ new orleans pelicans",
+        "milwaukee bucks @ orlando magic",
+        "new york knicks @ indiana pacers",
+        "oklahoma city thunder @ la clippers",
+        "portland trail blazers @ sacramento kings",
+        "utah jazz @ houston rockets"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "atlanta hawks @ chicago bulls",
         "cleveland cavaliers @ miami heat",
         "golden state warriors @ san antonio spurs",
@@ -237,12 +441,33 @@
         "dallas mavericks @ cleveland cavaliers",
         "denver nuggets @ new orleans pelicans",
         "detroit pistons @ miami heat"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "brooklyn nets @ memphis grizzlies",
+        "chicago bulls @ minnesota timberwolves",
+        "dallas mavericks @ cleveland cavaliers",
+        "denver nuggets @ new orleans pelicans",
+        "detroit pistons @ miami heat"
       ]
     },
     "2026-11-15": {
       "observed_games": 9,
-      "captured_games": 0,
+      "captured_games": 1,
       "missing_games": [
+        "atlanta hawks @ milwaukee bucks",
+        "dallas mavericks @ boston celtics",
+        "houston rockets @ washington wizards",
+        "indiana pacers @ philadelphia 76ers",
+        "los angeles lakers @ phoenix suns",
+        "new york knicks @ toronto raptors",
+        "oklahoma city thunder @ sacramento kings",
+        "san antonio spurs @ utah jazz"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 1,
+      "verified_missing_games": [
         "atlanta hawks @ milwaukee bucks",
         "charlotte hornets @ la clippers",
         "dallas mavericks @ boston celtics",
@@ -259,12 +484,26 @@
       "captured_games": 0,
       "missing_games": [
         "phoenix suns @ denver nuggets"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "phoenix suns @ denver nuggets"
       ]
     },
     "2026-11-17": {
       "observed_games": 5,
       "captured_games": 0,
       "missing_games": [
+        "charlotte hornets @ los angeles lakers",
+        "detroit pistons @ san antonio spurs",
+        "new york knicks @ toronto raptors",
+        "portland trail blazers @ minnesota timberwolves",
+        "utah jazz @ la clippers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "charlotte hornets @ los angeles lakers",
         "detroit pistons @ san antonio spurs",
         "new york knicks @ toronto raptors",
@@ -285,6 +524,22 @@
         "philadelphia 76ers @ orlando magic",
         "phoenix suns @ sacramento kings",
         "utah jazz @ los angeles lakers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 3,
+      "verified_missing_games": [
+        "atlanta hawks @ oklahoma city thunder",
+        "boston celtics @ denver nuggets",
+        "chicago bulls @ brooklyn nets",
+        "detroit pistons @ new orleans pelicans",
+        "golden state warriors @ dallas mavericks",
+        "houston rockets @ indiana pacers",
+        "memphis grizzlies @ cleveland cavaliers",
+        "milwaukee bucks @ miami heat",
+        "philadelphia 76ers @ orlando magic",
+        "phoenix suns @ sacramento kings",
+        "utah jazz @ los angeles lakers",
+        "washington wizards @ toronto raptors"
       ]
     },
     "2026-11-19": {
@@ -295,12 +550,33 @@
         "la clippers @ san antonio spurs",
         "new york knicks @ minnesota timberwolves",
         "portland trail blazers @ milwaukee bucks"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "golden state warriors @ memphis grizzlies",
+        "la clippers @ san antonio spurs",
+        "new york knicks @ minnesota timberwolves",
+        "portland trail blazers @ milwaukee bucks"
       ]
     },
     "2026-11-20": {
       "observed_games": 9,
       "captured_games": 0,
       "missing_games": [
+        "charlotte hornets @ atlanta hawks",
+        "houston rockets @ denver nuggets",
+        "indiana pacers @ cleveland cavaliers",
+        "new orleans pelicans @ oklahoma city thunder",
+        "orlando magic @ brooklyn nets",
+        "phoenix suns @ utah jazz",
+        "sacramento kings @ los angeles lakers",
+        "toronto raptors @ detroit pistons",
+        "washington wizards @ chicago bulls"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "charlotte hornets @ atlanta hawks",
         "houston rockets @ denver nuggets",
         "indiana pacers @ cleveland cavaliers",
@@ -322,12 +598,33 @@
         "milwaukee bucks @ philadelphia 76ers",
         "new orleans pelicans @ san antonio spurs",
         "portland trail blazers @ new york knicks"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "boston celtics @ sacramento kings",
+        "la clippers @ dallas mavericks",
+        "memphis grizzlies @ minnesota timberwolves",
+        "milwaukee bucks @ philadelphia 76ers",
+        "new orleans pelicans @ san antonio spurs",
+        "portland trail blazers @ new york knicks"
       ]
     },
     "2026-11-22": {
       "observed_games": 7,
       "captured_games": 0,
       "missing_games": [
+        "boston celtics @ golden state warriors",
+        "dallas mavericks @ utah jazz",
+        "denver nuggets @ chicago bulls",
+        "detroit pistons @ atlanta hawks",
+        "indiana pacers @ new york knicks",
+        "oklahoma city thunder @ miami heat",
+        "orlando magic @ washington wizards"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "boston celtics @ golden state warriors",
         "dallas mavericks @ utah jazz",
         "denver nuggets @ chicago bulls",
@@ -349,6 +646,20 @@
         "phoenix suns @ new orleans pelicans",
         "san antonio spurs @ sacramento kings",
         "utah jazz @ los angeles lakers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 2,
+      "verified_missing_games": [
+        "brooklyn nets @ minnesota timberwolves",
+        "cleveland cavaliers @ chicago bulls",
+        "la clippers @ houston rockets",
+        "memphis grizzlies @ charlotte hornets",
+        "milwaukee bucks @ toronto raptors",
+        "oklahoma city thunder @ indiana pacers",
+        "phoenix suns @ new orleans pelicans",
+        "portland trail blazers @ philadelphia 76ers",
+        "san antonio spurs @ sacramento kings",
+        "utah jazz @ los angeles lakers"
       ]
     },
     "2026-11-24": {
@@ -358,12 +669,32 @@
         "boston celtics @ washington wizards",
         "dallas mavericks @ denver nuggets",
         "detroit pistons @ orlando magic"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "boston celtics @ washington wizards",
+        "dallas mavericks @ denver nuggets",
+        "detroit pistons @ orlando magic"
       ]
     },
     "2026-11-25": {
       "observed_games": 9,
       "captured_games": 0,
       "missing_games": [
+        "brooklyn nets @ milwaukee bucks",
+        "chicago bulls @ charlotte hornets",
+        "cleveland cavaliers @ new york knicks",
+        "la clippers @ memphis grizzlies",
+        "miami heat @ philadelphia 76ers",
+        "minnesota timberwolves @ oklahoma city thunder",
+        "phoenix suns @ houston rockets",
+        "sacramento kings @ golden state warriors",
+        "san antonio spurs @ portland trail blazers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "brooklyn nets @ milwaukee bucks",
         "chicago bulls @ charlotte hornets",
         "cleveland cavaliers @ new york knicks",
@@ -390,6 +721,21 @@
         "milwaukee bucks @ detroit pistons",
         "new orleans pelicans @ la clippers",
         "philadelphia 76ers @ indiana pacers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "atlanta hawks @ boston celtics",
+        "brooklyn nets @ toronto raptors",
+        "dallas mavericks @ phoenix suns",
+        "denver nuggets @ utah jazz",
+        "golden state warriors @ portland trail blazers",
+        "los angeles lakers @ san antonio spurs",
+        "memphis grizzlies @ minnesota timberwolves",
+        "miami heat @ new york knicks",
+        "milwaukee bucks @ detroit pistons",
+        "new orleans pelicans @ la clippers",
+        "philadelphia 76ers @ indiana pacers"
       ]
     },
     "2026-11-28": {
@@ -401,12 +747,35 @@
         "oklahoma city thunder @ milwaukee bucks",
         "orlando magic @ washington wizards",
         "philadelphia 76ers @ houston rockets"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "brooklyn nets @ charlotte hornets",
+        "indiana pacers @ chicago bulls",
+        "oklahoma city thunder @ milwaukee bucks",
+        "orlando magic @ washington wizards",
+        "philadelphia 76ers @ houston rockets"
       ]
     },
     "2026-11-29": {
       "observed_games": 10,
       "captured_games": 0,
       "missing_games": [
+        "atlanta hawks @ new york knicks",
+        "boston celtics @ san antonio spurs",
+        "denver nuggets @ toronto raptors",
+        "la clippers @ golden state warriors",
+        "los angeles lakers @ memphis grizzlies",
+        "miami heat @ cleveland cavaliers",
+        "minnesota timberwolves @ sacramento kings",
+        "new orleans pelicans @ portland trail blazers",
+        "orlando magic @ detroit pistons",
+        "phoenix suns @ utah jazz"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "atlanta hawks @ new york knicks",
         "boston celtics @ san antonio spurs",
         "denver nuggets @ toronto raptors",
@@ -430,12 +799,35 @@
         "oklahoma city thunder @ brooklyn nets",
         "san antonio spurs @ milwaukee bucks",
         "washington wizards @ charlotte hornets"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "boston celtics @ dallas mavericks",
+        "denver nuggets @ detroit pistons",
+        "los angeles lakers @ houston rockets",
+        "new orleans pelicans @ sacramento kings",
+        "oklahoma city thunder @ brooklyn nets",
+        "san antonio spurs @ milwaukee bucks",
+        "washington wizards @ charlotte hornets"
       ]
     },
     "2026-12-01": {
       "observed_games": 8,
       "captured_games": 0,
       "missing_games": [
+        "atlanta hawks @ miami heat",
+        "indiana pacers @ cleveland cavaliers",
+        "la clippers @ phoenix suns",
+        "memphis grizzlies @ philadelphia 76ers",
+        "minnesota timberwolves @ portland trail blazers",
+        "new york knicks @ chicago bulls",
+        "toronto raptors @ houston rockets",
+        "utah jazz @ golden state warriors"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "atlanta hawks @ miami heat",
         "indiana pacers @ cleveland cavaliers",
         "la clippers @ phoenix suns",
@@ -461,12 +853,34 @@
         "orlando magic @ dallas mavericks",
         "sacramento kings @ phoenix suns",
         "toronto raptors @ san antonio spurs"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "brooklyn nets @ oklahoma city thunder",
+        "charlotte hornets @ boston celtics",
+        "denver nuggets @ philadelphia 76ers",
+        "indiana pacers @ atlanta hawks",
+        "los angeles lakers @ new orleans pelicans",
+        "memphis grizzlies @ detroit pistons",
+        "minnesota timberwolves @ la clippers",
+        "new york knicks @ milwaukee bucks",
+        "orlando magic @ dallas mavericks",
+        "sacramento kings @ phoenix suns",
+        "toronto raptors @ san antonio spurs"
       ]
     },
     "2026-12-03": {
       "observed_games": 3,
       "captured_games": 0,
       "missing_games": [
+        "cleveland cavaliers @ chicago bulls",
+        "utah jazz @ portland trail blazers",
+        "washington wizards @ miami heat"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "cleveland cavaliers @ chicago bulls",
         "utah jazz @ portland trail blazers",
         "washington wizards @ miami heat"
@@ -478,6 +892,12 @@
       "missing_games": [
         "philadelphia 76ers @ atlanta hawks",
         "san antonio spurs @ dallas mavericks"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "philadelphia 76ers @ atlanta hawks",
+        "san antonio spurs @ dallas mavericks"
       ]
     },
     "2026-12-05": {
@@ -485,12 +905,29 @@
       "captured_games": 1,
       "missing_games": [
         "boston celtics @ detroit pistons"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 1,
+      "verified_missing_games": [
+        "boston celtics @ detroit pistons",
+        "memphis grizzlies @ portland trail blazers"
       ]
     },
     "2026-12-06": {
       "observed_games": 7,
       "captured_games": 0,
       "missing_games": [
+        "la clippers @ minnesota timberwolves",
+        "los angeles lakers @ oklahoma city thunder",
+        "milwaukee bucks @ utah jazz",
+        "orlando magic @ cleveland cavaliers",
+        "phoenix suns @ houston rockets",
+        "sacramento kings @ denver nuggets",
+        "washington wizards @ new york knicks"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "la clippers @ minnesota timberwolves",
         "los angeles lakers @ oklahoma city thunder",
         "milwaukee bucks @ utah jazz",
@@ -508,12 +945,26 @@
         "charlotte hornets @ toronto raptors",
         "golden state warriors @ new orleans pelicans",
         "miami heat @ indiana pacers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "brooklyn nets @ chicago bulls",
+        "charlotte hornets @ toronto raptors",
+        "golden state warriors @ new orleans pelicans",
+        "miami heat @ indiana pacers"
       ]
     },
     "2026-12-08": {
       "observed_games": 2,
       "captured_games": 0,
       "missing_games": [
+        "boston celtics @ atlanta hawks",
+        "san antonio spurs @ memphis grizzlies"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "boston celtics @ atlanta hawks",
         "san antonio spurs @ memphis grizzlies"
       ]
@@ -535,12 +986,34 @@
         "portland trail blazers @ dallas mavericks",
         "toronto raptors @ milwaukee bucks",
         "utah jazz @ los angeles lakers"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "chicago bulls @ orlando magic",
+        "cleveland cavaliers @ miami heat",
+        "denver nuggets @ golden state warriors",
+        "detroit pistons @ philadelphia 76ers",
+        "houston rockets @ la clippers",
+        "indiana pacers @ washington wizards",
+        "minnesota timberwolves @ sacramento kings",
+        "new orleans pelicans @ brooklyn nets",
+        "new york knicks @ charlotte hornets",
+        "oklahoma city thunder @ phoenix suns",
+        "portland trail blazers @ dallas mavericks",
+        "toronto raptors @ milwaukee bucks",
+        "utah jazz @ los angeles lakers"
       ]
     },
     "2026-12-11": {
       "observed_games": 1,
       "captured_games": 0,
       "missing_games": [
+        "san antonio spurs @ boston celtics"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
         "san antonio spurs @ boston celtics"
       ]
     },
@@ -555,6 +1028,18 @@
         "milwaukee bucks @ memphis grizzlies",
         "minnesota timberwolves @ phoenix suns",
         "new york knicks @ miami heat"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 1,
+      "verified_missing_games": [
+        "atlanta hawks @ portland trail blazers",
+        "charlotte hornets @ washington wizards",
+        "denver nuggets @ utah jazz",
+        "golden state warriors @ cleveland cavaliers",
+        "milwaukee bucks @ memphis grizzlies",
+        "minnesota timberwolves @ phoenix suns",
+        "new york knicks @ miami heat",
+        "orlando magic @ philadelphia 76ers"
       ]
     },
     "2026-12-13": {
@@ -567,15 +1052,57 @@
         "la clippers @ san antonio spurs",
         "new orleans pelicans @ sacramento kings",
         "toronto raptors @ oklahoma city thunder"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "boston celtics @ brooklyn nets",
+        "detroit pistons @ indiana pacers",
+        "houston rockets @ chicago bulls",
+        "la clippers @ san antonio spurs",
+        "new orleans pelicans @ sacramento kings",
+        "toronto raptors @ oklahoma city thunder"
+      ]
+    },
+    "2026-12-14": {
+      "observed_games": 11,
+      "captured_games": 0,
+      "missing_games": [
+        "atlanta hawks @ phoenix suns",
+        "brooklyn nets @ detroit pistons",
+        "golden state warriors @ memphis grizzlies",
+        "miami heat @ chicago bulls",
+        "milwaukee bucks @ dallas mavericks",
+        "minnesota timberwolves @ utah jazz",
+        "new orleans pelicans @ los angeles lakers",
+        "new york knicks @ houston rockets",
+        "philadelphia 76ers @ orlando magic",
+        "toronto raptors @ charlotte hornets",
+        "washington wizards @ boston celtics"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "atlanta hawks @ phoenix suns",
+        "brooklyn nets @ detroit pistons",
+        "golden state warriors @ memphis grizzlies",
+        "miami heat @ chicago bulls",
+        "milwaukee bucks @ dallas mavericks",
+        "minnesota timberwolves @ utah jazz",
+        "new orleans pelicans @ los angeles lakers",
+        "new york knicks @ houston rockets",
+        "philadelphia 76ers @ orlando magic",
+        "toronto raptors @ charlotte hornets",
+        "washington wizards @ boston celtics"
       ]
     }
   },
-  "generated_at_utc": "2026-12-14T08:04:40.757439+00:00",
+  "generated_at_utc": "2026-12-15T04:26:17.448768+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 373,
+  "forward_prop_bets": 389,
   "matched_closes": 14,
-  "match_rate": 0.0375,
+  "match_rate": 0.036,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -584,9 +1111,9 @@
   "beat_close_rate": 0.7857,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 268,
+      "entries": 281,
       "matched_closes": 10,
-      "match_rate": 0.0373,
+      "match_rate": 0.0356,
       "avg_line_clv": 0.1,
       "positive_line_clv_rate": 0.1,
       "same_line_price_rows": 8,
@@ -606,9 +1133,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 101,
+      "entries": 104,
       "matched_closes": 4,
-      "match_rate": 0.0396,
+      "match_rate": 0.0385,
       "avg_line_clv": 0.75,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -619,9 +1146,9 @@
   },
   "by_stat": {
     "AST": {
-      "entries": 106,
+      "entries": 115,
       "matched_closes": 1,
-      "match_rate": 0.0094,
+      "match_rate": 0.0087,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 1,
@@ -630,9 +1157,9 @@
       "beat_close_rate": 1.0
     },
     "PRA": {
-      "entries": 34,
+      "entries": 35,
       "matched_closes": 2,
-      "match_rate": 0.0588,
+      "match_rate": 0.0571,
       "avg_line_clv": 0.5,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 0,
@@ -641,9 +1168,9 @@
       "beat_close_rate": 0.5
     },
     "PTS": {
-      "entries": 79,
+      "entries": 80,
       "matched_closes": 3,
-      "match_rate": 0.038,
+      "match_rate": 0.0375,
       "avg_line_clv": 1.3333,
       "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
@@ -652,9 +1179,9 @@
       "beat_close_rate": 1.0
     },
     "REB": {
-      "entries": 76,
+      "entries": 77,
       "matched_closes": 4,
-      "match_rate": 0.0526,
+      "match_rate": 0.0519,
       "avg_line_clv": -0.25,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 3,
@@ -663,9 +1190,9 @@
       "beat_close_rate": 0.75
     },
     "THREES": {
-      "entries": 78,
+      "entries": 82,
       "matched_closes": 4,
-      "match_rate": 0.0513,
+      "match_rate": 0.0488,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 4,
@@ -675,6 +1202,17 @@
     }
   },
   "by_model_artifact": {
+    "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
+      "entries": 16,
+      "matched_closes": 0,
+      "match_rate": 0.0,
+      "avg_line_clv": null,
+      "positive_line_clv_rate": null,
+      "same_line_price_rows": 0,
+      "avg_same_line_price_clv_probability": null,
+      "beat_close_rows": 0,
+      "beat_close_rate": null
+    },
     "3c57f7abf01e515214dcb77dfcf6628d37ca9104df0b92ce22e16bd1c7fd48d9": {
       "entries": 66,
       "matched_closes": 1,
@@ -766,9 +1304,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 316,
+      "entries": 332,
       "matched_closes": 14,
-      "match_rate": 0.0443,
+      "match_rate": 0.0422,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -786,6 +1324,214 @@
       "avg_same_line_price_clv_probability": null,
       "beat_close_rows": 0,
       "beat_close_rate": null
+    }
+  },
+  "verified_by_model_family": {
+    "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
+      "entries": 332,
+      "matched_closes": 0,
+      "match_rate": 0.0,
+      "avg_line_clv": null,
+      "positive_line_clv_rate": null,
+      "same_line_price_rows": 0,
+      "avg_same_line_price_clv_probability": null,
+      "beat_close_rows": 0,
+      "beat_close_rate": null,
+      "by_sportsbook": {
+        "draftkings": {
+          "entries": 256,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "fanatics": {
+          "entries": 2,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "fanduel": {
+          "entries": 74,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        }
+      },
+      "by_stat": {
+        "AST": {
+          "entries": 98,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "PRA": {
+          "entries": 31,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "PTS": {
+          "entries": 70,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "REB": {
+          "entries": 63,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "THREES": {
+          "entries": 70,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        }
+      }
+    },
+    "UNKNOWN": {
+      "entries": 57,
+      "matched_closes": 0,
+      "match_rate": 0.0,
+      "avg_line_clv": null,
+      "positive_line_clv_rate": null,
+      "same_line_price_rows": 0,
+      "avg_same_line_price_clv_probability": null,
+      "beat_close_rows": 0,
+      "beat_close_rate": null,
+      "by_sportsbook": {
+        "draftkings": {
+          "entries": 25,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "fanatics": {
+          "entries": 2,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "fanduel": {
+          "entries": 30,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        }
+      },
+      "by_stat": {
+        "AST": {
+          "entries": 17,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "PRA": {
+          "entries": 4,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "PTS": {
+          "entries": 10,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "REB": {
+          "entries": 14,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        },
+        "THREES": {
+          "entries": 12,
+          "matched_closes": 0,
+          "match_rate": 0.0,
+          "avg_line_clv": null,
+          "positive_line_clv_rate": null,
+          "same_line_price_rows": 0,
+          "avg_same_line_price_clv_probability": null,
+          "beat_close_rows": 0,
+          "beat_close_rate": null
+        }
+      }
     }
   },
   "output_csv": "data/tracking/nba_prop_clv.csv",
