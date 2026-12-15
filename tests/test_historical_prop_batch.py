@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
-from historical_prop_batch import plan, run, plan_summary, MANIFEST, FORWARD, CLV, EPOCH, iso, Halt
+from historical_prop_batch import plan, run, plan_summary, MANIFEST, FORWARD, CLV, EPOCH, iso, Halt, BATCHES
 
 T=datetime(2026,12,9,0,0,tzinfo=timezone.utc)
 DATE="2026-12-08"
@@ -17,7 +17,7 @@ def make_entry(pid,stat="PTS",game=GAME,**kw):
             "prediction_generated_at_utc":iso(T-timedelta(hours=2)),**kw}
 
 class BatchTests(unittest.TestCase):
-    def make_plan(self, entries, live=()):
+    def make_plan(self, entries, live=(), dates=None):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for path in (MANIFEST,FORWARD,CLV): (root/path).parent.mkdir(parents=True,exist_ok=True)
@@ -29,7 +29,7 @@ class BatchTests(unittest.TestCase):
                 w=csv.DictWriter(f,fieldnames=["prediction_id","date","close_matched"])
                 w.writeheader()
                 for pid in live: w.writerow({"prediction_id":pid,"date":DATE,"close_matched":"True"})
-            return plan(root)
+            return plan(root, dates=dates) if dates is not None else plan(root)
 
     def test_target_only_qualifying_unmatched_markets(self):
         p=self.make_plan([make_entry("a"),make_entry("b","REB"),make_entry("c","AST"),
@@ -40,6 +40,22 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(p["projected_max_credits"],21)
         self.assertEqual(p["games"][0]["markets"],["player_points","player_rebounds"])
         self.assertEqual({r["reason"] for r in p["skipped"]},{"ALREADY_LIVE_MATCHED","NO_PRE_GAME_FORECAST_SCHEDULE"})
+
+    def test_batch_ranges_do_not_overlap(self):
+        early, early_manifest, early_cap = BATCHES["nov27_dec07"]
+        late, late_manifest, late_cap = BATCHES["dec08_13"]
+        self.assertEqual((early[0], early[-1]), ("2026-11-27", "2026-12-07"))
+        self.assertEqual(len(early), 11)
+        self.assertFalse(set(early) & set(late))
+        self.assertNotEqual(early_manifest, late_manifest)
+        self.assertEqual((early_cap, late_cap), (1200, 500))
+
+    def test_selected_date_only(self):
+        p=self.make_plan([make_entry("a"),make_entry("b",date="2026-12-10")],dates=(DATE,))
+        self.assertEqual(p["dates"],[DATE])
+        self.assertEqual(p["target_entries"],1)
+        self.assertEqual(p["all_entries"],1)
+        self.assertEqual(p["projected_max_credits"],11)
 
     def test_duplicate_and_late(self):
         with self.assertRaises(ValueError): self.make_plan([make_entry("a"),make_entry("a")])

@@ -6,7 +6,7 @@ import csv
 import json
 import os
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -17,8 +17,14 @@ from historical_prop_pilot import (
 import odds_quota
 
 DATES = tuple(f"2026-12-{day:02d}" for day in range(8, 14))
-MAX_CREDITS = 500
+MAX_CREDITS = 1200
 MANIFEST = Path("research/historical_prop_batch_2026-12-08_13_schedule.json")
+EARLIER_DATES = tuple((date(2026, 11, 27)+timedelta(days=i)).isoformat() for i in range(11))
+EARLIER_MANIFEST = Path("research/historical_prop_batch_2026-11-27_12-07_schedule.json")
+BATCHES = {
+    "dec08_13": (DATES, MANIFEST, 500),
+    "nov27_dec07": (EARLIER_DATES, EARLIER_MANIFEST, MAX_CREDITS),
+}
 FORWARD = Path("data/history/nba_forward_predictions.jsonl")
 CLV = Path("data/tracking/nba_prop_clv.csv")
 STAT_MARKET = {v: k for k, v in MARKETS.items()}
@@ -32,16 +38,16 @@ def game_key(game):
     return norm(" @ ".join(team(x) for x in names))
 
 
-def plan(root):
+def plan(root, dates=DATES, manifest_path=MANIFEST):
     """Read only immutable entries, pregame forecast schedule receipts, and live CLV IDs."""
-    manifest = json.loads((root / MANIFEST).read_text())
+    manifest = json.loads((root / manifest_path).read_text())
     schedules = {}
     for r in manifest["games"]:
         key = (r["date"], game_key(r["game"]))
         tip = timestamp(r["tip"])
         published = timestamp(r["commit_time"])
         generated = timestamp(r["forecast_generated_at"])
-        if (key in schedules or key[0] not in DATES or not key[1] or not tip or
+        if (key in schedules or key[0] not in dates or not key[1] or not tip or
                 tip.astimezone(ET).date().isoformat() != key[0] or
                 not generated or not published or generated > published or
                 published > tip-timedelta(minutes=18) or len(r["source_commit"]) != 40):
@@ -50,12 +56,12 @@ def plan(root):
 
     with (root / CLV).open(newline="") as f:
         live = {r["prediction_id"] for r in csv.DictReader(f)
-                if r["close_matched"].lower() == "true" and r["date"] in DATES}
+                if r["close_matched"].lower() == "true" and r["date"] in dates}
     entries, seen, skipped, grouped = [], set(), [], defaultdict(list)
     with (root / FORWARD).open() as f:
         for line in f:
             e = json.loads(line)
-            if (e.get("date") not in DATES or e.get("evidence_epoch") != EPOCH
+            if (e.get("date") not in dates or e.get("evidence_epoch") != EPOCH
                     or e.get("market") != "PROP" or e.get("decision") != "BET"):
                 continue
             pid = e.get("prediction_id")
@@ -88,7 +94,7 @@ def plan(root):
     # Discovery is shared for games with the same saved tip.
     groups = {g["tip"] for g in games}
     projected = len(groups) + sum(g["quote_credit_cap"] for g in games)
-    return {"dates": list(DATES), "all_entries": len(entries), "skipped": skipped,
+    return {"dates": list(dates), "all_entries": len(entries), "skipped": skipped,
             "games": games, "projected_max_credits": projected,
             "discoveries": len(groups), "target_entries": sum(g["entry_count"] for g in games),
             "market_requests": sum(len(g["markets"]) for g in games)}
@@ -181,20 +187,24 @@ def run(p, client):
                          "by_date":{d:{"target_entries":sum(r["date"]==d for r in report["comparisons"]),
                                        "matched":sum(r["date"]==d for r in matched),
                                        "beat_close":sum(r["date"]==d and r["beat_close"] for r in decided),
-                                       "beat_close_denominator":sum(r["date"]==d for r in decided)} for d in DATES},
+                                       "beat_close_denominator":sum(r["date"]==d for r in decided)} for d in p["dates"]},
                          "unmatched_reasons":dict(Counter(r.get("reason","UNKNOWN") for r in report["comparisons"] if not r["close_matched"]))}
     return report
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--max-credits",type=int,default=MAX_CREDITS)
+    p.add_argument("--batch", choices=tuple(BATCHES), default="dec08_13")
+    p.add_argument("--max-credits",type=int)
     p.add_argument("--out",type=Path)
     p.add_argument("--plan-only",action="store_true")
     a = p.parse_args()
-    if not 1 <= a.max_credits <= MAX_CREDITS:
-        p.error("cap must be 1..500")
-    planned = plan(Path("."))
+    dates, manifest, cap = BATCHES[a.batch]
+    if a.max_credits is None:
+        a.max_credits = cap
+    if not 1 <= a.max_credits <= cap:
+        p.error(f"cap must be 1..{cap} for selected batch")
+    planned = plan(Path("."), dates, manifest)
     print(json.dumps(plan_summary(planned),indent=2))
     if a.plan_only:
         return

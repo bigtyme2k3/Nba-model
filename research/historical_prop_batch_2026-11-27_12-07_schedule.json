@@ -1,0 +1,565 @@
+{
+  "policy": "Saved daily forecast schedule from earliest available pregame commit; no historical odds",
+  "games": [
+    {
+      "date": "2026-11-27",
+      "game": "Miami Heat @ New York Knicks",
+      "tip": "2026-11-28T00:00:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Milwaukee Bucks @ Detroit Pistons",
+      "tip": "2026-11-28T00:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Philadelphia 76ers @ Indiana Pacers",
+      "tip": "2026-11-28T00:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Brooklyn Nets @ Toronto Raptors",
+      "tip": "2026-11-28T00:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Atlanta Hawks @ Boston Celtics",
+      "tip": "2026-11-28T01:00:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Memphis Grizzlies @ Minnesota Timberwolves",
+      "tip": "2026-11-28T01:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Dallas Mavericks @ Phoenix Suns",
+      "tip": "2026-11-28T02:00:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Los Angeles Lakers @ San Antonio Spurs",
+      "tip": "2026-11-28T02:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Denver Nuggets @ Utah Jazz",
+      "tip": "2026-11-28T02:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "New Orleans Pelicans @ LA Clippers",
+      "tip": "2026-11-28T02:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-27",
+      "game": "Golden State Warriors @ Portland Trail Blazers",
+      "tip": "2026-11-28T02:30:00Z",
+      "source_commit": "8f658aebb7b12953fd7e0a850f2b7f45d2438218",
+      "commit_time": "2026-11-27T14:19:07Z",
+      "forecast_generated_at": "2026-11-27T14:18:28.397309+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "game": "Orlando Magic @ Washington Wizards",
+      "tip": "2026-11-28T22:00:00Z",
+      "source_commit": "2d5794d0b96cf33d0c933a72f3212398ccea25fc",
+      "commit_time": "2026-11-28T14:18:40Z",
+      "forecast_generated_at": "2026-11-28T14:17:46.599930+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "game": "Brooklyn Nets @ Charlotte Hornets",
+      "tip": "2026-11-28T23:00:00Z",
+      "source_commit": "2d5794d0b96cf33d0c933a72f3212398ccea25fc",
+      "commit_time": "2026-11-28T14:18:40Z",
+      "forecast_generated_at": "2026-11-28T14:17:46.599930+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "game": "Indiana Pacers @ Chicago Bulls",
+      "tip": "2026-11-29T01:00:00Z",
+      "source_commit": "2d5794d0b96cf33d0c933a72f3212398ccea25fc",
+      "commit_time": "2026-11-28T14:18:40Z",
+      "forecast_generated_at": "2026-11-28T14:17:46.599930+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+      "tip": "2026-11-29T01:00:00Z",
+      "source_commit": "2d5794d0b96cf33d0c933a72f3212398ccea25fc",
+      "commit_time": "2026-11-28T14:18:40Z",
+      "forecast_generated_at": "2026-11-28T14:17:46.599930+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "game": "Philadelphia 76ers @ Houston Rockets",
+      "tip": "2026-11-29T01:30:00Z",
+      "source_commit": "2d5794d0b96cf33d0c933a72f3212398ccea25fc",
+      "commit_time": "2026-11-28T14:18:40Z",
+      "forecast_generated_at": "2026-11-28T14:17:46.599930+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Miami Heat @ Cleveland Cavaliers",
+      "tip": "2026-11-29T20:30:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Los Angeles Lakers @ Memphis Grizzlies",
+      "tip": "2026-11-29T21:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Boston Celtics @ San Antonio Spurs",
+      "tip": "2026-11-29T21:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Phoenix Suns @ Utah Jazz",
+      "tip": "2026-11-29T22:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Orlando Magic @ Detroit Pistons",
+      "tip": "2026-11-29T23:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Atlanta Hawks @ New York Knicks",
+      "tip": "2026-11-29T23:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Denver Nuggets @ Toronto Raptors",
+      "tip": "2026-11-29T23:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "New Orleans Pelicans @ Portland Trail Blazers",
+      "tip": "2026-11-29T23:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "LA Clippers @ Golden State Warriors",
+      "tip": "2026-11-30T01:30:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "game": "Minnesota Timberwolves @ Sacramento Kings",
+      "tip": "2026-11-30T02:00:00Z",
+      "source_commit": "14fc7ccbc477a118c938f9bd38585e1937b0b942",
+      "commit_time": "2026-11-29T14:20:11Z",
+      "forecast_generated_at": "2026-11-29T14:19:12.343194+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "Washington Wizards @ Charlotte Hornets",
+      "tip": "2026-12-01T00:00:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "Denver Nuggets @ Detroit Pistons",
+      "tip": "2026-12-01T00:00:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "Oklahoma City Thunder @ Brooklyn Nets",
+      "tip": "2026-12-01T00:30:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "Los Angeles Lakers @ Houston Rockets",
+      "tip": "2026-12-01T00:30:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "Boston Celtics @ Dallas Mavericks",
+      "tip": "2026-12-01T01:00:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "San Antonio Spurs @ Milwaukee Bucks",
+      "tip": "2026-12-01T01:00:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "game": "New Orleans Pelicans @ Sacramento Kings",
+      "tip": "2026-12-01T03:00:00Z",
+      "source_commit": "63b4d2d8663cf5f2e4f18de363de0892fbdcd9c0",
+      "commit_time": "2026-11-30T14:22:34Z",
+      "forecast_generated_at": "2026-11-30T14:21:50.249049+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "Indiana Pacers @ Cleveland Cavaliers",
+      "tip": "2026-12-02T00:00:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "Memphis Grizzlies @ Philadelphia 76ers",
+      "tip": "2026-12-02T00:00:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "Atlanta Hawks @ Miami Heat",
+      "tip": "2026-12-02T00:30:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "New York Knicks @ Chicago Bulls",
+      "tip": "2026-12-02T01:00:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "Toronto Raptors @ Houston Rockets",
+      "tip": "2026-12-02T01:30:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "LA Clippers @ Phoenix Suns",
+      "tip": "2026-12-02T02:00:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "Utah Jazz @ Golden State Warriors",
+      "tip": "2026-12-02T03:00:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "game": "Minnesota Timberwolves @ Portland Trail Blazers",
+      "tip": "2026-12-02T04:00:00Z",
+      "source_commit": "61bd13e748ff46760d7716eb13119ad8f3ae195e",
+      "commit_time": "2026-12-01T14:21:23Z",
+      "forecast_generated_at": "2026-12-01T14:20:37.601891+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Memphis Grizzlies @ Detroit Pistons",
+      "tip": "2026-12-03T00:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Denver Nuggets @ Philadelphia 76ers",
+      "tip": "2026-12-03T00:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Charlotte Hornets @ Boston Celtics",
+      "tip": "2026-12-03T00:30:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Orlando Magic @ Dallas Mavericks",
+      "tip": "2026-12-03T01:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "New York Knicks @ Milwaukee Bucks",
+      "tip": "2026-12-03T01:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Los Angeles Lakers @ New Orleans Pelicans",
+      "tip": "2026-12-03T01:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Brooklyn Nets @ Oklahoma City Thunder",
+      "tip": "2026-12-03T01:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Indiana Pacers @ Atlanta Hawks",
+      "tip": "2026-12-03T01:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Toronto Raptors @ San Antonio Spurs",
+      "tip": "2026-12-03T01:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Sacramento Kings @ Phoenix Suns",
+      "tip": "2026-12-03T02:00:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "game": "Minnesota Timberwolves @ LA Clippers",
+      "tip": "2026-12-03T03:30:00Z",
+      "source_commit": "bf18d7f629ccc7dcbb18ec71167827c221e0bb18",
+      "commit_time": "2026-12-02T11:05:56Z",
+      "forecast_generated_at": "2026-12-02T11:04:46.170317+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "game": "Washington Wizards @ Miami Heat",
+      "tip": "2026-12-04T00:30:00Z",
+      "source_commit": "47f7cd58a6c0094402f7ccf20f6f610ac4435ace",
+      "commit_time": "2026-12-03T14:19:40Z",
+      "forecast_generated_at": "2026-12-03T14:18:46.040515+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "game": "Cleveland Cavaliers @ Chicago Bulls",
+      "tip": "2026-12-04T01:00:00Z",
+      "source_commit": "47f7cd58a6c0094402f7ccf20f6f610ac4435ace",
+      "commit_time": "2026-12-03T14:19:40Z",
+      "forecast_generated_at": "2026-12-03T14:18:46.040515+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "game": "Utah Jazz @ Portland Trail Blazers",
+      "tip": "2026-12-04T03:00:00Z",
+      "source_commit": "47f7cd58a6c0094402f7ccf20f6f610ac4435ace",
+      "commit_time": "2026-12-03T14:19:40Z",
+      "forecast_generated_at": "2026-12-03T14:18:46.040515+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "game": "Philadelphia 76ers @ Atlanta Hawks",
+      "tip": "2026-12-05T00:00:00Z",
+      "source_commit": "cdba3b7ec5e0990472b94f153ad7c76063a96b84",
+      "commit_time": "2026-12-04T14:21:21Z",
+      "forecast_generated_at": "2026-12-04T14:20:32.484499+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "game": "San Antonio Spurs @ Dallas Mavericks",
+      "tip": "2026-12-05T02:30:00Z",
+      "source_commit": "cdba3b7ec5e0990472b94f153ad7c76063a96b84",
+      "commit_time": "2026-12-04T14:21:21Z",
+      "forecast_generated_at": "2026-12-04T14:20:32.484499+00:00"
+    },
+    {
+      "date": "2026-12-05",
+      "game": "Boston Celtics @ Detroit Pistons",
+      "tip": "2026-12-06T00:30:00Z",
+      "source_commit": "057c508b84a926ebd9b2c0b286547e965311b5ae",
+      "commit_time": "2026-12-05T14:19:29Z",
+      "forecast_generated_at": "2026-12-05T14:18:34.466757+00:00"
+    },
+    {
+      "date": "2026-12-05",
+      "game": "Memphis Grizzlies @ Portland Trail Blazers",
+      "tip": "2026-12-06T03:00:00Z",
+      "source_commit": "057c508b84a926ebd9b2c0b286547e965311b5ae",
+      "commit_time": "2026-12-05T14:19:29Z",
+      "forecast_generated_at": "2026-12-05T14:18:34.466757+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Phoenix Suns @ Houston Rockets",
+      "tip": "2026-12-06T20:30:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Milwaukee Bucks @ Utah Jazz",
+      "tip": "2026-12-06T22:00:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Orlando Magic @ Cleveland Cavaliers",
+      "tip": "2026-12-06T23:00:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Washington Wizards @ New York Knicks",
+      "tip": "2026-12-06T23:00:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "LA Clippers @ Minnesota Timberwolves",
+      "tip": "2026-12-07T00:00:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Los Angeles Lakers @ Oklahoma City Thunder",
+      "tip": "2026-12-07T00:00:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Sacramento Kings @ Denver Nuggets",
+      "tip": "2026-12-07T02:00:00Z",
+      "source_commit": "ffc114a3732f0e567897dd553cc04bff8d90640b",
+      "commit_time": "2026-12-06T14:19:22Z",
+      "forecast_generated_at": "2026-12-06T14:18:26.849874+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "game": "Miami Heat @ Indiana Pacers",
+      "tip": "2026-12-08T00:00:00Z",
+      "source_commit": "2ff0df60c5262363428c7821efd0c2fe3399d337",
+      "commit_time": "2026-12-07T14:21:24Z",
+      "forecast_generated_at": "2026-12-07T14:20:08.475731+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "game": "Charlotte Hornets @ Toronto Raptors",
+      "tip": "2026-12-08T00:30:00Z",
+      "source_commit": "2ff0df60c5262363428c7821efd0c2fe3399d337",
+      "commit_time": "2026-12-07T14:21:24Z",
+      "forecast_generated_at": "2026-12-07T14:20:08.475731+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "game": "Brooklyn Nets @ Chicago Bulls",
+      "tip": "2026-12-08T01:00:00Z",
+      "source_commit": "2ff0df60c5262363428c7821efd0c2fe3399d337",
+      "commit_time": "2026-12-07T14:21:24Z",
+      "forecast_generated_at": "2026-12-07T14:20:08.475731+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "game": "Golden State Warriors @ New Orleans Pelicans",
+      "tip": "2026-12-08T01:00:00Z",
+      "source_commit": "2ff0df60c5262363428c7821efd0c2fe3399d337",
+      "commit_time": "2026-12-07T14:21:24Z",
+      "forecast_generated_at": "2026-12-07T14:20:08.475731+00:00"
+    }
+  ]
+}
