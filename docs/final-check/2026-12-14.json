@@ -2015,6 +2015,207 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910114",
+      "tip": "2026-12-15T03:00Z",
+      "teams": {
+        "home": {
+          "id": "13",
+          "code": "LAL",
+          "name": "Los Angeles Lakers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Quentin Grimes",
+                "player_id": "1629656",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Matisse Thybulle",
+                "player_id": "1629680",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Austin Reaves",
+                "player_id": "1630559",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jake LaRavia",
+                "player_id": "1631222",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Walker Kessler",
+                "player_id": "1631117",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Quentin Grimes",
+              "nba_player_id": "1629656",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Matisse Thybulle",
+              "nba_player_id": "1629680",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Austin Reaves",
+              "nba_player_id": "1630559",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jake LaRavia",
+              "nba_player_id": "1631222",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Walker Kessler",
+              "nba_player_id": "1631117",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "3",
+          "code": "NOP",
+          "name": "New Orleans Pelicans",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Jalen Green",
+                "player_id": "1630224",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Michael Porter Jr.",
+                "player_id": "1629008",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jeremiah Fears",
+                "player_id": "1642847",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Zion Williamson",
+                "player_id": "1629627",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Yves Missi",
+                "player_id": "1642274",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Jalen Green",
+              "nba_player_id": "1630224",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Michael Porter Jr.",
+              "nba_player_id": "1629008",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jeremiah Fears",
+              "nba_player_id": "1642847",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Zion Williamson",
+              "nba_player_id": "1629627",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Yves Missi",
+              "nba_player_id": "1642274",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-15T02:47:00.850781+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-15T01:51:30.112093+00:00",
+      "warnings": [
+        "LAL injury coverage unverified",
+        "NOP injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
