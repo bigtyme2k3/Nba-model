@@ -1,3 +1,6 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-15,401910115,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -4.5,225.5,Rocket Arena,0,2026-12-15T10:14:33.119951
-2026-12-15,401910116,STATUS_SCHEDULED,False,False,Portland Trail Blazers,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -1.5,232.5,Moda Center,0,2026-12-15T10:14:33.119964
+2026-11-17,401910002,STATUS_FINAL,True,False,Toronto Raptors,New York Knicks,102,111,-9,213,29.0,21.0,33.0,19.0,23.0,31.0,26.0,31.0,,,Scotiabank Arena,19800,2026-12-16T03:26:22.469458
+2026-11-17,401910003,STATUS_FINAL,True,False,Minnesota Timberwolves,Portland Trail Blazers,106,105,1,211,29.0,20.0,30.0,27.0,17.0,31.0,31.0,26.0,,,Target Center,18281,2026-12-16T03:26:22.469477
+2026-11-17,401910004,STATUS_FINAL,True,False,San Antonio Spurs,Detroit Pistons,93,105,-12,198,33.0,21.0,18.0,21.0,26.0,29.0,23.0,27.0,,,Frost Bank Center,18412,2026-12-16T03:26:22.469489
+2026-11-17,401910006,STATUS_FINAL,True,False,LA Clippers,Utah Jazz,107,132,-25,239,29.0,33.0,24.0,21.0,35.0,23.0,30.0,44.0,,,Intuit Dome,14716,2026-12-16T03:26:22.469500
+2026-11-17,401910005,STATUS_FINAL,True,False,Los Angeles Lakers,Charlotte Hornets,118,114,4,232,30.0,29.0,22.0,30.0,34.0,32.0,28.0,17.0,,,crypto.com Arena,19057,2026-12-16T03:26:22.469511
