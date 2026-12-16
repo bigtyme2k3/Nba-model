@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -87,7 +88,11 @@ class PriorHistory:
 
     def features(self, forecast):
         """All identities and rates are resolved before accessing target results."""
-        cutoff = (date.fromisoformat(forecast["date"]) - timedelta(days=HISTORY_LAG)).isoformat()
+        generated = stamp(forecast.get("prediction_generated_at_utc"))
+        if generated is None:
+            return None, "INVALID_TIMESTAMPS"
+        asof_day = min(date.fromisoformat(forecast["date"]), generated.astimezone(ZoneInfo("America/New_York")).date())
+        cutoff = (asof_day - timedelta(days=HISTORY_LAG)).isoformat()
         prior = [r for r in self.by_name.get(norm(forecast.get("player")), [])
                  if r["game_date"] <= cutoff]
         if len({r["player_id"] for r in prior}) != 1:
