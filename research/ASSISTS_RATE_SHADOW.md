@@ -21,8 +21,8 @@ promotion recommendation.
 - Retrieve final results from dated box and final score CSVs, with final game/team
   consistency and player-ID uniqueness checks. Resolve names and team entirely
   from lagged history before target result joining. A transfer or ambiguous name
-  fails closed. Dates at least two calendar days before the forecast slate are
-  used to mitigate prior-night scoring delay. Dated final archives do **not**
+  fails closed. Dates at least two calendar days before the earlier of forecast generation
+  (Eastern date) and slate are used to mitigate prior-night scoring delay. Dated final archives do **not**
   preserve each earlier publication timestamp or revision, so this is a lagged
   historical replay, not proof of availability at each historical forecast time.
 - Rate = sum of assists / sum of minutes over last 10 same-team appearances, min
