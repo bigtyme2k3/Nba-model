@@ -15,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from research.passing_tracking_audit import _key, _number
+from research.passing_source_authorization import require_authorized_tracking
 
 MIN_GP = 5
 MIN_MIN = 100
@@ -176,9 +177,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--date", required=True)
     p.add_argument("--tracking", required=True)
+    p.add_argument("--source-manifest", required=True, help="Verified source rights, owner approval, and exact input hash")
     p.add_argument("--box-dir", required=True, type=Path)
     p.add_argument("--ledger", required=True, type=Path)
     args = p.parse_args()
+    try:
+        require_authorized_tracking(args.source_manifest, args.tracking)
+    except ValueError as exc:
+        p.error(str(exc))
     start, end = map(date.fromisoformat, window(args.date))
     history = []
     for i in range((end - start).days + 1):
