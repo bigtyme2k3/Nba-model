@@ -17,6 +17,8 @@ from datetime import date
 def _key(name, team):
     normalized = unicodedata.normalize("NFKD", name.strip().casefold())
     name = "".join(c for c in normalized if c.isalnum())
+    # Explicit source alias verified on Dec 12 and Dec 14; never strip suffixes globally.
+    name = {"bobbyportisjr": "bobbyportis"}.get(name, name)
     team = team.strip().upper()
     team = {"SA": "SAS", "GS": "GSW", "NY": "NYK", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS", "PHO": "PHX"}.get(team, team)
     if not name or not team:
