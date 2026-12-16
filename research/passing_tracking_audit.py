@@ -13,6 +13,8 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 
+from research.passing_source_authorization import require_authorized_tracking
+
 
 def _key(name, team):
     normalized = unicodedata.normalize("NFKD", name.strip().casefold())
@@ -103,8 +105,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--date", required=True)
     p.add_argument("--tracking", required=True)
+    p.add_argument("--source-manifest", required=True, help="Verified source rights, owner approval, and exact input hash")
     p.add_argument("--box", required=True)
     args = p.parse_args()
+    try:
+        require_authorized_tracking(args.source_manifest, args.tracking)
+    except ValueError as exc:
+        p.error(str(exc))
     with open(args.tracking, newline="", encoding="utf-8-sig") as f:
         tracking = list(csv.DictReader(f))
     with open(args.box, newline="", encoding="utf-8-sig") as f:
