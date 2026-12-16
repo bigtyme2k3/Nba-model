@@ -1,5 +1,10 @@
 # True passing opportunities — source-validation pilot (research only)
 
+> **SOURCE BLOCKED — Dec 16, 2026.** NBA.com's [Terms of Use, section 9](https://www.nba.com/termsofuse) restrict gambling-related use of NBA site statistics. The earlier small exploratory comparisons below are retained only as historical audit history, not authorized model evidence; do not reuse their inputs, expand collection or import that source into this project. The owner chose existing data only, with no new subscription. No provider has been cleared. True tracking research is paused. The separate [primary assist-leader absence proxy](PRIMARY_HANDLER_ABSENCE_SHADOW.md) uses the existing final box and forecast history only.
+>
+> Both tracking CLI entry points now require a reviewed source manifest for the exact input file; public NBA domains fail closed. This is a manual provenance gate, not a legal determination. The manifest must contain provider, HTTPS source_url, rights_evidence, rights_review_status=VERIFIED_FOR_INTENDED_USE, owner_approval_reference, retrieved_at_utc (timezone-aware) and input_sha256. The owner must obtain and verify actual permission for the intended use before approving any real input. No manifest for the NBA site or a paid service is approved. Synthetic unit tests remain permitted.
+
+
 ## Source evidence, December 16, 2026
 
 The [official NBA single-day passing table](https://www.nba.com/stats/players/passing?DateFrom=12%2F15%2F2026&DateTo=12%2F15%2F2026&PerMode=Totals&Season=2026-27&SeasonType=Regular+Season) displayed 42 rows, all GP=1, for the Dec 15 Eastern slate. The direct stats API timed out in the research environment; browser access to the public table succeeded. This does not establish reliable unattended access, data licensing for automated collection, or coverage across the league. No provider subscription or Odds API request was made. Raw NBA rows are intentionally not committed.
@@ -14,7 +19,8 @@ Run from the repository root:
 
 ```sh
 python -m research.passing_tracking_audit --date 2026-12-15 \
-  --tracking /path/to/single-day-normalized.csv \
+  --tracking /path/to/authorized-single-day-normalized.csv \
+  --source-manifest /private/verified-source-manifest.json \
   --box /path/to/result_player_box_2026-12-15.csv
 ```
 
@@ -56,7 +62,8 @@ Example offline command, with a manually prepared CSV header `history_start,hist
 
 ```sh
 python -m research.passing_conversion_shadow --date 2026-12-15 \
-  --tracking /private/dec01-dec13-totals.csv --box-dir data/raw \
+  --tracking /private/authorized-range-totals.csv \
+  --source-manifest /private/verified-source-manifest.json --box-dir data/raw \
   --ledger data/history/nba_forward_predictions.jsonl
 ```
 
