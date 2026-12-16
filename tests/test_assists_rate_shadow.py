@@ -51,6 +51,12 @@ class AssistsRateShadowTest(unittest.TestCase):
         self.assertEqual(a["donors_supported"], 1)
         self.assertAlmostEqual(a["vacancy_rate"], .18)  # capped at 20% of role rate
 
+    def test_early_forecast_uses_its_own_time_cutoff(self):
+        early = {**self.forecast, "prediction_generated_at_utc": "2026-12-05T02:00:00Z"}
+        f, reason = PriorHistory(self.history).features(early)
+        self.assertIsNone(f)
+        self.assertEqual(reason, "INSUFFICIENT_PRIOR_MINUTES")
+
     def test_missing_donor_is_not_absence(self):
         rows = [r for r in self.history if not (r["player_id"] == "D" and r["did_not_play"] == "True")]
         f, _ = PriorHistory(rows).features(self.forecast)
