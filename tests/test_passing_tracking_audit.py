@@ -13,6 +13,12 @@ class PassingTrackingAuditTest(unittest.TestCase):
     def run_audit(self, t=None, b=None):
         return audit([self.t] if t is None else t, [self.b] if b is None else b, self.date)
 
+    def test_verified_name_alias(self):
+        r = self.run_audit(t=[dict(self.t, player_name='Bobby Portis Jr.')], b=[dict(self.b, player_name='Bobby Portis')])
+        self.assertEqual(r['status'], 'VALIDATED')
+        r = self.run_audit(t=[dict(self.t, player_name='Other Player Jr.')], b=[dict(self.b, player_name='Other Player')])
+        self.assertEqual(r['status'], 'BLOCKED')
+
     def test_valid(self):
         r = self.run_audit()
         self.assertEqual(r['status'], 'VALIDATED')
