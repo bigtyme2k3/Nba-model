@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-15T23:51:56.811174+00:00",
+  "generated_at_utc": "2026-12-16T02:51:49.216532+00:00",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "ledger_rows": 10947,
+  "ledger_rows": 11015,
   "certified_rows": 10495,
   "bet_rows": 640,
   "excluded_unpriced_bets": 9,
-  "pending_rows": 132,
+  "pending_rows": 200,
   "void_rows": 72,
   "wins": 323,
   "losses": 317,
@@ -339,7 +339,7 @@
   "policy": "ONLY_FORWARD_ROWS_WITH_DECISION_BET_COUNT; ROI_USES_RECORDED_BOOK_PRICE; PROBABILITY_CALIBRATION_USES_FORWARD_WIN_LOSS_ROWS_ONLY; EXACT_BOOK_SIDE_QUOTES_ONLY; LEGACY_CONSENSUS_GAME_ROWS_EXCLUDED; PROP_PERFORMANCE_IS_SPLIT_BY_EXACT_SPORTSBOOK_AND_STAT",
   "status": "READY",
   "target_date": "2026-12-15",
-  "selected_execution_rows": 60,
+  "selected_execution_rows": 128,
   "selection_policy": "CLOSEST_POSITIVE_MINUTES_TO_TIP_PER_RANKING_KEY",
   "promotion_evidence": false
 }
