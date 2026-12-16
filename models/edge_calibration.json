@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T08:05:08.175077+00:00",
+  "generated_at_utc": "2026-12-16T18:38:05.566187+00:00",
   "method": "earlier-date MLE fit; later-date Brier and log-loss nonregression versus market",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "min_graded": 200,
@@ -7,23 +7,23 @@
     "prop_price": {
       "status": "VALIDATED",
       "shrink": 0.0,
-      "graded": 9973,
+      "graded": 10039,
       "model_family_id": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff",
       "validation": "PASSED",
       "dated_evidence_dates": 28,
       "min_dated_evidence_dates": 5,
       "training_rows": 7704,
-      "holdout_rows": 2269,
+      "holdout_rows": 2335,
       "train_through": "2026-12-08",
       "holdout_from": "2026-12-10",
       "candidate_shrink": 0.0,
       "candidate_scores": {
-        "brier": 0.24679195565447348,
-        "log_loss": 0.686741056640465
+        "brier": 0.2468246191691652,
+        "log_loss": 0.6868096440385688
       },
       "market_scores": {
-        "brier": 0.24679195565447348,
-        "log_loss": 0.686741056640465
+        "brier": 0.2468246191691652,
+        "log_loss": 0.6868096440385688
       }
     },
     "spread": {
