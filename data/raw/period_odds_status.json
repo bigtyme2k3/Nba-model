@@ -1,5 +1,5 @@
 {
-  "status": "empty_markets",
+  "status": "ok",
   "target_date": "2026-12-16",
   "markets_requested": [
     "spreads_q1",
@@ -14,11 +14,15 @@
   ],
   "events_found": 13,
   "events_queried": 13,
-  "rows": 0,
+  "rows": 180,
   "http_calls": 13,
-  "generated_at_utc": "2026-12-16T06:05:12.187898+00:00",
+  "generated_at_utc": "2026-12-16T14:18:05.817819+00:00",
   "error": null,
-  "api_requests_remaining": 13731,
-  "api_requests_last": "0",
-  "markets_returned": []
+  "api_requests_remaining": 13624,
+  "api_requests_last": "3",
+  "markets_returned": [
+    "h2h_q1",
+    "spreads_q1",
+    "totals_q1"
+  ]
 }
