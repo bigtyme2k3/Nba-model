@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-16",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-17T00:19:27.981157+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Dallas Mavericks @ Brooklyn Nets",
+      "schedule_event_id": "401910122",
+      "schedule_commence_time": "2026-12-17T00:30:00+00:00",
+      "provider_event_id": "2b68e7dbac365b07cf0f50bb3b6ae033",
+      "provider_commence_time": "2026-12-17T00:40:00Z",
+      "safe_cutoff": "2026-12-17T00:30:00+00:00",
+      "captured_at_utc": "2026-12-17T00:19:29.089490+00:00",
+      "schedule_verified_at_utc": "2026-12-17T00:19:29.317727+00:00",
+      "status": "CAPTURED",
+      "rows": 818,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 58
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ Toronto Raptors",
+      "schedule_event_id": "401910123",
+      "schedule_commence_time": "2026-12-17T00:30:00+00:00",
+      "provider_event_id": "8f086ea69c49c3442192198a95bc79e8",
+      "provider_commence_time": "2026-12-17T00:40:00Z",
+      "safe_cutoff": "2026-12-17T00:30:00+00:00",
+      "captured_at_utc": "2026-12-17T00:19:29.766706+00:00",
+      "schedule_verified_at_utc": "2026-12-17T00:19:29.987385+00:00",
+      "status": "CAPTURED",
+      "rows": 816,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 83
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "6730",
+  "api_requests_remaining": "13270",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-17T00:19:29.991818+00:00",
+  "rows": 1634,
+  "candidate_games": 2,
+  "captured_games": 2
+}
