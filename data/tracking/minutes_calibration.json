@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-16",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-17T08:06:00.391696+00:00",
+  "generated_at_utc": "2026-12-17T14:52:23.804412+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -149,13 +149,13 @@
     "stat_diagnostic": {
       "AST": {
         "n": 1985,
-        "original_mae": 1.6163,
-        "actual_minutes_scaled_mae": 1.5364
+        "original_mae": 1.6167,
+        "actual_minutes_scaled_mae": 1.5369
       },
       "PRA": {
         "n": 1985,
-        "original_mae": 6.4099,
-        "actual_minutes_scaled_mae": 5.1449
+        "original_mae": 6.4104,
+        "actual_minutes_scaled_mae": 5.1454
       },
       "PTS": {
         "n": 1985,
@@ -320,13 +320,13 @@
     "stat_diagnostic": {
       "AST": {
         "n": 1869,
-        "original_mae": 1.7641,
-        "actual_minutes_scaled_mae": 1.6884
+        "original_mae": 1.7645,
+        "actual_minutes_scaled_mae": 1.6889
       },
       "PRA": {
         "n": 2028,
-        "original_mae": 6.4723,
-        "actual_minutes_scaled_mae": 5.302
+        "original_mae": 6.4728,
+        "actual_minutes_scaled_mae": 5.3035
       },
       "PTS": {
         "n": 2445,
@@ -335,8 +335,8 @@
       },
       "REB": {
         "n": 2293,
-        "original_mae": 2.1322,
-        "actual_minutes_scaled_mae": 1.9468
+        "original_mae": 2.1321,
+        "actual_minutes_scaled_mae": 1.9464
       },
       "THREES": {
         "n": 1958,
@@ -3202,10 +3202,10 @@
         {
           "stat": "AST",
           "projection": 4.08,
-          "actual": 4.0,
+          "actual": 5.0,
           "at_actual_minutes": 2.9234,
-          "original_abs_error": 0.08000000000000007,
-          "scaled_abs_error": 1.0766355140186916
+          "original_abs_error": 0.9199999999999999,
+          "scaled_abs_error": 2.0766355140186916
         },
         {
           "stat": "THREES",
@@ -3218,10 +3218,10 @@
         {
           "stat": "PRA",
           "projection": 22.3,
-          "actual": 23.0,
+          "actual": 24.0,
           "at_actual_minutes": 15.9782,
-          "original_abs_error": 0.6999999999999993,
-          "scaled_abs_error": 7.0218068535825555
+          "original_abs_error": 1.6999999999999993,
+          "scaled_abs_error": 8.021806853582556
         }
       ]
     },

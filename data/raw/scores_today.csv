@@ -1,4 +1,9 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-17,401910130,STATUS_SCHEDULED,False,False,Indiana Pacers,Portland Trail Blazers,0,0,0,0,,,,,,,,,POR -2.5,227.5,Gainbridge Fieldhouse,0,2026-12-17T14:17:52.606090
-2026-12-17,401910131,STATUS_SCHEDULED,False,False,Philadelphia 76ers,Dallas Mavericks,0,0,0,0,,,,,,,,,PHI -7.5,225.5,Xfinity Mobile Arena,0,2026-12-17T14:17:52.606108
-2026-12-17,401910132,STATUS_SCHEDULED,False,False,Denver Nuggets,Atlanta Hawks,0,0,0,0,,,,,,,,,DEN -4.5,233.5,Ball Arena,0,2026-12-17T14:17:52.606119
+2026-12-12,401910090,STATUS_FINAL,True,False,Memphis Grizzlies,Milwaukee Bucks,136,103,33,239,28.0,39.0,31.0,38.0,21.0,22.0,37.0,23.0,,,FedExForum,14907,2026-12-17T14:51:20.508080
+2026-12-12,401910091,STATUS_FINAL,True,False,Washington Wizards,Charlotte Hornets,90,96,-6,186,33.0,25.0,17.0,15.0,19.0,24.0,29.0,24.0,,,Capital One Arena,17336,2026-12-17T14:51:20.508095
+2026-12-12,401910092,STATUS_FINAL,True,False,Philadelphia 76ers,Orlando Magic,100,118,-18,218,25.0,27.0,30.0,18.0,37.0,31.0,30.0,20.0,,,Xfinity Mobile Arena,21086,2026-12-17T14:51:20.508105
+2026-12-12,401910093,STATUS_FINAL,True,False,Cleveland Cavaliers,Golden State Warriors,106,116,-10,222,31.0,26.0,24.0,25.0,23.0,28.0,32.0,33.0,,,Rocket Arena,19432,2026-12-17T14:51:20.508113
+2026-12-12,401910094,STATUS_FINAL,True,False,Miami Heat,New York Knicks,104,98,6,202,27.0,27.0,29.0,21.0,17.0,27.0,24.0,30.0,,,Kaseya Center,19933,2026-12-17T14:51:20.508120
+2026-12-12,401910095,STATUS_FINAL,True,False,Phoenix Suns,Minnesota Timberwolves,119,131,-12,250,20.0,28.0,37.0,34.0,43.0,28.0,32.0,28.0,,,Mortgage Matchup Center,17071,2026-12-17T14:51:20.508128
+2026-12-12,401910096,STATUS_FINAL,True,False,Utah Jazz,Denver Nuggets,123,137,-14,260,33.0,32.0,26.0,32.0,38.0,32.0,36.0,31.0,,,Delta Center,17867,2026-12-17T14:51:20.508135
+2026-12-12,401910097,STATUS_FINAL,True,False,Portland Trail Blazers,Atlanta Hawks,114,121,-7,235,39.0,22.0,23.0,30.0,24.0,38.0,38.0,21.0,,,Moda Center,19461,2026-12-17T14:51:20.508151
