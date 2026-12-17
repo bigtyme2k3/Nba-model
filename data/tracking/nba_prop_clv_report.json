@@ -6,7 +6,9 @@
     "NO_CAPTURE_FOR_GAME": 405
   },
   "exact_candidate_rejection_counts": {},
-  "capture_receipt_status_counts": {},
+  "capture_receipt_status_counts": {
+    "CAPTURED": 2
+  },
   "status": "READY",
   "coverage_by_slate": {
     "2026-10-27": {
@@ -1112,10 +1114,9 @@
     },
     "2026-12-16": {
       "observed_games": 13,
-      "captured_games": 0,
+      "captured_games": 2,
       "missing_games": [
         "cleveland cavaliers @ orlando magic",
-        "dallas mavericks @ brooklyn nets",
         "golden state warriors @ indiana pacers",
         "la clippers @ charlotte hornets",
         "los angeles lakers @ minnesota timberwolves",
@@ -1124,15 +1125,13 @@
         "new york knicks @ new orleans pelicans",
         "phoenix suns @ detroit pistons",
         "sacramento kings @ oklahoma city thunder",
-        "san antonio spurs @ toronto raptors",
         "utah jazz @ chicago bulls",
         "washington wizards @ boston celtics"
       ],
-      "verified_captured_games": 0,
+      "verified_captured_games": 2,
       "legacy_only_captured_games": 0,
       "verified_missing_games": [
         "cleveland cavaliers @ orlando magic",
-        "dallas mavericks @ brooklyn nets",
         "golden state warriors @ indiana pacers",
         "la clippers @ charlotte hornets",
         "los angeles lakers @ minnesota timberwolves",
@@ -1141,13 +1140,12 @@
         "new york knicks @ new orleans pelicans",
         "phoenix suns @ detroit pistons",
         "sacramento kings @ oklahoma city thunder",
-        "san antonio spurs @ toronto raptors",
         "utah jazz @ chicago bulls",
         "washington wizards @ boston celtics"
       ]
     }
   },
-  "generated_at_utc": "2026-12-16T20:16:43.962890+00:00",
+  "generated_at_utc": "2026-12-17T00:20:41.473118+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "forward_prop_bets": 419,
