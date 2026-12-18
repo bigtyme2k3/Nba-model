@@ -1,7 +1,7 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-13,401910098,STATUS_FINAL,True,False,Brooklyn Nets,Boston Celtics,105,115,-10,220,29.0,26.0,22.0,28.0,23.0,24.0,44.0,24.0,,,Barclays Center,17548,2026-12-15T04:25:57.771754
-2026-12-13,401910099,STATUS_FINAL,True,False,Oklahoma City Thunder,Toronto Raptors,116,110,6,226,27.0,32.0,26.0,31.0,26.0,28.0,34.0,22.0,,,Paycom Center,18203,2026-12-15T04:25:57.771777
-2026-12-13,401910100,STATUS_FINAL,True,False,Indiana Pacers,Detroit Pistons,122,108,14,230,23.0,41.0,29.0,29.0,24.0,29.0,28.0,27.0,,,Gainbridge Fieldhouse,17274,2026-12-15T04:25:57.771789
-2026-12-13,401910101,STATUS_FINAL,True,False,Chicago Bulls,Houston Rockets,115,107,8,222,25.0,30.0,35.0,25.0,29.0,24.0,36.0,18.0,,,United Center,18836,2026-12-15T04:25:57.771799
-2026-12-13,401910102,STATUS_FINAL,True,False,San Antonio Spurs,LA Clippers,111,106,5,217,15.0,29.0,26.0,27.0,36.0,26.0,15.0,20.0,,,Frost Bank Center,18481,2026-12-15T04:25:57.771809
-2026-12-13,401910103,STATUS_FINAL,True,False,Sacramento Kings,New Orleans Pelicans,110,122,-12,232,27.0,27.0,24.0,32.0,27.0,41.0,24.0,30.0,,,Golden 1 Center,16244,2026-12-15T04:25:57.771819
+2026-12-13,401910098,STATUS_FINAL,True,False,Brooklyn Nets,Boston Celtics,105,115,-10,220,29.0,26.0,22.0,28.0,23.0,24.0,44.0,24.0,,,Barclays Center,17548,2026-12-18T14:39:35.228955
+2026-12-13,401910099,STATUS_FINAL,True,False,Oklahoma City Thunder,Toronto Raptors,116,110,6,226,27.0,32.0,26.0,31.0,26.0,28.0,34.0,22.0,,,Paycom Center,18203,2026-12-18T14:39:35.228975
+2026-12-13,401910100,STATUS_FINAL,True,False,Indiana Pacers,Detroit Pistons,122,108,14,230,23.0,41.0,29.0,29.0,24.0,29.0,28.0,27.0,,,Gainbridge Fieldhouse,17274,2026-12-18T14:39:35.228987
+2026-12-13,401910101,STATUS_FINAL,True,False,Chicago Bulls,Houston Rockets,115,107,8,222,25.0,30.0,35.0,25.0,29.0,24.0,36.0,18.0,,,United Center,18836,2026-12-18T14:39:35.228997
+2026-12-13,401910102,STATUS_FINAL,True,False,San Antonio Spurs,LA Clippers,111,106,5,217,15.0,29.0,26.0,27.0,36.0,26.0,15.0,20.0,,,Frost Bank Center,18481,2026-12-18T14:39:35.229008
+2026-12-13,401910103,STATUS_FINAL,True,False,Sacramento Kings,New Orleans Pelicans,110,122,-12,232,27.0,27.0,24.0,32.0,27.0,41.0,24.0,30.0,,,Golden 1 Center,16244,2026-12-18T14:39:35.229017

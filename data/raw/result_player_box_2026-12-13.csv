@@ -74,12 +74,12 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910100,2026,2026-12-13,Pacers,Indiana,IND,home,3133603,Kelly Oubre Jr.,G,False,False,31.0,8.0,4.0,2.0,2.0,3.0,1.0,0.0,4.0,2.0,11.0,2.0,8.0,2.0,2.0,5.0,espn_api
 401910100,2026,2026-12-13,Pacers,Indiana,IND,home,5106060,Jarace Walker,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910100,2026,2026-12-13,Pacers,Indiana,IND,home,4396993,Tyrese Haliburton,G,False,True,,,,,,,,,,,,,,,,,espn_api
-401910101,2026,2026-12-13,Rockets,Houston,HOU,away,3202,Kevin Durant,F,True,False,38.0,26.0,3.0,6.0,1.0,1.0,1.0,0.0,3.0,10.0,19.0,1.0,7.0,5.0,7.0,5.0,espn_api
+401910101,2026,2026-12-13,Rockets,Houston,HOU,away,3202,Kevin Durant,F,True,False,38.0,26.0,3.0,6.0,1.0,1.0,2.0,0.0,3.0,10.0,19.0,1.0,7.0,5.0,7.0,5.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,4432639,Jabari Smith Jr.,F,True,False,34.0,9.0,9.0,1.0,1.0,0.0,1.0,2.0,7.0,3.0,10.0,0.0,2.0,3.0,3.0,4.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,4871144,Alperen Sengun,C,True,False,33.0,18.0,8.0,11.0,1.0,0.0,6.0,2.0,6.0,9.0,15.0,0.0,0.0,0.0,0.0,5.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,2991230,Fred VanVleet,G,True,False,34.0,3.0,1.0,7.0,5.0,0.0,1.0,0.0,1.0,1.0,6.0,1.0,6.0,0.0,0.0,13.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,4684740,Amen Thompson,G,True,False,38.0,31.0,7.0,1.0,0.0,1.0,0.0,4.0,3.0,13.0,19.0,2.0,3.0,3.0,3.0,2.0,espn_api
-401910101,2026,2026-12-13,Rockets,Houston,HOU,away,4433192,Tari Eason,F,False,False,23.0,10.0,4.0,1.0,0.0,0.0,3.0,1.0,3.0,5.0,7.0,0.0,1.0,0.0,0.0,-15.0,espn_api
+401910101,2026,2026-12-13,Rockets,Houston,HOU,away,4433192,Tari Eason,F,False,False,23.0,10.0,4.0,1.0,0.0,0.0,2.0,1.0,3.0,5.0,7.0,0.0,1.0,0.0,0.0,-15.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,3102529,Clint Capela,C,False,False,4.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,-9.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,2990992,Marcus Smart,G,False,False,23.0,10.0,3.0,3.0,1.0,0.0,1.0,2.0,1.0,4.0,9.0,1.0,5.0,1.0,1.0,-21.0,espn_api
 401910101,2026,2026-12-13,Rockets,Houston,HOU,away,4711272,Reed Sheppard,G,False,False,13.0,0.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,5.0,0.0,5.0,0.0,0.0,-24.0,espn_api
@@ -103,7 +103,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910101,2026,2026-12-13,Bulls,Chicago,CHI,home,4848625,Dailyn Swain,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910102,2026,2026-12-13,Clippers,LA,LAC,away,3913176,Brandon Ingram,F,True,False,41.0,22.0,6.0,6.0,0.0,1.0,3.0,0.0,6.0,8.0,19.0,1.0,5.0,5.0,6.0,-9.0,espn_api
 401910102,2026,2026-12-13,Clippers,LA,LAC,away,3936099,Derrick Jones Jr.,F,True,False,32.0,16.0,3.0,0.0,1.0,0.0,1.0,2.0,1.0,6.0,8.0,4.0,5.0,0.0,2.0,-1.0,espn_api
-401910102,2026,2026-12-13,Clippers,LA,LAC,away,4066648,Rui Hachimura,F,True,False,33.0,14.0,8.0,1.0,1.0,1.0,1.0,2.0,6.0,6.0,11.0,2.0,6.0,0.0,0.0,-4.0,espn_api
+401910102,2026,2026-12-13,Clippers,LA,LAC,away,4066648,Rui Hachimura,F,True,False,33.0,14.0,7.0,1.0,1.0,1.0,0.0,2.0,5.0,6.0,11.0,2.0,6.0,0.0,0.0,-4.0,espn_api
 401910102,2026,2026-12-13,Clippers,LA,LAC,away,3448,Brook Lopez,C,True,False,27.0,0.0,2.0,2.0,1.0,0.0,0.0,0.0,2.0,0.0,2.0,0.0,2.0,0.0,0.0,-5.0,espn_api
 401910102,2026,2026-12-13,Clippers,LA,LAC,away,4396907,Darius Garland,G,True,False,38.0,28.0,4.0,7.0,1.0,0.0,8.0,0.0,4.0,12.0,21.0,1.0,5.0,3.0,5.0,2.0,espn_api
 401910102,2026,2026-12-13,Clippers,LA,LAC,away,4432170,Isaiah Jackson,F,False,False,25.0,6.0,6.0,2.0,2.0,0.0,1.0,2.0,4.0,2.0,4.0,0.0,1.0,2.0,4.0,-2.0,espn_api
@@ -116,7 +116,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910102,2026,2026-12-13,Clippers,LA,LAC,away,5106258,Gradey Dick,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,6578,Harrison Barnes,F,True,False,19.0,4.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,2.0,4.0,0.0,2.0,0.0,0.0,-2.0,espn_api
 401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,4592479,Julian Champagnie,F,True,False,30.0,2.0,4.0,0.0,0.0,0.0,0.0,2.0,2.0,1.0,8.0,0.0,6.0,0.0,0.0,-12.0,espn_api
-401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,5104157,Victor Wembanyama,F,True,False,39.0,46.0,15.0,8.0,3.0,3.0,2.0,2.0,13.0,18.0,35.0,2.0,6.0,8.0,9.0,10.0,espn_api
+401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,5104157,Victor Wembanyama,F,True,False,39.0,46.0,16.0,8.0,2.0,3.0,2.0,3.0,13.0,18.0,35.0,2.0,6.0,8.0,9.0,10.0,espn_api
 401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,4395630,Devin Vassell,G,True,False,38.0,12.0,5.0,1.0,3.0,0.0,2.0,2.0,3.0,4.0,10.0,2.0,5.0,2.0,3.0,14.0,espn_api
 401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,4845367,Stephon Castle,G,True,False,40.0,17.0,6.0,6.0,2.0,1.0,4.0,1.0,5.0,6.0,15.0,1.0,6.0,4.0,8.0,3.0,espn_api
 401910102,2026,2026-12-13,Spurs,San Antonio,SA,home,6440,Tobias Harris,F,False,False,15.0,6.0,4.0,1.0,1.0,1.0,2.0,0.0,4.0,2.0,5.0,1.0,1.0,1.0,2.0,-2.0,espn_api
