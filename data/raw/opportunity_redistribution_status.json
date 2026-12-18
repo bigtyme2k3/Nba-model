@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-12-18",
-  "generated_at_utc": "2026-12-18T14:18:32.199356+00:00",
+  "generated_at_utc": "2026-12-18T17:52:09.666305+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 110,
+  "injury_rows": 111,
   "slate_teams": [
     "Boston Celtics",
     "Brooklyn Nets",
@@ -31,8 +31,8 @@
     "Washington Wizards"
   ],
   "teams_affected": 12,
-  "absences_modeled": 16,
-  "recipient_rows": 114,
+  "absences_modeled": 17,
+  "recipient_rows": 113,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,

@@ -1,92 +1,92 @@
 {
-  "generated_at_utc": "2026-12-18T16:46:47.319562+00:00",
+  "generated_at_utc": "2026-12-18T17:53:18.682504+00:00",
   "version": "consistency-v2.0",
   "note": "TREND rows are monitored thresholds (consistency tracking, alternate lines), never wagers. LINE rows are exact sportsbook lines; units are what following would have returned at the recorded best price. Only BET rows are qualified selections.",
-  "graded": 2954,
+  "graded": 2817,
   "individual_trends": {
-    "n": 619,
-    "hits": 510,
-    "misses": 109,
-    "pushes": 0,
-    "void_dnp": 22,
-    "hit_rate": 0.8239
-  },
-  "combined_trends": {
-    "n": 765,
-    "hits": 600,
-    "misses": 165,
-    "pushes": 0,
-    "void_dnp": 32,
-    "hit_rate": 0.7843
-  },
-  "alternate_thresholds": {
-    "n": 1384,
-    "hits": 1110,
-    "misses": 274,
-    "pushes": 0,
-    "void_dnp": 54,
-    "hit_rate": 0.802
-  },
-  "exact_lines": {
-    "n": 1497,
-    "hits": 809,
-    "misses": 688,
+    "n": 592,
+    "hits": 489,
+    "misses": 103,
     "pushes": 0,
     "void_dnp": 19,
-    "hit_rate": 0.5404,
-    "units_if_followed": -1.91,
-    "roi_if_followed": -0.0013
+    "hit_rate": 0.826
+  },
+  "combined_trends": {
+    "n": 730,
+    "hits": 571,
+    "misses": 159,
+    "pushes": 0,
+    "void_dnp": 28,
+    "hit_rate": 0.7822
+  },
+  "alternate_thresholds": {
+    "n": 1322,
+    "hits": 1060,
+    "misses": 262,
+    "pushes": 0,
+    "void_dnp": 47,
+    "hit_rate": 0.8018
+  },
+  "exact_lines": {
+    "n": 1434,
+    "hits": 767,
+    "misses": 667,
+    "pushes": 0,
+    "void_dnp": 14,
+    "hit_rate": 0.5349,
+    "units_if_followed": -16.63,
+    "roi_if_followed": -0.0116
   },
   "exact_lines_individual": {
-    "n": 1192,
-    "hits": 639,
-    "misses": 553,
+    "n": 1142,
+    "hits": 608,
+    "misses": 534,
     "pushes": 0,
-    "void_dnp": 15,
-    "hit_rate": 0.5361,
-    "units_if_followed": -18.37,
-    "roi_if_followed": -0.0154
+    "void_dnp": 11,
+    "hit_rate": 0.5324,
+    "units_if_followed": -25.42,
+    "roi_if_followed": -0.0223
   },
   "exact_lines_combined": {
-    "n": 305,
-    "hits": 170,
-    "misses": 135,
+    "n": 292,
+    "hits": 159,
+    "misses": 133,
     "pushes": 0,
-    "void_dnp": 4,
-    "hit_rate": 0.5574,
-    "units_if_followed": 16.46,
-    "roi_if_followed": 0.054
+    "void_dnp": 3,
+    "hit_rate": 0.5445,
+    "units_if_followed": 8.79,
+    "roi_if_followed": 0.0301
   },
   "by_recommendation": {
     "LEAN": {
-      "n": 95,
-      "hits": 46,
-      "misses": 49,
+      "n": 89,
+      "hits": 43,
+      "misses": 46,
       "pushes": 0,
       "void_dnp": 2,
-      "hit_rate": 0.4842,
-      "units_if_followed": -12.34,
-      "roi_if_followed": -0.1299
+      "hit_rate": 0.4831,
+      "units_if_followed": -11.73,
+      "roi_if_followed": -0.1319
     },
     "PASS": {
-      "n": 1048,
-      "hits": 564,
-      "misses": 484,
-      "pushes": 0,
-      "void_dnp": 11,
-      "hit_rate": 0.5382,
-      "units_if_followed": 5.66,
-      "roi_if_followed": 0.0054
-    },
-    "WATCH": {
-      "n": 354,
-      "hits": 199,
-      "misses": 155,
+      "n": 1000,
+      "hits": 531,
+      "misses": 469,
       "pushes": 0,
       "void_dnp": 6,
-      "hit_rate": 0.5621,
-      "units_if_followed": 4.77,
-      "roi_if_followed": 0.0135
+      "hit_rate": 0.531,
+      "units_if_followed": -7.95,
+      "roi_if_followed": -0.008
+    },
+    "WATCH": {
+      "n": 345,
+      "hits": 193,
+      "misses": 152,
+      "pushes": 0,
+      "void_dnp": 6,
+      "hit_rate": 0.5594,
+      "units_if_followed": 3.05,
+      "roi_if_followed": 0.0089
     }
   },
   "bet_qualified": {
@@ -94,94 +94,94 @@
   },
   "by_category": {
     "3PM": {
-      "n": 416,
-      "hits": 269,
-      "misses": 147,
-      "pushes": 0,
-      "void_dnp": 11,
-      "hit_rate": 0.6466,
-      "units_if_followed": -4.78,
-      "roi_if_followed": -0.0175
-    },
-    "AST": {
-      "n": 441,
-      "hits": 290,
-      "misses": 151,
+      "n": 400,
+      "hits": 258,
+      "misses": 142,
       "pushes": 0,
       "void_dnp": 9,
-      "hit_rate": 0.6576,
-      "units_if_followed": 9.95,
-      "roi_if_followed": 0.0332
+      "hit_rate": 0.645,
+      "units_if_followed": -4.4,
+      "roi_if_followed": -0.0167
+    },
+    "AST": {
+      "n": 423,
+      "hits": 279,
+      "misses": 144,
+      "pushes": 0,
+      "void_dnp": 7,
+      "hit_rate": 0.6596,
+      "units_if_followed": 6.98,
+      "roi_if_followed": 0.0243
     },
     "BLK": {
-      "n": 12,
-      "hits": 11,
+      "n": 11,
+      "hits": 10,
       "misses": 1,
       "pushes": 0,
       "void_dnp": 0,
-      "hit_rate": 0.9167
+      "hit_rate": 0.9091
     },
     "PA": {
-      "n": 192,
-      "hits": 143,
-      "misses": 49,
-      "pushes": 0,
-      "void_dnp": 9,
-      "hit_rate": 0.7448
-    },
-    "PR": {
-      "n": 192,
-      "hits": 149,
-      "misses": 43,
+      "n": 183,
+      "hits": 136,
+      "misses": 47,
       "pushes": 0,
       "void_dnp": 8,
+      "hit_rate": 0.7432
+    },
+    "PR": {
+      "n": 183,
+      "hits": 142,
+      "misses": 41,
+      "pushes": 0,
+      "void_dnp": 7,
       "hit_rate": 0.776
     },
     "PRA": {
-      "n": 505,
-      "hits": 326,
-      "misses": 179,
+      "n": 483,
+      "hits": 307,
+      "misses": 176,
       "pushes": 0,
-      "void_dnp": 13,
-      "hit_rate": 0.6455,
-      "units_if_followed": 16.46,
-      "roi_if_followed": 0.054
+      "void_dnp": 11,
+      "hit_rate": 0.6356,
+      "units_if_followed": 8.79,
+      "roi_if_followed": 0.0301
     },
     "PTS": {
-      "n": 493,
-      "hits": 290,
-      "misses": 203,
+      "n": 471,
+      "hits": 275,
+      "misses": 196,
       "pushes": 0,
-      "void_dnp": 12,
-      "hit_rate": 0.5882,
-      "units_if_followed": -34.67,
-      "roi_if_followed": -0.1122
+      "void_dnp": 10,
+      "hit_rate": 0.5839,
+      "units_if_followed": -36.77,
+      "roi_if_followed": -0.1242
     },
     "RA": {
-      "n": 181,
-      "hits": 152,
-      "misses": 29,
-      "pushes": 0,
-      "void_dnp": 6,
-      "hit_rate": 0.8398
-    },
-    "REB": {
-      "n": 416,
-      "hits": 263,
-      "misses": 153,
+      "n": 173,
+      "hits": 145,
+      "misses": 28,
       "pushes": 0,
       "void_dnp": 5,
-      "hit_rate": 0.6322,
-      "units_if_followed": 11.13,
-      "roi_if_followed": 0.036
+      "hit_rate": 0.8382
+    },
+    "REB": {
+      "n": 397,
+      "hits": 250,
+      "misses": 147,
+      "pushes": 0,
+      "void_dnp": 4,
+      "hit_rate": 0.6297,
+      "units_if_followed": 8.77,
+      "roi_if_followed": 0.0296
     },
     "STL": {
-      "n": 33,
-      "hits": 26,
+      "n": 32,
+      "hits": 25,
       "misses": 7,
       "pushes": 0,
       "void_dnp": 0,
-      "hit_rate": 0.7879
+      "hit_rate": 0.7812
     }
   },
   "rolling_7d": {
