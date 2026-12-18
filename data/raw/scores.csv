@@ -426,3 +426,15 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-28,401910048,STATUS_FINAL,True,False,Chicago Bulls,Indiana Pacers,108,107,1,215,21.0,29.0,28.0,30.0,32.0,26.0,26.0,23.0,,,United Center,19755,2026-12-18T08:04:46.378069
 2026-11-28,401910049,STATUS_FINAL,True,False,Milwaukee Bucks,Oklahoma City Thunder,119,111,8,230,27.0,31.0,34.0,27.0,26.0,38.0,18.0,29.0,,,Fiserv Forum,14878,2026-12-18T08:04:46.378077
 2026-11-28,401910050,STATUS_FINAL,True,False,Houston Rockets,Philadelphia 76ers,131,93,38,224,36.0,26.0,31.0,38.0,26.0,24.0,25.0,18.0,,,Toyota Center (Houston),18055,2026-12-18T08:04:46.378085
+2026-12-18,401910133,STATUS_SCHEDULED,False,False,Charlotte Hornets,Oklahoma City Thunder,0,0,0,0,,,,,,,,,OKC -4.5,211.5,Spectrum Center,0,2026-12-18T14:17:57.911525
+2026-12-18,401910135,STATUS_SCHEDULED,False,False,Washington Wizards,New York Knicks,0,0,0,0,,,,,,,,,NY -7.5,219.5,Capital One Arena,0,2026-12-18T14:17:57.911541
+2026-12-18,401910139,STATUS_SCHEDULED,False,False,Toronto Raptors,Golden State Warriors,0,0,0,0,,,,,,,,,TOR -1.5,223.5,Scotiabank Arena,0,2026-12-18T14:17:57.911550
+2026-12-18,401910136,STATUS_SCHEDULED,False,False,Boston Celtics,Utah Jazz,0,0,0,0,,,,,,,,,BOS -12.5,222.5,TD Garden,0,2026-12-18T14:17:57.911557
+2026-12-18,401910137,STATUS_SCHEDULED,False,False,Brooklyn Nets,Orlando Magic,0,0,0,0,,,,,,,,,ORL -4.5,214.5,Barclays Center,0,2026-12-18T14:17:57.911564
+2026-12-18,401910138,STATUS_SCHEDULED,False,False,Detroit Pistons,Cleveland Cavaliers,0,0,0,0,,,,,,,,,DET -1.5,222.5,Little Caesars Arena,0,2026-12-18T14:17:57.911571
+2026-12-18,401910134,STATUS_SCHEDULED,False,False,Miami Heat,LA Clippers,0,0,0,0,,,,,,,,,MIA -11.5,230.5,Kaseya Center,0,2026-12-18T14:17:57.911578
+2026-12-18,401910140,STATUS_SCHEDULED,False,False,Memphis Grizzlies,Houston Rockets,0,0,0,0,,,,,,,,,HOU -4.5,221.5,FedExForum,0,2026-12-18T14:17:57.911592
+2026-12-18,401910141,STATUS_SCHEDULED,False,False,Milwaukee Bucks,Phoenix Suns,0,0,0,0,,,,,,,,,PHX -6.5,227.5,Fiserv Forum,0,2026-12-18T14:17:57.911601
+2026-12-18,401910142,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,Los Angeles Lakers,0,0,0,0,,,,,,,,,MIN -2.5,225.5,Target Center,0,2026-12-18T14:17:57.911608
+2026-12-18,401910143,STATUS_SCHEDULED,False,False,New Orleans Pelicans,Sacramento Kings,0,0,0,0,,,,,,,,,NO -8.5,233.5,Smoothie King Center,0,2026-12-18T14:17:57.911614
+2026-12-18,401910144,STATUS_SCHEDULED,False,False,San Antonio Spurs,Chicago Bulls,0,0,0,0,,,,,,,,,SA -13.5,224.5,Frost Bank Center,0,2026-12-18T14:17:57.911620

@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "target_date": "2026-12-17",
+  "target_date": "2026-12-18",
   "source": "the-odds-api-fd-dk-fanatics-novig",
   "bookmakers": [
     "fanduel",
@@ -8,10 +8,10 @@
     "fanatics",
     "novig"
   ],
-  "checked_at_utc": "2026-12-18T00:52:04.311437+00:00",
-  "rows": 1,
+  "checked_at_utc": "2026-12-18T14:17:49.033219+00:00",
+  "rows": 12,
   "http_status": 200,
-  "api_requests_used": "7316",
-  "api_requests_remaining": "12684",
+  "api_requests_used": "7528",
+  "api_requests_remaining": "12472",
   "error": null
 }
