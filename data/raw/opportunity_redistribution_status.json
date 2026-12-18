@@ -1,23 +1,19 @@
 {
   "status": "READY",
   "target_date": "2026-12-17",
-  "generated_at_utc": "2026-12-17T22:52:19.821356+00:00",
+  "generated_at_utc": "2026-12-18T00:52:18.773287+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 111,
+  "injury_rows": 109,
   "slate_teams": [
     "Atlanta Hawks",
-    "Dallas Mavericks",
-    "Denver Nuggets",
-    "Indiana Pacers",
-    "Philadelphia 76ers",
-    "Portland Trail Blazers"
+    "Denver Nuggets"
   ],
-  "teams_affected": 5,
-  "absences_modeled": 6,
-  "recipient_rows": 49,
+  "teams_affected": 2,
+  "absences_modeled": 2,
+  "recipient_rows": 20,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 73
+  "adjustment_rows": 27
 }
