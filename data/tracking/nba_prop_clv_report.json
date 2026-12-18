@@ -3,7 +3,7 @@
   "verified_matched_closes": 0,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 415
+    "NO_CAPTURE_FOR_GAME": 416
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
@@ -1161,10 +1161,10 @@
       ]
     }
   },
-  "generated_at_utc": "2026-12-17T17:13:00.541444+00:00",
+  "generated_at_utc": "2026-12-18T08:04:52.162643+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 429,
+  "forward_prop_bets": 430,
   "matched_closes": 14,
   "match_rate": 0.0326,
   "avg_line_clv": 0.2857,
@@ -1175,9 +1175,9 @@
   "beat_close_rate": 0.7857,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 307,
+      "entries": 308,
       "matched_closes": 10,
-      "match_rate": 0.0326,
+      "match_rate": 0.0325,
       "avg_line_clv": 0.1,
       "positive_line_clv_rate": 0.1,
       "same_line_price_rows": 8,
@@ -1243,9 +1243,9 @@
       "beat_close_rate": 1.0
     },
     "REB": {
-      "entries": 89,
+      "entries": 90,
       "matched_closes": 4,
-      "match_rate": 0.0449,
+      "match_rate": 0.0444,
       "avg_line_clv": -0.25,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 3,
@@ -1267,7 +1267,7 @@
   },
   "by_model_artifact": {
     "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
-      "entries": 56,
+      "entries": 57,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1368,9 +1368,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 372,
+      "entries": 373,
       "matched_closes": 14,
-      "match_rate": 0.0376,
+      "match_rate": 0.0375,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -1392,7 +1392,7 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 372,
+      "entries": 373,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1403,7 +1403,7 @@
       "beat_close_rate": null,
       "by_sportsbook": {
         "draftkings": {
-          "entries": 282,
+          "entries": 283,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1471,7 +1471,7 @@
           "beat_close_rate": null
         },
         "REB": {
-          "entries": 75,
+          "entries": 76,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
