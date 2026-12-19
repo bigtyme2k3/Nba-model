@@ -3,7 +3,7 @@
   "verified_matched_closes": 0,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 426
+    "NO_CAPTURE_FOR_GAME": 427
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
@@ -1195,12 +1195,12 @@
       ]
     }
   },
-  "generated_at_utc": "2026-12-18T16:45:55.144876+00:00",
+  "generated_at_utc": "2026-12-19T08:05:10.763459+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 440,
+  "forward_prop_bets": 441,
   "matched_closes": 14,
-  "match_rate": 0.0318,
+  "match_rate": 0.0317,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -1231,9 +1231,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 118,
+      "entries": 119,
       "matched_closes": 4,
-      "match_rate": 0.0339,
+      "match_rate": 0.0336,
       "avg_line_clv": 0.75,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -1266,9 +1266,9 @@
       "beat_close_rate": 0.5
     },
     "PTS": {
-      "entries": 87,
+      "entries": 88,
       "matched_closes": 3,
-      "match_rate": 0.0345,
+      "match_rate": 0.0341,
       "avg_line_clv": 1.3333,
       "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
@@ -1301,7 +1301,7 @@
   },
   "by_model_artifact": {
     "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
-      "entries": 67,
+      "entries": 68,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1402,9 +1402,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 383,
+      "entries": 384,
       "matched_closes": 14,
-      "match_rate": 0.0366,
+      "match_rate": 0.0365,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -1426,7 +1426,7 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 383,
+      "entries": 384,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1459,7 +1459,7 @@
           "beat_close_rate": null
         },
         "fanduel": {
-          "entries": 88,
+          "entries": 89,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1494,7 +1494,7 @@
           "beat_close_rate": null
         },
         "PTS": {
-          "entries": 77,
+          "entries": 78,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
