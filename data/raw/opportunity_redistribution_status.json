@@ -1,25 +1,23 @@
 {
   "status": "READY",
   "target_date": "2026-12-19",
-  "generated_at_utc": "2026-12-19T22:56:40.630255+00:00",
+  "generated_at_utc": "2026-12-19T23:52:05.981920+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 117,
+  "injury_rows": 116,
   "slate_teams": [
     "Atlanta Hawks",
-    "Charlotte Hornets",
     "Chicago Bulls",
     "Dallas Mavericks",
     "Denver Nuggets",
     "Los Angeles Lakers",
-    "Orlando Magic",
-    "Portland Trail Blazers"
+    "Orlando Magic"
   ],
-  "teams_affected": 5,
-  "absences_modeled": 7,
-  "recipient_rows": 45,
+  "teams_affected": 6,
+  "absences_modeled": 9,
+  "recipient_rows": 56,
   "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 76
+  "adjustment_rows": 80
 }
