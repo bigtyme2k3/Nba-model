@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-19",
+  "checked_at_utc": "2026-12-19T23:47:00.758962+00:00",
+  "sources": {
+    "injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+    "lineups": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261219.json"
+  },
+  "errors": {
+    "injuries": "No recognizable injury groups"
+  },
+  "games": [
+    {
+      "event_id": "401910146",
+      "tip": "2026-12-20T00:00Z",
+      "teams": {
+        "home": {
+          "id": "1",
+          "code": "ATL",
+          "name": "Atlanta Hawks",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Nickeil Alexander-Walker",
+                "player_id": "1629638",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Dyson Daniels",
+                "player_id": "1630700",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Kingston Flemings",
+                "player_id": "1643412",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Luguentz Dort",
+                "player_id": "1629652",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Onyeka Okongwu",
+                "player_id": "1630168",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Nickeil Alexander-Walker",
+              "nba_player_id": "1629638",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Dyson Daniels",
+              "nba_player_id": "1630700",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Kingston Flemings",
+              "nba_player_id": "1643412",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Luguentz Dort",
+              "nba_player_id": "1629652",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Onyeka Okongwu",
+              "nba_player_id": "1630168",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "19",
+          "code": "ORL",
+          "name": "Orlando Magic",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Desmond Bane",
+                "player_id": "1630217",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Tristan da Silva",
+                "player_id": "1641783",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jalen Suggs",
+                "player_id": "1630591",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Wendell Carter Jr.",
+                "player_id": "1628976",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Goga Bitadze",
+                "player_id": "1629048",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Desmond Bane",
+              "nba_player_id": "1630217",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Tristan da Silva",
+              "nba_player_id": "1641783",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jalen Suggs",
+              "nba_player_id": "1630591",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Wendell Carter Jr.",
+              "nba_player_id": "1628976",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Goga Bitadze",
+              "nba_player_id": "1629048",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-19T23:47:00.758962+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-19T22:56:21.575498+00:00",
+      "warnings": [
+        "ATL injury coverage unverified",
+        "ORL injury coverage unverified",
+        "ORL confirmed starter reconciliation requires review"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY"
+    }
+  ]
+}
