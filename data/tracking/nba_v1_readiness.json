@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-19T14:19:48.364884Z",
+  "generated_at_utc": "2026-12-19T15:53:13.220363Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -350,7 +350,7 @@
     },
     "clv_by_sportsbook": {
       "draftkings": {
-        "entries": 289,
+        "entries": 296,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
@@ -361,7 +361,7 @@
         "beat_close_rate": null
       },
       "fanatics": {
-        "entries": 6,
+        "entries": 7,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
@@ -372,7 +372,7 @@
         "beat_close_rate": null
       },
       "fanduel": {
-        "entries": 89,
+        "entries": 91,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
@@ -385,7 +385,7 @@
     },
     "clv_by_stat": {
       "AST": {
-        "entries": 116,
+        "entries": 122,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
@@ -407,7 +407,7 @@
         "beat_close_rate": null
       },
       "PTS": {
-        "entries": 78,
+        "entries": 79,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
@@ -418,7 +418,7 @@
         "beat_close_rate": null
       },
       "REB": {
-        "entries": 78,
+        "entries": 80,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
@@ -429,7 +429,7 @@
         "beat_close_rate": null
       },
       "THREES": {
-        "entries": 75,
+        "entries": 76,
         "matched_closes": 0,
         "match_rate": 0.0,
         "avg_line_clv": null,
