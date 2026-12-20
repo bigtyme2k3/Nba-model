@@ -1,5 +1,5 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-19,401910145,STATUS_SCHEDULED,False,False,Charlotte Hornets,Portland Trail Blazers,0,0,0,0,,,,,,,,,POR -4.5,212.5,Spectrum Center,0,2026-12-19T17:17:10.125980
-2026-12-19,401910146,STATUS_SCHEDULED,False,False,Atlanta Hawks,Orlando Magic,0,0,0,0,,,,,,,,,ATL -4.5,216.5,State Farm Arena,0,2026-12-19T17:17:10.125992
-2026-12-19,401910147,STATUS_SCHEDULED,False,False,Dallas Mavericks,Chicago Bulls,0,0,0,0,,,,,,,,,DAL -6.5,227.5,American Airlines Center,0,2026-12-19T17:17:10.125998
-2026-12-19,401910148,STATUS_SCHEDULED,False,False,Denver Nuggets,Los Angeles Lakers,0,0,0,0,,,,,,,,,DEN -5.5,233.5,Ball Arena,0,2026-12-19T17:17:10.126003
+2026-12-19,401910145,STATUS_FINAL,True,False,Charlotte Hornets,Portland Trail Blazers,108,119,-11,227,20.0,36.0,27.0,23.0,26.0,23.0,32.0,25.0,,,Spectrum Center,18540,2026-12-20T08:06:15.085140
+2026-12-19,401910146,STATUS_FINAL,True,False,Atlanta Hawks,Orlando Magic,99,91,8,190,18.0,39.0,20.0,22.0,22.0,28.0,21.0,20.0,,,State Farm Arena,15019,2026-12-20T08:06:15.085167
+2026-12-19,401910147,STATUS_FINAL,True,False,Dallas Mavericks,Chicago Bulls,128,107,21,235,33.0,27.0,30.0,38.0,19.0,26.0,31.0,31.0,,,American Airlines Center,19519,2026-12-20T08:06:15.085184
+2026-12-19,401910148,STATUS_FINAL,True,False,Denver Nuggets,Los Angeles Lakers,106,114,-8,220,34.0,26.0,26.0,20.0,26.0,35.0,23.0,30.0,,,Ball Arena,19520,2026-12-20T08:06:15.085198
