@@ -3,19 +3,6 @@
     "present": true,
     "status": "trained",
     "model_name": "Ridge (Baseline)",
-    "trained_through": "2026-12-06",
-    "trained_rows": 6895,
-    "validation": "expanding_whole_date_groups",
-    "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
-    "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
-    "feature_names_count": 34,
-    "mae": 11.20239341469968,
-    "directional_accuracy": 0.6425701612929323
-  },
-  "candidate": {
-    "present": true,
-    "status": "trained",
-    "model_name": "Ridge (Baseline)",
     "trained_through": "2026-12-13",
     "trained_rows": 6926,
     "validation": "expanding_whole_date_groups",
@@ -24,6 +11,19 @@
     "feature_names_count": 34,
     "mae": 11.218764305977588,
     "directional_accuracy": 0.6408892705687762
+  },
+  "candidate": {
+    "present": true,
+    "status": "trained",
+    "model_name": "Ridge (Baseline)",
+    "trained_through": "2026-12-20",
+    "trained_rows": 6984,
+    "validation": "expanding_whole_date_groups",
+    "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
+    "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
+    "feature_names_count": 34,
+    "mae": 11.200002906432797,
+    "directional_accuracy": 0.6405925847773593
   },
   "checks": {
     "candidate_present": true,
@@ -44,10 +44,10 @@
     "champion_validation": "expanding_whole_date_groups",
     "candidate_validation": "expanding_whole_date_groups"
   },
-  "mae_delta_candidate_minus_champion": 0.01637,
+  "mae_delta_candidate_minus_champion": -0.01876,
   "model": "spread",
-  "generated_at_utc": "2026-12-14T14:20:12.562415+00:00",
-  "prior_artifact_id": "ba6162a8165bfb409b7fcb204f10b406d31f4ed6388ecf98e6b3f9489141ef65",
-  "trained_through": "2026-12-13",
-  "active_artifact_id": "ac6f621bd3c75adc8b78bf47069fa5a84bf395cdeb2d04473f936b9ffb4b7dfe"
+  "generated_at_utc": "2026-12-21T14:19:52.464102+00:00",
+  "prior_artifact_id": "ac6f621bd3c75adc8b78bf47069fa5a84bf395cdeb2d04473f936b9ffb4b7dfe",
+  "trained_through": "2026-12-20",
+  "active_artifact_id": "00804ef930b593b62ad523a3c2090525f988028af679d99bb8c5722053fb67b9"
 }
