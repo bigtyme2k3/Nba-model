@@ -3,7 +3,7 @@
   "verified_matched_closes": 0,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 449
+    "NO_CAPTURE_FOR_GAME": 452
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
@@ -1243,12 +1243,12 @@
       ]
     }
   },
-  "generated_at_utc": "2026-12-20T16:06:50.545860+00:00",
+  "generated_at_utc": "2026-12-21T08:05:11.860502+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 463,
+  "forward_prop_bets": 466,
   "matched_closes": 14,
-  "match_rate": 0.0302,
+  "match_rate": 0.03,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -1268,7 +1268,7 @@
       "beat_close_rate": 0.8
     },
     "fanatics": {
-      "entries": 11,
+      "entries": 12,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1279,9 +1279,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 124,
+      "entries": 126,
       "matched_closes": 4,
-      "match_rate": 0.0323,
+      "match_rate": 0.0317,
       "avg_line_clv": 0.75,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -1292,7 +1292,7 @@
   },
   "by_stat": {
     "AST": {
-      "entries": 144,
+      "entries": 145,
       "matched_closes": 1,
       "match_rate": 0.0069,
       "avg_line_clv": 0.0,
@@ -1314,9 +1314,9 @@
       "beat_close_rate": 0.5
     },
     "PTS": {
-      "entries": 92,
+      "entries": 94,
       "matched_closes": 3,
-      "match_rate": 0.0326,
+      "match_rate": 0.0319,
       "avg_line_clv": 1.3333,
       "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
@@ -1349,7 +1349,7 @@
   },
   "by_model_artifact": {
     "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
-      "entries": 90,
+      "entries": 93,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1450,9 +1450,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 406,
+      "entries": 409,
       "matched_closes": 14,
-      "match_rate": 0.0345,
+      "match_rate": 0.0342,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -1474,7 +1474,7 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 406,
+      "entries": 409,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1496,7 +1496,7 @@
           "beat_close_rate": null
         },
         "fanatics": {
-          "entries": 9,
+          "entries": 10,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1507,7 +1507,7 @@
           "beat_close_rate": null
         },
         "fanduel": {
-          "entries": 94,
+          "entries": 96,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1520,7 +1520,7 @@
       },
       "by_stat": {
         "AST": {
-          "entries": 127,
+          "entries": 128,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1542,7 +1542,7 @@
           "beat_close_rate": null
         },
         "PTS": {
-          "entries": 82,
+          "entries": 84,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
