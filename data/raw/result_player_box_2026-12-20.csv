@@ -32,7 +32,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910150,2026,2026-12-20,Rockets,Houston,HOU,away,3136777,Jae'Sean Tate,F,False,False,6.0,0.0,5.0,1.0,0.0,0.0,0.0,5.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,3.0,espn_api
 401910150,2026,2026-12-20,Rockets,Houston,HOU,away,4433192,Tari Eason,F,False,False,28.0,13.0,3.0,2.0,2.0,2.0,3.0,0.0,3.0,5.0,10.0,3.0,6.0,0.0,0.0,-9.0,espn_api
 401910150,2026,2026-12-20,Rockets,Houston,HOU,away,3102529,Clint Capela,C,False,False,10.0,4.0,9.0,0.0,0.0,1.0,1.0,4.0,5.0,2.0,3.0,0.0,0.0,0.0,0.0,-3.0,espn_api
-401910150,2026,2026-12-20,Rockets,Houston,HOU,away,2990992,Marcus Smart,G,False,False,21.0,4.0,6.0,2.0,1.0,0.0,2.0,3.0,3.0,2.0,9.0,0.0,4.0,0.0,0.0,3.0,espn_api
+401910150,2026,2026-12-20,Rockets,Houston,HOU,away,2990992,Marcus Smart,G,False,False,21.0,4.0,6.0,2.0,1.0,1.0,2.0,3.0,3.0,2.0,9.0,0.0,4.0,0.0,0.0,3.0,espn_api
 401910150,2026,2026-12-20,Rockets,Houston,HOU,away,3037789,Bogdan Bogdanovic,G,False,False,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-9.0,espn_api
 401910150,2026,2026-12-20,Rockets,Houston,HOU,away,4711272,Reed Sheppard,G,False,False,20.0,6.0,2.0,3.0,2.0,0.0,2.0,0.0,2.0,2.0,5.0,2.0,3.0,0.0,0.0,10.0,espn_api
 401910150,2026,2026-12-20,Rockets,Houston,HOU,away,4592857,Isaiah Crawford,F,False,True,,,,,,,,,,,,,,,,,espn_api
@@ -100,11 +100,11 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910152,2026,2026-12-20,Cavaliers,Cleveland,CLE,home,4702134,Norchad Omier,C,False,True,,,,,,,,,,,,,,,,,espn_api
 401910152,2026,2026-12-20,Cavaliers,Cleveland,CLE,home,4683747,Jaylon Tyson,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910152,2026,2026-12-20,Cavaliers,Cleveland,CLE,home,5023693,Tyrese Proctor,G,False,True,,,,,,,,,,,,,,,,,espn_api
-401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,3155942,Domantas Sabonis,F,True,False,36.0,20.0,15.0,3.0,1.0,0.0,2.0,6.0,9.0,9.0,15.0,0.0,0.0,2.0,3.0,-6.0,espn_api
+401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,3155942,Domantas Sabonis,F,True,False,36.0,20.0,15.0,3.0,1.0,0.0,2.0,6.0,9.0,9.0,14.0,0.0,0.0,2.0,3.0,-6.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,4065732,De'Andre Hunter,F,True,False,38.0,18.0,4.0,3.0,1.0,0.0,2.0,1.0,3.0,6.0,11.0,3.0,4.0,3.0,3.0,-10.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,4431679,Precious Achiuwa,F,True,False,34.0,8.0,5.0,1.0,0.0,0.0,0.0,2.0,3.0,3.0,10.0,0.0,0.0,2.0,2.0,-4.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,3064440,Zach LaVine,G,True,False,34.0,19.0,4.0,3.0,2.0,2.0,2.0,0.0,4.0,7.0,16.0,3.0,7.0,2.0,3.0,-10.0,espn_api
-401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,5142620,Darius Acuff Jr.,G,True,False,33.0,25.0,3.0,13.0,1.0,0.0,2.0,0.0,3.0,10.0,22.0,2.0,7.0,3.0,4.0,-10.0,espn_api
+401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,5142620,Darius Acuff Jr.,G,True,False,33.0,25.0,3.0,13.0,1.0,0.0,2.0,0.0,3.0,10.0,22.0,2.0,6.0,3.0,4.0,-10.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,4395650,Leaky Black,F,False,False,12.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,2.0,0.0,1.0,0.0,0.0,-3.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,4433174,Dylan Cardwell,C,False,False,5.0,0.0,4.0,0.0,0.0,0.0,0.0,1.0,3.0,0.0,2.0,0.0,0.0,0.0,0.0,-1.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,4898371,Maxime Raynaud,C,False,False,12.0,4.0,4.0,1.0,0.0,0.0,1.0,2.0,2.0,2.0,4.0,0.0,0.0,0.0,0.0,-6.0,espn_api
@@ -113,9 +113,9 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,4279318,Daeqwon Plowden,G,False,False,2.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,-2.0,espn_api
 401910153,2026,2026-12-20,Kings,Sacramento,SAC,away,5106058,Emanuel Sharp,G,False,False,13.0,2.0,2.0,2.0,1.0,1.0,0.0,0.0,2.0,1.0,5.0,0.0,2.0,0.0,0.0,-7.0,espn_api
 401910153,2026,2026-12-20,Heat,Miami,MIA,home,3032977,Giannis Antetokounmpo,F,True,False,33.0,33.0,10.0,6.0,3.0,6.0,3.0,2.0,8.0,10.0,18.0,1.0,4.0,12.0,14.0,11.0,espn_api
-401910153,2026,2026-12-20,Heat,Miami,MIA,home,4066261,Bam Adebayo,C,True,False,34.0,30.0,15.0,2.0,2.0,2.0,3.0,5.0,10.0,9.0,18.0,2.0,5.0,10.0,14.0,7.0,espn_api
+401910153,2026,2026-12-20,Heat,Miami,MIA,home,4066261,Bam Adebayo,C,True,False,34.0,30.0,15.0,2.0,3.0,1.0,3.0,5.0,10.0,9.0,18.0,2.0,5.0,10.0,14.0,7.0,espn_api
 401910153,2026,2026-12-20,Heat,Miami,MIA,home,6475,Klay Thompson,G,True,False,27.0,11.0,2.0,1.0,1.0,0.0,0.0,0.0,2.0,4.0,8.0,3.0,6.0,0.0,0.0,20.0,espn_api
-401910153,2026,2026-12-20,Heat,Miami,MIA,home,4278053,Davion Mitchell,G,True,False,32.0,9.0,4.0,9.0,1.0,0.0,2.0,1.0,3.0,4.0,11.0,0.0,5.0,1.0,1.0,7.0,espn_api
+401910153,2026,2026-12-20,Heat,Miami,MIA,home,4278053,Davion Mitchell,G,True,False,32.0,9.0,3.0,9.0,1.0,0.0,2.0,1.0,2.0,4.0,11.0,0.0,5.0,1.0,1.0,7.0,espn_api
 401910153,2026,2026-12-20,Heat,Miami,MIA,home,4601025,Pelle Larsson,G,True,False,30.0,8.0,4.0,0.0,0.0,0.0,1.0,2.0,2.0,2.0,4.0,1.0,2.0,3.0,4.0,9.0,espn_api
 401910153,2026,2026-12-20,Heat,Miami,MIA,home,3064482,Bobby Portis,F,False,False,19.0,6.0,9.0,1.0,0.0,0.0,0.0,2.0,7.0,2.0,7.0,1.0,5.0,1.0,1.0,6.0,espn_api
 401910153,2026,2026-12-20,Heat,Miami,MIA,home,4997528,Nikola Jovic,F,False,False,25.0,15.0,4.0,5.0,0.0,0.0,1.0,1.0,3.0,6.0,8.0,3.0,4.0,0.0,1.0,4.0,espn_api

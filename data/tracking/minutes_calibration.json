@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-20",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-21T08:06:16.262370+00:00",
+  "generated_at_utc": "2026-12-21T17:33:25.719205+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -154,8 +154,8 @@
       },
       "PRA": {
         "n": 1977,
-        "original_mae": 6.3273,
-        "actual_minutes_scaled_mae": 5.0801
+        "original_mae": 6.3278,
+        "actual_minutes_scaled_mae": 5.0806
       },
       "PTS": {
         "n": 1977,
@@ -164,8 +164,8 @@
       },
       "REB": {
         "n": 1977,
-        "original_mae": 2.0585,
-        "actual_minutes_scaled_mae": 1.8838
+        "original_mae": 2.0586,
+        "actual_minutes_scaled_mae": 1.8836
       },
       "THREES": {
         "n": 1977,
@@ -325,8 +325,8 @@
       },
       "PRA": {
         "n": 2032,
-        "original_mae": 6.3687,
-        "actual_minutes_scaled_mae": 5.232
+        "original_mae": 6.3692,
+        "actual_minutes_scaled_mae": 5.2325
       },
       "PTS": {
         "n": 2439,
@@ -336,7 +336,7 @@
       "REB": {
         "n": 2302,
         "original_mae": 2.1203,
-        "actual_minutes_scaled_mae": 1.9442
+        "actual_minutes_scaled_mae": 1.9441
       },
       "THREES": {
         "n": 1974,
@@ -6228,10 +6228,10 @@
         {
           "stat": "REB",
           "projection": 3.56,
-          "actual": 4.0,
+          "actual": 3.0,
           "at_actual_minutes": 3.3213,
-          "original_abs_error": 0.43999999999999995,
-          "scaled_abs_error": 0.6787172011661804
+          "original_abs_error": 0.56,
+          "scaled_abs_error": 0.3212827988338196
         },
         {
           "stat": "AST",
@@ -6252,10 +6252,10 @@
         {
           "stat": "PRA",
           "projection": 24.42,
-          "actual": 22.0,
+          "actual": 21.0,
           "at_actual_minutes": 22.7825,
-          "original_abs_error": 2.4200000000000017,
-          "scaled_abs_error": 0.7825072886297413
+          "original_abs_error": 3.4200000000000017,
+          "scaled_abs_error": 1.7825072886297413
         }
       ]
     },
