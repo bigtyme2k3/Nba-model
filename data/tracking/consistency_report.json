@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T20:14:16.094755+00:00",
+  "generated_at_utc": "2026-12-21T21:19:15.663690+00:00",
   "version": "consistency-v2.0",
   "note": "TREND rows are monitored thresholds (consistency tracking, alternate lines), never wagers. LINE rows are exact sportsbook lines; units are what following would have returned at the recorded best price. Only BET rows are qualified selections.",
   "graded": 3435,
@@ -1309,7 +1309,7 @@
       "recorded_at_utc": "2026-12-20T22:10:48.662776+00:00",
       "quote_scraped_at": "2026-12-20T22:10:22.201400+00:00",
       "game_id": "401910153",
-      "actual": 22.0,
+      "actual": 21.0,
       "minutes": 32.0,
       "outcome": "LOSS",
       "units_if_followed": -1.0
@@ -1367,7 +1367,7 @@
       "recorded_at_utc": "2026-12-20T22:10:48.662776+00:00",
       "quote_scraped_at": "2026-12-20T22:10:22.201400+00:00",
       "game_id": "401910153",
-      "actual": 4.0,
+      "actual": 3.0,
       "minutes": 32.0,
       "outcome": "LOSS",
       "units_if_followed": -1.0

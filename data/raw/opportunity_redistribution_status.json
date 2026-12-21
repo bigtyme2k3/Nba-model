@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-12-21",
-  "generated_at_utc": "2026-12-21T14:20:44.029030+00:00",
+  "generated_at_utc": "2026-12-21T21:18:15.863670+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 109,
+  "injury_rows": 117,
   "slate_teams": [
     "Brooklyn Nets",
     "Charlotte Hornets",
@@ -27,11 +27,11 @@
     "San Antonio Spurs"
   ],
   "teams_affected": 14,
-  "absences_modeled": 23,
-  "recipient_rows": 134,
-  "unallocated_minutes": 0.0,
+  "absences_modeled": 26,
+  "recipient_rows": 131,
+  "unallocated_minutes": 0.049,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 192
+  "adjustment_rows": 197
 }

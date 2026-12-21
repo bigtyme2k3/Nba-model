@@ -3,14 +3,14 @@
     "present": true,
     "status": "trained",
     "model_name": "Ridge (Baseline)",
-    "trained_through": "2026-12-13",
-    "trained_rows": 6926,
+    "trained_through": "2026-12-20",
+    "trained_rows": 6984,
     "validation": "expanding_whole_date_groups",
     "team_context_policy": "BOTH_TEAMS_PRIOR_ONLY_REQUIRED",
     "feature_semantics_version": "NBA_GAME_FEATURES_V3_FORM_PARITY",
     "feature_names_count": 34,
-    "mae": 11.218764305977588,
-    "directional_accuracy": 0.6408892705687762
+    "mae": 11.200002906432797,
+    "directional_accuracy": 0.6405925847773593
   },
   "candidate": {
     "present": true,
@@ -44,10 +44,10 @@
     "champion_validation": "expanding_whole_date_groups",
     "candidate_validation": "expanding_whole_date_groups"
   },
-  "mae_delta_candidate_minus_champion": -0.01876,
+  "mae_delta_candidate_minus_champion": 0.0,
   "model": "spread",
-  "generated_at_utc": "2026-12-21T14:19:52.464102+00:00",
-  "prior_artifact_id": "ac6f621bd3c75adc8b78bf47069fa5a84bf395cdeb2d04473f936b9ffb4b7dfe",
+  "generated_at_utc": "2026-12-21T21:17:37.245773+00:00",
+  "prior_artifact_id": "00804ef930b593b62ad523a3c2090525f988028af679d99bb8c5722053fb67b9",
   "trained_through": "2026-12-20",
-  "active_artifact_id": "00804ef930b593b62ad523a3c2090525f988028af679d99bb8c5722053fb67b9"
+  "active_artifact_id": "7a4d03424a87e4234433a5de4e6c86f0ebe5eead1f1cc57708eedb506ada1af3"
 }
