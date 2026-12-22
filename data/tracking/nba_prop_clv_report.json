@@ -3,7 +3,7 @@
   "verified_matched_closes": 0,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 462
+    "NO_CAPTURE_FOR_GAME": 465
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
@@ -1273,12 +1273,12 @@
       ]
     }
   },
-  "generated_at_utc": "2026-12-21T20:13:23.875737+00:00",
+  "generated_at_utc": "2026-12-22T08:05:10.921888+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 476,
+  "forward_prop_bets": 479,
   "matched_closes": 14,
-  "match_rate": 0.0294,
+  "match_rate": 0.0292,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -1287,9 +1287,9 @@
   "beat_close_rate": 0.7857,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 338,
+      "entries": 340,
       "matched_closes": 10,
-      "match_rate": 0.0296,
+      "match_rate": 0.0294,
       "avg_line_clv": 0.1,
       "positive_line_clv_rate": 0.1,
       "same_line_price_rows": 8,
@@ -1309,9 +1309,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 126,
+      "entries": 127,
       "matched_closes": 4,
-      "match_rate": 0.0317,
+      "match_rate": 0.0315,
       "avg_line_clv": 0.75,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -1344,9 +1344,9 @@
       "beat_close_rate": 0.5
     },
     "PTS": {
-      "entries": 97,
+      "entries": 99,
       "matched_closes": 3,
-      "match_rate": 0.0309,
+      "match_rate": 0.0303,
       "avg_line_clv": 1.3333,
       "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
@@ -1355,9 +1355,9 @@
       "beat_close_rate": 1.0
     },
     "REB": {
-      "entries": 98,
+      "entries": 99,
       "matched_closes": 4,
-      "match_rate": 0.0408,
+      "match_rate": 0.0404,
       "avg_line_clv": -0.25,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 3,
@@ -1378,6 +1378,17 @@
     }
   },
   "by_model_artifact": {
+    "1b56f899400c78d2cf87c9906dc5ee0e6948aeff78d5cfce6e3e54cb03ac1f18": {
+      "entries": 3,
+      "matched_closes": 0,
+      "match_rate": 0.0,
+      "avg_line_clv": null,
+      "positive_line_clv_rate": null,
+      "same_line_price_rows": 0,
+      "avg_same_line_price_clv_probability": null,
+      "beat_close_rows": 0,
+      "beat_close_rate": null
+    },
     "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
       "entries": 93,
       "matched_closes": 0,
@@ -1491,9 +1502,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 419,
+      "entries": 422,
       "matched_closes": 14,
-      "match_rate": 0.0334,
+      "match_rate": 0.0332,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -1515,7 +1526,7 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 419,
+      "entries": 422,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1526,7 +1537,7 @@
       "beat_close_rate": null,
       "by_sportsbook": {
         "draftkings": {
-          "entries": 313,
+          "entries": 315,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1548,7 +1559,7 @@
           "beat_close_rate": null
         },
         "fanduel": {
-          "entries": 96,
+          "entries": 97,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1583,7 +1594,7 @@
           "beat_close_rate": null
         },
         "PTS": {
-          "entries": 87,
+          "entries": 89,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1594,7 +1605,7 @@
           "beat_close_rate": null
         },
         "REB": {
-          "entries": 84,
+          "entries": 85,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
