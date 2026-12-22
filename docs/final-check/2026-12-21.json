@@ -1611,6 +1611,208 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910167",
+      "tip": "2026-12-22T03:00Z",
+      "teams": {
+        "home": {
+          "id": "13",
+          "code": "LAL",
+          "name": "Los Angeles Lakers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Austin Reaves",
+                "player_id": "1630559",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Matisse Thybulle",
+                "player_id": "1629680",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Luka Dončić",
+                "player_id": "1629029",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jake LaRavia",
+                "player_id": "1631222",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Walker Kessler",
+                "player_id": "1631117",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Austin Reaves",
+              "nba_player_id": "1630559",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Matisse Thybulle",
+              "nba_player_id": "1629680",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Luka Dončić",
+              "nba_player_id": "1629029",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jake LaRavia",
+              "nba_player_id": "1631222",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Walker Kessler",
+              "nba_player_id": "1631117",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "11",
+          "code": "IND",
+          "name": "Indiana Pacers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Aaron Nesmith",
+                "player_id": "1630174",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jalen Slawson",
+                "player_id": "1641771",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Andrew Nembhard",
+                "player_id": "1629614",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Pascal Siakam",
+                "player_id": "1627783",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Ivica Zubac",
+                "player_id": "1627826",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Aaron Nesmith",
+              "nba_player_id": "1630174",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jalen Slawson",
+              "nba_player_id": "1641771",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Andrew Nembhard",
+              "nba_player_id": "1629614",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Pascal Siakam",
+              "nba_player_id": "1627783",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Ivica Zubac",
+              "nba_player_id": "1627826",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-22T02:47:00.627871+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-22T01:51:42.716983+00:00",
+      "warnings": [
+        "LAL injury coverage unverified",
+        "LAL confirmed starter reconciliation requires review",
+        "IND injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
