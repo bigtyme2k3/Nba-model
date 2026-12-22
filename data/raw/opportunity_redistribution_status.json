@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-12-22",
-  "generated_at_utc": "2026-12-22T14:18:51.808484+00:00",
+  "generated_at_utc": "2026-12-22T19:33:48.864691+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 112,
+  "injury_rows": 114,
   "slate_teams": [
     "Dallas Mavericks",
     "Detroit Pistons",
@@ -14,10 +14,10 @@
   ],
   "teams_affected": 5,
   "absences_modeled": 7,
-  "recipient_rows": 47,
+  "recipient_rows": 46,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 72
+  "adjustment_rows": 73
 }

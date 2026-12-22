@@ -1,3 +1,4 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-05,401909452,STATUS_FINAL,True,False,Detroit Pistons,Boston Celtics,103,117,-14,220,28.0,31.0,23.0,21.0,25.0,26.0,38.0,28.0,,,Little Caesars Arena,19033,2026-12-22T17:58:24.936007
-2026-12-05,401909453,STATUS_FINAL,True,False,Portland Trail Blazers,Memphis Grizzlies,88,102,-14,190,23.0,19.0,18.0,28.0,19.0,32.0,23.0,28.0,,,Moda Center,20096,2026-12-22T17:58:24.936027
+2026-12-22,401910169,STATUS_SCHEDULED,False,False,Washington Wizards,Toronto Raptors,0,0,0,0,,,,,,,,,WSH -1.5,221.5,Capital One Arena,0,2026-12-22T19:33:05.983872
+2026-12-22,401910170,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Detroit Pistons,0,0,0,0,,,,,,,,,OKC -1.5,218.5,Paycom Center,0,2026-12-22T19:33:05.983890
+2026-12-22,401910171,STATUS_SCHEDULED,False,False,Golden State Warriors,Dallas Mavericks,0,0,0,0,,,,,,,,,GS -3.5,227.5,Chase Center,0,2026-12-22T19:33:05.983902
