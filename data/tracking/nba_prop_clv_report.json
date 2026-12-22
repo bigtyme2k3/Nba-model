@@ -3,7 +3,7 @@
   "verified_matched_closes": 0,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 465
+    "NO_CAPTURE_FOR_GAME": 475
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
@@ -1271,14 +1271,30 @@
         "portland trail blazers @ brooklyn nets",
         "sacramento kings @ orlando magic"
       ]
+    },
+    "2026-12-22": {
+      "observed_games": 3,
+      "captured_games": 0,
+      "missing_games": [
+        "dallas mavericks @ golden state warriors",
+        "detroit pistons @ oklahoma city thunder",
+        "toronto raptors @ washington wizards"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "dallas mavericks @ golden state warriors",
+        "detroit pistons @ oklahoma city thunder",
+        "toronto raptors @ washington wizards"
+      ]
     }
   },
-  "generated_at_utc": "2026-12-22T08:05:10.921888+00:00",
+  "generated_at_utc": "2026-12-22T15:32:33.699600+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 479,
+  "forward_prop_bets": 489,
   "matched_closes": 14,
-  "match_rate": 0.0292,
+  "match_rate": 0.0286,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -1287,9 +1303,9 @@
   "beat_close_rate": 0.7857,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 340,
+      "entries": 347,
       "matched_closes": 10,
-      "match_rate": 0.0294,
+      "match_rate": 0.0288,
       "avg_line_clv": 0.1,
       "positive_line_clv_rate": 0.1,
       "same_line_price_rows": 8,
@@ -1298,7 +1314,7 @@
       "beat_close_rate": 0.8
     },
     "fanatics": {
-      "entries": 12,
+      "entries": 15,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1322,9 +1338,9 @@
   },
   "by_stat": {
     "AST": {
-      "entries": 149,
+      "entries": 155,
       "matched_closes": 1,
-      "match_rate": 0.0067,
+      "match_rate": 0.0065,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 1,
@@ -1344,9 +1360,9 @@
       "beat_close_rate": 0.5
     },
     "PTS": {
-      "entries": 99,
+      "entries": 103,
       "matched_closes": 3,
-      "match_rate": 0.0303,
+      "match_rate": 0.0291,
       "avg_line_clv": 1.3333,
       "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
@@ -1379,7 +1395,7 @@
   },
   "by_model_artifact": {
     "1b56f899400c78d2cf87c9906dc5ee0e6948aeff78d5cfce6e3e54cb03ac1f18": {
-      "entries": 3,
+      "entries": 13,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1502,9 +1518,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 422,
+      "entries": 432,
       "matched_closes": 14,
-      "match_rate": 0.0332,
+      "match_rate": 0.0324,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -1526,7 +1542,7 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 422,
+      "entries": 432,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1537,7 +1553,7 @@
       "beat_close_rate": null,
       "by_sportsbook": {
         "draftkings": {
-          "entries": 315,
+          "entries": 322,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1548,7 +1564,7 @@
           "beat_close_rate": null
         },
         "fanatics": {
-          "entries": 10,
+          "entries": 13,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1572,7 +1588,7 @@
       },
       "by_stat": {
         "AST": {
-          "entries": 132,
+          "entries": 138,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1594,7 +1610,7 @@
           "beat_close_rate": null
         },
         "PTS": {
-          "entries": 89,
+          "entries": 93,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
