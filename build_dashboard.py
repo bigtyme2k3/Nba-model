@@ -250,9 +250,11 @@ def fallback_html(data_json: str) -> str:
     return (html.replace("__DASHBOARD_CSS__", (source / "style.css").read_text(encoding="utf-8"))
             .replace("__V2_LAB_CSS__", (source / "v2_lab.css").read_text(encoding="utf-8")
                      + "\n" + (source / "consistency.css").read_text(encoding="utf-8"))
+            .replace("__ANALYTICS_CSS__", (source / "analytics.css").read_text(encoding="utf-8"))
             .replace("__LINEMATE_REVIEW_JS__", (source / "linemate_review.js").read_text(encoding="utf-8"))
             .replace("__V2_LAB_JS__", (source / "v2_lab.js").read_text(encoding="utf-8")
                      + "\n" + (source / "consistency.js").read_text(encoding="utf-8"))
+            .replace("__ANALYTICS_JS__", (source / "analytics.js").read_text(encoding="utf-8"))
             .replace("__DASHBOARD_JS__", (source / "app.js").read_text(encoding="utf-8"))
             .replace("__DASHBOARD_DATA__", data_json))
 

@@ -7,7 +7,8 @@
   <meta name="description" content="NBA projections, exact sportsbook quotes, and transparent forward-test results.">
   <title>NBA Model · Daily workspace</title>
   <style>__DASHBOARD_CSS__
-__V2_LAB_CSS__</style>
+__V2_LAB_CSS__
+__ANALYTICS_CSS__</style>
   <script id="dashboard-data">const DATA = __DASHBOARD_DATA__; window.DATA = DATA;</script>
 </head>
 <body>
@@ -26,12 +27,13 @@ __V2_LAB_CSS__</style>
     </header>
     <div id="slate-freshness" class="freshness" role="status"></div>
     <section class="summary-strip" id="summary-strip" aria-label="Slate summary"></section>
-    <nav class="tabs five" aria-label="Dashboard sections" role="tablist">
+    <nav class="tabs six" aria-label="Dashboard sections" role="tablist">
       <button id="tab-today" role="tab" aria-selected="true" aria-controls="view" data-tab="today">Today</button>
       <button id="tab-games" role="tab" aria-selected="false" aria-controls="view" tabindex="-1" data-tab="games">Games</button>
       <button id="tab-props" role="tab" aria-selected="false" aria-controls="view" tabindex="-1" data-tab="props">Props</button>
       <button id="tab-results" role="tab" aria-selected="false" aria-controls="view" tabindex="-1" data-tab="results">Results</button>
       <button id="tab-consistency" role="tab" aria-selected="false" aria-controls="view" tabindex="-1" data-tab="consistency">Consistency</button>
+      <button id="tab-analytics" role="tab" aria-selected="false" aria-controls="view" tabindex="-1" data-tab="analytics">Analytics</button>
     </nav>
     <main id="view" role="tabpanel" aria-labelledby="tab-today" tabindex="0"></main>
     <footer class="footer"><span class="status-dot"></span>Forward testing · All times Eastern<span>Exact sportsbook quotes · Recorded snapshots</span></footer>
@@ -39,6 +41,7 @@ __V2_LAB_CSS__</style>
   <noscript><p class="no-script">Enable JavaScript to view projections and filters. Awaiting today’s predictions if no current slate is published.</p></noscript>
   <script>__LINEMATE_REVIEW_JS__
 __V2_LAB_JS__
+__ANALYTICS_JS__
 __DASHBOARD_JS__</script>
 </body>
 </html>
