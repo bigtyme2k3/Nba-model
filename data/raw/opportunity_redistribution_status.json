@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-12-23",
-  "generated_at_utc": "2026-12-23T14:19:20.664284+00:00",
+  "generated_at_utc": "2026-12-23T19:16:10.183324+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 117,
+  "injury_rows": 123,
   "slate_teams": [
     "Atlanta Hawks",
     "Boston Celtics",
@@ -36,12 +36,12 @@
     "Utah Jazz",
     "Washington Wizards"
   ],
-  "teams_affected": 19,
-  "absences_modeled": 30,
-  "recipient_rows": 179,
+  "teams_affected": 22,
+  "absences_modeled": 31,
+  "recipient_rows": 207,
   "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 275
+  "adjustment_rows": 309
 }
