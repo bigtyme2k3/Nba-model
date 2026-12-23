@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-23T08:05:28.332771Z",
+  "generated_at_utc": "2026-12-23T14:20:48.462787Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -23,7 +23,7 @@
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge (Baseline)",
-      "lag_days": 1
+      "lag_days": 2
     },
     "totals": {
       "name": "totals",
@@ -33,7 +33,7 @@
       "validation": "expanding_whole_date_groups",
       "markets": null,
       "model_name": "Ridge",
-      "lag_days": 1
+      "lag_days": 2
     },
     "props": {
       "name": "props",
@@ -49,14 +49,14 @@
         "threes"
       ],
       "model_name": null,
-      "lag_days": 1
+      "lag_days": 2
     }
   },
   "feature_stores": {
     "player": {
       "status": "READY",
-      "max_game_date": "2026-12-21",
-      "rows": 149348,
+      "max_game_date": "2026-12-22",
+      "rows": 149409,
       "seasons": [
         2021,
         2022,
@@ -68,7 +68,7 @@
     },
     "team": {
       "status": "READY",
-      "max_game_date": "2026-12-21",
+      "max_game_date": "2026-12-22",
       "teams": 30,
       "seasons": [
         2021,
