@@ -1,23 +1,19 @@
 {
   "status": "READY",
   "target_date": "2026-12-22",
-  "generated_at_utc": "2026-12-22T22:52:17.671501+00:00",
+  "generated_at_utc": "2026-12-23T02:22:21.826687+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 116,
+  "injury_rows": 117,
   "slate_teams": [
     "Dallas Mavericks",
-    "Detroit Pistons",
-    "Golden State Warriors",
-    "Oklahoma City Thunder",
-    "Toronto Raptors",
-    "Washington Wizards"
+    "Golden State Warriors"
   ],
-  "teams_affected": 5,
-  "absences_modeled": 11,
-  "recipient_rows": 45,
-  "unallocated_minutes": 0.0,
+  "teams_affected": 2,
+  "absences_modeled": 6,
+  "recipient_rows": 18,
+  "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 72
+  "adjustment_rows": 25
 }
