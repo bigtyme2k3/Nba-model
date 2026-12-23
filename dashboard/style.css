@@ -35,3 +35,21 @@
   .history-section dl{font-size:13px}
   .history-pair{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 }
+
+/* Derived team-score projections and grade diagnostics. */
+.game-team-totals{border-top:1px solid var(--line);margin-top:12px}
+.team-preview-table th:first-child,.team-preview-table td:first-child{width:28%}
+.team-preview-table td:not(:first-child){font-weight:650}
+.history-team-totals,.team-totals-report{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.history-team-totals h4,.team-totals-report h3,.team-phase-card h4{margin:0 0 8px;font-size:14px}
+.history-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.history-team,.team-phase-card{padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.history-team strong{font-size:13px;overflow-wrap:anywhere}
+.history-team dl,.team-phase-card dl{margin:6px 0 0;font-size:12px;font-variant-numeric:tabular-nums}
+.team-phase-card p{margin:4px 0}
+.team-totals-table{min-width:550px}
+.team-totals-table th:first-child,.team-totals-table td:first-child{width:25%}
+@media(max-width:640px){
+  .history-team-grid{grid-template-columns:1fr}
+  .history-team dl,.team-phase-card dl{font-size:13px}
+}

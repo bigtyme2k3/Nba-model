@@ -12,6 +12,7 @@ import pandas as pd
 
 from game_markets import BOOKS, priced_evidence, valid_price
 from teams import normalize_team
+from team_totals import game_team_totals
 from prediction_diagnostics import evaluate_day, evaluate_history
 
 
@@ -166,6 +167,7 @@ def prepare_display(data, raw_dir='data/raw', tracking_dir='data/tracking', proc
             offers = []
         game['market_quotes'] = [q for q in offers if q.get('book_key') in BOOKS and valid_price(q.get('price'))]
         game['display_name'] = name
+        game['team_totals'] = game_team_totals(game)
         game['priced_at'] = raw.get('scraped_at')
         game.pop('props', None)
 

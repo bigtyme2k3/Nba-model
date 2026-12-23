@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {esc,numeric,fmt,odds,timeET,dayLabel,quoteFor,filterProps,groupedQuotes,gameHistory} = require('../dashboard/app.js');
+const {esc,numeric,fmt,odds,timeET,dayLabel,quoteFor,filterProps,groupedQuotes,gameHistory,gameTeamTotals,historyTeamTotals,teamTotalsSummary} = require('../dashboard/app.js');
 assert.equal(timeET('2026-11-11T00:30:00Z'), '7:30 PM ET');
 assert.equal(timeET('2026-07-01T00:30:00Z'), '8:30 PM ET');
 assert.equal(dayLabel('2026-11-10'), 'Tue, Nov 10');
@@ -66,4 +66,28 @@ assert.ok(!escaped.includes('<script>'));
 const limited=gameHistory(Array(61).fill(detroit));
 assert.equal((limited.match(/class="history-card"/g)||[]).length,60);
 assert.match(limited,/Showing the latest 60 records/);
-console.log('Dashboard client assertions passed (including game results history)');
+const daily={away:{abbr:'DET'},home:{abbr:'OKC'},team_totals:{model:{away:110.2,home:111.8},market_implied:{away:108.56,home:110.06}}};
+const dailyMarkup=gameTeamTotals(daily);
+assert.match(dailyMarkup,/<td>DET<\/td><td>110.2<\/td><td>108.56<\/td>/);
+assert.match(dailyMarkup,/<td>OKC<\/td><td>111.8<\/td><td>110.06<\/td>/);
+assert.match(dailyMarkup,/not direct team-total quotes/);
+assert.match(gameTeamTotals({...daily,team_totals:{model:daily.team_totals.model}}),/<td>DET<\/td><td>110.2<\/td><td>—<\/td>/);
+const bySide={away:{team:'Detroit Pistons',model:110.2,market_implied:108.56,actual:127,model_error:16.8,market_error:18.44},
+              home:{team:'Oklahoma City Thunder',model:111.8,market_implied:110.06,actual:117,model_error:5.2,market_error:6.94}};
+const teamHistory=gameHistory([{...detroit,team_totals:bySide}]);
+assert.ok(teamHistory.includes(pair('Actual points','127')));
+assert.ok(teamHistory.includes(pair('Model error','16.8 pts')));
+assert.ok(teamHistory.includes(pair('Implied market error','18.44 pts')));
+assert.equal(historyTeamTotals(null),'');
+assert.match(teamTotalsSummary({}),/Awaiting the next/);
+const metric={team_games:2,dates:1,model_mae:11,matched_team_games:1,matched_model_mae:5.2,market_implied_mae:6.94,
+              directions_graded:1,directions_correct:1,direction_rate:1,by_venue:{away:{team_games:1,matched_team_games:0}}};
+const summary=teamTotalsSummary({first_date:'2026-12-22',latest_date:'2026-12-22',phases:{EARLY:metric,ADJUSTED:metric}});
+assert.ok(summary.includes(pair('Model MAE (all)','11')));
+assert.ok(summary.includes(pair('Matched team scores','1')));
+assert.ok(summary.includes(pair('Model MAE (matched)','5.2')));
+assert.ok(summary.includes(pair('Implied market MAE','6.94')));
+assert.match(summary,/not direct sportsbook team-total lines or closing quotes/);
+assert.match(summary,/Home \/ away accuracy/);
+assert.match(summary,/opponent scoring defense/);
+console.log('Dashboard client assertions passed (game results and derived team totals)');

@@ -28,6 +28,7 @@ import pandas as pd
 
 from data_bets_report import decimal, opposite_from_pair
 from teams import normalize_team
+from team_totals import phase_team_totals
 
 LEDGER = Path("data/history/nba_forward_predictions.jsonl")
 SCORES = Path("data/raw/scores.csv")
@@ -92,7 +93,8 @@ def phase_records(fin: dict, path=GAME_PHASES) -> dict:
     out = {}
     graded = {}
     history = []
-    for r in rows:
+    out["team_totals"], team_details = phase_team_totals(rows, fin, SEASON_START)
+    for i, r in enumerate(rows):
         k = _key(r["date"], r["away"], r["home"])
         if k not in fin:
             continue
@@ -115,6 +117,8 @@ def phase_records(fin: dict, path=GAME_PHASES) -> dict:
                         "home_margin": margin, "market_home_line": line, "pred_total": r.get("pred_total"),
                         "total": total, "market_total": r.get("market_total"), "winner_right": g["winner"],
                         "ats_right": g.get("ats"), "ou_right": g.get("ou")})
+        if i in team_details:
+            history[-1]["team_totals"] = team_details[i]
         graded.setdefault(("pair", r["date"], r["game"]), {})[r["phase"]] = r
     for phase in ("EARLY", "ADJUSTED"):
         gs = graded.get(phase, [])
