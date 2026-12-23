@@ -1,12 +1,12 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-14,401910104,STATUS_FINAL,True,False,Charlotte Hornets,Toronto Raptors,110,99,11,209,23.0,30.0,29.0,28.0,28.0,21.0,29.0,21.0,,,Spectrum Center,16574,2026-12-19T13:49:05.218986
-2026-12-14,401910105,STATUS_FINAL,True,False,Detroit Pistons,Brooklyn Nets,106,108,-2,214,28.0,24.0,29.0,25.0,22.0,30.0,25.0,31.0,,,Little Caesars Arena,18962,2026-12-19T13:49:05.219010
-2026-12-14,401910106,STATUS_FINAL,True,False,Orlando Magic,Philadelphia 76ers,133,101,32,234,34.0,34.0,33.0,32.0,29.0,23.0,23.0,26.0,,,Kia Center,18846,2026-12-19T13:49:05.219023
-2026-12-14,401910107,STATUS_FINAL,True,False,Boston Celtics,Washington Wizards,134,103,31,237,40.0,31.0,33.0,30.0,22.0,25.0,29.0,27.0,,,TD Garden,19156,2026-12-19T13:49:05.219036
-2026-12-14,401910108,STATUS_FINAL,True,False,Chicago Bulls,Miami Heat,120,125,-5,245,33.0,24.0,34.0,29.0,27.0,47.0,28.0,23.0,,,United Center,18274,2026-12-19T13:49:05.219047
-2026-12-14,401910109,STATUS_FINAL,True,False,Dallas Mavericks,Milwaukee Bucks,119,104,15,223,20.0,28.0,40.0,31.0,26.0,26.0,24.0,28.0,,,American Airlines Center,19235,2026-12-19T13:49:05.219058
-2026-12-14,401910110,STATUS_FINAL,True,False,Memphis Grizzlies,Golden State Warriors,135,129,6,264,43.0,24.0,34.0,34.0,34.0,29.0,35.0,31.0,,,FedExForum,15573,2026-12-19T13:49:05.219069
-2026-12-14,401910111,STATUS_FINAL,True,False,Houston Rockets,New York Knicks,107,113,-6,220,24.0,32.0,23.0,28.0,31.0,24.0,37.0,21.0,,,Toyota Center (Houston),18055,2026-12-19T13:49:05.219090
-2026-12-14,401910112,STATUS_FINAL,True,False,Phoenix Suns,Atlanta Hawks,124,106,18,230,29.0,35.0,37.0,23.0,31.0,27.0,23.0,25.0,,,Mortgage Matchup Center,17071,2026-12-19T13:49:05.219103
-2026-12-14,401910113,STATUS_FINAL,True,False,Utah Jazz,Minnesota Timberwolves,115,119,-4,234,23.0,19.0,37.0,36.0,35.0,26.0,27.0,31.0,,,Delta Center,17867,2026-12-19T13:49:05.219114
-2026-12-14,401910114,STATUS_FINAL,True,False,Los Angeles Lakers,New Orleans Pelicans,111,103,8,214,28.0,29.0,22.0,32.0,30.0,25.0,26.0,22.0,,,crypto.com Arena,18717,2026-12-19T13:49:05.219124
+2026-12-14,401910104,STATUS_FINAL,True,False,Charlotte Hornets,Toronto Raptors,110,99,11,209,23.0,30.0,29.0,28.0,28.0,21.0,29.0,21.0,,,Spectrum Center,16574,2026-12-23T17:53:58.861884
+2026-12-14,401910105,STATUS_FINAL,True,False,Detroit Pistons,Brooklyn Nets,106,108,-2,214,28.0,24.0,29.0,25.0,22.0,30.0,25.0,31.0,,,Little Caesars Arena,18962,2026-12-23T17:53:58.861902
+2026-12-14,401910106,STATUS_FINAL,True,False,Orlando Magic,Philadelphia 76ers,133,101,32,234,34.0,34.0,33.0,32.0,29.0,23.0,23.0,26.0,,,Kia Center,18846,2026-12-23T17:53:58.861914
+2026-12-14,401910107,STATUS_FINAL,True,False,Boston Celtics,Washington Wizards,134,103,31,237,40.0,31.0,33.0,30.0,22.0,25.0,29.0,27.0,,,TD Garden,19156,2026-12-23T17:53:58.861923
+2026-12-14,401910108,STATUS_FINAL,True,False,Chicago Bulls,Miami Heat,120,125,-5,245,33.0,24.0,34.0,29.0,27.0,47.0,28.0,23.0,,,United Center,18274,2026-12-23T17:53:58.861933
+2026-12-14,401910109,STATUS_FINAL,True,False,Dallas Mavericks,Milwaukee Bucks,119,104,15,223,20.0,28.0,40.0,31.0,26.0,26.0,24.0,28.0,,,American Airlines Center,19235,2026-12-23T17:53:58.861963
+2026-12-14,401910110,STATUS_FINAL,True,False,Memphis Grizzlies,Golden State Warriors,135,129,6,264,43.0,24.0,34.0,34.0,34.0,29.0,35.0,31.0,,,FedExForum,15573,2026-12-23T17:53:58.861974
+2026-12-14,401910111,STATUS_FINAL,True,False,Houston Rockets,New York Knicks,107,113,-6,220,24.0,32.0,23.0,28.0,31.0,24.0,37.0,21.0,,,Toyota Center (Houston),18055,2026-12-23T17:53:58.861991
+2026-12-14,401910112,STATUS_FINAL,True,False,Phoenix Suns,Atlanta Hawks,124,106,18,230,29.0,35.0,37.0,23.0,31.0,27.0,23.0,25.0,,,Mortgage Matchup Center,17071,2026-12-23T17:53:58.862000
+2026-12-14,401910113,STATUS_FINAL,True,False,Utah Jazz,Minnesota Timberwolves,115,119,-4,234,23.0,19.0,37.0,36.0,35.0,26.0,27.0,31.0,,,Delta Center,17867,2026-12-23T17:53:58.862008
+2026-12-14,401910114,STATUS_FINAL,True,False,Los Angeles Lakers,New Orleans Pelicans,111,103,8,214,28.0,29.0,22.0,32.0,30.0,25.0,26.0,22.0,,,crypto.com Arena,18717,2026-12-23T17:53:58.862015
