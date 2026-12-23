@@ -201,6 +201,117 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910171",
+      "tip": "2026-12-23T03:30Z",
+      "teams": {
+        "home": {
+          "id": "9",
+          "code": "GSW",
+          "name": "Golden State Warriors",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "EXPECTED_OR_PARTIAL",
+            "players": [
+              {
+                "name": "Brandin Podziemski",
+                "player_id": "1641764",
+                "position": "SG",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Gui Santos",
+                "player_id": "1630611",
+                "position": "SF",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Brandon Williams",
+                "player_id": "1630314",
+                "position": "PG",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Yaxel Lendeborg",
+                "player_id": "1642865",
+                "position": "PF",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Charles Bassey",
+                "player_id": "1629646",
+                "position": "C",
+                "status": "EXPECTED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": []
+        },
+        "away": {
+          "id": "6",
+          "code": "DAL",
+          "name": "Dallas Mavericks",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "EXPECTED_OR_PARTIAL",
+            "players": [
+              {
+                "name": "Caleb Martin",
+                "player_id": "1628997",
+                "position": "SG",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Zaccharie Risacher",
+                "player_id": "1642258",
+                "position": "SF",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Cooper Flagg",
+                "player_id": "1642843",
+                "position": "PG",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Morez Johnson Jr.",
+                "player_id": "1643516",
+                "position": "PF",
+                "status": "EXPECTED"
+              },
+              {
+                "name": "Daniel Gafford",
+                "player_id": "1629655",
+                "position": "C",
+                "status": "EXPECTED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": []
+        }
+      },
+      "checked_at_utc": "2026-12-23T03:17:00.589536+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-23T02:22:07.704803+00:00",
+      "warnings": [
+        "GSW injury coverage unverified",
+        "GSW starting five not confirmed",
+        "DAL injury coverage unverified",
+        "DAL starting five not confirmed"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
