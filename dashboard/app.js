@@ -47,8 +47,30 @@
     }
     return [...grouped.values()].sort((a,b)=>String(a.book_key).localeCompare(String(b.book_key))||a.line-b.line);
   };
+  const badge=(text,kind='')=>`<span class="badge ${kind}">${esc(text)}</span>`;
+  // Phase history uses the archived market line from that pass, not a closing quote.
+  const resultMark = v => v===true?badge('Correct ✓','bet'):v===false?badge('Incorrect ✗','warning'):badge('Not graded');
+  const winnerBy = (team,margin) => numeric(margin)&&team?`${team} by ${fmt(Math.abs(Number(margin)),2)}`:'—';
+  const historyLine = (label,value) => `<div class="history-pair"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+  const historySection = (label,right,lines) => `<section class="history-section"><div class="history-section-head"><h4>${esc(label)}</h4>${resultMark(right)}</div><dl>${lines.join('')}</dl></section>`;
+  function gameHistory(rows) {
+    if(!rows||!rows.length) return '';
+    const body=rows.slice(0,60).map(r=>{
+      const [away,home]=String(r.game||'').split(' @ ');
+      const homeLine=numeric(r.market_home_line)?Number(r.market_home_line):null;
+      const modelMargin=numeric(r.pred_home_margin)?Number(r.pred_home_margin):null;
+      const atsDelta=modelMargin!==null&&homeLine!==null?modelMargin+homeLine:null;
+      const atsSide=atsDelta===null||!away||!home?'—':atsDelta===0?'No lean':atsDelta>0?`${home} ${signed(homeLine,2)}`:`${away} ${signed(-homeLine,2)}`;
+      const totalDelta=numeric(r.pred_total)&&numeric(r.market_total)?Number(r.pred_total)-Number(r.market_total):null;
+      const totalSide=totalDelta===null?'—':totalDelta>0?'Over':totalDelta<0?'Under':'No lean';
+      const totalError=value=>numeric(value)&&numeric(r.total)?fmt(Math.abs(Number(value)-Number(r.total)),2)+' pts':'—';
+      const phase=r.phase==='EARLY'?'Early':r.phase==='ADJUSTED'?'Adjusted':r.phase||'Unknown phase';
+      return `<article class="history-card"><header class="history-card-head"><strong>${esc(r.game)}</strong><span class="small muted">${esc(dayLabel(r.date))} · ${esc(phase)}</span></header><div class="history-sections">${historySection('Winner',r.winner_right,[historyLine('Model',winnerBy(r.pred_winner,r.pred_home_margin)),historyLine('Final',winnerBy(r.winner,r.home_margin))])}${historySection('Spread',r.ats_right,[historyLine('Recorded home line',homeLine!==null?signed(homeLine,2):'—'),historyLine('Model ATS side',atsSide)])}${historySection('Total',r.ou_right,[historyLine('Model total',fmt(r.pred_total,2)),historyLine('Recorded market total',fmt(r.market_total,2)),historyLine('Actual total',fmt(r.total,0)),historyLine('Model direction',totalSide),historyLine('Model error',totalError(r.pred_total)),historyLine('Market error',totalError(r.market_total))])}</div></article>`;
+    }).join('');
+    return `<details class="details-link game-history"><summary>Graded game predictions (${fmt(rows.length,0)})</summary><p class="small muted">Recorded market lines are from each prediction phase, not verified closing lines. Spreads are shown from the home team's perspective (the second team listed). Grades use the recorded line; error is the absolute difference from the final total.${rows.length>60?' Showing the latest 60 records.':''}</p><div class="history-list">${body}</div></details>`;
+  }
   if(typeof module!=='undefined' && module.exports) {
-    module.exports={esc,numeric,fmt,signed,odds,pct,timeET,dayLabel,quoteFor,filterProps,groupedQuotes};
+    module.exports={esc,numeric,fmt,signed,odds,pct,timeET,dayLabel,quoteFor,filterProps,groupedQuotes,gameHistory};
     return;
   }
 
@@ -56,7 +78,6 @@
   const state={tab:'today',filters:{search:'',game:'',stat:'',book:'',direction:'',decision:'',sort:'player'},limit:25,game:'',resultDate:'',resultBook:'',resultOutcome:''};
   const view=document.getElementById('view');
   const button=(text,action,extra='',primary=false)=>`<button type="button" class="button ${primary?'primary':''}" data-action="${esc(action)}" ${extra}>${esc(text)}</button>`;
-  const badge=(text,kind='')=>`<span class="badge ${kind}">${esc(text)}</span>`;
   const heading=(title,subtitle='',aside='')=>`<div class="page-heading"><div><h1>${esc(title)}</h1>${subtitle?`<p class="subtitle">${esc(subtitle)}</p>`:''}</div>${aside}</div>`;
   const empty=(title,message,action='')=>`<div class="empty-state"><h2>${esc(title)}</h2><p>${esc(message)}</p>${action}</div>`;
   const metric=(label,value,accent=false)=>`<div><span class="metric-label">${esc(label)}</span><span class="metric-value ${accent?'accent':''}">${esc(value)}</span></div>`;
@@ -217,12 +238,6 @@
   function pickRecord(r) {
     if(!r||!r.bets) return null;
     return [esc(fmt(r.bets,0)),esc(`${r.model_wins}–${r.model_losses}`),esc(pct(r.model_win_rate)),`${esc(signed(r.follow_units,1))}u<br><span class="small muted" style="white-space:nowrap">${esc(signed(r.follow_roi*100,1))}%</span>`,`${esc(signed(r.fade_units,1))}u<br><span class="small muted" style="white-space:nowrap">${esc(signed(r.fade_roi*100,1))}%</span>`];
-  }
-  function gameHistory(rows) {
-    if(!rows||!rows.length) return '';
-    const mark=(label,v)=>v===true?badge(label+' ✓','bet'):v===false?badge(label+' ✗','warning'):'';
-    const body=rows.slice(0,60).map(r=>`<tr><td><strong>${esc(r.game)}</strong><br><span class="small muted">${esc(dayLabel(r.date))} · ${esc(r.phase==='EARLY'?'Early':'Adjusted')}</span></td><td>Model ${esc(r.pred_winner)} by ${esc(fmt(Math.abs(r.pred_home_margin)))}<br><span class="small muted">Won: ${esc(r.winner)} · line ${esc(signed(r.market_home_line,1))} · total ${esc(fmt(r.pred_total))} vs ${esc(fmt(r.market_total))}, actual ${esc(fmt(r.total,0))}</span></td><td>${mark('Winner',r.winner_right)}<br>${mark('Spread',r.ats_right)}<br>${mark('Total',r.ou_right)}</td></tr>`).join('');
-    return `<details class="details-link"><summary>Graded game predictions (${fmt(rows.length,0)})</summary><div class="table-wrap"><table class="quote-table"><thead><tr><th>Game</th><th>Prediction</th><th>Result</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
   function phaseTable(P) {
     if(!P||!(P.EARLY?.games||P.ADJUSTED?.games)) return '<p class="small muted">Early (morning) and adjusted (after the injury report) game predictions are graded separately once both have been recorded.</p>';
