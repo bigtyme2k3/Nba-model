@@ -74,15 +74,17 @@
   function rating(pts,poss){return num(pts)&&num(poss)&&poss>0?100*pts/poss:null;}
   function wowySummary(data,team,recipient,donor){
     const blank=()=>({games:0,minutes:0,pts:0,ast:0,reb:0,threes:0,ptsN:0,astN:0,rebN:0,threesN:0,ptsMin:0,astMin:0,rebMin:0,threesMin:0,teamPts:0,teamAllowed:0,ownPoss:0,oppPoss:0,teamN:0});
-    const groups={with:blank(),without:blank()};let unresolved=0,incomplete=0;
-    if(!recipient||!donor||recipient===donor)return {groups,unresolved,incomplete};
+    const groups={with:blank(),without:blank()};let unresolved=0,incomplete=0,injuryOut=0;
+    if(!recipient||!donor||recipient===donor)return {groups,unresolved,incomplete,injuryOut};
     for(const g of data?.games||[]){
       if(g[2]!==team||!Array.isArray(g[9]))continue;
       const p=g[9].find(r=>r[0]===recipient),d=g[9].find(r=>r[0]===donor);
       if(!p||p[1]!=='P'||!num(p[2])||p[2]<=0)continue;
       if(g[8]!==1){incomplete++;continue;}
-      const group=d?.[1]==='P'&&num(d[2])&&d[2]>0?'with':d&&['D','Z'].includes(d[1])?'without':null;
+      // O = absent from the box score and listed Out on that day's injury report.
+      const group=d?.[1]==='P'&&num(d[2])&&d[2]>0?'with':d&&['D','Z','O'].includes(d[1])?'without':null;
       if(!group){unresolved++;continue;}
+      if(d[1]==='O')injuryOut++;
       const a=groups[group];a.games++;a.minutes+=p[2];
       for(const [i,k] of [[3,'pts'],[4,'ast'],[5,'reb'],[6,'threes']]){
         if(num(p[i])){a[k]+=p[i];a[k+'N']++;a[k+'Min']+=p[2];}
@@ -95,7 +97,7 @@
       for(const k of ['pts','ast','reb','threes'])a[k+'36']=a[k+'Min']>0?36*a[k]/a[k+'Min']:null;
       a.off=rating(a.teamPts,a.ownPoss);a.def=rating(a.teamAllowed,a.oppPoss);
     }
-    return {groups,unresolved,incomplete};
+    return {groups,unresolved,incomplete,injuryOut};
   }
   if(typeof module!=='undefined'&&module.exports){module.exports={esc,dateOK,partitionName,validateManifest,validatePartition,rankRows,visibleRows,wowySummary,unitValue};return;}
   const state={scope:'player',season:null,phase:'regular',window:'season',metric:'pts_pg',direction:'desc',search:'',team:'',minGames:10,minMinutes:100,minExposure:0,limit:30,selected:'',donor:'',showWow:false};
@@ -220,7 +222,7 @@
       const stats=['pts','ast','reb','three_pm','minutes'],names={pts:'Points',ast:'Assists',reb:'Rebounds',three_pm:'Threes',minutes:'Minutes'};
       consistency=`<h3>Season consistency</h3><p class="an-note">Same season and phase; CV is sample SD divided by mean, shown as a percentage.</p><div class="an-table-wrap"><table class="an-log"><thead><tr><th>Stat</th><th>GP</th><th>Median</th><th>SD</th><th>IQR</th><th>CV</th></tr></thead><tbody>${stats.map(k=>{const a=row.consistency[k]||[];return `<tr><th scope="row">${esc(names[k])}</th><td>${fmt(a[0],0)}</td><td>${fmt(a[3])}</td><td>${fmt(a[1])}</td><td>${fmt(a[4])}</td><td>${num(a[2])?fmt(100*a[2],1)+'%':'—'}</td></tr>`}).join('')}</tbody></table></div>`;
     }
-    const ww=state.scope==='player'?`<section class="an-wowy"><h3>With / without teammate</h3><p class="an-note">Descriptive game-level comparison using recorded played and DNP / zero-minute roster records. Not shared-floor on/off, injury causality or W1 forecasts.</p><button type="button" class="button" data-an-action="wowy">${state.showWow?'Hide comparison':'Explore teammate comparison'}</button><div id="an-wowy-body"></div></section>`:'';
+    const ww=state.scope==='player'?`<section class="an-wowy"><h3>With / without teammate</h3><p class="an-note">Descriptive game-level comparison using recorded played and DNP / zero-minute roster records, plus injury-report absences (not in the box score, listed Out that day). Not shared-floor on/off, injury causality or W1 forecasts.</p><button type="button" class="button" data-an-action="wowy">${state.showWow?'Hide comparison':'Explore teammate comparison'}</button><div id="an-wowy-body"></div></section>`:'';
     el.innerHTML=`<div class="panel an-detail-panel"><div class="an-detail-title"><div><span class="an-label">${esc(seasonLabel(state.season))} · ${esc(phaseLabel(state.phase))}</span><h2>${esc(row.name)}</h2>${state.scope==='player'?`<p class="subtitle">${esc(row.team)}</p>`:''}</div><button type="button" class="button ghost" data-an-action="close-detail">Close</button></div><h3>${esc(m.label)} · window comparison</h3><div class="an-window-grid">${windows}</div><h3>Recent actual games</h3><div class="an-table-wrap"><table class="an-log"><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th>${headers.map(k=>`<th scope="col">${esc(logLabel(k))}</th>`).join('')}</tr></thead><tbody>${row.recent.slice().reverse().map(g=>`<tr><td>${esc(g[0].slice(5))}</td><td>${esc(g[1])}</td>${headers.map((k,j)=>`<td>${k.endsWith('pct')&&num(g[j+2])?fmt(g[j+2],1)+'%':fmt(g[j+2],1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${consistency}${ww}</div>`;
     if(state.showWow)renderWow();
   }
@@ -241,7 +243,7 @@
     if(!peers.some(p=>p.player_id===state.donor))state.donor='';
     const s=wowySummary(wowy,r.team_id,r.player_id,state.donor),a=s.groups.with,b=s.groups.without;
     const lines=[['Games','games',0],['Minutes','minutes',0],['Points / 36','pts36',2],['Assists / 36','ast36',2],['Rebounds / 36','reb36',2],['Threes / 36','threes36',2],['Team offensive rating','off',1],['Team defensive rating','def',1]];
-    box.innerHTML=`<label class="an-donor">Teammate<select id="an-donor">${option('','Choose a teammate',state.donor)}${peers.map(p=>option(p.player_id,p.name,state.donor)).join('')}</select></label>${state.donor?`<div class="an-table-wrap"><table class="an-log an-wowy-table"><thead><tr><th>Observed</th><th>With</th><th>Without</th><th>Difference*</th></tr></thead><tbody>${lines.map(([l,k,d])=>`<tr><th scope="row">${esc(l)}</th><td>${fmt(a[k],d)}</td><td>${fmt(b[k],d)}</td><td>${k==='games'||k==='minutes'?'—':num(a[k])&&num(b[k])?esc(signed(b[k]-a[k],d)):'—'}</td></tr>`).join('')}</tbody></table></div><p class="an-note">*Without minus with. ${fmt(s.unresolved,0)} recipient games omitted because teammate status was not resolved; ${fmt(s.incomplete,0)} incomplete roster contexts omitted. Team ratings use ${a.teamN} with / ${b.teamN} without games. ${a.games<3||b.games<3?'Small sample: fewer than 3 games in at least one group. ':''}Player rates pool actual minutes with known stat counts. No sample shrinkage or predictive claim.</p>`:'<p class="an-note">Choose a teammate to compare recorded games in this team stint, season and phase.</p>'}`;
+    box.innerHTML=`<label class="an-donor">Teammate<select id="an-donor">${option('','Choose a teammate',state.donor)}${peers.map(p=>option(p.player_id,p.name,state.donor)).join('')}</select></label>${state.donor?`<div class="an-table-wrap"><table class="an-log an-wowy-table"><thead><tr><th>Observed</th><th>With</th><th>Without</th><th>Difference*</th></tr></thead><tbody>${lines.map(([l,k,d])=>`<tr><th scope="row">${esc(l)}</th><td>${fmt(a[k],d)}</td><td>${fmt(b[k],d)}</td><td>${k==='games'||k==='minutes'?'—':num(a[k])&&num(b[k])?esc(signed(b[k]-a[k],d)):'—'}</td></tr>`).join('')}</tbody></table></div><p class="an-note">*Without minus with. ${s.injuryOut?`${fmt(s.injuryOut,0)} of ${fmt(b.games,0)} without games come from injury reports (not in the box score, listed Out that day), not box-score DNPs. `:''}${fmt(s.unresolved,0)} recipient games omitted because teammate status was not resolved; ${fmt(s.incomplete,0)} incomplete roster contexts omitted. Team ratings use ${a.teamN} with / ${b.teamN} without games. ${a.games<3||b.games<3?'Small sample: fewer than 3 games in at least one group. ':''}Player rates pool actual minutes with known stat counts. No sample shrinkage or predictive claim.</p>`:'<p class="an-note">Choose a teammate to compare recorded games in this team stint, season and phase.</p>'}`;
   }
   function resetPartition(){
     state.team='';state.search='';state.limit=30;state.selected='';state.donor='';state.showWow=false;chooseDefaults();load();

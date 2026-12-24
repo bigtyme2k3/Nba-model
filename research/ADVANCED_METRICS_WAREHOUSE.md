@@ -19,6 +19,10 @@ Player rows are linked using game ID, team abbreviation/side, normalized team na
 
 The archived game summaries and boxes are related sources, not statistically independent data feeds. The initial current-season check against `scores.csv` found zero score mismatches among 386 matched finals; 52 archived current games lacked a unique final score in that separate file. This supplementary check is not a database eligibility dependency. All input file Git blob hashes and SHA-256 digests are recorded.
 
+### Injury-report absences
+
+Box scores usually omit players who were injured, so a teammate comparison could not tell "out" from "unknown". When the dated daily reports `data/raw/injuries_YYYY-MM-DD.csv` exist (current season only), the build adds an `injury_out` appearance only if every check passes: the row is Out (`status` Out, `severity` OUT, `is_out` true); it was scraped within one day of its `game_date`; the date is before the cutoff; the name normalizes to exactly one player ID among that season's box-score appearances; the player's nearest appearances before and after the date are for the same team (trade windows are skipped; one side is enough when the other does not exist); that team has exactly one accepted game that day; and the box score has no record of the player in that game. A box-score record always wins: players listed Out who actually played stay `played` and are counted. Reports carry no team or player ID, so these rows are a labelled reconstruction, never a DNP, and they do not alter played-game metrics, profiles or consistency. Every outcome is counted in `exclusions` under source `injury_reports`; `--no-injuries` disables the step. The Dec 23 build added 1,510 absences for 237 players (2026–27 regular season), with 25 Out-but-played conflicts, 38 trade-window skips, 1,312 unmatched names (mostly players without a box-score appearance this season) and 1,599 reports on dates the team did not play.
+
 ## Formula and output contracts
 
 `metric_catalog` provides the formula, units, and whether each of the 120 metric definitions is estimated. Percent values are on the 0–100 scale (not fractions); eFG% can exceed 100 for some small samples. No ratio is imputed when denominator exposure is zero. Profiles pool numerator and denominator counts, not per-game percentages. Zero-denominator games with known counts still contribute to a pooled ratio (e.g. assists with zero turnovers). Report observed games and total denominator exposure. For net rating the two ratios are pooled independently from matched rows and subtracted; reported exposure is the own-possession denominator. Team vs opponent ratings, turn rates, Four Factors, shot mix and production are deterministic. Box-estimated usage, assists and rebound opportunities assume team event exposure proportional to minutes; impossible on-floor exposure estimates are suppressed rather than capped. These estimates are not tracking or exact on-court stats.
@@ -36,7 +40,8 @@ No true possession-level lineup, potential assists, touches, drives, defender di
 |---|---|
 | `team_game` | Actual final team-game counts, paired opponent counts and 56 descriptive metrics |
 | `player_game` | Actual played player-game counts and 64 descriptive metrics |
-| `player_appearance` | Source roster appearances, DNP, zero minutes and unknown |
+| `player_appearance` | Source roster appearances, DNP, zero minutes and unknown; `injury_out` rows from injury reports |
+| `injury_absence` | Evidence for each `injury_out` row: report name, status, type, scrape time and file |
 | `metric_catalog` | Definitions, units, formula and estimation flag by scope |
 | `profile_index` | As-of date, season, phase, team/player ID, last date, games/minutes |
 | `profile_metric` | Season-to-date, last 5 and last 10 pooled metrics with observed games/exposure |

@@ -5,7 +5,8 @@ Props, Results and Consistency retain their existing inputs and behavior. This
 is not another model; no prediction, betting threshold, collector, training or
 scheduled refresh is changed. The initial snapshot covers completed archived
 games strictly before 2026-12-23, pinned to
-`edda43e1c26d19c7017107d7ea2c54a2e78711b2`. Historical date filtering does not
+`e15e1efa52d3fa23c8a6500bb40a010e3707fc16` (re-exported with injury-report
+absences; profiles are unchanged from the first export at `edda43e`). Historical date filtering does not
 prove first-observed/as-known availability; never use this snapshot as a
 prospective feature set.
 
@@ -20,7 +21,11 @@ prospective feature set.
   player detail includes season consistency measures.
 - The teammate explorer compares games in which a recipient played and a
   donor explicitly played or had a DNP/zero-minute appearance. An unknown or
-  absent roster record is not a DNP. Incomplete roster contexts are excluded.
+  absent roster record is not a DNP. Box scores often omit injured players;
+  those games count as *without* only when the warehouse matched that day's
+  OUT injury report to the donor (status code `O`), and the footnote states how
+  many without games come from injury reports. Incomplete roster contexts are
+  excluded.
   Rates pool actual known-stat minutes; team ratings pool team possessions.
   These are descriptive game-level splits, not shared-floor lineup on/off,
   causal injury effects, shrinkage, or W1 forecasts.

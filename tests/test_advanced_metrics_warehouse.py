@@ -108,4 +108,51 @@ class TestMetrics(unittest.TestCase):
                 self.assertEqual(c.execute("SELECT COUNT(*) FROM player_game WHERE game_score_pg IS NOT NULL").fetchone()[0],0)
             with self.assertRaises(FileExistsError):w.build(raw,db,"2026-12-23","fixture",(),2026)
             with self.assertRaises(ValueError):w.build(raw,raw/"should_not_write.sqlite","2026-12-23","fixture",(),2026)
+class TestInjuryReconciliation(unittest.TestCase):
+    def db(self):
+        con=sqlite3.connect(":memory:");tc,pc=w.setup(con)
+        def game(gid,day,tid,name,ab):
+            return {"game_id":gid,"game_date":day,"season":2026,"phase":"regular","source":"fixture","team_id":tid,"team":name,"team_abbr":ab,"home_away":"home","opponent_id":"9","opponent":"Other","pts":100,"opp_pts":90,"poss":100,"opp_poss":100}
+        rows=[game(f"g{i}",f"2026-12-{10+i:02d}","1","Phoenix Suns","PHX") for i in range(1,6)]+[game("t6","2026-12-16","2","Boston Celtics","BOS")]
+        w.write_games(con,"team_game",rows,tc,w.TEAM_METRICS)
+        app=lambda gid,day,tid,p,n,a:(gid,day,2026,"regular","fixture",tid,p,n,a,None)
+        con.executemany("INSERT INTO player_appearance VALUES (?,?,?,?,?,?,?,?,?,?)",[
+            app("g1","2026-12-11","1","b1","Dillon Brooks","played"),app("g4","2026-12-14","1","b1","Dillon Brooks","played"),
+            app("g1","2026-12-11","1","t1","Traded Guy","played"),app("t6","2026-12-16","2","t1","Traded Guy","played"),
+            app("g1","2026-12-11","1","x1","Same Name","played"),app("g1","2026-12-11","1","x2","Same-Name","played"),
+            app("g3","2026-12-13","1","d1","Bench Player","did_not_play"),app("g1","2026-12-11","1","d1","Bench Player","played")])
+        return con
+    def rep(self,day,name,**k):
+        return {"game_date":day,"player":name,"team":"","status":"Out","injury_type":"INJURY_STATUS_OUT","scraped_at":day+"T23:00:00+00:00","report_file":f"injuries_{day}.csv",**k}
+    def test_fills_only_box_score_gaps(self):
+        con=self.db();ex=Counter()
+        reports=[self.rep("2026-12-12","Dillon Brooks"),self.rep("2026-12-13","Dillon Brooks"),self.rep("2026-12-11","Dillon Brooks"),
+                 self.rep("2026-12-12","Traded Guy"),self.rep("2026-12-12","Same Name"),self.rep("2026-12-12","Nobody Here"),
+                 self.rep("2026-12-13","Bench Player"),self.rep("2026-12-20","Dillon Brooks"),self.rep("2026-12-15","Dillon Brooks"),
+                 self.rep("2026-12-12","Dillon Brooks",team="BOS")]
+        self.assertEqual(w.reconcile_injuries(con,reports[:-1],ex),3)
+        got=con.execute("SELECT game_id,player_id,team_id,reported_minutes FROM player_appearance WHERE appearance='injury_out' ORDER BY game_id").fetchall()
+        # Dec 15 has no later appearance; the earlier Suns stint still identifies the team.
+        self.assertEqual(got,[("g2","b1","1",None),("g3","b1","1",None),("g5","b1","1",None)])
+        self.assertEqual(ex["injury_out_but_box_played"],1);self.assertEqual(ex["injury_team_ambiguous"],1)
+        self.assertEqual(ex["injury_name_ambiguous"],1);self.assertEqual(ex["injury_name_unmatched"],1)
+        self.assertEqual(ex["injury_already_in_box"],1);self.assertEqual(ex["injury_no_team_game"],1)
+        self.assertEqual(con.execute("SELECT appearance FROM player_appearance WHERE game_id='g1' AND player_id='b1'").fetchone(),("played",))
+        self.assertEqual(con.execute("SELECT COUNT(*) FROM injury_absence").fetchone(),(len(got),))
+        ex2=Counter();con2=self.db();w.reconcile_injuries(con2,reports[-1:],ex2)
+        self.assertEqual(ex2["injury_team_conflict"],1)
+    def test_report_filter(self):
+        with tempfile.TemporaryDirectory() as td:
+            raw=Path(td)
+            base={"team":"","player_id":"","position":"F","injury_type":"","detail":"","return_date":"","source":"espn_league"}
+            write(raw/"injuries_2026-12-20.csv",[
+                {**base,"game_date":"2026-12-20","player":"Dillon Brooks","status":"Out","severity":"OUT","is_out":"True","scraped_at":"2026-12-21T01:52:02+00:00"},
+                {**base,"game_date":"2026-12-20","player":"Day Guy","status":"Day-To-Day","severity":"QUESTIONABLE","is_out":"False","scraped_at":"2026-12-21T01:52:02+00:00"},
+                {**base,"game_date":"2026-12-19","player":"Wrong Date","status":"Out","severity":"OUT","is_out":"True","scraped_at":"2026-12-21T01:52:02+00:00"},
+                {**base,"game_date":"2026-12-20","player":"Stale Copy","status":"Out","severity":"OUT","is_out":"True","scraped_at":"2026-12-10T01:52:02+00:00"}])
+            write(raw/"injuries_2026-12-23.csv",[{**base,"game_date":"2026-12-23","player":"After Cutoff","status":"Out","severity":"OUT","is_out":"True","scraped_at":"2026-12-24T01:00:00+00:00"}])
+            write(raw/"injuries_historical.csv",[{**base,"game_date":"2026-12-20","player":"Not Daily","status":"Out","severity":"OUT","is_out":"True","scraped_at":"2026-12-21T01:00:00+00:00"}])
+            rows,files,ex=w.injury_reports(raw,"2026-12-23")
+            self.assertEqual([r["player"] for r in rows],["Dillon Brooks"]);self.assertEqual([f.name for f in files],["injuries_2026-12-20.csv"])
+            self.assertEqual((ex["injury_not_out"],ex["injury_date_mismatch"],ex["injury_report_time_mismatch"]),(1,1,1))
 if __name__=="__main__":unittest.main()

@@ -103,7 +103,7 @@ def wowy(con,season,phase):
     for r in con.execute(sql,(season,phase)):
         g=games.get((r["game_id"],r["team_id"]))
         if g is None:raise ValueError("Orphan appearance")
-        status={"played":"P","did_not_play":"D","zero_minutes":"Z","unknown":"U"}.get(r["appearance"])
+        status={"played":"P","did_not_play":"D","zero_minutes":"Z","unknown":"U","injury_out":"O"}.get(r["appearance"])
         if status is None:raise ValueError("Unknown appearance state")
         g[-1].append([r["player_id"],status,*[rounded(r[k]) for k in ("minutes","pts","ast","reb","three_pm","fga","three_pa","fta")]])
     return list(games.values())
