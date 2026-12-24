@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
-from game_markets import offers_from_event
+from game_markets import OFFERED_SOURCE, middle_price, middle_quote, offers_from_event
 
 API_KEY  = os.getenv("ODDS_API_KEY")
 SPORT    = "basketball_nba"
@@ -125,9 +125,8 @@ def parse_games(games: list, target_date: str) -> pd.DataFrame:
         if tip_utc is not None and tip_utc <= datetime.now(timezone.utc):
             continue
 
-        spread_home_lines, spread_home_prices = [], []
-        total_points, total_over_prices       = [], []
-        ml_home_prices, ml_away_prices        = [], []
+        spread_quotes, total_quotes    = [], []   # (line, price) per book
+        ml_home_prices, ml_away_prices = [], []
 
         for bm in g.get("bookmakers", []):
             for mkt in bm.get("markets", []):
@@ -136,17 +135,11 @@ def parse_games(games: list, target_date: str) -> pd.DataFrame:
 
                 if key == "spreads":
                     h = outcomes.get(home, {})
-                    if h.get("point") is not None:
-                        spread_home_lines.append(h["point"])
-                    if h.get("price") is not None:
-                        spread_home_prices.append(h["price"])
+                    spread_quotes.append((h.get("point"), h.get("price")))
 
                 elif key == "totals":
                     ov = outcomes.get("Over", {})
-                    if ov.get("point") is not None:
-                        total_points.append(ov["point"])
-                    if ov.get("price") is not None:
-                        total_over_prices.append(ov["price"])
+                    total_quotes.append((ov.get("point"), ov.get("price")))
 
                 elif key == "h2h":
                     if outcomes.get(home, {}).get("price") is not None:
@@ -154,7 +147,9 @@ def parse_games(games: list, target_date: str) -> pd.DataFrame:
                     if outcomes.get(away, {}).get("price") is not None:
                         ml_away_prices.append(outcomes[away]["price"])
 
-        def avg(lst): return round(sum(lst)/len(lst), 2) if lst else None
+        # Real quotes only: never average American prices or lines across books.
+        spread_home, spread_home_juice = middle_quote(spread_quotes)
+        total, total_over_juice = middle_quote(total_quotes)
 
         captured = datetime.now(timezone.utc).isoformat()
         rows.append({
@@ -163,14 +158,14 @@ def parse_games(games: list, target_date: str) -> pd.DataFrame:
             "commence_time":    start,
             "home_team":        home,
             "away_team":        away,
-            "spread_home":      avg(spread_home_lines),
-            "spread_home_juice":avg(spread_home_prices),
-            "total":            avg(total_points),
-            "total_over_juice": avg(total_over_prices),
-            "ml_home":          avg(ml_home_prices),
-            "ml_away":          avg(ml_away_prices),
+            "spread_home":      spread_home,
+            "spread_home_juice":spread_home_juice,
+            "total":            total,
+            "total_over_juice": total_over_juice,
+            "ml_home":          middle_price(ml_home_prices),
+            "ml_away":          middle_price(ml_away_prices),
             "num_books":        len(g.get("bookmakers", [])),
-            "source":           "the-odds-api-consensus-display-only",
+            "source":           OFFERED_SOURCE,
             "scraped_at":       captured,
             "game_offers":      json.dumps(offers_from_event(g, captured)),
         })

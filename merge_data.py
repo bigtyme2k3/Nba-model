@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 from glob import glob
 
+from game_markets import OFFERED_SOURCE
 from teams import EASTERN_CONFERENCE, WESTERN_CONFERENCE, TEAM_NAMES, normalize_team
 from season_filters import filter_games_for_source, nba_season_start_year
 import team_availability
@@ -120,6 +121,11 @@ def load_odds(year: int) -> pd.DataFrame:
                 df = df.sort_values("_scraped").drop_duplicates(keys, keep="last").drop(columns=["_scraped"])
             else:
                 df = df.drop_duplicates(keys, keep="last")
+
+        # Older rows hold cross-book averages, not quotes (see game_markets.OFFERED_SOURCE).
+        # Values stay as recorded; research on prices or exact lines should require True.
+        source = df["source"] if "source" in df.columns else pd.Series(None, index=df.index)
+        df["odds_offered"] = source.eq(OFFERED_SOURCE)
 
         return df.reset_index(drop=True)
     return pd.DataFrame()
