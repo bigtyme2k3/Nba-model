@@ -54,7 +54,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4709138,Brandin Podziemski,G,True,False,37.0,14.0,6.0,4.0,1.0,0.0,5.0,0.0,6.0,6.0,15.0,2.0,7.0,0.0,0.0,-2.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,2990969,Georges Niang,F,False,False,14.0,2.0,1.0,3.0,0.0,0.0,2.0,0.0,1.0,1.0,4.0,0.0,1.0,0.0,0.0,-8.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,3213,Al Horford,C,False,False,22.0,9.0,6.0,4.0,0.0,2.0,0.0,3.0,3.0,3.0,4.0,3.0,4.0,0.0,0.0,7.0,espn_api
-401910139,2026,2026-12-18,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,24.0,18.0,3.0,3.0,3.0,1.0,2.0,1.0,2.0,8.0,11.0,2.0,3.0,0.0,0.0,15.0,espn_api
+401910139,2026,2026-12-18,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,24.0,18.0,3.0,3.0,3.0,0.0,2.0,1.0,2.0,8.0,11.0,2.0,3.0,0.0,0.0,15.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4397040,Brandon Williams,G,False,False,18.0,12.0,0.0,2.0,0.0,1.0,1.0,0.0,0.0,5.0,10.0,0.0,1.0,2.0,2.0,-8.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4897262,Will Richard,G,False,False,13.0,12.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,4.0,4.0,4.0,4.0,0.0,0.0,-1.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,6589,Draymond Green,F,False,True,,,,,,,,,,,,,,,,,espn_api
@@ -124,7 +124,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910137,2026,2026-12-18,Nets,Brooklyn,BKN,home,4702177,Keon Ellis,G,False,False,21.0,6.0,2.0,4.0,0.0,0.0,2.0,1.0,1.0,2.0,4.0,2.0,4.0,0.0,0.0,-4.0,espn_api
 401910137,2026,2026-12-18,Nets,Brooklyn,BKN,home,4687718,Josh Minott,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910137,2026,2026-12-18,Nets,Brooklyn,BKN,home,5105626,Tyler Bilodeau,F,False,True,,,,,,,,,,,,,,,,,espn_api
-401910138,2026,2026-12-18,Cavaliers,Cleveland,CLE,away,4066328,Jarrett Allen,C,True,False,28.0,12.0,7.0,2.0,2.0,1.0,2.0,4.0,3.0,2.0,3.0,0.0,0.0,8.0,10.0,1.0,espn_api
+401910138,2026,2026-12-18,Cavaliers,Cleveland,CLE,away,4066328,Jarrett Allen,C,True,False,28.0,12.0,7.0,2.0,1.0,1.0,2.0,4.0,3.0,2.0,3.0,0.0,0.0,8.0,10.0,1.0,espn_api
 401910138,2026,2026-12-18,Cavaliers,Cleveland,CLE,away,4432158,Evan Mobley,C,True,False,29.0,12.0,6.0,4.0,0.0,0.0,3.0,2.0,4.0,5.0,11.0,0.0,2.0,2.0,5.0,-9.0,espn_api
 401910138,2026,2026-12-18,Cavaliers,Cleveland,CLE,away,3992,James Harden,G,True,False,36.0,13.0,7.0,7.0,1.0,3.0,4.0,1.0,6.0,4.0,8.0,3.0,5.0,2.0,2.0,6.0,espn_api
 401910138,2026,2026-12-18,Cavaliers,Cleveland,CLE,away,3908809,Donovan Mitchell,G,True,False,35.0,26.0,3.0,3.0,1.0,0.0,1.0,0.0,3.0,10.0,19.0,2.0,7.0,4.0,5.0,-1.0,espn_api
@@ -229,11 +229,11 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4592691,Jake LaRavia,F,True,False,34.0,11.0,2.0,3.0,1.0,0.0,0.0,1.0,1.0,4.0,6.0,2.0,2.0,1.0,2.0,13.0,espn_api
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4433136,Walker Kessler,C,True,False,30.0,12.0,8.0,3.0,0.0,2.0,1.0,2.0,6.0,6.0,8.0,0.0,0.0,0.0,0.0,16.0,espn_api
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,3907498,Matisse Thybulle,G,True,False,6.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-3.0,espn_api
-401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,3945274,Luka Doncic,G,True,False,37.0,42.0,7.0,11.0,1.0,0.0,6.0,2.0,5.0,14.0,27.0,6.0,16.0,8.0,10.0,1.0,espn_api
-401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4066457,Austin Reaves,G,True,False,38.0,35.0,7.0,8.0,1.0,1.0,0.0,2.0,5.0,11.0,21.0,6.0,11.0,7.0,7.0,27.0,espn_api
+401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,3945274,Luka Doncic,G,True,False,37.0,42.0,8.0,11.0,1.0,0.0,6.0,2.0,6.0,14.0,27.0,6.0,16.0,8.0,10.0,1.0,espn_api
+401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4066457,Austin Reaves,G,True,False,38.0,35.0,6.0,8.0,1.0,1.0,0.0,2.0,4.0,11.0,21.0,6.0,11.0,7.0,7.0,27.0,espn_api
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4278580,Sandro Mamukelashvili,F,False,False,9.0,0.0,2.0,1.0,1.0,0.0,0.0,0.0,2.0,0.0,2.0,0.0,2.0,0.0,0.0,-16.0,espn_api
-401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4433137,Ziaire Williams,F,False,False,20.0,3.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,2.0,1.0,2.0,0.0,0.0,13.0,espn_api
-401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,5060631,Adou Thiero,F,False,False,19.0,11.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,3.0,3.0,0.0,0.0,5.0,8.0,8.0,espn_api
+401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4433137,Ziaire Williams,F,False,False,20.0,3.0,1.0,0.0,0.0,0.0,2.0,0.0,1.0,1.0,2.0,1.0,2.0,0.0,0.0,13.0,espn_api
+401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,5060631,Adou Thiero,F,False,False,19.0,11.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,3.0,3.0,0.0,0.0,5.0,8.0,8.0,espn_api
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4277811,Collin Sexton,G,False,False,17.0,8.0,3.0,2.0,1.0,1.0,0.0,0.0,3.0,3.0,7.0,1.0,3.0,1.0,2.0,6.0,espn_api
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,4397014,Quentin Grimes,G,False,False,31.0,9.0,2.0,3.0,0.0,0.0,1.0,2.0,0.0,3.0,6.0,3.0,5.0,0.0,1.0,10.0,espn_api
 401910142,2026,2026-12-18,Lakers,Los Angeles,LAL,away,3155535,Kevon Looney,F,False,True,,,,,,,,,,,,,,,,,espn_api
