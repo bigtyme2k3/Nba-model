@@ -2215,6 +2215,208 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910186",
+      "tip": "2026-12-24T03:30Z",
+      "teams": {
+        "home": {
+          "id": "12",
+          "code": "LAC",
+          "name": "LA Clippers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Brandon Ingram",
+                "player_id": "1627742",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Aaron Gordon",
+                "player_id": "203932",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Darius Garland",
+                "player_id": "1629636",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Baba Miller",
+                "player_id": "1642394",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Yanic Konan Niederhäuser",
+                "player_id": "1642949",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Brandon Ingram",
+              "nba_player_id": "1627742",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Aaron Gordon",
+              "nba_player_id": "203932",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Darius Garland",
+              "nba_player_id": "1629636",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Baba Miller",
+              "nba_player_id": "1642394",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Yanic Konan Niederhäuser",
+              "nba_player_id": "1642949",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "9",
+          "code": "GSW",
+          "name": "Golden State Warriors",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Brandin Podziemski",
+                "player_id": "1641764",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Gui Santos",
+                "player_id": "1630611",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Stephen Curry",
+                "player_id": "201939",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Yaxel Lendeborg",
+                "player_id": "1642865",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Draymond Green",
+                "player_id": "203110",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Brandin Podziemski",
+              "nba_player_id": "1641764",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Gui Santos",
+              "nba_player_id": "1630611",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Stephen Curry",
+              "nba_player_id": "201939",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Yaxel Lendeborg",
+              "nba_player_id": "1642865",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Draymond Green",
+              "nba_player_id": "203110",
+              "reported_status": null,
+              "baseline_status": "OUT",
+              "advisory_status": "UNRESOLVED_OUT_CONFLICT",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-24T03:17:00.639866+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-24T02:21:40.432971+00:00",
+      "warnings": [
+        "LAC injury coverage unverified",
+        "GSW injury coverage unverified",
+        "GSW confirmed starter reconciliation requires review"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
