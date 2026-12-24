@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-24",
+  "generated": "2026-12-24T19:04:49.069712+00:00",
+  "model_version": "NBA_V1.0",
+  "model_artifacts": {
+    "SPREAD": "7a4d03424a87e4234433a5de4e6c86f0ebe5eead1f1cc57708eedb506ada1af3",
+    "TOTAL": "1bee9d07b108fd295066a6fe1a258a84f14466b7573cd1d83cc28db9a573652d",
+    "PROP": "1b56f899400c78d2cf87c9906dc5ee0e6948aeff78d5cfce6e3e54cb03ac1f18"
+  },
+  "model_families": {
+    "SPREAD": "b7fe2ea686494c1e3b79fc99973b95975a2a2fb21b3c1c4a81894b5da465be2c",
+    "TOTAL": "4fd4d0311393439186a61dc101757b5b58a7489efbe7fc35089d56a7179cbb09",
+    "PROP": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff"
+  },
+  "calibration_id": "178793fc9a0216c19075308ac08267daa6e9324aa4eefd66ffba1da0feca8ee5",
+  "model_state": "RESEARCH_FORWARD_TESTING",
+  "research_only": true,
+  "production_ready": false,
+  "portfolio_policy": "ONE_FINAL_PROP_PER_PLAYER",
+  "injury_feed": {
+    "target_date": "2026-12-24",
+    "healthy": true,
+    "reason": "OK",
+    "age_hours": 0.01,
+    "rows": 108,
+    "feed_status": "ok"
+  },
+  "qualification_audit": {
+    "examined_market_projections": 0,
+    "final_bets": 0,
+    "rejection_counts": {},
+    "note": "Each row has one primary diagnostic. No rejected row is a BET."
+  },
+  "games": [],
+  "best_bets": [],
+  "model_stats": {
+    "spread": {
+      "algo": "Ridge / GBR",
+      "cv_mae": null,
+      "dir_acc": null,
+      "strong_ats": null,
+      "n": 0
+    },
+    "totals": {
+      "algo": "Ridge / RF",
+      "cv_mae": null,
+      "ou_acc": null,
+      "strong_ou": null,
+      "n": 0
+    },
+    "props": {
+      "algo": "Ridge / HistGBR",
+      "cv_mae": null,
+      "hit_rate": null,
+      "strong_hr": null,
+      "n": 0
+    }
+  }
+}
