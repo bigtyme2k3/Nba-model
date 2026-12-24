@@ -1,0 +1,38 @@
+name: Analytics archive refresh validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/advanced_metrics_warehouse.py'
+      - 'research/export_analytics_dashboard.py'
+      - 'research/refresh_analytics_dashboard.py'
+      - 'dashboard/analytics.js'
+      - 'tests/test_refresh_analytics_dashboard.py'
+      - '.github/workflows/analytics_refresh_validation.yml'
+      - '.github/workflows/daily_pipeline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate complete committed archive offline
+        run: |
+          set -euo pipefail
+          CANDIDATE=$(mktemp -d)
+          trap 'rm -rf "$CANDIDATE"' EXIT
+          # Use the existing snapshot cutoff for reproducible replay, rather
+          # than today's wall clock or a live API. No files are published.
+          ASOF=$(python -c 'import json; print(json.load(open("docs/analytics-data/manifest.json"))["as_of_exclusive"])')
+          python -m research.refresh_analytics_dashboard \
+            --source-commit "$(git rev-parse HEAD)" --as-of "$ASOF" \
+            --out "$CANDIDATE/snapshot"
+          test -z "$(git status --porcelain -- data/raw docs/analytics-data)"
