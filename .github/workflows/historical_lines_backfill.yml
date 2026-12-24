@@ -3,7 +3,7 @@ name: NBA Historical Lines Backfill
 # Manual only: spends paid Odds API credits (20 per snapshot). Cached snapshots are
 # committed, so rerunning only fetches what is missing.
 concurrency:
-  group: ${{ github.ref == 'refs/heads/research/historical-prop-clv-pilot' && 'nba-historical-prop-pilot' || 'nba-model-publish' }}
+  group: ${{ (github.ref == 'refs/heads/research/historical-prop-clv-pilot' || github.ref == 'refs/heads/research/historical-prop-clv-batch') && 'nba-historical-prop-pilot' || 'nba-model-publish' }}
   cancel-in-progress: false
 
 on:
@@ -25,7 +25,7 @@ on:
 
 jobs:
   backfill:
-    if: github.ref != 'refs/heads/research/historical-prop-clv-pilot'
+    if: github.ref != 'refs/heads/research/historical-prop-clv-pilot' && github.ref != 'refs/heads/research/historical-prop-clv-batch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -102,5 +102,35 @@ jobs:
         with:
           name: historical-prop-pilot-${{ github.run_id }}
           path: ${{ runner.temp }}/historical-prop-pilot/report.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  prop-batch:
+    # Isolated manual research batch. No scheduled runs or repository writes.
+    if: github.ref == 'refs/heads/research/historical-prop-clv-batch' && github.event_name == 'workflow_dispatch' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run targeted historical prop batch
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY || secrets.THE_ODDS_API_KEY || secrets.THEODDS_API_KEY }}
+          CAP: ${{ inputs.max_credits }}
+        run: |
+          python -m unittest discover -s tests -p 'test_historical_prop*.py'
+          python historical_prop_batch.py --batch nov27_dec07 --max-credits "$CAP" --out "$RUNNER_TEMP/historical-prop-batch/report.json"
+      - name: Keep research report separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-prop-batch-${{ github.run_id }}
+          path: ${{ runner.temp }}/historical-prop-batch/report.json
           retention-days: 7
           if-no-files-found: ignore
