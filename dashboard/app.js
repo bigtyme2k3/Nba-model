@@ -275,11 +275,14 @@
   function renderConsistency() {
     if(window.Consistency)window.Consistency.open(view);else view.innerHTML=empty('Player consistency unavailable','The consistency module did not load.');
   }
+  function renderAnalytics() {
+    if(window.BasketballAnalytics)window.BasketballAnalytics.open(view);else view.innerHTML=empty('Analytics unavailable','The analytics module did not load.');
+  }
   function renderTab(tab,focus=false) {
     state.tab=tab;
     for(const button of document.querySelectorAll('[data-tab]')){const selected=button.dataset.tab===tab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;}
     view.setAttribute('aria-labelledby','tab-'+tab);
-    ({today:renderToday,games:renderGames,props:renderProps,results:renderResults,consistency:renderConsistency}[tab]||renderToday)();
+    ({today:renderToday,games:renderGames,props:renderProps,results:renderResults,consistency:renderConsistency,analytics:renderAnalytics}[tab]||renderToday)();
     window.scrollTo({top:0,behavior:'instant'});
     if(focus)view.focus({preventScroll:true});
   }
@@ -313,5 +316,5 @@
     event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
     renderTab(tabs[next].dataset.tab);tabs[next].focus();
   });
-  freshness();renderTab('today');
+  freshness();renderTab(window.location.hash==='#analytics'?'analytics':'today');
 }());
