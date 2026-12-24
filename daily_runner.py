@@ -31,6 +31,7 @@ from model_publication import artifact_id, model_family_id
 from slate_injuries import assess_injury_feed
 from qualification_audit import summarize_qualification
 from team_box_matchups import BOX_METRICS, live_matchup_features
+from neutral_court import venue_context, confirmed_neutral, game_sensitivity, prop_sensitivity
 
 try:
     from totals_model import engineer_totals_features, TOTALS_FEATURES
@@ -690,6 +691,7 @@ def fetch_todays_schedule(target_date: date) -> list:
             "away":         away_name,
             "tip":          tip_time,
             "posted_total": posted_total,
+            "venue_context": venue_context(comps),
             "home_rest":    2,
             "away_rest":    2,
         })
@@ -880,7 +882,8 @@ def run_totals(home, away, ctx, bundle):
         return None
 
 
-def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustments=None, availability_ready=True):
+def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustments=None, availability_ready=True,
+              neutral_shadow=False):
     if bundle is None:
         return []
     models = bundle.get("models", {})
@@ -1036,6 +1039,14 @@ def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustment
                 print(f"  [WARN] {player} {target} prediction failed: {exc}")
                 continue
 
+            neutral_projection = None
+            if neutral_shadow:
+                try:
+                    neutral_projection = prop_sensitivity(
+                        row, feats, lambda features: m["model"].predict(pd.DataFrame([features])[feats])[0])
+                except Exception as exc:
+                    print(f"  [WARN] {player} {target} neutral shadow unavailable: {exc}")
+
             thresh = thresholds.get(target, 2.0)
             v2_pred = v2_shadow_prediction(player, target, row)
             offers = offers_by_stat.get(target, [])
@@ -1079,6 +1090,8 @@ def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustment
                     "novig_reference": novig_reference(offers, best["line"], side),
                     "opposite_odds": opposite_odds(book_offers, best.get("book_key"), best["line"], side),
                 }
+                if neutral_projection is not None:
+                    player_result["props"][target]["neutral_court_shadow"] = neutral_projection
                 continue
 
             # PrizePicks / single-line fallback: projection-only edge, no priced EV.
@@ -1112,6 +1125,8 @@ def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustment
                 "market_source": "prizepicks" if line is not None else None,
                 "v2_pred": v2_pred,
             }
+            if neutral_projection is not None:
+                player_result["props"][target]["neutral_court_shadow"] = neutral_projection
 
         if player_result["props"]:
             results.append(player_result)
@@ -1274,7 +1289,7 @@ def collect_best_bets(games_output):
     return selected
 
 
-def run_pipeline(target_date: date, schedule: list, posted_props: dict = None):
+def run_pipeline(target_date: date, schedule: list, posted_props: dict = None, *, neutral_shadow=False):
     print(f"\n═══ NBA DAILY PIPELINE — {target_date} ═══\n")
     load_team_profiles_into_context()
     spread_bundle, totals_bundle, props_bundle = load_models(target_date)
@@ -1420,12 +1435,23 @@ def run_pipeline(target_date: date, schedule: list, posted_props: dict = None):
         else:
             total_play, total_conf, total_stars = None, "LOW", 1
 
+        site = game.get("venue_context") or venue_context({})
+        compare_neutral = neutral_shadow and confirmed_neutral(site)
         props_out = run_props(
             home, away, ctx, props_bundle,
             posted_props.get(f"{away}@{home}", {}),
             opportunity_adjustments=opportunity_adjustments,
             availability_ready=injury_health["healthy"],
+            neutral_shadow=compare_neutral,
         )
+        neutral_game = None
+        if compare_neutral:
+            try:
+                neutral_game = game_sensitivity(home, away, ctx, site,
+                    lambda h, a, c: run_spread(h, a, c, spread_bundle),
+                    lambda h, a, c: run_totals(h, a, c, totals_bundle))
+            except Exception as exc:
+                print(f"  [WARN] Neutral game sensitivity unavailable: {exc}")
 
         flags = []
         if ctx["away_b2b"]:    flags.append(f"B2B ({TEAM_ABBR.get(away, away[:3].upper())})")
@@ -1444,6 +1470,7 @@ def run_pipeline(target_date: date, schedule: list, posted_props: dict = None):
 
         games_output.append({
             "tip": tip,
+            "venue_context": site,
             "event_id": game.get("event_id") or game.get("game_id"),
             "minutes_to_tip": game.get("minutes_to_tip"),
             "home": {"name":home,"abbr":TEAM_ABBR.get(home, home[:3].upper()),"record":game.get("home_record","?-?"),"net_rtg":hs.get("net_rtg",0),
@@ -1468,6 +1495,8 @@ def run_pipeline(target_date: date, schedule: list, posted_props: dict = None):
             "props": props_out, "flags": flags,
             "ctx": {k:v for k,v in ctx.items() if not isinstance(v, np.bool_)},
         })
+        if neutral_game is not None:
+            games_output[-1]["neutral_court_shadow"] = neutral_game
 
     best_bets = collect_best_bets(games_output)
 
