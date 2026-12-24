@@ -15,12 +15,15 @@
     if(!Number.isInteger(season)||season<1900||season>2199||!PHASES.includes(phase)||!['player','team','wowy'].includes(scope))throw Error('Invalid requested partition');
     return season+'-'+phase+'-'+scope+'.json.gz';
   };
+  const partIdentity=(m,p)=>({source_commit:p?.source_commit??m.source_commit,as_of_exclusive:p?.as_of_exclusive??m.as_of_exclusive});
   function validateManifest(m){
     if(!m||m.schema!==SCHEMA||!dateOK(m.as_of_exclusive)||!dateOK(m.latest_game_date)||m.latest_game_date>=m.as_of_exclusive||!/^[0-9a-f]{40}$/.test(m.source_commit||'')||!Array.isArray(m.partitions)||!m.partitions.length)throw Error('Invalid analytics manifest');
     const seen=new Set();
     for(const p of m.partitions){
       partitionName(p.season,p.phase,'player');const k=p.season+'-'+p.phase;
       if(seen.has(k)||!dateOK(p.first_date)||!dateOK(p.last_date)||p.first_date>p.last_date||p.last_date>=m.as_of_exclusive||!Number.isInteger(p.games)||p.games<1||p.team_games!==2*p.games||!p.counts||!['player','team'].every(s=>Number.isInteger(p.counts[s])&&p.counts[s]>=0))throw Error('Invalid partition metadata');
+      const identity=partIdentity(m,p);
+      if(('source_commit' in p)!==('as_of_exclusive' in p)||!/^[0-9a-f]{40}$/.test(identity.source_commit)||!dateOK(identity.as_of_exclusive)||p.last_date>=identity.as_of_exclusive||identity.as_of_exclusive>m.as_of_exclusive)throw Error('Invalid partition provenance');
       seen.add(k);
     }
     for(const scope of ['player','team']){
@@ -31,10 +34,11 @@
     return m;
   }
   function validatePartition(p,m,season,phase,scope){
-    if(!p||p.schema!==SCHEMA||p.as_of_exclusive!==m.as_of_exclusive||p.source_commit!==m.source_commit||p.season!==season||p.phase!==phase||p.scope!==scope)throw Error('Snapshot identity mismatch');
     const meta=m.partitions.find(x=>x.season===season&&x.phase===phase);if(!meta)throw Error('Unknown snapshot partition');
+    const identity=partIdentity(m,meta);
+    if(!p||p.schema!==SCHEMA||p.as_of_exclusive!==identity.as_of_exclusive||p.source_commit!==identity.source_commit||p.season!==season||p.phase!==phase||p.scope!==scope)throw Error('Snapshot identity mismatch');
     if(scope==='wowy'){
-      if(!Array.isArray(p.games)||p.games.length!==meta.team_games||p.games.some(g=>!Array.isArray(g)||g.length!==10||!dateOK(g[0])||g[0]>=m.as_of_exclusive||!Array.isArray(g[9])))throw Error('Invalid appearance data');
+      if(!Array.isArray(p.games)||p.games.length!==meta.team_games||p.games.some(g=>!Array.isArray(g)||g.length!==10||!dateOK(g[0])||g[0]>=identity.as_of_exclusive||!Array.isArray(g[9])))throw Error('Invalid appearance data');
       return p;
     }
     if(!Array.isArray(p.rows)||p.rows.length!==meta.counts[scope])throw Error('Profile coverage mismatch');
@@ -44,7 +48,7 @@
       ids.add(r.id);
       for(const win of WINDOWS){
         const w=r.windows?.[win];
-        if(!Array.isArray(w)||!Number.isInteger(w[0])||w[0]<1||(w[1]!==null&&(!num(w[1])||w[1]<0))||!dateOK(w[2])||w[2]>=m.as_of_exclusive||!Array.isArray(w[3])||w[3].length!==m.catalog[scope].length)throw Error('Invalid profile window');
+        if(!Array.isArray(w)||!Number.isInteger(w[0])||w[0]<1||(w[1]!==null&&(!num(w[1])||w[1]<0))||!dateOK(w[2])||w[2]>=identity.as_of_exclusive||!Array.isArray(w[3])||w[3].length!==m.catalog[scope].length)throw Error('Invalid profile window');
         if(w[3].some(a=>!Array.isArray(a)||a.length!==3||(a[0]!==null&&!num(a[0]))||!Number.isInteger(a[1])||a[1]<0||a[1]>w[0]||(a[2]!==null&&(!num(a[2])||a[2]<0))))throw Error('Invalid metric observation');
       }
     }
@@ -165,7 +169,7 @@
     const p=getMeta();
     return `<div class="an-heading"><div><h1>Basketball analytics</h1><p class="subtitle">Observed performance · Historical research, not predictions</p></div><span class="badge research">Read-only</span></div>
       <div class="an-provenance"><div><span class="an-label">Snapshot through</span><strong>${esc(manifest.latest_game_date)}</strong></div><div><span class="an-label">Archived games</span><strong>${fmt(manifest.total_games,0)}</strong></div><div><span class="an-label">Metric definitions</span><strong>${fmt(manifest.metric_count,0)}</strong></div></div>
-      <p class="an-note">Selected archive: ${esc(p?.first_date||'—')} to ${esc(p?.last_date||'—')} · ${fmt(p?.games,0)} games. Exclusive cutoff ${esc(manifest.as_of_exclusive)}. This is a dated snapshot, not a live feed.</p>`;
+      <p class="an-note">Selected archive: ${esc(p?.first_date||'—')} to ${esc(p?.last_date||'—')} · ${fmt(p?.games,0)} games. Exclusive cutoff ${esc(partIdentity(manifest,p).as_of_exclusive)}. This is a dated snapshot, not a live feed.</p>`;
   }
   function loading(message){
     root.innerHTML=`<div class="page-heading"><h1>Basketball analytics</h1><span class="badge research">Read-only</span></div><div class="empty-state" role="status"><h2>${esc(message)}</h2><p>Loading the dated historical snapshot.</p></div>`;
@@ -194,7 +198,7 @@
     }catch(e){if(active(token))errorView();}
   }
   function render(){
-    root.innerHTML=heading()+`<section class="an-controls panel" aria-label="Analytics filters">${controlMenu()}</section><section id="an-results" class="an-results"></section><section id="an-detail" class="an-detail" aria-live="polite"></section><details class="an-method"><summary>Data provenance &amp; metric notes</summary><p>Seasons and competition phases are separate; traded players have separate team-season profiles. Rates pool observed numerator/denominator counts. Nulls and missing exposures stay unavailable. Percentile is the numeric midrank among qualified profiles across the league, not a probability or a quality rating. The same numeric percentile applies regardless of sort or team/search filter.</p><p>Source archive commit: <code>${esc(manifest.source_commit)}</code>. The snapshot is date-filtered from a pinned archive, not an independently stored first-observed feed. Actual outcome data is descriptive only.</p><p>Box-estimated possessions, usage, assists and rebound opportunities are approximations. Individual fouls are absent from current box scores, so Game Score is unavailable. No player tracking, actual lineup on/off data or market odds are used.</p></details>`;
+    root.innerHTML=heading()+`<section class="an-controls panel" aria-label="Analytics filters">${controlMenu()}</section><section id="an-results" class="an-results"></section><section id="an-detail" class="an-detail" aria-live="polite"></section><details class="an-method"><summary>Data provenance &amp; metric notes</summary><p>Seasons and competition phases are separate; traded players have separate team-season profiles. Rates pool observed numerator/denominator counts. Nulls and missing exposures stay unavailable. Percentile is the numeric midrank among qualified profiles across the league, not a probability or a quality rating. The same numeric percentile applies regardless of sort or team/search filter.</p><p>Selected partition source archive commit: <code>${esc(partIdentity(manifest,getMeta()).source_commit)}</code>. The snapshot is date-filtered from a pinned archive, not an independently stored first-observed feed. Actual outcome data is descriptive only.</p><p>Box-estimated possessions, usage, assists and rebound opportunities are approximations. Individual fouls are absent from current box scores, so Game Score is unavailable. No player tracking, actual lineup on/off data or market odds are used.</p></details>`;
     renderResults();renderDetail();
   }
   function renderResults(){
@@ -279,3 +283,4 @@
   }
   window.BasketballAnalytics={open};
 }());
+

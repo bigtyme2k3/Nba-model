@@ -38,15 +38,43 @@ python research/export_analytics_dashboard.py --db /path/to/warehouse.sqlite --o
 After reviewing the coverage and provenance, explicitly stage the snapshot
 at `docs/analytics-data/` on a review branch. A manifest and one gzip asset
 per scope/season/phase allow the browser to load only the active selection.
-All partitions must match the manifest cutoff and source commit. The client
+Each partition must match its manifest identity: the top-level cutoff/source
+commit for newly generated assets, or its explicit earlier cutoff/source commit
+when a refresh verifies that all three partition payloads are unchanged. The client
 does not silently substitute a stale or missing partition. Gzip decoding
 requires a modern browser with DecompressionStream (recent Chrome/Edge,
 Safari and Firefox); an unavailable snapshot has a separate retry/error state.
 
-The existing dashboard builder embeds only the tab's code/styles; the
-snapshot is deliberately not regenerated or fetched during the normal build.
-Publication/refresh requires a separate review decision. There is no automatic
-refresh in this change. The review-only offline HTML is not the live slate.
+The dashboard builder still embeds only the tab's code/styles. The proposed
+daily pipeline refresh runs **after** the existing successful daily commit and
+push, using only the committed raw archive and the current Eastern date as
+exclusive cutoff. No extra collector, API requests, workflow schedule, or
+prediction changes are required. A new candidate is built in temporary storage,
+checks SQLite integrity, current-season final coverage, previously published
+games, played players and complete rosters, and compares new dated final scores
+when available. Missing dated score files are not proof of no games. A failure
+leaves the last published analytics data intact; the existing daily publication
+has already finished. A legitimate historical correction which removes a game
+or played observation requires manual review.
+
+Unchanged partitions retain the original gzip bytes and per-partition archive
+identity; all three scopes move together when a partition changes. An identical
+export preserves even the old manifest, so a repeated run/no new observations
+does not produce an Analytics commit. This avoids rewriting about 8 MB of
+historical data every morning. Only docs/analytics-data is staged in the second
+commit, and a competing push fails rather than overwrites the newer main branch.
+Schema/catalog changes and new-season archive mapping (after June 2027) require
+explicit review. Existing data collection and GitHub Pages deployment timing
+still determine when new results actually appear.
+
+For an offline dry run from a clean checkout, with a new output path:
+```sh
+python -m research.refresh_analytics_dashboard --source-commit "$(git rev-parse HEAD)" \
+  --out /tmp/nba-analytics-candidate
+```
+This prepares files only, without altering the published data. Review the
+printed coverage and injury reconciliation counts; never use a live daily
+workflow just to test the helper. The review-only offline HTML is not the live slate.
 
 ## Local checks
 ```sh
@@ -54,3 +82,4 @@ python -m unittest discover -s tests -p 'test_export_analytics_dashboard.py'
 node --check dashboard/analytics.js
 node tests/test_analytics_client.cjs
 ```
+

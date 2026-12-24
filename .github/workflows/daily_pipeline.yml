@@ -242,3 +242,29 @@ jobs:
           git add data/ predictions/ docs/ models/
           git diff --cached --quiet || git commit -m "🏀 Daily update — ${{ env.TARGET }}"
           git push
+
+
+      # Analytics is descriptive and uses only the archive already committed
+      # above. No collector, prediction, or separate scheduler is introduced.
+      - name: Prepare and publish validated Analytics snapshot
+        if: env.SKIP != 'true' && github.ref == 'refs/heads/main'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          # Pin the exact committed input archive; never label dirty input as HEAD.
+          test -z "$(git status --porcelain -- data/raw docs/analytics-data)"
+          CANDIDATE=$(mktemp -d)
+          trap 'rm -rf "$CANDIDATE"' EXIT
+          python -m research.refresh_analytics_dashboard \
+            --source-commit "$(git rev-parse HEAD)" \
+            --out "$CANDIDATE/snapshot"
+          # The helper writes only to temp storage. Promote only after all checks.
+          cp -a "$CANDIDATE/snapshot/." docs/analytics-data/
+          git add -- docs/analytics-data/
+          if git diff --cached --quiet; then
+            echo "Analytics observations unchanged; no publication needed."
+          else
+            git commit -m "Analytics snapshot refresh"
+            # A concurrent push must fail, not force or rebase stale output.
+            git push
+          fi

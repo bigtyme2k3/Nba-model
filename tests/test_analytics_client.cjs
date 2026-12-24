@@ -45,3 +45,14 @@ const wi=wowySummary(gi,'T1','a','b');
 assert.equal(wi.groups.without.games,3);assert.equal(wi.injuryOut,1);assert.equal(wi.unresolved,2);
 assert.equal(wowySummary(gi,'T1','b','a').injuryOut,0);
 console.log('Analytics client: rank, exposure, snapshot identity, escaping and WOWY assertions passed');
+
+// A daily refresh may retain an unchanged partition from an earlier pinned archive.
+const mixed={...m,source_commit:'b'.repeat(40),as_of_exclusive:'2026-12-24',
+  partitions:[{...m.partitions[0],source_commit:commit,as_of_exclusive:m.as_of_exclusive}]};
+assert.equal(validateManifest(mixed),mixed);
+assert.equal(validatePartition(p,mixed,2026,'regular','player'),p);
+assert.throws(()=>validatePartition({...p,source_commit:mixed.source_commit},mixed,2026,'regular','player'));
+assert.throws(()=>validateManifest({...mixed,partitions:[{...mixed.partitions[0],as_of_exclusive:'2026-12-25'}]}));
+assert.throws(()=>validateManifest({...mixed,partitions:[{...mixed.partitions[0],as_of_exclusive:'2026-12-22'}]}));
+assert.throws(()=>validateManifest({...mixed,partitions:[{...m.partitions[0],source_commit:commit}]}));
+console.log('Analytics client: mixed partition provenance assertions passed');
