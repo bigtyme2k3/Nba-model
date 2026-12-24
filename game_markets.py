@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import math
+from collections import Counter
 from datetime import datetime, timezone
+from statistics import median, median_low
 
 # Novig is an exchange (us_ex) with no vig; up to 10 books still cost one region.
 BOOKS = {"fanduel", "draftkings", "fanatics", "novig"}      # collected and displayed
@@ -36,6 +38,37 @@ def timestamp(value):
 
 def decimal(price):
     return 1 + (price / 100 if price > 0 else 100 / abs(price))
+
+
+# Source label for reference columns taken from real quotes. Rows with any other label
+# hold arithmetic means: American prices jump from -100 to +100, so those means can be
+# impossible (-105 and +100 give -2.5), and the mean lines may never have been offered.
+OFFERED_SOURCE = "the-odds-api-offered-reference-display-only"
+
+
+def middle_price(prices):
+    """A middle price some book posted (the worse of two middles), or None."""
+    prices = [int(number(p)) for p in prices if valid_price(p)]
+    return median_low(prices) if prices else None
+
+
+def middle_quote(quotes):
+    """Reference (line, price) from (line, price) quotes, both really offered together.
+
+    Takes the offered line nearest the median line, then the one more books post, then
+    the one priced closest to -110; the price is the middle price at that line.
+    """
+    quotes = [(number(line), price) for line, price in quotes]
+    quotes = [(line, int(number(price))) for line, price in quotes
+              if line is not None and valid_price(price)]
+    if not quotes:
+        return None, None
+    center = median(line for line, _ in quotes)
+    books = Counter(line for line, _ in quotes)
+    at_line = {line: middle_price([p for l, p in quotes if l == line]) for line in books}
+    line = min(books, key=lambda l: (abs(l - center), -books[l],
+                                     abs(decimal(at_line[l]) - decimal(-110)), l))
+    return line, at_line[line]
 
 
 def offers_from_event(event, captured_at):
