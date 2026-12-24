@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "date": "2026-12-11",
+      "game_id": "401909456",
+      "player_id": "4066259",
+      "player": "De'Aaron Fox",
+      "team": "San Antonio Spurs",
+      "cause": "IN_GAME_INJURY_EXIT",
+      "verification": "MANUALLY_VERIFIED",
+      "observed_at_utc": "2026-12-12T03:27:39Z",
+      "source_url": "https://www.reuters.com/sports/spurs-g-deaaron-fox-hamstring-ruled-out-vs-celtics--flm-2026-12-12/",
+      "note": "Reported right hamstring injury in third quarter; did not return. Timestamp is publication time, not injury time."
+    }
+  ]
+}

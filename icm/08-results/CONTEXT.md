@@ -4,3 +4,14 @@
 **Inputs:** immutable timestamped forecasts/quotes plus observed box scores and exact-book closes. Missing outcomes stay pending; DNP voids and pushes follow the relevant grading policy.
 **Process:** compare active family and epoch, distinguish forward/near-tip/closing evidence, priced vs consensus, QUALIFIED vs DATA_COLLECTION (see [qualification](../06-qualification/CONTEXT.md)), hypothetical units vs actual bets. Report sample, ROI, calibration, coverage and matched CLV. Match exact book/player/stat/side. Preserve historical cohorts without relabeling as current.
 **Output:** dated, reproducible read-only analysis; do not reset, rewrite or reconcile live evidence without authorization.
+
+## In-game injury diagnostics (research only)
+`in_game_injury_diagnostics.py` compares a dated pregame forecast to final player boxes and explicitly sourced post-tip annotations. Match by slate, unique matchup, box game ID, side and player name, then annotation game/player ID and team. A five-minute shortfall is merely a diagnostic flag, not proof of injury. Missing/ambiguous annotations remain unannotated, not healthy. Manual verification and source URL are required; postgame information never enters training or pregame forecasts. Report all-player MAE and paired current/shadow MAE, documented injury exits, and the cohort excluding those documented exits. The latter is a sensitivity analysis, not a clean or injury-free sample. Preserve original outcomes; hypothetical flat-unit returns for the matching execution card include injury losses. Voids are recorded but not risked in the flat-unit denominator. No collector, scheduled workflow, ledger mutation or qualification change.
+
+Replay the sourced Dec 11 case with:
+
+```sh
+python in_game_injury_diagnostics.py --prediction predictions/pretip_2026-12-11.json --scores data/raw/scores_2026-12-11.csv --boxes data/raw/result_player_box_2026-12-11.csv --annotations research/injury_diagnostics/annotations_2026-12-11.json --execution data/tracking/execution_daily/2026-12-11.json
+```
+
+Independent arithmetic from the repository's whole-minute boxes: 14 paired players, current MAE 5.6214, shadow 5.2143; excluding the one documented Fox exit, 13 players, 4.9462 and 4.5769. Fox's points loss remains among the full 5–5 card (−0.946058 flat units). These are single-game observations, not promotion evidence. Real source coverage is incomplete; additional injury, foul/ejection and rotation labels require documented evidence, not inference from minutes. The CLI is manual and stdout-only; no automatic ingestion or dashboard wiring is enabled.
