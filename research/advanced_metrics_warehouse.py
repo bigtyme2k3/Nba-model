@@ -388,6 +388,7 @@ def setup(con):
     CREATE TABLE metric_catalog (scope TEXT,metric TEXT,label TEXT,formula TEXT,unit TEXT,estimated INTEGER,PRIMARY KEY(scope,metric));
     CREATE TABLE exclusions (source TEXT,reason TEXT,n INTEGER,PRIMARY KEY(source,reason));
     CREATE TABLE player_appearance (game_id TEXT,game_date TEXT,season INTEGER,phase TEXT,source TEXT,team_id TEXT,player_id TEXT,player TEXT,appearance TEXT,reported_minutes REAL,PRIMARY KEY(game_id,player_id));
+    CREATE TABLE injury_absence (game_id TEXT,player_id TEXT,team_id TEXT,game_date TEXT,report_player TEXT,report_status TEXT,injury_type TEXT,scraped_at TEXT,report_file TEXT,PRIMARY KEY(game_id,player_id));
     CREATE TABLE profile_index (as_of TEXT,scope TEXT,season INTEGER,phase TEXT,team_id TEXT,player_id TEXT,window TEXT,team TEXT,player TEXT,games INTEGER,minutes REAL,latest_game_date TEXT,PRIMARY KEY(as_of,scope,season,phase,team_id,player_id,window));
     CREATE TABLE profile_metric (as_of TEXT,scope TEXT,season INTEGER,phase TEXT,team_id TEXT,player_id TEXT,window TEXT,metric TEXT,value REAL,observed_games INTEGER,denominator_exposure REAL,PRIMARY KEY(as_of,scope,season,phase,team_id,player_id,window,metric));
     CREATE TABLE player_consistency (as_of TEXT,scope TEXT,season INTEGER,phase TEXT,team_id TEXT,player_id TEXT,window TEXT,stat TEXT,observed_games INTEGER,mean REAL,sample_sd REAL,cv REAL,median REAL,p25 REAL,p75 REAL,iqr REAL,adjusted_skew REAL,lag1_corr REAL,PRIMARY KEY(as_of,scope,season,phase,team_id,player_id,window,stat));
@@ -430,6 +431,64 @@ def ingest(con,raw,family,year,asof,team_cols,player_cols,seen):
     snapshots(con,out_p,"player",PLAYER_METRICS,asof)
     return {"source":source,"eligible_final_games":len(allowed),"accepted_games":len(out_t)//2,"team_rows":len(out_t),"player_games":len(out_p),"appearance_rows":len(apps),"exclusions":dict(ex)}
 
+INJURY_FILE=re.compile(r"injuries_(\d{4}-\d{2}-\d{2})\.csv")
+
+def injury_reports(raw,asof):
+    """Dated daily OUT reports before the cutoff; one row per date and normalized name."""
+    rows={};ex=collections.Counter();files=[]
+    for p in sorted(raw.glob("injuries_*.csv")):
+        m=INJURY_FILE.fullmatch(p.name)
+        if not m or not valid_day(m.group(1)) or m.group(1)>=asof:continue
+        files.append(p)
+        for r in read_rows(p):
+            d=r.get("game_date");name=str(r.get("player") or "").strip()
+            if d!=m.group(1):ex["injury_date_mismatch"]+=1;continue
+            out=boolean(r.get("is_out")) is True and str(r.get("severity") or "").upper()=="OUT" and str(r.get("status") or "").lower()=="out"
+            if not out:ex["injury_not_out"]+=1;continue
+            scraped=str(r.get("scraped_at") or "")[:10]
+            # The report must be that slate's report, not a stale or future copy.
+            if not valid_day(scraped) or abs((date.fromisoformat(scraped)-date.fromisoformat(d)).days)>1:ex["injury_report_time_mismatch"]+=1;continue
+            if not norm(name):ex["injury_missing_name"]+=1;continue
+            rows.setdefault((d,norm(name)),{**r,"report_file":p.name})
+    return list(rows.values()),files,ex
+
+def reconcile_injuries(con,reports,ex):
+    """Fill box-score gaps with injury-report absences: name -> unique season player -> team -> that day's game.
+
+    Never overrides a box-score record. The team is inferred from the player's
+    own appearances before and after the date and must agree (trade windows skip).
+    """
+    con.row_factory=None
+    seasons=collections.defaultdict(lambda:collections.defaultdict(set))
+    history=collections.defaultdict(list)
+    for gid,d,season,team,player_id,name in con.execute("SELECT game_id,game_date,season,team_id,player_id,player FROM player_appearance"):
+        seasons[season][norm(name)].add(player_id);history[(season,player_id)].append((d,team,name))
+    for h in history.values():h.sort()
+    games=grouped(con.execute("SELECT season,team_id,game_date,game_id,phase,source,team,team_abbr FROM team_game").fetchall(),lambda r:(r[0],r[1],r[2]))
+    recorded={(g,p):a for g,p,a in con.execute("SELECT game_id,player_id,appearance FROM player_appearance")}
+    added=[]
+    for r in sorted(reports,key=lambda r:(r["game_date"],norm(r["player"]))):
+        d=r["game_date"];season=season_start(d);ids=seasons.get(season,{}).get(norm(r["player"]),set())
+        if len(ids)!=1:ex["injury_name_unmatched" if not ids else "injury_name_ambiguous"]+=1;continue
+        player_id=next(iter(ids));h=history[(season,player_id)]
+        before=[x for x in h if x[0]<d];after=[x for x in h if x[0]>d]
+        teams={x[1] for x in (before[-1:]+after[:1])}
+        if len(teams)!=1:ex["injury_team_ambiguous"]+=1;continue
+        team=teams.pop()
+        if r.get("team") and not any(norm(r["team"]) in (norm(x[6]),norm(x[7])) for x in games.get((season,team,d),[])):ex["injury_team_conflict"]+=1;continue
+        g=games.get((season,team,d),[])
+        if len(g)!=1:ex["injury_no_team_game" if not g else "injury_ambiguous_team_game"]+=1;continue
+        gid,phase,source=g[0][3:6]
+        prior=recorded.get((gid,player_id))
+        if prior=="played":ex["injury_out_but_box_played"]+=1;continue
+        if prior is not None:ex["injury_already_in_box"]+=1;continue
+        recorded[(gid,player_id)]="injury_out";name=(before[-1:] or after[:1])[0][2]
+        added.append((gid,d,season,phase,source,team,player_id,name,r))
+    con.executemany("INSERT INTO player_appearance VALUES (?,?,?,?,?,?,?,?,?,?)",((g,d,s,ph,src,t,p,n,"injury_out",None) for g,d,s,ph,src,t,p,n,_ in added))
+    con.executemany("INSERT INTO injury_absence VALUES (?,?,?,?,?,?,?,?,?)",((g,p,t,d,r["player"],r["status"],r.get("injury_type") or "",r.get("scraped_at") or "",r["report_file"]) for g,d,_,_,_,t,p,_,r in added))
+    ex["injury_out_added"]+=len(added)
+    return len(added)
+
 def report(con,asof,source_commit,ingests):
     con.row_factory=sqlite3.Row
     def query(q,args=()):return [dict(r) for r in con.execute(q,args)]
@@ -450,7 +509,7 @@ def report(con,asof,source_commit,ingests):
     summary["integrity_check"]=con.execute("PRAGMA integrity_check").fetchone()[0]
     return summary
 
-def build(raw,db,asof,source_commit="",years=(2022,2023,2024,2025,2026),current_year=2026):
+def build(raw,db,asof,source_commit="",years=(2022,2023,2024,2025,2026),current_year=2026,injuries=True):
     if not valid_day(asof):raise ValueError("as-of must be exact ISO date")
     if db.exists():raise FileExistsError("Refusing to overwrite existing database; choose a fresh research path")
     if db.resolve().is_relative_to(raw.resolve()) or any(x in {"processed","dashboard","models","history","tracking"} for x in db.resolve().parts):
@@ -462,6 +521,13 @@ def build(raw,db,asof,source_commit="",years=(2022,2023,2024,2025,2026),current_
         con.executemany("INSERT INTO metadata VALUES (?,?)",(("version",VERSION),("as_of_exclusive",asof),("source_commit",source_commit),("policy","descriptive only; date-filtered latest archive, not immutable first-observed snapshots")))
         for y in years:ingests.append(ingest(con,raw,"hoopr",y,asof,team_cols,player_cols,seen))
         if current_year is not None:ingests.append(ingest(con,raw,"espn_current",current_year,asof,team_cols,player_cols,seen))
+        if injuries:
+            reports,files,ex=injury_reports(raw,asof)
+            con.executemany("INSERT INTO source_file VALUES (?,?,?,?)",(file_info(p) for p in files))
+            reconcile_injuries(con,reports,ex)
+            con.executemany("INSERT INTO exclusions VALUES (?,?,?)",(("injury_reports",k,v) for k,v in sorted(ex.items())))
+            ingests.append({"source":"injury_reports","report_files":len(files),"out_reports":len(reports),"exclusions":dict(ex)})
+            con.execute("INSERT INTO metadata VALUES ('injury_reconciliation','OUT reports matched by unique season name and adjacent team appearances; box-score records always win')")
         con.executescript("CREATE INDEX team_game_season ON team_game(season,phase,team_id,game_date); CREATE INDEX player_game_season ON player_game(season,phase,player_id,game_date);")
         con.commit()
         return report(con,asof,source_commit,ingests)
@@ -475,8 +541,8 @@ def build(raw,db,asof,source_commit="",years=(2022,2023,2024,2025,2026),current_
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw",type=Path,default=Path("data/raw"));p.add_argument("--db",type=Path,required=True);p.add_argument("--as-of",required=True)
-    p.add_argument("--source-commit",default="");p.add_argument("--hoopr-years",nargs="*",type=int,default=[2022,2023,2024,2025,2026]);p.add_argument("--current-year",type=int,default=2026);p.add_argument("--no-current",action="store_true")
+    p.add_argument("--source-commit",default="");p.add_argument("--hoopr-years",nargs="*",type=int,default=[2022,2023,2024,2025,2026]);p.add_argument("--current-year",type=int,default=2026);p.add_argument("--no-current",action="store_true");p.add_argument("--no-injuries",action="store_true")
     a=p.parse_args()
-    print(json.dumps(build(a.raw,a.db,a.as_of,a.source_commit,tuple(a.hoopr_years),None if a.no_current else a.current_year),indent=2,sort_keys=True,allow_nan=False))
+    print(json.dumps(build(a.raw,a.db,a.as_of,a.source_commit,tuple(a.hoopr_years),None if a.no_current else a.current_year,not a.no_injuries),indent=2,sort_keys=True,allow_nan=False))
 
 if __name__=="__main__":main()

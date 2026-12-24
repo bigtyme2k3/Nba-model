@@ -23,7 +23,8 @@ class ExportAnalyticsTests(unittest.TestCase):
             w.write_games(con,"player_game",[player],pc,w.PLAYER_METRICS)
             con.executemany("INSERT INTO player_appearance VALUES (?,?,?,?,?,?,?,?,?,?)",[
                 ("g1","2026-12-22",2026,"regular","fixture","1","p1","Player 1","played",30),
-                ("g1","2026-12-22",2026,"regular","fixture","1","p2","Player 2","did_not_play",None)])
+                ("g1","2026-12-22",2026,"regular","fixture","1","p2","Player 2","did_not_play",None),
+                ("g1","2026-12-22",2026,"regular","fixture","1","p3","Player 3","injury_out",None)])
             w.snapshots(con,[common,t2],"team",w.TEAM_METRICS,"2026-12-23")
             w.snapshots(con,[player],"player",w.PLAYER_METRICS,"2026-12-23")
         return db
@@ -43,6 +44,7 @@ class ExportAnalyticsTests(unittest.TestCase):
             self.assertEqual(p["rows"][0]["recent"][0][:3],["2026-12-22","Boston Celtics",30.])
             roster=json.loads(gzip.decompress((out/"2026-regular-wowy.json.gz").read_bytes()))
             self.assertEqual(roster["games"][0][9][1][:3],["p2","D",None])
+            self.assertEqual(roster["games"][0][9][2][:3],["p3","O",None])
             with self.assertRaises(FileExistsError):e.export(db,out)
     def test_cutoff_fail_closed(self):
         with tempfile.TemporaryDirectory() as t:

@@ -38,4 +38,10 @@ assert.equal(w.groups.without.ast36,3.6);
 assert.equal(w.groups.without.astN,1);
 assert.equal(w.groups.with.off,110);
 assert.equal(w.unresolved,2);assert.equal(w.incomplete,1);
+assert.equal(w.injuryOut,0);
+// Injury-report absence (O) counts as without and is reported separately; unknown (U) and absent stay unresolved.
+const gi={games:[...g.games,game('7',['b','O',null,null,null,null,null,null,null,null],1,36,30,6)]};
+const wi=wowySummary(gi,'T1','a','b');
+assert.equal(wi.groups.without.games,3);assert.equal(wi.injuryOut,1);assert.equal(wi.unresolved,2);
+assert.equal(wowySummary(gi,'T1','b','a').injuryOut,0);
 console.log('Analytics client: rank, exposure, snapshot identity, escaping and WOWY assertions passed');
