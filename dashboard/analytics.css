@@ -74,5 +74,12 @@
  .an-table th,.an-table td{padding:9px 6px}.an-table .an-exposure{display:none}.an-table td:nth-child(2){min-width:100px}.an-table .an-rank{width:27px}.an-table{font-size:12px}.an-entity{font-size:12px}
  .an-detail-panel{padding:13px}.an-window-grid{gap:5px}.an-window-card{padding:9px 7px}.an-window-card strong{font-size:17px}.an-detail-title h2{font-size:20px}
  .an-sort{padding:7px 9px;font-size:11px}
+ .an-entity{min-height:36px}
+ /* Phone tables: compact cells so short tables fit; wider ones show an edge shadow while columns remain off-screen. */
+ .an-log{font-size:11px}.an-log td,.an-log th{padding:8px 6px}.an-log th:first-child,.an-log td:first-child{padding-left:9px}.an-log th:last-child,.an-log td:last-child{padding-right:9px}
+ .an-log th:nth-child(2),.an-log td:nth-child(2){min-width:58px}
+ .an-wowy-table th:first-child{min-width:84px}
+ .an-detail-panel .an-table-wrap{background:linear-gradient(to right,var(--surface) 30%,transparent) left/24px 100% no-repeat local,linear-gradient(to left,var(--surface) 30%,transparent) right/24px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,#8de6d45c,transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,#8de6d45c,transparent) right/12px 100% no-repeat scroll,var(--surface)}
 }
 @media(max-width:520px){.an-detail{scroll-margin-top:112px}.an-table td:nth-child(2){min-width:95px}.an-provenance strong{font-size:14px}.an-pct-track{min-width:25px}}
+@media(max-width:380px){.an-log{font-size:10.5px}.an-log td,.an-log th{padding:7px 4px}.an-wowy-table th:first-child{min-width:70px}}
