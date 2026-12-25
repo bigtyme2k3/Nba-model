@@ -47,8 +47,62 @@
     }
     return [...grouped.values()].sort((a,b)=>String(a.book_key).localeCompare(String(b.book_key))||a.line-b.line);
   };
+  const badge=(text,kind='')=>`<span class="badge ${kind}">${esc(text)}</span>`;
+  // Phase history uses the archived market line from that pass, not a closing quote.
+  const resultMark = v => v===true?badge('Correct ✓','bet'):v===false?badge('Incorrect ✗','warning'):badge('Not graded');
+  const winnerBy = (team,margin) => numeric(margin)&&team?`${team} by ${fmt(Math.abs(Number(margin)),2)}`:'—';
+  const historyLine = (label,value) => `<div class="history-pair"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+  const historySection = (label,right,lines) => `<section class="history-section"><div class="history-section-head"><h4>${esc(label)}</h4>${resultMark(right)}</div><dl>${lines.join('')}</dl></section>`;
+  function gameTeamTotals(game) {
+    const t=game.team_totals||{}, model=t.model||{}, market=t.market_implied||{};
+    const rows=['away','home'].map(side=>`<tr><td>${esc(game[side]?.abbr||game[side]?.name||side)}</td><td>${esc(fmt(model[side],2))}</td><td>${esc(fmt(market[side],2))}</td></tr>`).join('');
+    return `<div class="game-team-totals"><h3 class="review-heading">Team totals</h3><table class="quote-table team-preview-table"><thead><tr><th>Team</th><th>Model</th><th>Implied market</th></tr></thead><tbody>${rows}</tbody></table><p class="snapshot-note">Derived from game spread and total, not direct team-total quotes.</p></div>`;
+  }
+  function historyTeamTotals(pair) {
+    if(!pair?.home||!pair?.away) return '';
+    const cards=['away','home'].map(side=>{
+      const r=pair[side];
+      const pts=v=>numeric(v)?fmt(v,2)+' pts':'—';
+      return `<div class="history-team"><strong>${esc(r.team)}</strong><dl>${historyLine('Model total',fmt(r.model,2))}${historyLine('Implied market total',fmt(r.market_implied,2))}${historyLine('Actual points',fmt(r.actual,0))}${historyLine('Model error',pts(r.model_error))}${historyLine('Implied market error',pts(r.market_error))}</dl><p class="snapshot-note">Opponent prior points-allowed rank: ${r.opponent_defense_rank!=null?esc(fmt(r.opponent_defense_rank,0)):'Unavailable'}</p></div>`;
+    }).join('');
+    return `<div class="history-team-totals"><h4>Team totals · derived</h4><div class="history-team-grid">${cards}</div></div>`;
+  }
+  const teamPhaseLabel = phase => phase==='EARLY'?'Early':'Adjusted';
+  const teamSampleText = (v,n) => v?.team_games?`${fmt(v.team_games,0)} team scores · ${fmt(v.dates,0)} dates`:n||'No verified team scores';
+  function teamTotalsTable(rows) {
+    return `<div class="table-wrap"><table class="quote-table team-totals-table"><thead><tr><th>Group</th><th>Team scores</th><th>Model MAE (all)</th><th>Matched</th><th>Model MAE (matched)</th><th>Implied market MAE</th></tr></thead><tbody>${rows.map(([label,r])=>`<tr><td>${esc(label)}</td><td>${esc(fmt(r.team_games,0))}</td><td>${esc(fmt(r.model_mae,2))}</td><td>${esc(fmt(r.matched_team_games,0))}</td><td>${esc(fmt(r.matched_model_mae,2))}</td><td>${esc(fmt(r.market_implied_mae,2))}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function teamTotalsSummary(report) {
+    if(!report?.phases) return '<section class="team-totals-report"><h3>Team totals</h3><p class="small muted">Awaiting the next team-score accuracy report.</p></section>';
+    const phases=['EARLY','ADJUSTED'], names={home:'Home team',away:'Away team',TOP_10:'Top 10',MIDDLE_10:'Middle 10',BOTTOM_10:'Bottom 10',UNRANKED:'Unranked'};
+    const phaseCards=phases.map(phase=>{
+      const v=report.phases[phase]||{}, latest=v.latest_date||{};
+      const direction=v.directions_graded?`${fmt(v.directions_correct,0)}/${fmt(v.directions_graded,0)} (${pct(v.direction_rate)})`:'—';
+      const lines=[historyLine('Model MAE (all)',fmt(v.model_mae,2)),historyLine('Matched team scores',fmt(v.matched_team_games,0)),historyLine('Model MAE (matched)',fmt(v.matched_model_mae,2)),historyLine('Implied market MAE',fmt(v.market_implied_mae,2)),historyLine('Direction vs implied',direction)];
+      if(latest.team_games) lines.push(historyLine('Latest date model / implied MAE',`${fmt(latest.matched_model_mae,2)} / ${fmt(latest.market_implied_mae,2)}`));
+      return `<article class="team-phase-card"><h4>${teamPhaseLabel(phase)}</h4><p class="small muted">${esc(teamSampleText(v))}</p><dl>${lines.join('')}</dl></article>`;
+    }).join('');
+    const breakdown=k=>phases.map(phase=>`<h4 class="review-heading">${teamPhaseLabel(phase)}</h4>${teamTotalsTable(Object.entries(report.phases[phase]?.[k]||{}).map(([name,v])=>[names[name]||name,v]))}`).join('');
+    return `<section class="team-totals-report"><h3>Team totals · prediction accuracy</h3><p class="subtitle">${esc(report.first_date||'No eligible dates')}${report.latest_date?' to '+esc(report.latest_date):''}. Early and adjusted overlap; do not combine their samples. MAE is in points (lower is better).</p><div class="history-team-grid">${phaseCards}</div><p class="small muted">Implied market totals combine the archived game total and spread. They are not direct sportsbook team-total lines or closing quotes. Direction compares against that implied total; no wagers or ROI are inferred.</p><details class="details-link"><summary>Home / away accuracy</summary>${breakdown('by_venue')}</details><details class="details-link"><summary>Accuracy by opponent scoring defense</summary><p class="small muted">Opponent rank uses points allowed per game in the same clean-era season window, strictly before each slate. Requires all 30 teams with 5+ prior games; not pace-adjusted defensive rating.</p>${breakdown('by_opponent_defense')}</details><details class="details-link"><summary>Accuracy by team</summary>${breakdown('by_team')}</details></section>`;
+  }
+  function gameHistory(rows) {
+    if(!rows||!rows.length) return '';
+    const body=rows.slice(0,60).map(r=>{
+      const [away,home]=String(r.game||'').split(' @ ');
+      const homeLine=numeric(r.market_home_line)?Number(r.market_home_line):null;
+      const modelMargin=numeric(r.pred_home_margin)?Number(r.pred_home_margin):null;
+      const atsDelta=modelMargin!==null&&homeLine!==null?modelMargin+homeLine:null;
+      const atsSide=atsDelta===null||!away||!home?'—':atsDelta===0?'No lean':atsDelta>0?`${home} ${signed(homeLine,2)}`:`${away} ${signed(-homeLine,2)}`;
+      const totalDelta=numeric(r.pred_total)&&numeric(r.market_total)?Number(r.pred_total)-Number(r.market_total):null;
+      const totalSide=totalDelta===null?'—':totalDelta>0?'Over':totalDelta<0?'Under':'No lean';
+      const totalError=value=>numeric(value)&&numeric(r.total)?fmt(Math.abs(Number(value)-Number(r.total)),2)+' pts':'—';
+      const phase=r.phase==='EARLY'?'Early':r.phase==='ADJUSTED'?'Adjusted':r.phase||'Unknown phase';
+      return `<article class="history-card"><header class="history-card-head"><strong>${esc(r.game)}</strong><span class="small muted">${esc(dayLabel(r.date))} · ${esc(phase)}</span></header><div class="history-sections">${historySection('Winner',r.winner_right,[historyLine('Model',winnerBy(r.pred_winner,r.pred_home_margin)),historyLine('Final',winnerBy(r.winner,r.home_margin))])}${historySection('Spread',r.ats_right,[historyLine('Recorded home line',homeLine!==null?signed(homeLine,2):'—'),historyLine('Model ATS side',atsSide)])}${historySection('Total',r.ou_right,[historyLine('Model total',fmt(r.pred_total,2)),historyLine('Recorded market total',fmt(r.market_total,2)),historyLine('Actual total',fmt(r.total,0)),historyLine('Model direction',totalSide),historyLine('Model error',totalError(r.pred_total)),historyLine('Market error',totalError(r.market_total))])}</div>${historyTeamTotals(r.team_totals)}</article>`;
+    }).join('');
+    return `<details class="details-link game-history"><summary>Graded game predictions (${fmt(rows.length,0)})</summary><p class="small muted">Recorded market lines are from each prediction phase, not verified closing lines. Spreads are shown from the home team's perspective (the second team listed). Grades use the recorded line; error is the absolute difference from the final total.${rows.length>60?' Showing the latest 60 records.':''}</p><div class="history-list">${body}</div></details>`;
+  }
   if(typeof module!=='undefined' && module.exports) {
-    module.exports={esc,numeric,fmt,signed,odds,pct,timeET,dayLabel,quoteFor,filterProps,groupedQuotes};
+    module.exports={esc,numeric,fmt,signed,odds,pct,timeET,dayLabel,quoteFor,filterProps,groupedQuotes,gameHistory,gameTeamTotals,historyTeamTotals,teamTotalsSummary};
     return;
   }
 
@@ -56,7 +110,6 @@
   const state={tab:'today',filters:{search:'',game:'',stat:'',book:'',direction:'',decision:'',sort:'player'},limit:25,game:'',resultDate:'',resultBook:'',resultOutcome:''};
   const view=document.getElementById('view');
   const button=(text,action,extra='',primary=false)=>`<button type="button" class="button ${primary?'primary':''}" data-action="${esc(action)}" ${extra}>${esc(text)}</button>`;
-  const badge=(text,kind='')=>`<span class="badge ${kind}">${esc(text)}</span>`;
   const heading=(title,subtitle='',aside='')=>`<div class="page-heading"><div><h1>${esc(title)}</h1>${subtitle?`<p class="subtitle">${esc(subtitle)}</p>`:''}</div>${aside}</div>`;
   const empty=(title,message,action='')=>`<div class="empty-state"><h2>${esc(title)}</h2><p>${esc(message)}</p>${action}</div>`;
   const metric=(label,value,accent=false)=>`<div><span class="metric-label">${esc(label)}</span><span class="metric-value ${accent?'accent':''}">${esc(value)}</span></div>`;
@@ -128,7 +181,7 @@
   function gameCard(game,expanded=false) {
     const index=games.indexOf(game), isStarted=started(game.tip);
     const bet=(D.best_bets||[]).some(b=>b.game===game.display_name);
-    return `<article class="game-card"><div class="game-top"><span>${esc(timeET(game.tip))}</span>${badge(isStarted?'Started · pregame snapshot':bet?'Qualified bet':'Pregame',bet&&!isStarted?'bet':'')}</div><div class="team-row"><div class="team-name"><span class="team-code">${esc(game.away.abbr||'AWY')}</span><span>${esc(game.away.name)}</span></div>${q1Record(game.away)}</div><div class="team-row"><div class="team-name"><span class="team-code">${esc(game.home.abbr||'HME')}</span><span>${esc(game.home.name)}</span></div><span class="small muted">${q1Record(game.home,true)}HOME</span></div><div class="game-models"><div>${metric('Model spread',projectedSpread(game),true)}<p class="market-note">${esc(marketNote(game,'SPREAD'))}</p></div><div>${metric('Model total',fmt(game.totals?.pred),true)}<p class="market-note">${esc(marketNote(game,'TOTAL'))}</p></div></div><details class="details-link" ${expanded?'open':''}><summary>Compare books &amp; view game props</summary><div class="details-content">${gameQuoteTable(game)}${numeric(game.spread?.shadow_anchored_margin)?`<p class="snapshot-note">Shadow spread: ${esc(projectedSpread({spread:{pred:game.spread.shadow_anchored_margin},home:game.home,away:game.away}))}. Market-anchored research scenario only, not a bet.</p>`:''}${button('Player props','game-props',`data-game-index="${index}"`)}</div></details>${window.LinemateReview?.render(game,D.date,index)||''}</article>`;
+    return `<article class="game-card"><div class="game-top"><span>${esc(timeET(game.tip))}</span>${badge(isStarted?'Started · pregame snapshot':bet?'Qualified bet':'Pregame',bet&&!isStarted?'bet':'')}</div><div class="team-row"><div class="team-name"><span class="team-code">${esc(game.away.abbr||'AWY')}</span><span>${esc(game.away.name)}</span></div>${q1Record(game.away)}</div><div class="team-row"><div class="team-name"><span class="team-code">${esc(game.home.abbr||'HME')}</span><span>${esc(game.home.name)}</span></div><span class="small muted">${q1Record(game.home,true)}HOME</span></div><div class="game-models"><div>${metric('Model spread',projectedSpread(game),true)}<p class="market-note">${esc(marketNote(game,'SPREAD'))}</p></div><div>${metric('Model total',fmt(game.totals?.pred),true)}<p class="market-note">${esc(marketNote(game,'TOTAL'))}</p></div></div>${gameTeamTotals(game)}<details class="details-link" ${expanded?'open':''}><summary>Compare books &amp; view game props</summary><div class="details-content">${gameQuoteTable(game)}${numeric(game.spread?.shadow_anchored_margin)?`<p class="snapshot-note">Shadow spread: ${esc(projectedSpread({spread:{pred:game.spread.shadow_anchored_margin},home:game.home,away:game.away}))}. Market-anchored research scenario only, not a bet.</p>`:''}${button('Player props','game-props',`data-game-index="${index}"`)}</div></details>${window.LinemateReview?.render(game,D.date,index)||''}</article>`;
   }
   function modelPicks() {
     const picks=D.model_picks||[];
@@ -218,12 +271,6 @@
     if(!r||!r.bets) return null;
     return [esc(fmt(r.bets,0)),esc(`${r.model_wins}–${r.model_losses}`),esc(pct(r.model_win_rate)),`${esc(signed(r.follow_units,1))}u<br><span class="small muted" style="white-space:nowrap">${esc(signed(r.follow_roi*100,1))}%</span>`,`${esc(signed(r.fade_units,1))}u<br><span class="small muted" style="white-space:nowrap">${esc(signed(r.fade_roi*100,1))}%</span>`];
   }
-  function gameHistory(rows) {
-    if(!rows||!rows.length) return '';
-    const mark=(label,v)=>v===true?badge(label+' ✓','bet'):v===false?badge(label+' ✗','warning'):'';
-    const body=rows.slice(0,60).map(r=>`<tr><td><strong>${esc(r.game)}</strong><br><span class="small muted">${esc(dayLabel(r.date))} · ${esc(r.phase==='EARLY'?'Early':'Adjusted')}</span></td><td>Model ${esc(r.pred_winner)} by ${esc(fmt(Math.abs(r.pred_home_margin)))}<br><span class="small muted">Won: ${esc(r.winner)} · line ${esc(signed(r.market_home_line,1))} · total ${esc(fmt(r.pred_total))} vs ${esc(fmt(r.market_total))}, actual ${esc(fmt(r.total,0))}</span></td><td>${mark('Winner',r.winner_right)}<br>${mark('Spread',r.ats_right)}<br>${mark('Total',r.ou_right)}</td></tr>`).join('');
-    return `<details class="details-link"><summary>Graded game predictions (${fmt(rows.length,0)})</summary><div class="table-wrap"><table class="quote-table"><thead><tr><th>Game</th><th>Prediction</th><th>Result</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
-  }
   function phaseTable(P) {
     if(!P||!(P.EARLY?.games||P.ADJUSTED?.games)) return '<p class="small muted">Early (morning) and adjusted (after the injury report) game predictions are graded separately once both have been recorded.</p>';
     const r=x=>x&&x.rate!=null?`${x.wins}–${x.losses} (${pct(x.rate)})`:'—';
@@ -239,7 +286,7 @@
     return `<section class="panel"><h2 class="inline-title">Game predictions</h2><p class="subtitle">${esc(fmt(G.games,0))} regular-season games, ${esc(G.first_date||'')} to ${esc(G.last_date||'')}. Every game the model projected, not only qualified bets.</p>
       <div class="detail-metrics">${metric('Winner · model',`${w.model_wins}–${w.model_losses} (${pct(w.model_rate)})`,true)}${metric('Winner · market favorite',w.games_with_market_line?`${w.market_favorite_wins}–${w.market_favorite_losses} (${pct(w.market_favorite_rate)})`:'—')}${metric('Margin miss (avg)',`${fmt(e.model_margin_mae,1)} pts`)}${metric('Total miss · model vs line',`${fmt(e.model_total_mae,1)} vs ${fmt(e.market_total_mae,1)}`)}</div>
       <div class="table-wrap"><table class="quote-table"><thead><tr><th>Market</th><th>Games</th><th>Model W–L</th><th>Model win %</th><th>Follow</th><th>Fade</th></tr></thead><tbody>${row('Spread (ATS)',G.spread)}${row('Total (O/U)',G.total)}</tbody></table></div>
-      ${phaseTable(G.phases)}${gameHistory(G.phases?.history)}
+      ${phaseTable(G.phases)}${teamTotalsSummary(G.phases?.team_totals)}${gameHistory(G.phases?.history)}
       <p class="small muted">Spread and total records use the model\u2019s side at the recorded sportsbook price (follow) and the other side\u2019s price (fade); break-even is about 52.4% at \u2212110. Qualified bets so far: spread ${esc(G.spread?.qualified_bets||'0-0')}, total ${esc(G.total?.qualified_bets||'0-0')}.</p></section>`;
   }
   function pickHistory(rows) {

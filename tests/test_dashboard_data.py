@@ -75,6 +75,21 @@ class DashboardDataTests(unittest.TestCase):
                 self.assertNotIn('props', shown['games'][0])
                 self.assertEqual(data, before)
 
+    def test_daily_team_totals_are_derived_on_display_copy(self):
+        with tempfile.TemporaryDirectory() as temp:
+            data = self.payload()
+            game = data['games'][0]
+            game['spread'] = {'pred': 4, 'posted_line': -3}
+            game['totals'] = {'pred': 220, 'line': 218}
+            before = deepcopy(data)
+            shown = prepare_display(data, temp, temp, temp)
+            self.assertEqual(shown['games'][0]['team_totals'],
+                             {'model': {'home': 112, 'away': 108}, 'market_implied': {'home': 110.5, 'away': 107.5}})
+            self.assertEqual(data, before)
+            del game['spread']['posted_line']
+            shown = prepare_display(data, temp, temp, temp)
+            self.assertIsNone(shown['games'][0]['team_totals']['market_implied'])
+
     def test_results_require_epoch_and_exact_priced_evidence(self):
         base = {'date': '2026-11-09', 'decision': 'BET', 'market': 'PROP', 'side': 'OVER',
                 'sportsbook_key': 'draftkings', 'odds': 120, 'outcome': 'WIN', 'evidence_epoch': 'epoch'}
