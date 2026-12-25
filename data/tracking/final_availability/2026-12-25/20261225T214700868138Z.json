@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-25",
+  "checked_at_utc": "2026-12-25T21:47:00.868138+00:00",
+  "sources": {
+    "injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+    "lineups": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261225.json"
+  },
+  "errors": {
+    "injuries": "No recognizable injury groups"
+  },
+  "games": [
+    {
+      "event_id": "401909099",
+      "tip": "2026-12-25T22:00Z",
+      "teams": {
+        "home": {
+          "id": "13",
+          "code": "LAL",
+          "name": "Los Angeles Lakers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Quentin Grimes",
+                "player_id": "1629656",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Matisse Thybulle",
+                "player_id": "1629680",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Austin Reaves",
+                "player_id": "1630559",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jake LaRavia",
+                "player_id": "1631222",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Walker Kessler",
+                "player_id": "1631117",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Quentin Grimes",
+              "nba_player_id": "1629656",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Matisse Thybulle",
+              "nba_player_id": "1629680",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Austin Reaves",
+              "nba_player_id": "1630559",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jake LaRavia",
+              "nba_player_id": "1631222",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Walker Kessler",
+              "nba_player_id": "1631117",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "20",
+          "code": "PHI",
+          "name": "Philadelphia 76ers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "VJ Edgecombe",
+                "player_id": "1642845",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jaylen Brown",
+                "player_id": "1627759",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Tyrese Maxey",
+                "player_id": "1630178",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "LeBron James",
+                "player_id": "2544",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Adem Bona",
+                "player_id": "1641737",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "VJ Edgecombe",
+              "nba_player_id": "1642845",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jaylen Brown",
+              "nba_player_id": "1627759",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Tyrese Maxey",
+              "nba_player_id": "1630178",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "LeBron James",
+              "nba_player_id": "2544",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Adem Bona",
+              "nba_player_id": "1641737",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-25T21:47:00.868138+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-25T20:51:40.375418+00:00",
+      "warnings": [
+        "LAL injury coverage unverified",
+        "PHI injury coverage unverified",
+        "PHI confirmed starter reconciliation requires review"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY"
+    }
+  ]
+}
