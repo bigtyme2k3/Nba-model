@@ -1,7 +1,7 @@
 {
   "status": "READY",
   "target_date": "2026-12-25",
-  "generated_at_utc": "2026-12-25T15:52:10.083165+00:00",
+  "generated_at_utc": "2026-12-25T18:22:18.590064+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 114,
   "slate_teams": [
@@ -11,17 +11,15 @@
     "Los Angeles Lakers",
     "Miami Heat",
     "Minnesota Timberwolves",
-    "New York Knicks",
     "Oklahoma City Thunder",
-    "Philadelphia 76ers",
-    "San Antonio Spurs"
+    "Philadelphia 76ers"
   ],
-  "teams_affected": 7,
-  "absences_modeled": 11,
-  "recipient_rows": 67,
+  "teams_affected": 6,
+  "absences_modeled": 10,
+  "recipient_rows": 57,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 95
+  "adjustment_rows": 78
 }
