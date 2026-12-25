@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-25",
+  "checked_at_utc": "2026-12-25T16:47:00.605731+00:00",
+  "sources": {
+    "injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+    "lineups": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261225.json"
+  },
+  "errors": {
+    "injuries": "No recognizable injury groups"
+  },
+  "games": [
+    {
+      "event_id": "401909097",
+      "tip": "2026-12-25T17:00Z",
+      "teams": {
+        "home": {
+          "id": "18",
+          "code": "NYK",
+          "name": "New York Knicks",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Mikal Bridges",
+                "player_id": "1628969",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "OG Anunoby",
+                "player_id": "1628384",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jalen Brunson",
+                "player_id": "1628973",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Josh Hart",
+                "player_id": "1628404",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Karl-Anthony Towns",
+                "player_id": "1626157",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Mikal Bridges",
+              "nba_player_id": "1628969",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "OG Anunoby",
+              "nba_player_id": "1628384",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jalen Brunson",
+              "nba_player_id": "1628973",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Josh Hart",
+              "nba_player_id": "1628404",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Karl-Anthony Towns",
+              "nba_player_id": "1626157",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "24",
+          "code": "SAS",
+          "name": "San Antonio Spurs",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Stephon Castle",
+                "player_id": "1642264",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Julian Champagnie",
+                "player_id": "1630577",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Dylan Harper",
+                "player_id": "1642844",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Devin Vassell",
+                "player_id": "1630170",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Victor Wembanyama",
+                "player_id": "1641705",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Stephon Castle",
+              "nba_player_id": "1642264",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Julian Champagnie",
+              "nba_player_id": "1630577",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Dylan Harper",
+              "nba_player_id": "1642844",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Devin Vassell",
+              "nba_player_id": "1630170",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Victor Wembanyama",
+              "nba_player_id": "1641705",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-25T16:47:00.605731+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-25T15:51:54.527029+00:00",
+      "warnings": [
+        "NYK injury coverage unverified",
+        "SAS injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY"
+    }
+  ]
+}
