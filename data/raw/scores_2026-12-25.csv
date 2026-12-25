@@ -1,6 +1,6 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-25,401909097,STATUS_SCHEDULED,False,False,New York Knicks,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -5.5,213.5,Madison Square Garden,0,2026-12-25T14:19:19.297879
-2026-12-25,401909098,STATUS_SCHEDULED,False,False,Boston Celtics,Miami Heat,0,0,0,0,,,,,,,,,BOS -6.5,226.5,TD Garden,0,2026-12-25T14:19:19.297902
-2026-12-25,401909099,STATUS_SCHEDULED,False,False,Los Angeles Lakers,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHI -1.5,219.5,crypto.com Arena,0,2026-12-25T14:19:19.297916
-2026-12-25,401909100,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,Oklahoma City Thunder,0,0,0,0,,,,,,,,,MIN -4.5,223.5,Target Center,0,2026-12-25T14:19:19.297928
-2026-12-25,401909101,STATUS_SCHEDULED,False,False,Golden State Warriors,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -4.5,234.5,Chase Center,0,2026-12-25T14:19:19.297941
+2026-12-25,401909097,STATUS_IN_PROGRESS,False,True,New York Knicks,San Antonio Spurs,61,67,-6,128,18.0,24.0,19.0,,21.0,33.0,13.0,,,,Madison Square Garden,0,2026-12-25T18:57:44.597683
+2026-12-25,401909098,STATUS_SCHEDULED,False,False,Boston Celtics,Miami Heat,0,0,0,0,,,,,,,,,BOS -6.5,226.5,TD Garden,0,2026-12-25T18:57:44.597700
+2026-12-25,401909099,STATUS_SCHEDULED,False,False,Los Angeles Lakers,Philadelphia 76ers,0,0,0,0,,,,,,,,,LAL -1.5,219.5,crypto.com Arena,0,2026-12-25T18:57:44.597707
+2026-12-25,401909100,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,Oklahoma City Thunder,0,0,0,0,,,,,,,,,MIN -4.5,223.5,Target Center,0,2026-12-25T18:57:44.597713
+2026-12-25,401909101,STATUS_SCHEDULED,False,False,Golden State Warriors,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -4.5,235.5,Chase Center,0,2026-12-25T18:57:44.597719
