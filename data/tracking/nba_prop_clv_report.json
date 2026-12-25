@@ -3,7 +3,7 @@
   "verified_matched_closes": 0,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 490
+    "NO_CAPTURE_FOR_GAME": 500
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
@@ -1327,14 +1327,34 @@
         "toronto raptors @ memphis grizzlies",
         "utah jazz @ new york knicks"
       ]
+    },
+    "2026-12-25": {
+      "observed_games": 5,
+      "captured_games": 0,
+      "missing_games": [
+        "denver nuggets @ golden state warriors",
+        "miami heat @ boston celtics",
+        "oklahoma city thunder @ minnesota timberwolves",
+        "philadelphia 76ers @ los angeles lakers",
+        "san antonio spurs @ new york knicks"
+      ],
+      "verified_captured_games": 0,
+      "legacy_only_captured_games": 0,
+      "verified_missing_games": [
+        "denver nuggets @ golden state warriors",
+        "miami heat @ boston celtics",
+        "oklahoma city thunder @ minnesota timberwolves",
+        "philadelphia 76ers @ los angeles lakers",
+        "san antonio spurs @ new york knicks"
+      ]
     }
   },
-  "generated_at_utc": "2026-12-24T17:42:44.194125+00:00",
+  "generated_at_utc": "2026-12-25T15:27:19.902041+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 504,
+  "forward_prop_bets": 514,
   "matched_closes": 14,
-  "match_rate": 0.0278,
+  "match_rate": 0.0272,
   "avg_line_clv": 0.2857,
   "positive_line_clv_rate": 0.2143,
   "same_line_price_rows": 9,
@@ -1343,9 +1363,9 @@
   "beat_close_rate": 0.7857,
   "by_sportsbook": {
     "draftkings": {
-      "entries": 358,
+      "entries": 365,
       "matched_closes": 10,
-      "match_rate": 0.0279,
+      "match_rate": 0.0274,
       "avg_line_clv": 0.1,
       "positive_line_clv_rate": 0.1,
       "same_line_price_rows": 8,
@@ -1354,7 +1374,7 @@
       "beat_close_rate": 0.8
     },
     "fanatics": {
-      "entries": 17,
+      "entries": 18,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1365,9 +1385,9 @@
       "beat_close_rate": null
     },
     "fanduel": {
-      "entries": 129,
+      "entries": 131,
       "matched_closes": 4,
-      "match_rate": 0.031,
+      "match_rate": 0.0305,
       "avg_line_clv": 0.75,
       "positive_line_clv_rate": 0.5,
       "same_line_price_rows": 1,
@@ -1378,9 +1398,9 @@
   },
   "by_stat": {
     "AST": {
-      "entries": 157,
+      "entries": 159,
       "matched_closes": 1,
-      "match_rate": 0.0064,
+      "match_rate": 0.0063,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 1,
@@ -1400,9 +1420,9 @@
       "beat_close_rate": 0.5
     },
     "PTS": {
-      "entries": 106,
+      "entries": 109,
       "matched_closes": 3,
-      "match_rate": 0.0283,
+      "match_rate": 0.0275,
       "avg_line_clv": 1.3333,
       "positive_line_clv_rate": 0.6667,
       "same_line_price_rows": 1,
@@ -1411,9 +1431,9 @@
       "beat_close_rate": 1.0
     },
     "REB": {
-      "entries": 104,
+      "entries": 107,
       "matched_closes": 4,
-      "match_rate": 0.0385,
+      "match_rate": 0.0374,
       "avg_line_clv": -0.25,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 3,
@@ -1422,9 +1442,9 @@
       "beat_close_rate": 0.75
     },
     "THREES": {
-      "entries": 95,
+      "entries": 97,
       "matched_closes": 4,
-      "match_rate": 0.0421,
+      "match_rate": 0.0412,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 4,
@@ -1435,7 +1455,7 @@
   },
   "by_model_artifact": {
     "1b56f899400c78d2cf87c9906dc5ee0e6948aeff78d5cfce6e3e54cb03ac1f18": {
-      "entries": 28,
+      "entries": 38,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1558,9 +1578,9 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 447,
+      "entries": 457,
       "matched_closes": 14,
-      "match_rate": 0.0313,
+      "match_rate": 0.0306,
       "avg_line_clv": 0.2857,
       "positive_line_clv_rate": 0.2143,
       "same_line_price_rows": 9,
@@ -1582,7 +1602,7 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 447,
+      "entries": 457,
       "matched_closes": 0,
       "match_rate": 0.0,
       "avg_line_clv": null,
@@ -1593,7 +1613,7 @@
       "beat_close_rate": null,
       "by_sportsbook": {
         "draftkings": {
-          "entries": 333,
+          "entries": 340,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1604,7 +1624,7 @@
           "beat_close_rate": null
         },
         "fanatics": {
-          "entries": 15,
+          "entries": 16,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1615,7 +1635,7 @@
           "beat_close_rate": null
         },
         "fanduel": {
-          "entries": 99,
+          "entries": 101,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1628,7 +1648,7 @@
       },
       "by_stat": {
         "AST": {
-          "entries": 140,
+          "entries": 142,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1650,7 +1670,7 @@
           "beat_close_rate": null
         },
         "PTS": {
-          "entries": 96,
+          "entries": 99,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1661,7 +1681,7 @@
           "beat_close_rate": null
         },
         "REB": {
-          "entries": 90,
+          "entries": 93,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
@@ -1672,7 +1692,7 @@
           "beat_close_rate": null
         },
         "THREES": {
-          "entries": 83,
+          "entries": 85,
           "matched_closes": 0,
           "match_rate": 0.0,
           "avg_line_clv": null,
