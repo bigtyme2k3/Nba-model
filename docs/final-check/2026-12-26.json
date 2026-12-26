@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-26",
+  "games": [
+    {
+      "event_id": "401910187",
+      "tip": "2026-12-26T18:00Z",
+      "teams": {
+        "home": {
+          "id": "27",
+          "code": "WAS",
+          "name": "Washington Wizards",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "AJ Dybantsa",
+                "player_id": "1643407",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Bilal Coulibaly",
+                "player_id": "1641731",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Trae Young",
+                "player_id": "1629027",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Will Riley",
+                "player_id": "1642860",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Alex Sarr",
+                "player_id": "1642259",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "AJ Dybantsa",
+              "nba_player_id": "1643407",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Bilal Coulibaly",
+              "nba_player_id": "1641731",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Trae Young",
+              "nba_player_id": "1629027",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Will Riley",
+              "nba_player_id": "1642860",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Alex Sarr",
+              "nba_player_id": "1642259",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "22",
+          "code": "POR",
+          "name": "Portland Trail Blazers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Deni Avdija",
+                "player_id": "1630166",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Toumani Camara",
+                "player_id": "1641739",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Ja Morant",
+                "player_id": "1629630",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jayson Kent",
+                "player_id": "1643257",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Donovan Clingan",
+                "player_id": "1642270",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Deni Avdija",
+              "nba_player_id": "1630166",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Toumani Camara",
+              "nba_player_id": "1641739",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Ja Morant",
+              "nba_player_id": "1629630",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jayson Kent",
+              "nba_player_id": "1643257",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Donovan Clingan",
+              "nba_player_id": "1642270",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-26T17:47:00.421809+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-26T16:55:07.431124+00:00",
+      "warnings": [
+        "WAS injury coverage unverified",
+        "POR injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
+    }
+  ]
+}
