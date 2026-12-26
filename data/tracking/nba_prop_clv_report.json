@@ -7,7 +7,7 @@
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
-    "CAPTURED": 3
+    "CAPTURED": 4
   },
   "status": "READY",
   "coverage_by_slate": {
@@ -1350,21 +1350,19 @@
     },
     "2026-12-26": {
       "observed_games": 8,
-      "captured_games": 1,
+      "captured_games": 2,
       "missing_games": [
         "detroit pistons @ chicago bulls",
-        "indiana pacers @ utah jazz",
         "memphis grizzlies @ la clippers",
         "new orleans pelicans @ brooklyn nets",
         "phoenix suns @ dallas mavericks",
         "portland trail blazers @ washington wizards",
         "toronto raptors @ orlando magic"
       ],
-      "verified_captured_games": 1,
+      "verified_captured_games": 2,
       "legacy_only_captured_games": 0,
       "verified_missing_games": [
         "detroit pistons @ chicago bulls",
-        "indiana pacers @ utah jazz",
         "memphis grizzlies @ la clippers",
         "new orleans pelicans @ brooklyn nets",
         "phoenix suns @ dallas mavericks",
@@ -1373,7 +1371,7 @@
       ]
     }
   },
-  "generated_at_utc": "2026-12-26T20:12:08.222279+00:00",
+  "generated_at_utc": "2026-12-26T21:42:08.154533+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "forward_prop_bets": 528,
