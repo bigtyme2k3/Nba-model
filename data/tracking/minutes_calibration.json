@@ -1,445 +1,382 @@
 {
-  "through_date": "2026-12-24",
+  "through_date": "2026-12-25",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-25T17:43:24.869079+00:00",
+  "generated_at_utc": "2026-12-26T08:06:26.538854+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
-      "predicted": 2106,
-      "matched": 2042,
-      "dnp": 22,
-      "missing": 42,
-      "mae": 4.3965,
-      "bias_projected_minus_actual": 1.559,
-      "rmse": 5.9037,
-      "within_3": 0.4554,
-      "within_5": 0.6734,
-      "baseline_matched": 2042,
-      "baseline_mae": 4.1091,
-      "adjusted_mae_on_baseline_sample": 4.3965
+      "predicted": 2045,
+      "matched": 1982,
+      "dnp": 23,
+      "missing": 40,
+      "mae": 4.42,
+      "bias_projected_minus_actual": 1.6431,
+      "rmse": 5.9258,
+      "within_3": 0.4531,
+      "within_5": 0.6685,
+      "baseline_matched": 1982,
+      "baseline_mae": 4.1314,
+      "adjusted_mae_on_baseline_sample": 4.42
     },
     "splits": {
       "actual_role:BENCH": {
-        "predicted": 541,
-        "matched": 541,
+        "predicted": 524,
+        "matched": 524,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.7874,
-        "bias_projected_minus_actual": 2.5689,
-        "rmse": 6.1565,
-        "within_3": 0.4048,
-        "within_5": 0.6155,
-        "baseline_matched": 541,
-        "baseline_mae": 4.2963,
-        "adjusted_mae_on_baseline_sample": 4.7874
+        "mae": 4.8156,
+        "bias_projected_minus_actual": 2.5477,
+        "rmse": 6.2005,
+        "within_3": 0.4065,
+        "within_5": 0.6069,
+        "baseline_matched": 524,
+        "baseline_mae": 4.3336,
+        "adjusted_mae_on_baseline_sample": 4.8156
       },
       "actual_role:STARTER": {
-        "predicted": 1501,
-        "matched": 1501,
+        "predicted": 1458,
+        "matched": 1458,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.2556,
-        "bias_projected_minus_actual": 1.1949,
-        "rmse": 5.8099,
-        "within_3": 0.4737,
-        "within_5": 0.6942,
-        "baseline_matched": 1501,
-        "baseline_mae": 4.0416,
-        "adjusted_mae_on_baseline_sample": 4.2556
+        "mae": 4.2778,
+        "bias_projected_minus_actual": 1.318,
+        "rmse": 5.8239,
+        "within_3": 0.4698,
+        "within_5": 0.6907,
+        "baseline_matched": 1458,
+        "baseline_mae": 4.0587,
+        "adjusted_mae_on_baseline_sample": 4.2778
       },
       "opportunity:UNCHANGED": {
-        "predicted": 1150,
-        "matched": 1098,
-        "dnp": 15,
-        "missing": 37,
-        "mae": 3.9352,
-        "bias_projected_minus_actual": 0.1567,
-        "rmse": 5.2647,
-        "within_3": 0.4882,
-        "within_5": 0.7213,
-        "baseline_matched": 1098,
-        "baseline_mae": 3.9046,
-        "adjusted_mae_on_baseline_sample": 3.9352
+        "predicted": 1097,
+        "matched": 1047,
+        "dnp": 16,
+        "missing": 34,
+        "mae": 3.976,
+        "bias_projected_minus_actual": 0.2683,
+        "rmse": 5.308,
+        "within_3": 0.4833,
+        "within_5": 0.7135,
+        "baseline_matched": 1047,
+        "baseline_mae": 3.9438,
+        "adjusted_mae_on_baseline_sample": 3.976
       },
       "opportunity:UP": {
-        "predicted": 956,
-        "matched": 944,
+        "predicted": 948,
+        "matched": 935,
         "dnp": 7,
-        "missing": 5,
-        "mae": 4.9329,
-        "bias_projected_minus_actual": 3.1899,
-        "rmse": 6.5693,
-        "within_3": 0.4174,
-        "within_5": 0.6176,
-        "baseline_matched": 944,
-        "baseline_mae": 4.3469,
-        "adjusted_mae_on_baseline_sample": 4.9329
+        "missing": 6,
+        "mae": 4.9171,
+        "bias_projected_minus_actual": 3.1826,
+        "rmse": 6.5488,
+        "within_3": 0.4193,
+        "within_5": 0.6182,
+        "baseline_matched": 935,
+        "baseline_mae": 4.3414,
+        "adjusted_mae_on_baseline_sample": 4.9171
       },
       "projected_role:BENCH": {
-        "predicted": 537,
-        "matched": 523,
+        "predicted": 517,
+        "matched": 503,
         "dnp": 8,
         "missing": 6,
-        "mae": 4.956,
-        "bias_projected_minus_actual": 1.5843,
-        "rmse": 6.3847,
-        "within_3": 0.3901,
-        "within_5": 0.6099,
-        "baseline_matched": 523,
-        "baseline_mae": 4.7272,
-        "adjusted_mae_on_baseline_sample": 4.956
+        "mae": 4.9779,
+        "bias_projected_minus_actual": 1.6153,
+        "rmse": 6.3931,
+        "within_3": 0.3877,
+        "within_5": 0.5964,
+        "baseline_matched": 503,
+        "baseline_mae": 4.7539,
+        "adjusted_mae_on_baseline_sample": 4.9779
       },
       "projected_role:MIXED": {
-        "predicted": 111,
-        "matched": 109,
+        "predicted": 112,
+        "matched": 110,
         "dnp": 1,
         "missing": 1,
-        "mae": 4.4505,
-        "bias_projected_minus_actual": 1.045,
-        "rmse": 5.7646,
-        "within_3": 0.4587,
-        "within_5": 0.6697,
-        "baseline_matched": 109,
-        "baseline_mae": 4.5505,
-        "adjusted_mae_on_baseline_sample": 4.4505
+        "mae": 4.36,
+        "bias_projected_minus_actual": 0.9109,
+        "rmse": 5.6847,
+        "within_3": 0.4727,
+        "within_5": 0.6818,
+        "baseline_matched": 110,
+        "baseline_mae": 4.5755,
+        "adjusted_mae_on_baseline_sample": 4.36
       },
       "projected_role:STARTER": {
-        "predicted": 1458,
-        "matched": 1410,
-        "dnp": 13,
-        "missing": 35,
-        "mae": 4.1848,
-        "bias_projected_minus_actual": 1.5893,
-        "rmse": 5.726,
-        "within_3": 0.4794,
-        "within_5": 0.6972,
-        "baseline_matched": 1410,
-        "baseline_mae": 3.8457,
-        "adjusted_mae_on_baseline_sample": 4.1848
+        "predicted": 1416,
+        "matched": 1369,
+        "dnp": 14,
+        "missing": 33,
+        "mae": 4.2198,
+        "bias_projected_minus_actual": 1.7121,
+        "rmse": 5.7641,
+        "within_3": 0.4755,
+        "within_5": 0.6939,
+        "baseline_matched": 1369,
+        "baseline_mae": 3.867,
+        "adjusted_mae_on_baseline_sample": 4.2198
       },
       "risk:MODERATE": {
-        "predicted": 52,
-        "matched": 49,
+        "predicted": 54,
+        "matched": 51,
         "dnp": 1,
         "missing": 2,
-        "mae": 5.9857,
-        "bias_projected_minus_actual": 0.4265,
-        "rmse": 7.6158,
-        "within_3": 0.3061,
-        "within_5": 0.5306,
-        "baseline_matched": 49,
-        "baseline_mae": 6.2816,
-        "adjusted_mae_on_baseline_sample": 5.9857
+        "mae": 5.4647,
+        "bias_projected_minus_actual": 0.6961,
+        "rmse": 6.9146,
+        "within_3": 0.3529,
+        "within_5": 0.5686,
+        "baseline_matched": 51,
+        "baseline_mae": 5.9373,
+        "adjusted_mae_on_baseline_sample": 5.4647
       },
       "risk:STABLE": {
-        "predicted": 2054,
-        "matched": 1993,
-        "dnp": 21,
-        "missing": 40,
-        "mae": 4.3574,
-        "bias_projected_minus_actual": 1.5868,
-        "rmse": 5.8553,
-        "within_3": 0.4591,
-        "within_5": 0.6769,
-        "baseline_matched": 1993,
-        "baseline_mae": 4.0556,
-        "adjusted_mae_on_baseline_sample": 4.3574
+        "predicted": 1991,
+        "matched": 1931,
+        "dnp": 22,
+        "missing": 38,
+        "mae": 4.3924,
+        "bias_projected_minus_actual": 1.6681,
+        "rmse": 5.8974,
+        "within_3": 0.4557,
+        "within_5": 0.6712,
+        "baseline_matched": 1931,
+        "baseline_mae": 4.0837,
+        "adjusted_mae_on_baseline_sample": 4.3924
       }
     },
     "stat_diagnostic": {
       "AST": {
-        "n": 2042,
-        "original_mae": 1.5743,
-        "actual_minutes_scaled_mae": 1.4965
+        "n": 1982,
+        "original_mae": 1.5791,
+        "actual_minutes_scaled_mae": 1.5027
       },
       "PRA": {
-        "n": 2042,
-        "original_mae": 6.3571,
-        "actual_minutes_scaled_mae": 5.0611
+        "n": 1982,
+        "original_mae": 6.3318,
+        "actual_minutes_scaled_mae": 5.0581
       },
       "PTS": {
-        "n": 2042,
+        "n": 1982,
         "original_mae": 5.0726,
-        "actual_minutes_scaled_mae": 4.2335
+        "actual_minutes_scaled_mae": 4.2408
       },
       "REB": {
-        "n": 2042,
-        "original_mae": 2.0523,
-        "actual_minutes_scaled_mae": 1.8744
+        "n": 1982,
+        "original_mae": 2.0422,
+        "actual_minutes_scaled_mae": 1.868
       },
       "THREES": {
-        "n": 2042,
-        "original_mae": 1.0194,
-        "actual_minutes_scaled_mae": 0.9518
+        "n": 1982,
+        "original_mae": 1.0117,
+        "actual_minutes_scaled_mae": 0.9444
       }
     }
   },
   "adjusted": {
     "overall": {
-      "predicted": 2528,
-      "matched": 2485,
+      "predicted": 2478,
+      "matched": 2436,
       "dnp": 20,
-      "missing": 23,
-      "mae": 4.5242,
-      "bias_projected_minus_actual": 1.836,
-      "rmse": 6.0263,
-      "within_3": 0.4435,
-      "within_5": 0.6575,
-      "baseline_matched": 2485,
-      "baseline_mae": 4.1562,
-      "adjusted_mae_on_baseline_sample": 4.5242
+      "missing": 22,
+      "mae": 4.5562,
+      "bias_projected_minus_actual": 1.9318,
+      "rmse": 6.0687,
+      "within_3": 0.4409,
+      "within_5": 0.6531,
+      "baseline_matched": 2436,
+      "baseline_mae": 4.1754,
+      "adjusted_mae_on_baseline_sample": 4.5562
     },
     "splits": {
       "actual_role:BENCH": {
-        "predicted": 719,
-        "matched": 719,
+        "predicted": 704,
+        "matched": 704,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.9777,
-        "bias_projected_minus_actual": 2.7174,
-        "rmse": 6.3863,
-        "within_3": 0.3908,
-        "within_5": 0.6008,
-        "baseline_matched": 719,
-        "baseline_mae": 4.2936,
-        "adjusted_mae_on_baseline_sample": 4.9777
+        "mae": 5.0268,
+        "bias_projected_minus_actual": 2.7712,
+        "rmse": 6.4636,
+        "within_3": 0.3892,
+        "within_5": 0.5938,
+        "baseline_matched": 704,
+        "baseline_mae": 4.3497,
+        "adjusted_mae_on_baseline_sample": 5.0268
       },
       "actual_role:STARTER": {
-        "predicted": 1766,
-        "matched": 1766,
+        "predicted": 1732,
+        "matched": 1732,
         "dnp": 0,
         "missing": 0,
-        "mae": 4.3395,
-        "bias_projected_minus_actual": 1.4771,
-        "rmse": 5.8734,
-        "within_3": 0.4649,
-        "within_5": 0.6806,
-        "baseline_matched": 1766,
-        "baseline_mae": 4.1002,
-        "adjusted_mae_on_baseline_sample": 4.3395
+        "mae": 4.3648,
+        "bias_projected_minus_actual": 1.5906,
+        "rmse": 5.9007,
+        "within_3": 0.4619,
+        "within_5": 0.6773,
+        "baseline_matched": 1732,
+        "baseline_mae": 4.1045,
+        "adjusted_mae_on_baseline_sample": 4.3648
       },
       "opportunity:UNCHANGED": {
-        "predicted": 1170,
-        "matched": 1135,
+        "predicted": 1127,
+        "matched": 1093,
         "dnp": 14,
-        "missing": 21,
-        "mae": 3.9032,
-        "bias_projected_minus_actual": 0.3506,
-        "rmse": 5.244,
-        "within_3": 0.4925,
-        "within_5": 0.7286,
-        "baseline_matched": 1135,
-        "baseline_mae": 3.8746,
-        "adjusted_mae_on_baseline_sample": 3.9032
+        "missing": 20,
+        "mae": 3.9592,
+        "bias_projected_minus_actual": 0.4763,
+        "rmse": 5.3022,
+        "within_3": 0.484,
+        "within_5": 0.72,
+        "baseline_matched": 1093,
+        "baseline_mae": 3.9296,
+        "adjusted_mae_on_baseline_sample": 3.9592
       },
       "opportunity:UP": {
-        "predicted": 1358,
-        "matched": 1350,
+        "predicted": 1351,
+        "matched": 1343,
         "dnp": 6,
         "missing": 2,
-        "mae": 5.0463,
-        "bias_projected_minus_actual": 3.0848,
-        "rmse": 6.6128,
-        "within_3": 0.4022,
-        "within_5": 0.5978,
-        "baseline_matched": 1350,
-        "baseline_mae": 4.3929,
-        "adjusted_mae_on_baseline_sample": 5.0463
+        "mae": 5.042,
+        "bias_projected_minus_actual": 3.1163,
+        "rmse": 6.6275,
+        "within_3": 0.4058,
+        "within_5": 0.5987,
+        "baseline_matched": 1343,
+        "baseline_mae": 4.3754,
+        "adjusted_mae_on_baseline_sample": 5.042
       },
       "projected_role:BENCH": {
-        "predicted": 714,
-        "matched": 705,
+        "predicted": 695,
+        "matched": 686,
         "dnp": 6,
         "missing": 3,
-        "mae": 5.0194,
-        "bias_projected_minus_actual": 1.6512,
-        "rmse": 6.4735,
-        "within_3": 0.3844,
-        "within_5": 0.6071,
-        "baseline_matched": 705,
-        "baseline_mae": 4.7087,
-        "adjusted_mae_on_baseline_sample": 5.0194
+        "mae": 5.0706,
+        "bias_projected_minus_actual": 1.7385,
+        "rmse": 6.5339,
+        "within_3": 0.379,
+        "within_5": 0.5962,
+        "baseline_matched": 686,
+        "baseline_mae": 4.7436,
+        "adjusted_mae_on_baseline_sample": 5.0706
       },
       "projected_role:MIXED": {
         "predicted": 131,
         "matched": 129,
         "dnp": 2,
         "missing": 0,
-        "mae": 4.955,
-        "bias_projected_minus_actual": 1.6574,
-        "rmse": 6.2869,
-        "within_3": 0.3798,
-        "within_5": 0.6202,
+        "mae": 4.8767,
+        "bias_projected_minus_actual": 1.6705,
+        "rmse": 6.2329,
+        "within_3": 0.3953,
+        "within_5": 0.6279,
         "baseline_matched": 129,
-        "baseline_mae": 4.6915,
-        "adjusted_mae_on_baseline_sample": 4.955
+        "baseline_mae": 4.6736,
+        "adjusted_mae_on_baseline_sample": 4.8767
       },
       "projected_role:STARTER": {
-        "predicted": 1683,
-        "matched": 1651,
+        "predicted": 1652,
+        "matched": 1621,
         "dnp": 12,
-        "missing": 20,
-        "mae": 4.279,
-        "bias_projected_minus_actual": 1.9288,
-        "rmse": 5.8033,
-        "within_3": 0.4737,
-        "within_5": 0.682,
-        "baseline_matched": 1651,
-        "baseline_mae": 3.8784,
-        "adjusted_mae_on_baseline_sample": 4.279
+        "missing": 19,
+        "mae": 4.313,
+        "bias_projected_minus_actual": 2.0344,
+        "rmse": 5.847,
+        "within_3": 0.4707,
+        "within_5": 0.6792,
+        "baseline_matched": 1621,
+        "baseline_mae": 3.8952,
+        "adjusted_mae_on_baseline_sample": 4.313
       },
       "risk:MODERATE": {
-        "predicted": 64,
-        "matched": 62,
+        "predicted": 66,
+        "matched": 64,
         "dnp": 1,
         "missing": 1,
-        "mae": 6.4306,
-        "bias_projected_minus_actual": 0.4242,
-        "rmse": 7.9589,
-        "within_3": 0.2419,
-        "within_5": 0.4839,
-        "baseline_matched": 62,
-        "baseline_mae": 6.6839,
-        "adjusted_mae_on_baseline_sample": 6.4306
+        "mae": 6.0281,
+        "bias_projected_minus_actual": 0.7281,
+        "rmse": 7.4306,
+        "within_3": 0.2656,
+        "within_5": 0.5156,
+        "baseline_matched": 64,
+        "baseline_mae": 6.3969,
+        "adjusted_mae_on_baseline_sample": 6.0281
       },
       "risk:STABLE": {
-        "predicted": 2464,
-        "matched": 2423,
+        "predicted": 2412,
+        "matched": 2372,
         "dnp": 19,
-        "missing": 22,
-        "mae": 4.4754,
-        "bias_projected_minus_actual": 1.8721,
-        "rmse": 5.9687,
-        "within_3": 0.4486,
-        "within_5": 0.662,
-        "baseline_matched": 2423,
-        "baseline_mae": 4.0915,
-        "adjusted_mae_on_baseline_sample": 4.4754
+        "missing": 21,
+        "mae": 4.5164,
+        "bias_projected_minus_actual": 1.9642,
+        "rmse": 6.0277,
+        "within_3": 0.4456,
+        "within_5": 0.6568,
+        "baseline_matched": 2372,
+        "baseline_mae": 4.1154,
+        "adjusted_mae_on_baseline_sample": 4.5164
       }
     },
     "stat_diagnostic": {
       "AST": {
-        "n": 1976,
-        "original_mae": 1.6974,
-        "actual_minutes_scaled_mae": 1.6243
+        "n": 1939,
+        "original_mae": 1.6985,
+        "actual_minutes_scaled_mae": 1.6221
       },
       "PRA": {
-        "n": 2090,
-        "original_mae": 6.4156,
-        "actual_minutes_scaled_mae": 5.1953
+        "n": 2056,
+        "original_mae": 6.4149,
+        "actual_minutes_scaled_mae": 5.2072
       },
       "PTS": {
-        "n": 2479,
-        "original_mae": 5.0994,
-        "actual_minutes_scaled_mae": 4.2922
+        "n": 2430,
+        "original_mae": 5.1178,
+        "actual_minutes_scaled_mae": 4.3159
       },
       "REB": {
-        "n": 2353,
-        "original_mae": 2.1004,
-        "actual_minutes_scaled_mae": 1.9217
+        "n": 2312,
+        "original_mae": 2.0938,
+        "actual_minutes_scaled_mae": 1.9172
       },
       "THREES": {
-        "n": 2023,
-        "original_mae": 1.1457,
-        "actual_minutes_scaled_mae": 1.0743
+        "n": 1993,
+        "original_mae": 1.14,
+        "actual_minutes_scaled_mae": 1.0695
       }
     }
   },
   "paired": {
-    "n": 2015,
+    "n": 1957,
     "morning": {
-      "predicted": 2015,
-      "matched": 2015,
+      "predicted": 1957,
+      "matched": 1957,
       "dnp": 0,
       "missing": 0,
-      "mae": 4.3834,
-      "bias_projected_minus_actual": 1.5237,
-      "rmse": 5.8901,
-      "within_3": 0.4566,
-      "within_5": 0.6744,
-      "baseline_matched": 2015,
-      "baseline_mae": 4.1031,
-      "adjusted_mae_on_baseline_sample": 4.3834
+      "mae": 4.4077,
+      "bias_projected_minus_actual": 1.6126,
+      "rmse": 5.9096,
+      "within_3": 0.4532,
+      "within_5": 0.6694,
+      "baseline_matched": 1957,
+      "baseline_mae": 4.1277,
+      "adjusted_mae_on_baseline_sample": 4.4077
     },
     "adjusted": {
-      "predicted": 2015,
-      "matched": 2015,
+      "predicted": 1957,
+      "matched": 1957,
       "dnp": 0,
       "missing": 0,
-      "mae": 4.4626,
-      "bias_projected_minus_actual": 1.8817,
-      "rmse": 5.9848,
-      "within_3": 0.4516,
-      "within_5": 0.665,
-      "baseline_matched": 2015,
-      "baseline_mae": 4.1031,
-      "adjusted_mae_on_baseline_sample": 4.4626
+      "mae": 4.4912,
+      "bias_projected_minus_actual": 1.9842,
+      "rmse": 6.0108,
+      "within_3": 0.4481,
+      "within_5": 0.6597,
+      "baseline_matched": 1957,
+      "baseline_mae": 4.1277,
+      "adjusted_mae_on_baseline_sample": 4.4912
     }
   },
   "daily": [
-    {
-      "date": "2026-11-25",
-      "status": "GRADED",
-      "morning": {
-        "predicted": 121,
-        "matched": 118,
-        "dnp": 0,
-        "missing": 3,
-        "mae": 4.239,
-        "bias_projected_minus_actual": 1.0492,
-        "rmse": 5.5728,
-        "within_3": 0.4492,
-        "within_5": 0.7288,
-        "baseline_matched": 118,
-        "baseline_mae": 3.9856,
-        "adjusted_mae_on_baseline_sample": 4.239
-      },
-      "adjusted": {
-        "predicted": 120,
-        "matched": 119,
-        "dnp": 0,
-        "missing": 1,
-        "mae": 4.2109,
-        "bias_projected_minus_actual": 1.0412,
-        "rmse": 5.4933,
-        "within_3": 0.4454,
-        "within_5": 0.7143,
-        "baseline_matched": 119,
-        "baseline_mae": 3.9134,
-        "adjusted_mae_on_baseline_sample": 4.2109
-      },
-      "paired": {
-        "n": 113,
-        "morning": {
-          "predicted": 113,
-          "matched": 113,
-          "dnp": 0,
-          "missing": 0,
-          "mae": 4.1602,
-          "bias_projected_minus_actual": 0.8292,
-          "rmse": 5.4709,
-          "within_3": 0.4602,
-          "within_5": 0.7345,
-          "baseline_matched": 113,
-          "baseline_mae": 3.923,
-          "adjusted_mae_on_baseline_sample": 4.1602
-        },
-        "adjusted": {
-          "predicted": 113,
-          "matched": 113,
-          "dnp": 0,
-          "missing": 0,
-          "mae": 4.2655,
-          "bias_projected_minus_actual": 1.1434,
-          "rmse": 5.5691,
-          "within_3": 0.4425,
-          "within_5": 0.708,
-          "baseline_matched": 113,
-          "baseline_mae": 3.923,
-          "adjusted_mae_on_baseline_sample": 4.2655
-        }
-      }
-    },
     {
       "date": "2026-11-26",
       "status": "NO_ELIGIBLE_PREDICTIONS",
@@ -2266,9 +2203,3781 @@
           "adjusted_mae_on_baseline_sample": null
         }
       }
+    },
+    {
+      "date": "2026-12-25",
+      "status": "GRADED",
+      "morning": {
+        "predicted": 60,
+        "matched": 58,
+        "dnp": 1,
+        "missing": 1,
+        "mae": 4.8793,
+        "bias_projected_minus_actual": 3.3966,
+        "rmse": 6.0034,
+        "within_3": 0.3621,
+        "within_5": 0.6207,
+        "baseline_matched": 58,
+        "baseline_mae": 4.6207,
+        "adjusted_mae_on_baseline_sample": 4.8793
+      },
+      "adjusted": {
+        "predicted": 70,
+        "matched": 70,
+        "dnp": 0,
+        "missing": 0,
+        "mae": 5.1043,
+        "bias_projected_minus_actual": 3.8186,
+        "rmse": 6.6137,
+        "within_3": 0.3571,
+        "within_5": 0.6,
+        "baseline_matched": 70,
+        "baseline_mae": 4.4114,
+        "adjusted_mae_on_baseline_sample": 5.1043
+      },
+      "paired": {
+        "n": 55,
+        "morning": {
+          "predicted": 55,
+          "matched": 55,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 4.7891,
+          "bias_projected_minus_actual": 3.2618,
+          "rmse": 5.75,
+          "within_3": 0.3455,
+          "within_5": 0.6182,
+          "baseline_matched": 55,
+          "baseline_mae": 4.6109,
+          "adjusted_mae_on_baseline_sample": 4.7891
+        },
+        "adjusted": {
+          "predicted": 55,
+          "matched": 55,
+          "dnp": 0,
+          "missing": 0,
+          "mae": 5.0764,
+          "bias_projected_minus_actual": 4.0109,
+          "rmse": 6.0865,
+          "within_3": 0.3091,
+          "within_5": 0.5636,
+          "baseline_matched": 55,
+          "baseline_mae": 4.6109,
+          "adjusted_mae_on_baseline_sample": 5.0764
+        }
+      }
     }
   ],
-  "latest_adjusted_players": [],
+  "latest_adjusted_players": [
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Jaylen Clark",
+      "projected": 37.4,
+      "base": 13.9,
+      "delta": 23.5,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 16.0,
+      "error": 21.4,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.08,
+          "actual": 3.0,
+          "at_actual_minutes": 5.1679,
+          "original_abs_error": 9.08,
+          "scaled_abs_error": 2.167914438502674
+        },
+        {
+          "stat": "REB",
+          "projection": 2.87,
+          "actual": 2.0,
+          "at_actual_minutes": 1.2278,
+          "original_abs_error": 0.8700000000000001,
+          "scaled_abs_error": 0.7721925133689838
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.23,
+          "actual": 1.0,
+          "at_actual_minutes": 0.5262,
+          "original_abs_error": 0.22999999999999998,
+          "scaled_abs_error": 0.47379679144385023
+        },
+        {
+          "stat": "PRA",
+          "projection": 15.75,
+          "actual": 7.0,
+          "at_actual_minutes": 6.738,
+          "original_abs_error": 8.75,
+          "scaled_abs_error": 0.26203208556149704
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Charles Bassey",
+      "projected": 25.0,
+      "base": 23.0,
+      "delta": 2.07,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 5.0,
+      "error": 20.0,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.64,
+          "actual": 2.0,
+          "at_actual_minutes": 2.128,
+          "original_abs_error": 8.64,
+          "scaled_abs_error": 0.1280000000000001
+        },
+        {
+          "stat": "REB",
+          "projection": 8.22,
+          "actual": 2.0,
+          "at_actual_minutes": 1.644,
+          "original_abs_error": 6.220000000000001,
+          "scaled_abs_error": 0.35599999999999987
+        },
+        {
+          "stat": "AST",
+          "projection": 1.93,
+          "actual": 0.0,
+          "at_actual_minutes": 0.386,
+          "original_abs_error": 1.93,
+          "scaled_abs_error": 0.386
+        },
+        {
+          "stat": "PRA",
+          "projection": 20.35,
+          "actual": 4.0,
+          "at_actual_minutes": 4.07,
+          "original_abs_error": 16.35,
+          "scaled_abs_error": 0.07000000000000028
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Davion Mitchell",
+      "projected": 33.8,
+      "base": 33.8,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 20.0,
+      "error": 13.799999999999997,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 13.47,
+          "actual": 4.0,
+          "at_actual_minutes": 7.9704,
+          "original_abs_error": 9.47,
+          "scaled_abs_error": 3.9704142011834334
+        },
+        {
+          "stat": "REB",
+          "projection": 3.73,
+          "actual": 3.0,
+          "at_actual_minutes": 2.2071,
+          "original_abs_error": 0.73,
+          "scaled_abs_error": 0.7928994082840237
+        },
+        {
+          "stat": "AST",
+          "projection": 8.98,
+          "actual": 2.0,
+          "at_actual_minutes": 5.3136,
+          "original_abs_error": 6.98,
+          "scaled_abs_error": 3.3136094674556222
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.35,
+          "actual": 1.0,
+          "at_actual_minutes": 0.7988,
+          "original_abs_error": 0.3500000000000001,
+          "scaled_abs_error": 0.20118343195266264
+        },
+        {
+          "stat": "PRA",
+          "projection": 25.31,
+          "actual": 9.0,
+          "at_actual_minutes": 14.9763,
+          "original_abs_error": 16.31,
+          "scaled_abs_error": 5.976331360946746
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Trey Lyles",
+      "projected": 40.0,
+      "base": 21.6,
+      "delta": 18.39,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 27.0,
+      "error": 13.0,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 15.57,
+          "actual": 9.0,
+          "at_actual_minutes": 10.5098,
+          "original_abs_error": 6.57,
+          "scaled_abs_error": 1.5097500000000004
+        },
+        {
+          "stat": "REB",
+          "projection": 4.62,
+          "actual": 6.0,
+          "at_actual_minutes": 3.1185,
+          "original_abs_error": 1.38,
+          "scaled_abs_error": 2.8815
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.5,
+          "actual": 1.0,
+          "at_actual_minutes": 1.6875,
+          "original_abs_error": 1.5,
+          "scaled_abs_error": 0.6875
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Bennett Stirtz",
+      "projected": 30.1,
+      "base": 24.8,
+      "delta": 5.33,
+      "role": "MIXED",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 18.0,
+      "error": 12.100000000000001,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.3,
+          "actual": 2.0,
+          "at_actual_minutes": 7.3555,
+          "original_abs_error": 10.3,
+          "scaled_abs_error": 5.355481727574751
+        },
+        {
+          "stat": "REB",
+          "projection": 3.36,
+          "actual": 1.0,
+          "at_actual_minutes": 2.0093,
+          "original_abs_error": 2.36,
+          "scaled_abs_error": 1.009302325581395
+        },
+        {
+          "stat": "AST",
+          "projection": 2.97,
+          "actual": 2.0,
+          "at_actual_minutes": 1.7761,
+          "original_abs_error": 0.9700000000000002,
+          "scaled_abs_error": 0.22392026578073088
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.01,
+          "actual": 0.0,
+          "at_actual_minutes": 1.202,
+          "original_abs_error": 2.01,
+          "scaled_abs_error": 1.2019933554817273
+        },
+        {
+          "stat": "PRA",
+          "projection": 17.46,
+          "actual": 5.0,
+          "at_actual_minutes": 10.4412,
+          "original_abs_error": 12.46,
+          "scaled_abs_error": 5.441196013289037
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Bam Adebayo",
+      "projected": 33.9,
+      "base": 33.9,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 22.0,
+      "error": 11.899999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.17,
+          "actual": 10.0,
+          "at_actual_minutes": 11.7917,
+          "original_abs_error": 8.170000000000002,
+          "scaled_abs_error": 1.791740412979351
+        },
+        {
+          "stat": "REB",
+          "projection": 8.63,
+          "actual": 7.0,
+          "at_actual_minutes": 5.6006,
+          "original_abs_error": 1.6300000000000008,
+          "scaled_abs_error": 1.399410029498524
+        },
+        {
+          "stat": "AST",
+          "projection": 2.8,
+          "actual": 2.0,
+          "at_actual_minutes": 1.8171,
+          "original_abs_error": 0.7999999999999998,
+          "scaled_abs_error": 0.18289085545722727
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.28,
+          "actual": 0.0,
+          "at_actual_minutes": 0.8307,
+          "original_abs_error": 1.28,
+          "scaled_abs_error": 0.8306784660766962
+        },
+        {
+          "stat": "PRA",
+          "projection": 29.6,
+          "actual": 19.0,
+          "at_actual_minutes": 19.2094,
+          "original_abs_error": 10.600000000000001,
+          "scaled_abs_error": 0.20943952802360144
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Derrick White",
+      "projected": 33.2,
+      "base": 33.2,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 23.0,
+      "error": 10.200000000000003,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 16.52,
+          "actual": 20.0,
+          "at_actual_minutes": 11.4446,
+          "original_abs_error": 3.4800000000000004,
+          "scaled_abs_error": 8.555421686746989
+        },
+        {
+          "stat": "REB",
+          "projection": 4.47,
+          "actual": 6.0,
+          "at_actual_minutes": 3.0967,
+          "original_abs_error": 1.5300000000000002,
+          "scaled_abs_error": 2.903313253012049
+        },
+        {
+          "stat": "AST",
+          "projection": 5.73,
+          "actual": 2.0,
+          "at_actual_minutes": 3.9696,
+          "original_abs_error": 3.7300000000000004,
+          "scaled_abs_error": 1.9695783132530122
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.43,
+          "actual": 2.0,
+          "at_actual_minutes": 1.6834,
+          "original_abs_error": 0.43000000000000016,
+          "scaled_abs_error": 0.316566265060241
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.18,
+          "actual": 28.0,
+          "at_actual_minutes": 18.8295,
+          "original_abs_error": 0.8200000000000003,
+          "scaled_abs_error": 9.170481927710846
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Pelle Larsson",
+      "projected": 28.0,
+      "base": 28.0,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 18.0,
+      "error": 10.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.54,
+          "actual": 4.0,
+          "at_actual_minutes": 6.7757,
+          "original_abs_error": 6.539999999999999,
+          "scaled_abs_error": 2.775714285714285
+        },
+        {
+          "stat": "REB",
+          "projection": 4.09,
+          "actual": 1.0,
+          "at_actual_minutes": 2.6293,
+          "original_abs_error": 3.09,
+          "scaled_abs_error": 1.6292857142857144
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.44,
+          "actual": 0.0,
+          "at_actual_minutes": 0.9257,
+          "original_abs_error": 1.44,
+          "scaled_abs_error": 0.9257142857142856
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Baylor Scheierman",
+      "projected": 25.3,
+      "base": 25.3,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 16.0,
+      "error": 9.3,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.96,
+          "actual": 13.0,
+          "at_actual_minutes": 6.2988,
+          "original_abs_error": 3.039999999999999,
+          "scaled_abs_error": 6.701185770750988
+        },
+        {
+          "stat": "REB",
+          "projection": 6.44,
+          "actual": 4.0,
+          "at_actual_minutes": 4.0727,
+          "original_abs_error": 2.4400000000000004,
+          "scaled_abs_error": 0.0727272727272732
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.84,
+          "actual": 3.0,
+          "at_actual_minutes": 1.1636,
+          "original_abs_error": 1.16,
+          "scaled_abs_error": 1.8363636363636364
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Andrew Wiggins",
+      "projected": 17.7,
+      "base": 17.7,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 27.0,
+      "error": -9.3,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 6.38,
+          "actual": 9.0,
+          "at_actual_minutes": 9.7322,
+          "original_abs_error": 2.62,
+          "scaled_abs_error": 0.7322033898305076
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Dean Wade",
+      "projected": 31.2,
+      "base": 24.9,
+      "delta": 6.25,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 22.0,
+      "error": 9.2,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.49,
+          "actual": 5.0,
+          "at_actual_minutes": 5.2814,
+          "original_abs_error": 2.49,
+          "scaled_abs_error": 0.28141025641025674
+        },
+        {
+          "stat": "REB",
+          "projection": 3.91,
+          "actual": 4.0,
+          "at_actual_minutes": 2.7571,
+          "original_abs_error": 0.08999999999999986,
+          "scaled_abs_error": 1.2429487179487175
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.22,
+          "actual": 1.0,
+          "at_actual_minutes": 0.8603,
+          "original_abs_error": 0.21999999999999997,
+          "scaled_abs_error": 0.1397435897435897
+        },
+        {
+          "stat": "PRA",
+          "projection": 12.21,
+          "actual": 12.0,
+          "at_actual_minutes": 8.6096,
+          "original_abs_error": 0.21000000000000085,
+          "scaled_abs_error": 3.3903846153846153
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Mitchell Robinson",
+      "projected": 22.9,
+      "base": 22.9,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 14.0,
+      "error": 8.899999999999999,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 6.62,
+          "actual": 0.0,
+          "at_actual_minutes": 4.0472,
+          "original_abs_error": 6.62,
+          "scaled_abs_error": 4.047161572052402
+        },
+        {
+          "stat": "REB",
+          "projection": 7.7,
+          "actual": 6.0,
+          "at_actual_minutes": 4.7074,
+          "original_abs_error": 1.7000000000000002,
+          "scaled_abs_error": 1.2925764192139733
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Kentavious Caldwell-Pope",
+      "projected": 25.3,
+      "base": 23.2,
+      "delta": 2.1,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 17.0,
+      "error": 8.3,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.93,
+          "actual": 6.0,
+          "at_actual_minutes": 5.3285,
+          "original_abs_error": 1.9299999999999997,
+          "scaled_abs_error": 0.6715415019762849
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.48,
+          "actual": 2.0,
+          "at_actual_minutes": 0.9945,
+          "original_abs_error": 0.52,
+          "scaled_abs_error": 1.0055335968379446
+        },
+        {
+          "stat": "PRA",
+          "projection": 11.74,
+          "actual": 9.0,
+          "at_actual_minutes": 7.8885,
+          "original_abs_error": 2.74,
+          "scaled_abs_error": 1.1114624505928852
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Carter Bryant",
+      "projected": 24.0,
+      "base": 24.0,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 16.0,
+      "error": 8.0,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.39,
+          "actual": 5.0,
+          "at_actual_minutes": 4.9267,
+          "original_abs_error": 2.3899999999999997,
+          "scaled_abs_error": 0.07333333333333325
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.5,
+          "actual": 1.0,
+          "at_actual_minutes": 1.0,
+          "original_abs_error": 0.5,
+          "scaled_abs_error": 0.0
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Jayson Tatum",
+      "projected": 37.0,
+      "base": 37.0,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": 7.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 30.14,
+          "actual": 30.0,
+          "at_actual_minutes": 24.4378,
+          "original_abs_error": 0.14000000000000057,
+          "scaled_abs_error": 5.56216216216216
+        },
+        {
+          "stat": "REB",
+          "projection": 6.21,
+          "actual": 4.0,
+          "at_actual_minutes": 5.0351,
+          "original_abs_error": 2.21,
+          "scaled_abs_error": 1.0351351351351354
+        },
+        {
+          "stat": "AST",
+          "projection": 6.64,
+          "actual": 9.0,
+          "at_actual_minutes": 5.3838,
+          "original_abs_error": 2.3600000000000003,
+          "scaled_abs_error": 3.616216216216216
+        },
+        {
+          "stat": "THREES",
+          "projection": 3.72,
+          "actual": 5.0,
+          "at_actual_minutes": 3.0162,
+          "original_abs_error": 1.2799999999999998,
+          "scaled_abs_error": 1.9837837837837835
+        },
+        {
+          "stat": "PRA",
+          "projection": 43.07,
+          "actual": 43.0,
+          "at_actual_minutes": 34.9216,
+          "original_abs_error": 0.07000000000000028,
+          "scaled_abs_error": 8.078378378378382
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Rudy Gobert",
+      "projected": 40.0,
+      "base": 33.6,
+      "delta": 6.42,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 33.0,
+      "error": 7.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 15.52,
+          "actual": 10.0,
+          "at_actual_minutes": 12.804,
+          "original_abs_error": 5.52,
+          "scaled_abs_error": 2.8039999999999985
+        },
+        {
+          "stat": "REB",
+          "projection": 10.39,
+          "actual": 13.0,
+          "at_actual_minutes": 8.5717,
+          "original_abs_error": 2.6099999999999994,
+          "scaled_abs_error": 4.42825
+        },
+        {
+          "stat": "AST",
+          "projection": 2.96,
+          "actual": 5.0,
+          "at_actual_minutes": 2.442,
+          "original_abs_error": 2.04,
+          "scaled_abs_error": 2.5580000000000003
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.45,
+          "actual": 28.0,
+          "at_actual_minutes": 22.6463,
+          "original_abs_error": 0.5500000000000007,
+          "scaled_abs_error": 5.353749999999998
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Christian Braun",
+      "projected": 36.9,
+      "base": 27.8,
+      "delta": 9.13,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": 6.899999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.7,
+          "actual": 13.0,
+          "at_actual_minutes": 10.3252,
+          "original_abs_error": 0.3000000000000007,
+          "scaled_abs_error": 2.674796747967479
+        },
+        {
+          "stat": "REB",
+          "projection": 4.3,
+          "actual": 3.0,
+          "at_actual_minutes": 3.4959,
+          "original_abs_error": 1.2999999999999998,
+          "scaled_abs_error": 0.49593495934959364
+        },
+        {
+          "stat": "AST",
+          "projection": 2.41,
+          "actual": 0.0,
+          "at_actual_minutes": 1.9593,
+          "original_abs_error": 2.41,
+          "scaled_abs_error": 1.9593495934959353
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.4,
+          "actual": 1.0,
+          "at_actual_minutes": 1.1382,
+          "original_abs_error": 0.3999999999999999,
+          "scaled_abs_error": 0.1382113821138211
+        },
+        {
+          "stat": "PRA",
+          "projection": 19.05,
+          "actual": 16.0,
+          "at_actual_minutes": 15.4878,
+          "original_abs_error": 3.0500000000000007,
+          "scaled_abs_error": 0.5121951219512191
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Paul George",
+      "projected": 31.7,
+      "base": 31.7,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 25.0,
+      "error": 6.699999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 19.7,
+          "actual": 6.0,
+          "at_actual_minutes": 15.5363,
+          "original_abs_error": 13.7,
+          "scaled_abs_error": 9.53627760252366
+        },
+        {
+          "stat": "REB",
+          "projection": 3.76,
+          "actual": 3.0,
+          "at_actual_minutes": 2.9653,
+          "original_abs_error": 0.7599999999999998,
+          "scaled_abs_error": 0.034700315457413033
+        },
+        {
+          "stat": "AST",
+          "projection": 3.36,
+          "actual": 2.0,
+          "at_actual_minutes": 2.6498,
+          "original_abs_error": 1.3599999999999999,
+          "scaled_abs_error": 0.6498422712933754
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.99,
+          "actual": 2.0,
+          "at_actual_minutes": 2.358,
+          "original_abs_error": 0.9900000000000002,
+          "scaled_abs_error": 0.3580441640378549
+        },
+        {
+          "stat": "PRA",
+          "projection": 26.73,
+          "actual": 11.0,
+          "at_actual_minutes": 21.0804,
+          "original_abs_error": 15.73,
+          "scaled_abs_error": 10.080441640378549
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Klay Thompson",
+      "projected": 25.5,
+      "base": 25.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 19.0,
+      "error": 6.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.49,
+          "actual": 2.0,
+          "at_actual_minutes": 8.5612,
+          "original_abs_error": 9.49,
+          "scaled_abs_error": 6.561176470588235
+        },
+        {
+          "stat": "REB",
+          "projection": 2.91,
+          "actual": 2.0,
+          "at_actual_minutes": 2.1682,
+          "original_abs_error": 0.9100000000000001,
+          "scaled_abs_error": 0.16823529411764726
+        },
+        {
+          "stat": "AST",
+          "projection": 1.71,
+          "actual": 2.0,
+          "at_actual_minutes": 1.2741,
+          "original_abs_error": 0.29000000000000004,
+          "scaled_abs_error": 0.7258823529411764
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.57,
+          "actual": 0.0,
+          "at_actual_minutes": 1.9149,
+          "original_abs_error": 2.57,
+          "scaled_abs_error": 1.9149019607843136
+        },
+        {
+          "stat": "PRA",
+          "projection": 16.5,
+          "actual": 6.0,
+          "at_actual_minutes": 12.2941,
+          "original_abs_error": 10.5,
+          "scaled_abs_error": 6.294117647058824
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Aday Mara",
+      "projected": 31.5,
+      "base": 28.3,
+      "delta": 3.24,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 25.0,
+      "error": 6.5,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.74,
+          "actual": 13.0,
+          "at_actual_minutes": 14.873,
+          "original_abs_error": 5.739999999999998,
+          "scaled_abs_error": 1.8730158730158717
+        },
+        {
+          "stat": "REB",
+          "projection": 7.33,
+          "actual": 10.0,
+          "at_actual_minutes": 5.8175,
+          "original_abs_error": 2.67,
+          "scaled_abs_error": 4.182539682539683
+        },
+        {
+          "stat": "AST",
+          "projection": 3.58,
+          "actual": 0.0,
+          "at_actual_minutes": 2.8413,
+          "original_abs_error": 3.58,
+          "scaled_abs_error": 2.8412698412698414
+        },
+        {
+          "stat": "PRA",
+          "projection": 29.27,
+          "actual": 23.0,
+          "at_actual_minutes": 23.2302,
+          "original_abs_error": 6.27,
+          "scaled_abs_error": 0.23015873015873112
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Josh Hart",
+      "projected": 39.4,
+      "base": 33.6,
+      "delta": 5.75,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 33.0,
+      "error": 6.399999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.53,
+          "actual": 17.0,
+          "at_actual_minutes": 8.8195,
+          "original_abs_error": 6.470000000000001,
+          "scaled_abs_error": 8.18045685279188
+        },
+        {
+          "stat": "REB",
+          "projection": 5.72,
+          "actual": 10.0,
+          "at_actual_minutes": 4.7909,
+          "original_abs_error": 4.28,
+          "scaled_abs_error": 5.209137055837563
+        },
+        {
+          "stat": "AST",
+          "projection": 5.53,
+          "actual": 3.0,
+          "at_actual_minutes": 4.6317,
+          "original_abs_error": 2.5300000000000002,
+          "scaled_abs_error": 1.6317258883248735
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.81,
+          "actual": 3.0,
+          "at_actual_minutes": 1.516,
+          "original_abs_error": 1.19,
+          "scaled_abs_error": 1.4840101522842637
+        },
+        {
+          "stat": "PRA",
+          "projection": 22.19,
+          "actual": 30.0,
+          "at_actual_minutes": 18.5855,
+          "original_abs_error": 7.809999999999999,
+          "scaled_abs_error": 11.41446700507614
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Sam Hauser",
+      "projected": 21.1,
+      "base": 21.1,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 15.0,
+      "error": 6.100000000000001,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.79,
+          "actual": 3.0,
+          "at_actual_minutes": 5.5379,
+          "original_abs_error": 4.79,
+          "scaled_abs_error": 2.5379146919431275
+        },
+        {
+          "stat": "REB",
+          "projection": 2.46,
+          "actual": 1.0,
+          "at_actual_minutes": 1.7488,
+          "original_abs_error": 1.46,
+          "scaled_abs_error": 0.748815165876777
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.8,
+          "actual": 1.0,
+          "at_actual_minutes": 1.2796,
+          "original_abs_error": 0.8,
+          "scaled_abs_error": 0.2796208530805686
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "VJ Edgecombe",
+      "projected": 37.1,
+      "base": 35.1,
+      "delta": 2.01,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 31.0,
+      "error": 6.100000000000001,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.8,
+          "actual": 21.0,
+          "at_actual_minutes": 12.3666,
+          "original_abs_error": 6.199999999999999,
+          "scaled_abs_error": 8.633423180592992
+        },
+        {
+          "stat": "REB",
+          "projection": 4.12,
+          "actual": 6.0,
+          "at_actual_minutes": 3.4426,
+          "original_abs_error": 1.88,
+          "scaled_abs_error": 2.557412398921833
+        },
+        {
+          "stat": "AST",
+          "projection": 4.49,
+          "actual": 4.0,
+          "at_actual_minutes": 3.7518,
+          "original_abs_error": 0.4900000000000002,
+          "scaled_abs_error": 0.24824797843665802
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.78,
+          "actual": 1.0,
+          "at_actual_minutes": 1.4873,
+          "original_abs_error": 0.78,
+          "scaled_abs_error": 0.4873315363881401
+        },
+        {
+          "stat": "PRA",
+          "projection": 22.58,
+          "actual": 31.0,
+          "at_actual_minutes": 18.8674,
+          "original_abs_error": 8.420000000000002,
+          "scaled_abs_error": 12.132614555256069
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Austin Reaves",
+      "projected": 40.0,
+      "base": 35.8,
+      "delta": 4.21,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": 6.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 28.04,
+          "actual": 25.0,
+          "at_actual_minutes": 23.834,
+          "original_abs_error": 3.039999999999999,
+          "scaled_abs_error": 1.1660000000000004
+        },
+        {
+          "stat": "REB",
+          "projection": 4.86,
+          "actual": 7.0,
+          "at_actual_minutes": 4.131,
+          "original_abs_error": 2.1399999999999997,
+          "scaled_abs_error": 2.8689999999999998
+        },
+        {
+          "stat": "AST",
+          "projection": 6.23,
+          "actual": 6.0,
+          "at_actual_minutes": 5.2955,
+          "original_abs_error": 0.23000000000000043,
+          "scaled_abs_error": 0.7044999999999995
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.99,
+          "actual": 1.0,
+          "at_actual_minutes": 2.5415,
+          "original_abs_error": 1.9900000000000002,
+          "scaled_abs_error": 1.5415
+        },
+        {
+          "stat": "PRA",
+          "projection": 40.23,
+          "actual": 38.0,
+          "at_actual_minutes": 34.1955,
+          "original_abs_error": 2.229999999999997,
+          "scaled_abs_error": 3.8045000000000044
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Kenrich Williams",
+      "projected": 33.9,
+      "base": 28.1,
+      "delta": 5.82,
+      "role": "MIXED",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 5.899999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.93,
+          "actual": 2.0,
+          "at_actual_minutes": 10.6796,
+          "original_abs_error": 10.93,
+          "scaled_abs_error": 8.679646017699115
+        },
+        {
+          "stat": "REB",
+          "projection": 4.07,
+          "actual": 6.0,
+          "at_actual_minutes": 3.3617,
+          "original_abs_error": 1.9299999999999997,
+          "scaled_abs_error": 2.63834808259587
+        },
+        {
+          "stat": "AST",
+          "projection": 2.61,
+          "actual": 3.0,
+          "at_actual_minutes": 2.1558,
+          "original_abs_error": 0.3900000000000001,
+          "scaled_abs_error": 0.8442477876106196
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.72,
+          "actual": 0.0,
+          "at_actual_minutes": 1.4206,
+          "original_abs_error": 1.72,
+          "scaled_abs_error": 1.4206489675516223
+        },
+        {
+          "stat": "PRA",
+          "projection": 19.68,
+          "actual": 11.0,
+          "at_actual_minutes": 16.2549,
+          "original_abs_error": 8.68,
+          "scaled_abs_error": 5.254867256637169
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Ziaire Williams",
+      "projected": 24.6,
+      "base": 21.2,
+      "delta": 3.44,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 19.0,
+      "error": 5.600000000000001,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.04,
+          "actual": 4.0,
+          "at_actual_minutes": 7.7545,
+          "original_abs_error": 6.039999999999999,
+          "scaled_abs_error": 3.7544715447154466
+        },
+        {
+          "stat": "REB",
+          "projection": 3.02,
+          "actual": 2.0,
+          "at_actual_minutes": 2.3325,
+          "original_abs_error": 1.02,
+          "scaled_abs_error": 0.33252032520325203
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.58,
+          "actual": 0.0,
+          "at_actual_minutes": 1.2203,
+          "original_abs_error": 1.58,
+          "scaled_abs_error": 1.2203252032520326
+        },
+        {
+          "stat": "PRA",
+          "projection": 13.88,
+          "actual": 6.0,
+          "at_actual_minutes": 10.7203,
+          "original_abs_error": 7.880000000000001,
+          "scaled_abs_error": 4.720325203252033
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Sandro Mamukelashvili",
+      "projected": 18.2,
+      "base": 15.3,
+      "delta": 2.94,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 13.0,
+      "error": 5.199999999999999,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.1,
+          "actual": 7.0,
+          "at_actual_minutes": 5.0714,
+          "original_abs_error": 0.09999999999999964,
+          "scaled_abs_error": 1.9285714285714288
+        },
+        {
+          "stat": "REB",
+          "projection": 3.02,
+          "actual": 1.0,
+          "at_actual_minutes": 2.1571,
+          "original_abs_error": 2.02,
+          "scaled_abs_error": 1.157142857142857
+        },
+        {
+          "stat": "PRA",
+          "projection": 11.25,
+          "actual": 8.0,
+          "at_actual_minutes": 8.0357,
+          "original_abs_error": 3.25,
+          "scaled_abs_error": 0.035714285714286476
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Walker Kessler",
+      "projected": 33.1,
+      "base": 31.9,
+      "delta": 1.25,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 5.100000000000001,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.39,
+          "actual": 7.0,
+          "at_actual_minutes": 9.635,
+          "original_abs_error": 4.390000000000001,
+          "scaled_abs_error": 2.635045317220543
+        },
+        {
+          "stat": "REB",
+          "projection": 10.55,
+          "actual": 15.0,
+          "at_actual_minutes": 8.9245,
+          "original_abs_error": 4.449999999999999,
+          "scaled_abs_error": 6.075528700906343
+        },
+        {
+          "stat": "AST",
+          "projection": 1.98,
+          "actual": 1.0,
+          "at_actual_minutes": 1.6749,
+          "original_abs_error": 0.98,
+          "scaled_abs_error": 0.6749244712990936
+        },
+        {
+          "stat": "PRA",
+          "projection": 24.63,
+          "actual": 23.0,
+          "at_actual_minutes": 20.835,
+          "original_abs_error": 1.629999999999999,
+          "scaled_abs_error": 2.164954682779456
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "LaMelo Ball",
+      "projected": 40.0,
+      "base": 33.0,
+      "delta": 6.95,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": 5.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 26.82,
+          "actual": 21.0,
+          "at_actual_minutes": 23.4675,
+          "original_abs_error": 5.82,
+          "scaled_abs_error": 2.467500000000001
+        },
+        {
+          "stat": "REB",
+          "projection": 4.51,
+          "actual": 6.0,
+          "at_actual_minutes": 3.9463,
+          "original_abs_error": 1.4900000000000002,
+          "scaled_abs_error": 2.05375
+        },
+        {
+          "stat": "AST",
+          "projection": 9.02,
+          "actual": 4.0,
+          "at_actual_minutes": 7.8925,
+          "original_abs_error": 5.02,
+          "scaled_abs_error": 3.8925
+        },
+        {
+          "stat": "THREES",
+          "projection": 3.52,
+          "actual": 3.0,
+          "at_actual_minutes": 3.08,
+          "original_abs_error": 0.52,
+          "scaled_abs_error": 0.08000000000000007
+        },
+        {
+          "stat": "PRA",
+          "projection": 39.87,
+          "actual": 31.0,
+          "at_actual_minutes": 34.8862,
+          "original_abs_error": 8.869999999999997,
+          "scaled_abs_error": 3.886249999999997
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Ayo Dosunmu",
+      "projected": 40.0,
+      "base": 35.2,
+      "delta": 4.81,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": 5.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.17,
+          "actual": 18.0,
+          "at_actual_minutes": 15.8988,
+          "original_abs_error": 0.1700000000000017,
+          "scaled_abs_error": 2.1012499999999985
+        },
+        {
+          "stat": "REB",
+          "projection": 4.57,
+          "actual": 7.0,
+          "at_actual_minutes": 3.9988,
+          "original_abs_error": 2.4299999999999997,
+          "scaled_abs_error": 3.0012499999999998
+        },
+        {
+          "stat": "AST",
+          "projection": 3.31,
+          "actual": 4.0,
+          "at_actual_minutes": 2.8963,
+          "original_abs_error": 0.69,
+          "scaled_abs_error": 1.1037499999999998
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.84,
+          "actual": 3.0,
+          "at_actual_minutes": 1.61,
+          "original_abs_error": 1.16,
+          "scaled_abs_error": 1.39
+        },
+        {
+          "stat": "PRA",
+          "projection": 26.62,
+          "actual": 29.0,
+          "at_actual_minutes": 23.2925,
+          "original_abs_error": 2.379999999999999,
+          "scaled_abs_error": 5.7075
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Neemias Queta",
+      "projected": 23.1,
+      "base": 23.1,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": -4.899999999999999,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.79,
+          "actual": 15.0,
+          "at_actual_minutes": 13.0788,
+          "original_abs_error": 4.210000000000001,
+          "scaled_abs_error": 1.9212121212121218
+        },
+        {
+          "stat": "REB",
+          "projection": 7.84,
+          "actual": 9.0,
+          "at_actual_minutes": 9.503,
+          "original_abs_error": 1.1600000000000001,
+          "scaled_abs_error": 0.503030303030302
+        },
+        {
+          "stat": "AST",
+          "projection": 3.06,
+          "actual": 3.0,
+          "at_actual_minutes": 3.7091,
+          "original_abs_error": 0.06000000000000005,
+          "scaled_abs_error": 0.709090909090909
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.97,
+          "actual": 1.0,
+          "at_actual_minutes": 1.1758,
+          "original_abs_error": 0.030000000000000027,
+          "scaled_abs_error": 0.17575757575757578
+        },
+        {
+          "stat": "PRA",
+          "projection": 21.39,
+          "actual": 27.0,
+          "at_actual_minutes": 25.9273,
+          "original_abs_error": 5.609999999999999,
+          "scaled_abs_error": 1.0727272727272705
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Devin Vassell",
+      "projected": 32.5,
+      "base": 32.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 37.0,
+      "error": -4.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.59,
+          "actual": 15.0,
+          "at_actual_minutes": 13.1948,
+          "original_abs_error": 3.41,
+          "scaled_abs_error": 1.8052307692307696
+        },
+        {
+          "stat": "REB",
+          "projection": 3.54,
+          "actual": 7.0,
+          "at_actual_minutes": 4.0302,
+          "original_abs_error": 3.46,
+          "scaled_abs_error": 2.969846153846154
+        },
+        {
+          "stat": "AST",
+          "projection": 2.54,
+          "actual": 1.0,
+          "at_actual_minutes": 2.8917,
+          "original_abs_error": 1.54,
+          "scaled_abs_error": 1.891692307692308
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.67,
+          "actual": 3.0,
+          "at_actual_minutes": 1.9012,
+          "original_abs_error": 1.33,
+          "scaled_abs_error": 1.0987692307692307
+        },
+        {
+          "stat": "PRA",
+          "projection": 17.52,
+          "actual": 23.0,
+          "at_actual_minutes": 19.9458,
+          "original_abs_error": 5.48,
+          "scaled_abs_error": 3.054153846153845
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Jaden McDaniels",
+      "projected": 40.0,
+      "base": 36.3,
+      "delta": 3.7,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": 4.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.88,
+          "actual": 22.0,
+          "at_actual_minutes": 16.092,
+          "original_abs_error": 4.120000000000001,
+          "scaled_abs_error": 5.908000000000001
+        },
+        {
+          "stat": "REB",
+          "projection": 6.65,
+          "actual": 5.0,
+          "at_actual_minutes": 5.985,
+          "original_abs_error": 1.6500000000000004,
+          "scaled_abs_error": 0.9850000000000003
+        },
+        {
+          "stat": "AST",
+          "projection": 3.28,
+          "actual": 3.0,
+          "at_actual_minutes": 2.952,
+          "original_abs_error": 0.2799999999999998,
+          "scaled_abs_error": 0.04800000000000004
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.59,
+          "actual": 2.0,
+          "at_actual_minutes": 1.431,
+          "original_abs_error": 0.4099999999999999,
+          "scaled_abs_error": 0.569
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.13,
+          "actual": 30.0,
+          "at_actual_minutes": 24.417,
+          "original_abs_error": 2.870000000000001,
+          "scaled_abs_error": 5.583000000000002
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Nikola Jokic",
+      "projected": 40.0,
+      "base": 33.9,
+      "delta": 6.09,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": 4.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.29,
+          "actual": 22.0,
+          "at_actual_minutes": 22.761,
+          "original_abs_error": 3.289999999999999,
+          "scaled_abs_error": 0.7609999999999992
+        },
+        {
+          "stat": "REB",
+          "projection": 6.66,
+          "actual": 14.0,
+          "at_actual_minutes": 5.994,
+          "original_abs_error": 7.34,
+          "scaled_abs_error": 8.006
+        },
+        {
+          "stat": "AST",
+          "projection": 8.61,
+          "actual": 14.0,
+          "at_actual_minutes": 7.749,
+          "original_abs_error": 5.390000000000001,
+          "scaled_abs_error": 6.251
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.88,
+          "actual": 0.0,
+          "at_actual_minutes": 1.692,
+          "original_abs_error": 1.88,
+          "scaled_abs_error": 1.6919999999999997
+        },
+        {
+          "stat": "PRA",
+          "projection": 38.08,
+          "actual": 50.0,
+          "at_actual_minutes": 34.272,
+          "original_abs_error": 11.920000000000002,
+          "scaled_abs_error": 15.728000000000002
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Jake LaRavia",
+      "projected": 31.9,
+      "base": 28.9,
+      "delta": 2.98,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 3.8999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.55,
+          "actual": 5.0,
+          "at_actual_minutes": 9.2602,
+          "original_abs_error": 5.550000000000001,
+          "scaled_abs_error": 4.260188087774296
+        },
+        {
+          "stat": "REB",
+          "projection": 3.74,
+          "actual": 5.0,
+          "at_actual_minutes": 3.2828,
+          "original_abs_error": 1.2599999999999998,
+          "scaled_abs_error": 1.717241379310345
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.73,
+          "actual": 1.0,
+          "at_actual_minutes": 1.5185,
+          "original_abs_error": 0.73,
+          "scaled_abs_error": 0.5184952978056425
+        },
+        {
+          "stat": "PRA",
+          "projection": 16.23,
+          "actual": 11.0,
+          "at_actual_minutes": 14.2458,
+          "original_abs_error": 5.23,
+          "scaled_abs_error": 3.2457680250783696
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Adem Bona",
+      "projected": 20.7,
+      "base": 14.7,
+      "delta": 6.02,
+      "role": "MIXED",
+      "risk": "MODERATE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 17.0,
+      "error": 3.6999999999999993,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 4.57,
+          "actual": 4.0,
+          "at_actual_minutes": 3.7531,
+          "original_abs_error": 0.5700000000000003,
+          "scaled_abs_error": 0.24685990338164254
+        },
+        {
+          "stat": "REB",
+          "projection": 3.83,
+          "actual": 2.0,
+          "at_actual_minutes": 3.1454,
+          "original_abs_error": 1.83,
+          "scaled_abs_error": 1.1454106280193237
+        },
+        {
+          "stat": "PRA",
+          "projection": 9.57,
+          "actual": 7.0,
+          "at_actual_minutes": 7.8594,
+          "original_abs_error": 2.5700000000000003,
+          "scaled_abs_error": 0.8594202898550725
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Matisse Thybulle",
+      "projected": 23.4,
+      "base": 19.8,
+      "delta": 3.7,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 27.0,
+      "error": -3.6000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 5.65,
+          "actual": 13.0,
+          "at_actual_minutes": 6.5192,
+          "original_abs_error": 7.35,
+          "scaled_abs_error": 6.48076923076923
+        },
+        {
+          "stat": "REB",
+          "projection": 2.63,
+          "actual": 2.0,
+          "at_actual_minutes": 3.0346,
+          "original_abs_error": 0.6299999999999999,
+          "scaled_abs_error": 1.0346153846153845
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.98,
+          "actual": 3.0,
+          "at_actual_minutes": 1.1308,
+          "original_abs_error": 2.02,
+          "scaled_abs_error": 1.869230769230769
+        },
+        {
+          "stat": "PRA",
+          "projection": 9.52,
+          "actual": 15.0,
+          "at_actual_minutes": 10.9846,
+          "original_abs_error": 5.48,
+          "scaled_abs_error": 4.015384615384617
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Anfernee Simons",
+      "projected": 21.6,
+      "base": 19.7,
+      "delta": 1.97,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 18.0,
+      "error": 3.6000000000000014,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 8.51,
+          "actual": 9.0,
+          "at_actual_minutes": 7.0917,
+          "original_abs_error": 0.4900000000000002,
+          "scaled_abs_error": 1.9083333333333332
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.64,
+          "actual": 3.0,
+          "at_actual_minutes": 1.3667,
+          "original_abs_error": 1.36,
+          "scaled_abs_error": 1.6333333333333335
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Jaylen Brown",
+      "projected": 29.5,
+      "base": 27.8,
+      "delta": 1.72,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 26.0,
+      "error": 3.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 20.56,
+          "actual": 12.0,
+          "at_actual_minutes": 18.1207,
+          "original_abs_error": 8.559999999999999,
+          "scaled_abs_error": 6.120677966101692
+        },
+        {
+          "stat": "REB",
+          "projection": 3.79,
+          "actual": 3.0,
+          "at_actual_minutes": 3.3403,
+          "original_abs_error": 0.79,
+          "scaled_abs_error": 0.34033898305084787
+        },
+        {
+          "stat": "AST",
+          "projection": 3.94,
+          "actual": 3.0,
+          "at_actual_minutes": 3.4725,
+          "original_abs_error": 0.94,
+          "scaled_abs_error": 0.4725423728813558
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.67,
+          "actual": 0.0,
+          "at_actual_minutes": 1.4719,
+          "original_abs_error": 1.67,
+          "scaled_abs_error": 1.4718644067796611
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.6,
+          "actual": 18.0,
+          "at_actual_minutes": 24.3254,
+          "original_abs_error": 9.600000000000001,
+          "scaled_abs_error": 6.325423728813561
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Payton Pritchard",
+      "projected": 30.3,
+      "base": 30.3,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 27.0,
+      "error": 3.3000000000000007,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.67,
+          "actual": 19.0,
+          "at_actual_minutes": 13.0723,
+          "original_abs_error": 4.33,
+          "scaled_abs_error": 5.927722772277228
+        },
+        {
+          "stat": "REB",
+          "projection": 3.08,
+          "actual": 2.0,
+          "at_actual_minutes": 2.7446,
+          "original_abs_error": 1.08,
+          "scaled_abs_error": 0.7445544554455443
+        },
+        {
+          "stat": "AST",
+          "projection": 3.82,
+          "actual": 6.0,
+          "at_actual_minutes": 3.404,
+          "original_abs_error": 2.18,
+          "scaled_abs_error": 2.596039603960396
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.07,
+          "actual": 3.0,
+          "at_actual_minutes": 1.8446,
+          "original_abs_error": 0.9300000000000002,
+          "scaled_abs_error": 1.1554455445544558
+        },
+        {
+          "stat": "PRA",
+          "projection": 21.15,
+          "actual": 27.0,
+          "at_actual_minutes": 18.8465,
+          "original_abs_error": 5.850000000000001,
+          "scaled_abs_error": 8.153465346534656
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Bobby Portis",
+      "projected": 16.7,
+      "base": 16.7,
+      "delta": 0.0,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 20.0,
+      "error": -3.3000000000000007,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 6.19,
+          "actual": 8.0,
+          "at_actual_minutes": 7.4132,
+          "original_abs_error": 1.8099999999999996,
+          "scaled_abs_error": 0.5868263473053883
+        },
+        {
+          "stat": "REB",
+          "projection": 4.12,
+          "actual": 2.0,
+          "at_actual_minutes": 4.9341,
+          "original_abs_error": 2.12,
+          "scaled_abs_error": 2.934131736526947
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.98,
+          "actual": 2.0,
+          "at_actual_minutes": 1.1737,
+          "original_abs_error": 1.02,
+          "scaled_abs_error": 0.8263473053892214
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Brandin Podziemski",
+      "projected": 37.2,
+      "base": 34.4,
+      "delta": 2.76,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": 3.200000000000003,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.79,
+          "actual": 16.0,
+          "at_actual_minutes": 17.1737,
+          "original_abs_error": 2.789999999999999,
+          "scaled_abs_error": 1.173655913978493
+        },
+        {
+          "stat": "REB",
+          "projection": 4.43,
+          "actual": 5.0,
+          "at_actual_minutes": 4.0489,
+          "original_abs_error": 0.5700000000000003,
+          "scaled_abs_error": 0.9510752688172044
+        },
+        {
+          "stat": "AST",
+          "projection": 4.39,
+          "actual": 3.0,
+          "at_actual_minutes": 4.0124,
+          "original_abs_error": 1.3899999999999997,
+          "scaled_abs_error": 1.0123655913978489
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.59,
+          "actual": 3.0,
+          "at_actual_minutes": 2.3672,
+          "original_abs_error": 0.41000000000000014,
+          "scaled_abs_error": 0.6327956989247312
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.24,
+          "actual": 24.0,
+          "at_actual_minutes": 24.8968,
+          "original_abs_error": 3.2399999999999984,
+          "scaled_abs_error": 0.8967741935483851
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Julian Champagnie",
+      "projected": 31.8,
+      "base": 31.8,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": -3.1999999999999993,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.02,
+          "actual": 7.0,
+          "at_actual_minutes": 12.1289,
+          "original_abs_error": 4.02,
+          "scaled_abs_error": 5.128930817610062
+        },
+        {
+          "stat": "REB",
+          "projection": 5.59,
+          "actual": 5.0,
+          "at_actual_minutes": 6.1525,
+          "original_abs_error": 0.5899999999999999,
+          "scaled_abs_error": 1.1525157232704402
+        },
+        {
+          "stat": "AST",
+          "projection": 1.75,
+          "actual": 2.0,
+          "at_actual_minutes": 1.9261,
+          "original_abs_error": 0.25,
+          "scaled_abs_error": 0.07389937106918243
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.03,
+          "actual": 2.0,
+          "at_actual_minutes": 2.2343,
+          "original_abs_error": 0.029999999999999805,
+          "scaled_abs_error": 0.2342767295597481
+        },
+        {
+          "stat": "PRA",
+          "projection": 18.4,
+          "actual": 14.0,
+          "at_actual_minutes": 20.2516,
+          "original_abs_error": 4.399999999999999,
+          "scaled_abs_error": 6.251572327044023
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Dylan Harper",
+      "projected": 31.9,
+      "base": 31.9,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": -3.1000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 21.82,
+          "actual": 4.0,
+          "at_actual_minutes": 23.9404,
+          "original_abs_error": 17.82,
+          "scaled_abs_error": 19.940438871473358
+        },
+        {
+          "stat": "REB",
+          "projection": 5.33,
+          "actual": 3.0,
+          "at_actual_minutes": 5.848,
+          "original_abs_error": 2.33,
+          "scaled_abs_error": 2.847962382445142
+        },
+        {
+          "stat": "AST",
+          "projection": 5.4,
+          "actual": 9.0,
+          "at_actual_minutes": 5.9248,
+          "original_abs_error": 3.5999999999999996,
+          "scaled_abs_error": 3.075235109717868
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.43,
+          "actual": 0.0,
+          "at_actual_minutes": 1.569,
+          "original_abs_error": 1.43,
+          "scaled_abs_error": 1.5689655172413792
+        },
+        {
+          "stat": "PRA",
+          "projection": 32.69,
+          "actual": 16.0,
+          "at_actual_minutes": 35.8668,
+          "original_abs_error": 16.689999999999998,
+          "scaled_abs_error": 19.866771159874602
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Quentin Grimes",
+      "projected": 35.1,
+      "base": 28.8,
+      "delta": 6.25,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": 3.1000000000000014,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 15.15,
+          "actual": 18.0,
+          "at_actual_minutes": 13.812,
+          "original_abs_error": 2.8499999999999996,
+          "scaled_abs_error": 4.188034188034189
+        },
+        {
+          "stat": "REB",
+          "projection": 3.8,
+          "actual": 2.0,
+          "at_actual_minutes": 3.4644,
+          "original_abs_error": 1.7999999999999998,
+          "scaled_abs_error": 1.464387464387464
+        },
+        {
+          "stat": "AST",
+          "projection": 2.86,
+          "actual": 5.0,
+          "at_actual_minutes": 2.6074,
+          "original_abs_error": 2.14,
+          "scaled_abs_error": 2.392592592592593
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.08,
+          "actual": 3.0,
+          "at_actual_minutes": 1.8963,
+          "original_abs_error": 0.9199999999999999,
+          "scaled_abs_error": 1.1037037037037036
+        },
+        {
+          "stat": "PRA",
+          "projection": 21.31,
+          "actual": 25.0,
+          "at_actual_minutes": 19.4279,
+          "original_abs_error": 3.6900000000000013,
+          "scaled_abs_error": 5.572079772079775
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Jamal Murray",
+      "projected": 40.0,
+      "base": 33.5,
+      "delta": 6.5,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 37.0,
+      "error": 3.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 26.9,
+          "actual": 27.0,
+          "at_actual_minutes": 24.8825,
+          "original_abs_error": 0.10000000000000142,
+          "scaled_abs_error": 2.1174999999999997
+        },
+        {
+          "stat": "REB",
+          "projection": 4.73,
+          "actual": 3.0,
+          "at_actual_minutes": 4.3753,
+          "original_abs_error": 1.7300000000000004,
+          "scaled_abs_error": 1.3752500000000003
+        },
+        {
+          "stat": "AST",
+          "projection": 6.43,
+          "actual": 7.0,
+          "at_actual_minutes": 5.9478,
+          "original_abs_error": 0.5700000000000003,
+          "scaled_abs_error": 1.05225
+        },
+        {
+          "stat": "THREES",
+          "projection": 3.24,
+          "actual": 5.0,
+          "at_actual_minutes": 2.997,
+          "original_abs_error": 1.7599999999999998,
+          "scaled_abs_error": 2.0029999999999997
+        },
+        {
+          "stat": "PRA",
+          "projection": 37.46,
+          "actual": 37.0,
+          "at_actual_minutes": 34.6505,
+          "original_abs_error": 0.46000000000000085,
+          "scaled_abs_error": 2.349499999999999
+        }
+      ]
+    },
+    {
+      "game": "Miami Heat @ Boston Celtics",
+      "player": "Giannis Antetokounmpo",
+      "projected": 30.8,
+      "base": 30.8,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T18:22:19.007634+00:00",
+      "tip": "2026-12-25T19:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 28.0,
+      "error": 2.8000000000000007,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 26.44,
+          "actual": 21.0,
+          "at_actual_minutes": 24.0364,
+          "original_abs_error": 5.440000000000001,
+          "scaled_abs_error": 3.036363636363639
+        },
+        {
+          "stat": "REB",
+          "projection": 12.32,
+          "actual": 7.0,
+          "at_actual_minutes": 11.2,
+          "original_abs_error": 5.32,
+          "scaled_abs_error": 4.200000000000001
+        },
+        {
+          "stat": "AST",
+          "projection": 4.57,
+          "actual": 1.0,
+          "at_actual_minutes": 4.1545,
+          "original_abs_error": 3.5700000000000003,
+          "scaled_abs_error": 3.1545454545454543
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.99,
+          "actual": 2.0,
+          "at_actual_minutes": 0.9,
+          "original_abs_error": 1.01,
+          "scaled_abs_error": 1.1
+        },
+        {
+          "stat": "PRA",
+          "projection": 41.6,
+          "actual": 29.0,
+          "at_actual_minutes": 37.8182,
+          "original_abs_error": 12.600000000000001,
+          "scaled_abs_error": 8.818181818181813
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Dominick Barlow",
+      "projected": 20.2,
+      "base": 16.0,
+      "delta": 4.25,
+      "role": "MIXED",
+      "risk": "MODERATE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 23.0,
+      "error": -2.8000000000000007,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 7.19,
+          "actual": 10.0,
+          "at_actual_minutes": 8.1866,
+          "original_abs_error": 2.8099999999999996,
+          "scaled_abs_error": 1.8133663366336634
+        },
+        {
+          "stat": "REB",
+          "projection": 2.83,
+          "actual": 4.0,
+          "at_actual_minutes": 3.2223,
+          "original_abs_error": 1.17,
+          "scaled_abs_error": 0.7777227722772273
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Cameron Johnson",
+      "projected": 34.8,
+      "base": 24.6,
+      "delta": 10.13,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": 2.799999999999997,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.45,
+          "actual": 15.0,
+          "at_actual_minutes": 13.2874,
+          "original_abs_error": 0.5500000000000007,
+          "scaled_abs_error": 1.7126436781609193
+        },
+        {
+          "stat": "REB",
+          "projection": 4.37,
+          "actual": 5.0,
+          "at_actual_minutes": 4.0184,
+          "original_abs_error": 0.6299999999999999,
+          "scaled_abs_error": 0.9816091954022985
+        },
+        {
+          "stat": "AST",
+          "projection": 2.14,
+          "actual": 2.0,
+          "at_actual_minutes": 1.9678,
+          "original_abs_error": 0.14000000000000012,
+          "scaled_abs_error": 0.032183908045976706
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.86,
+          "actual": 1.0,
+          "at_actual_minutes": 1.7103,
+          "original_abs_error": 0.8600000000000001,
+          "scaled_abs_error": 0.7103448275862072
+        },
+        {
+          "stat": "PRA",
+          "projection": 19.94,
+          "actual": 22.0,
+          "at_actual_minutes": 18.3356,
+          "original_abs_error": 2.0599999999999987,
+          "scaled_abs_error": 3.66436781609195
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Stephon Castle",
+      "projected": 32.6,
+      "base": 32.6,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": -2.3999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 19.74,
+          "actual": 4.0,
+          "at_actual_minutes": 21.1933,
+          "original_abs_error": 15.739999999999998,
+          "scaled_abs_error": 17.19325153374233
+        },
+        {
+          "stat": "REB",
+          "projection": 3.43,
+          "actual": 3.0,
+          "at_actual_minutes": 3.6825,
+          "original_abs_error": 0.43000000000000016,
+          "scaled_abs_error": 0.6825153374233133
+        },
+        {
+          "stat": "AST",
+          "projection": 7.28,
+          "actual": 7.0,
+          "at_actual_minutes": 7.816,
+          "original_abs_error": 0.28000000000000025,
+          "scaled_abs_error": 0.815950920245399
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.4,
+          "actual": 1.0,
+          "at_actual_minutes": 2.5767,
+          "original_abs_error": 1.4,
+          "scaled_abs_error": 1.576687116564417
+        },
+        {
+          "stat": "PRA",
+          "projection": 30.42,
+          "actual": 14.0,
+          "at_actual_minutes": 32.6595,
+          "original_abs_error": 16.42,
+          "scaled_abs_error": 18.65950920245399
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Julian Strawther",
+      "projected": 27.1,
+      "base": 17.5,
+      "delta": 9.69,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 25.0,
+      "error": 2.1000000000000014,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.6,
+          "actual": 19.0,
+          "at_actual_minutes": 13.4686,
+          "original_abs_error": 4.4,
+          "scaled_abs_error": 5.531365313653136
+        },
+        {
+          "stat": "REB",
+          "projection": 3.51,
+          "actual": 3.0,
+          "at_actual_minutes": 3.238,
+          "original_abs_error": 0.5099999999999998,
+          "scaled_abs_error": 0.2380073800738005
+        },
+        {
+          "stat": "AST",
+          "projection": 2.71,
+          "actual": 2.0,
+          "at_actual_minutes": 2.5,
+          "original_abs_error": 0.71,
+          "scaled_abs_error": 0.5
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.87,
+          "actual": 2.0,
+          "at_actual_minutes": 1.7251,
+          "original_abs_error": 0.1299999999999999,
+          "scaled_abs_error": 0.27490774907749094
+        },
+        {
+          "stat": "PRA",
+          "projection": 20.51,
+          "actual": 24.0,
+          "at_actual_minutes": 18.9207,
+          "original_abs_error": 3.4899999999999984,
+          "scaled_abs_error": 5.079335793357934
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Victor Wembanyama",
+      "projected": 33.0,
+      "base": 33.0,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": -2.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 30.9,
+          "actual": 41.0,
+          "at_actual_minutes": 32.7727,
+          "original_abs_error": 10.100000000000001,
+          "scaled_abs_error": 8.227272727272727
+        },
+        {
+          "stat": "REB",
+          "projection": 12.59,
+          "actual": 13.0,
+          "at_actual_minutes": 13.353,
+          "original_abs_error": 0.41000000000000014,
+          "scaled_abs_error": 0.3530303030303017
+        },
+        {
+          "stat": "AST",
+          "projection": 2.37,
+          "actual": 0.0,
+          "at_actual_minutes": 2.5136,
+          "original_abs_error": 2.37,
+          "scaled_abs_error": 2.5136363636363637
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.48,
+          "actual": 2.0,
+          "at_actual_minutes": 1.5697,
+          "original_abs_error": 0.52,
+          "scaled_abs_error": 0.4303030303030304
+        },
+        {
+          "stat": "PRA",
+          "projection": 44.75,
+          "actual": 54.0,
+          "at_actual_minutes": 47.4621,
+          "original_abs_error": 9.25,
+          "scaled_abs_error": 6.537878787878789
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Jalen Brunson",
+      "projected": 40.0,
+      "base": 37.1,
+      "delta": 2.88,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 38.0,
+      "error": 2.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.78,
+          "actual": 32.0,
+          "at_actual_minutes": 24.491,
+          "original_abs_error": 6.219999999999999,
+          "scaled_abs_error": 7.508999999999997
+        },
+        {
+          "stat": "REB",
+          "projection": 3.1,
+          "actual": 7.0,
+          "at_actual_minutes": 2.945,
+          "original_abs_error": 3.9,
+          "scaled_abs_error": 4.055
+        },
+        {
+          "stat": "AST",
+          "projection": 6.23,
+          "actual": 5.0,
+          "at_actual_minutes": 5.9185,
+          "original_abs_error": 1.2300000000000004,
+          "scaled_abs_error": 0.9184999999999999
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.34,
+          "actual": 1.0,
+          "at_actual_minutes": 2.223,
+          "original_abs_error": 1.3399999999999999,
+          "scaled_abs_error": 1.2229999999999999
+        },
+        {
+          "stat": "PRA",
+          "projection": 36.43,
+          "actual": 44.0,
+          "at_actual_minutes": 34.6085,
+          "original_abs_error": 7.57,
+          "scaled_abs_error": 9.3915
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Mikal Bridges",
+      "projected": 40.0,
+      "base": 36.5,
+      "delta": 3.55,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 38.0,
+      "error": 2.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.53,
+          "actual": 0.0,
+          "at_actual_minutes": 16.6535,
+          "original_abs_error": 17.53,
+          "scaled_abs_error": 16.6535
+        },
+        {
+          "stat": "REB",
+          "projection": 3.62,
+          "actual": 6.0,
+          "at_actual_minutes": 3.439,
+          "original_abs_error": 2.38,
+          "scaled_abs_error": 2.561
+        },
+        {
+          "stat": "AST",
+          "projection": 3.64,
+          "actual": 5.0,
+          "at_actual_minutes": 3.458,
+          "original_abs_error": 1.3599999999999999,
+          "scaled_abs_error": 1.5420000000000003
+        },
+        {
+          "stat": "THREES",
+          "projection": 3.02,
+          "actual": 0.0,
+          "at_actual_minutes": 2.869,
+          "original_abs_error": 3.02,
+          "scaled_abs_error": 2.869
+        },
+        {
+          "stat": "PRA",
+          "projection": 23.59,
+          "actual": 11.0,
+          "at_actual_minutes": 22.4105,
+          "original_abs_error": 12.59,
+          "scaled_abs_error": 11.410499999999999
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Shai Gilgeous-Alexander",
+      "projected": 40.0,
+      "base": 35.0,
+      "delta": 5.03,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 38.0,
+      "error": 2.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 28.82,
+          "actual": 38.0,
+          "at_actual_minutes": 27.379,
+          "original_abs_error": 9.18,
+          "scaled_abs_error": 10.620999999999999
+        },
+        {
+          "stat": "REB",
+          "projection": 4.42,
+          "actual": 4.0,
+          "at_actual_minutes": 4.199,
+          "original_abs_error": 0.41999999999999993,
+          "scaled_abs_error": 0.19899999999999984
+        },
+        {
+          "stat": "AST",
+          "projection": 5.23,
+          "actual": 7.0,
+          "at_actual_minutes": 4.9685,
+          "original_abs_error": 1.7699999999999996,
+          "scaled_abs_error": 2.0314999999999994
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.24,
+          "actual": 2.0,
+          "at_actual_minutes": 2.128,
+          "original_abs_error": 0.2400000000000002,
+          "scaled_abs_error": 0.1280000000000001
+        },
+        {
+          "stat": "PRA",
+          "projection": 38.7,
+          "actual": 49.0,
+          "at_actual_minutes": 36.765,
+          "original_abs_error": 10.299999999999997,
+          "scaled_abs_error": 12.235
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Jared McCain",
+      "projected": 36.0,
+      "base": 30.8,
+      "delta": 5.18,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 34.0,
+      "error": 2.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 19.89,
+          "actual": 31.0,
+          "at_actual_minutes": 18.785,
+          "original_abs_error": 11.11,
+          "scaled_abs_error": 12.215
+        },
+        {
+          "stat": "REB",
+          "projection": 3.37,
+          "actual": 5.0,
+          "at_actual_minutes": 3.1828,
+          "original_abs_error": 1.63,
+          "scaled_abs_error": 1.817222222222222
+        },
+        {
+          "stat": "AST",
+          "projection": 2.98,
+          "actual": 1.0,
+          "at_actual_minutes": 2.8144,
+          "original_abs_error": 1.98,
+          "scaled_abs_error": 1.8144444444444443
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.94,
+          "actual": 5.0,
+          "at_actual_minutes": 2.7767,
+          "original_abs_error": 2.06,
+          "scaled_abs_error": 2.2233333333333336
+        },
+        {
+          "stat": "PRA",
+          "projection": 25.82,
+          "actual": 37.0,
+          "at_actual_minutes": 24.3856,
+          "original_abs_error": 11.18,
+          "scaled_abs_error": 12.614444444444445
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Kris Dunn",
+      "projected": 28.0,
+      "base": 18.0,
+      "delta": 10.01,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 26.0,
+      "error": 2.0,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 9.44,
+          "actual": 0.0,
+          "at_actual_minutes": 8.7657,
+          "original_abs_error": 9.44,
+          "scaled_abs_error": 8.765714285714285
+        },
+        {
+          "stat": "REB",
+          "projection": 2.55,
+          "actual": 1.0,
+          "at_actual_minutes": 2.3679,
+          "original_abs_error": 1.5499999999999998,
+          "scaled_abs_error": 1.3678571428571429
+        },
+        {
+          "stat": "AST",
+          "projection": 3.52,
+          "actual": 3.0,
+          "at_actual_minutes": 3.2686,
+          "original_abs_error": 0.52,
+          "scaled_abs_error": 0.26857142857142824
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.65,
+          "actual": 0.0,
+          "at_actual_minutes": 1.5321,
+          "original_abs_error": 1.65,
+          "scaled_abs_error": 1.532142857142857
+        },
+        {
+          "stat": "PRA",
+          "projection": 14.46,
+          "actual": 4.0,
+          "at_actual_minutes": 13.4271,
+          "original_abs_error": 10.46,
+          "scaled_abs_error": 9.427142857142858
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Tyrese Maxey",
+      "projected": 35.1,
+      "base": 33.2,
+      "delta": 1.94,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 37.0,
+      "error": -1.8999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 25.09,
+          "actual": 29.0,
+          "at_actual_minutes": 26.4481,
+          "original_abs_error": 3.91,
+          "scaled_abs_error": 2.5518518518518505
+        },
+        {
+          "stat": "REB",
+          "projection": 3.83,
+          "actual": 4.0,
+          "at_actual_minutes": 4.0373,
+          "original_abs_error": 0.16999999999999993,
+          "scaled_abs_error": 0.03732193732193778
+        },
+        {
+          "stat": "AST",
+          "projection": 3.75,
+          "actual": 4.0,
+          "at_actual_minutes": 3.953,
+          "original_abs_error": 0.25,
+          "scaled_abs_error": 0.047008547008547286
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.0,
+          "actual": 2.0,
+          "at_actual_minutes": 2.1083,
+          "original_abs_error": 0.0,
+          "scaled_abs_error": 0.10826210826210803
+        },
+        {
+          "stat": "PRA",
+          "projection": 31.15,
+          "actual": 37.0,
+          "at_actual_minutes": 32.8362,
+          "original_abs_error": 5.850000000000001,
+          "scaled_abs_error": 4.163817663817667
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Gui Santos",
+      "projected": 28.2,
+      "base": 24.9,
+      "delta": 3.26,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": -1.8000000000000007,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.66,
+          "actual": 17.0,
+          "at_actual_minutes": 12.4043,
+          "original_abs_error": 5.34,
+          "scaled_abs_error": 4.5957446808510625
+        },
+        {
+          "stat": "REB",
+          "projection": 3.52,
+          "actual": 6.0,
+          "at_actual_minutes": 3.7447,
+          "original_abs_error": 2.48,
+          "scaled_abs_error": 2.25531914893617
+        },
+        {
+          "stat": "AST",
+          "projection": 2.4,
+          "actual": 3.0,
+          "at_actual_minutes": 2.5532,
+          "original_abs_error": 0.6000000000000001,
+          "scaled_abs_error": 0.44680851063829774
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.56,
+          "actual": 1.0,
+          "at_actual_minutes": 1.6596,
+          "original_abs_error": 0.56,
+          "scaled_abs_error": 0.6595744680851066
+        },
+        {
+          "stat": "PRA",
+          "projection": 17.29,
+          "actual": 26.0,
+          "at_actual_minutes": 18.3936,
+          "original_abs_error": 8.71,
+          "scaled_abs_error": 7.606382978723406
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Tobias Harris",
+      "projected": 23.7,
+      "base": 23.7,
+      "delta": 0.0,
+      "role": "MIXED",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 22.0,
+      "error": 1.6999999999999993,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.55,
+          "actual": 8.0,
+          "at_actual_minutes": 9.7932,
+          "original_abs_error": 2.5500000000000007,
+          "scaled_abs_error": 1.7932489451476812
+        },
+        {
+          "stat": "REB",
+          "projection": 5.67,
+          "actual": 8.0,
+          "at_actual_minutes": 5.2633,
+          "original_abs_error": 2.33,
+          "scaled_abs_error": 2.736708860759494
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Isaiah Hartenstein",
+      "projected": 33.4,
+      "base": 30.9,
+      "delta": 2.55,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": 1.3999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 12.21,
+          "actual": 8.0,
+          "at_actual_minutes": 11.6982,
+          "original_abs_error": 4.210000000000001,
+          "scaled_abs_error": 3.698203592814373
+        },
+        {
+          "stat": "REB",
+          "projection": 9.91,
+          "actual": 9.0,
+          "at_actual_minutes": 9.4946,
+          "original_abs_error": 0.9100000000000001,
+          "scaled_abs_error": 0.4946107784431142
+        },
+        {
+          "stat": "AST",
+          "projection": 3.1,
+          "actual": 2.0,
+          "at_actual_minutes": 2.9701,
+          "original_abs_error": 1.1,
+          "scaled_abs_error": 0.9700598802395213
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.91,
+          "actual": 2.0,
+          "at_actual_minutes": 0.8719,
+          "original_abs_error": 1.0899999999999999,
+          "scaled_abs_error": 1.1281437125748504
+        },
+        {
+          "stat": "PRA",
+          "projection": 24.99,
+          "actual": 19.0,
+          "at_actual_minutes": 23.9425,
+          "original_abs_error": 5.989999999999998,
+          "scaled_abs_error": 4.942514970059879
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "LeBron James",
+      "projected": 33.2,
+      "base": 33.2,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 32.0,
+      "error": 1.2000000000000028,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 17.67,
+          "actual": 24.0,
+          "at_actual_minutes": 17.0313,
+          "original_abs_error": 6.329999999999998,
+          "scaled_abs_error": 6.96867469879518
+        },
+        {
+          "stat": "REB",
+          "projection": 4.7,
+          "actual": 12.0,
+          "at_actual_minutes": 4.5301,
+          "original_abs_error": 7.3,
+          "scaled_abs_error": 7.46987951807229
+        },
+        {
+          "stat": "AST",
+          "projection": 5.54,
+          "actual": 6.0,
+          "at_actual_minutes": 5.3398,
+          "original_abs_error": 0.45999999999999996,
+          "scaled_abs_error": 0.6602409638554221
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.36,
+          "actual": 2.0,
+          "at_actual_minutes": 2.2747,
+          "original_abs_error": 0.3599999999999999,
+          "scaled_abs_error": 0.2746987951807225
+        },
+        {
+          "stat": "PRA",
+          "projection": 27.4,
+          "actual": 42.0,
+          "at_actual_minutes": 26.4096,
+          "original_abs_error": 14.600000000000001,
+          "scaled_abs_error": 15.590361445783135
+        }
+      ]
+    },
+    {
+      "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "player": "Alex Caruso",
+      "projected": 29.0,
+      "base": 23.9,
+      "delta": 5.16,
+      "role": "MIXED",
+      "risk": "MODERATE",
+      "generated": "2026-12-25T23:52:08.346916+00:00",
+      "tip": "2026-12-26T01:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": -1.0,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 13.36,
+          "actual": 7.0,
+          "at_actual_minutes": 13.8207,
+          "original_abs_error": 6.359999999999999,
+          "scaled_abs_error": 6.820689655172412
+        },
+        {
+          "stat": "REB",
+          "projection": 4.31,
+          "actual": 2.0,
+          "at_actual_minutes": 4.4586,
+          "original_abs_error": 2.3099999999999996,
+          "scaled_abs_error": 2.458620689655172
+        },
+        {
+          "stat": "AST",
+          "projection": 3.17,
+          "actual": 5.0,
+          "at_actual_minutes": 3.2793,
+          "original_abs_error": 1.83,
+          "scaled_abs_error": 1.7206896551724138
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.39,
+          "actual": 0.0,
+          "at_actual_minutes": 1.4379,
+          "original_abs_error": 1.39,
+          "scaled_abs_error": 1.4379310344827585
+        },
+        {
+          "stat": "PRA",
+          "projection": 20.35,
+          "actual": 14.0,
+          "at_actual_minutes": 21.0517,
+          "original_abs_error": 6.350000000000001,
+          "scaled_abs_error": 7.051724137931036
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "Karl-Anthony Towns",
+      "projected": 35.5,
+      "base": 34.1,
+      "delta": 1.46,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 35.0,
+      "error": 0.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 21.2,
+          "actual": 15.0,
+          "at_actual_minutes": 20.9014,
+          "original_abs_error": 6.199999999999999,
+          "scaled_abs_error": 5.901408450704224
+        },
+        {
+          "stat": "REB",
+          "projection": 12.77,
+          "actual": 11.0,
+          "at_actual_minutes": 12.5901,
+          "original_abs_error": 1.7699999999999996,
+          "scaled_abs_error": 1.5901408450704224
+        },
+        {
+          "stat": "AST",
+          "projection": 3.84,
+          "actual": 2.0,
+          "at_actual_minutes": 3.7859,
+          "original_abs_error": 1.8399999999999999,
+          "scaled_abs_error": 1.7859154929577468
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.05,
+          "actual": 1.0,
+          "at_actual_minutes": 1.0352,
+          "original_abs_error": 0.050000000000000044,
+          "scaled_abs_error": 0.035211267605633756
+        },
+        {
+          "stat": "PRA",
+          "projection": 35.76,
+          "actual": 28.0,
+          "at_actual_minutes": 35.2563,
+          "original_abs_error": 7.759999999999998,
+          "scaled_abs_error": 7.2563380281690115
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Brandon Williams",
+      "projected": 19.5,
+      "base": 17.0,
+      "delta": 2.57,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 20.0,
+      "error": -0.5,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 11.01,
+          "actual": 9.0,
+          "at_actual_minutes": 11.2923,
+          "original_abs_error": 2.01,
+          "scaled_abs_error": 2.2923076923076913
+        },
+        {
+          "stat": "REB",
+          "projection": 2.54,
+          "actual": 4.0,
+          "at_actual_minutes": 2.6051,
+          "original_abs_error": 1.46,
+          "scaled_abs_error": 1.3948717948717948
+        },
+        {
+          "stat": "AST",
+          "projection": 2.2,
+          "actual": 3.0,
+          "at_actual_minutes": 2.2564,
+          "original_abs_error": 0.7999999999999998,
+          "scaled_abs_error": 0.7435897435897436
+        },
+        {
+          "stat": "THREES",
+          "projection": 0.97,
+          "actual": 0.0,
+          "at_actual_minutes": 0.9949,
+          "original_abs_error": 0.97,
+          "scaled_abs_error": 0.9948717948717948
+        },
+        {
+          "stat": "PRA",
+          "projection": 15.59,
+          "actual": 16.0,
+          "at_actual_minutes": 15.9897,
+          "original_abs_error": 0.41000000000000014,
+          "scaled_abs_error": 0.01025641025641022
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Stephen Curry",
+      "projected": 30.5,
+      "base": 30.5,
+      "delta": 0.0,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 30.0,
+      "error": 0.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 24.33,
+          "actual": 23.0,
+          "at_actual_minutes": 23.9311,
+          "original_abs_error": 1.3299999999999983,
+          "scaled_abs_error": 0.9311475409836056
+        },
+        {
+          "stat": "REB",
+          "projection": 5.39,
+          "actual": 3.0,
+          "at_actual_minutes": 5.3016,
+          "original_abs_error": 2.3899999999999997,
+          "scaled_abs_error": 2.301639344262295
+        },
+        {
+          "stat": "AST",
+          "projection": 4.51,
+          "actual": 2.0,
+          "at_actual_minutes": 4.4361,
+          "original_abs_error": 2.51,
+          "scaled_abs_error": 2.436065573770491
+        },
+        {
+          "stat": "THREES",
+          "projection": 3.72,
+          "actual": 4.0,
+          "at_actual_minutes": 3.659,
+          "original_abs_error": 0.2799999999999998,
+          "scaled_abs_error": 0.3409836065573768
+        },
+        {
+          "stat": "PRA",
+          "projection": 34.36,
+          "actual": 28.0,
+          "at_actual_minutes": 33.7967,
+          "original_abs_error": 6.359999999999999,
+          "scaled_abs_error": 5.796721311475409
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Derrick Jones Jr.",
+      "projected": 33.5,
+      "base": 23.8,
+      "delta": 9.72,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 33.0,
+      "error": 0.5,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 14.85,
+          "actual": 10.0,
+          "at_actual_minutes": 14.6284,
+          "original_abs_error": 4.85,
+          "scaled_abs_error": 4.628358208955225
+        },
+        {
+          "stat": "REB",
+          "projection": 4.98,
+          "actual": 8.0,
+          "at_actual_minutes": 4.9057,
+          "original_abs_error": 3.0199999999999996,
+          "scaled_abs_error": 3.094328358208955
+        },
+        {
+          "stat": "AST",
+          "projection": 1.38,
+          "actual": 0.0,
+          "at_actual_minutes": 1.3594,
+          "original_abs_error": 1.38,
+          "scaled_abs_error": 1.3594029850746268
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.74,
+          "actual": 1.0,
+          "at_actual_minutes": 1.714,
+          "original_abs_error": 0.74,
+          "scaled_abs_error": 0.7140298507462688
+        },
+        {
+          "stat": "PRA",
+          "projection": 20.12,
+          "actual": 18.0,
+          "at_actual_minutes": 19.8197,
+          "original_abs_error": 2.120000000000001,
+          "scaled_abs_error": 1.819701492537316
+        }
+      ]
+    },
+    {
+      "game": "San Antonio Spurs @ New York Knicks",
+      "player": "OG Anunoby",
+      "projected": 36.4,
+      "base": 32.7,
+      "delta": 3.65,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-25T15:52:10.525152+00:00",
+      "tip": "2026-12-25T17:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": 0.3999999999999986,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 16.36,
+          "actual": 8.0,
+          "at_actual_minutes": 16.1802,
+          "original_abs_error": 8.36,
+          "scaled_abs_error": 8.180219780219783
+        },
+        {
+          "stat": "REB",
+          "projection": 4.73,
+          "actual": 6.0,
+          "at_actual_minutes": 4.678,
+          "original_abs_error": 1.2699999999999996,
+          "scaled_abs_error": 1.3219780219780208
+        },
+        {
+          "stat": "AST",
+          "projection": 2.69,
+          "actual": 3.0,
+          "at_actual_minutes": 2.6604,
+          "original_abs_error": 0.31000000000000005,
+          "scaled_abs_error": 0.33956043956043924
+        },
+        {
+          "stat": "THREES",
+          "projection": 2.53,
+          "actual": 0.0,
+          "at_actual_minutes": 2.5022,
+          "original_abs_error": 2.53,
+          "scaled_abs_error": 2.502197802197802
+        },
+        {
+          "stat": "PRA",
+          "projection": 24.44,
+          "actual": 17.0,
+          "at_actual_minutes": 24.1714,
+          "original_abs_error": 7.440000000000001,
+          "scaled_abs_error": 7.171428571428574
+        }
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Los Angeles Lakers",
+      "player": "Collin Sexton",
+      "projected": 19.6,
+      "base": 15.0,
+      "delta": 4.54,
+      "role": "BENCH",
+      "risk": "STABLE",
+      "generated": "2026-12-25T20:51:54.273145+00:00",
+      "tip": "2026-12-25T22:00Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 20.0,
+      "error": -0.3999999999999986,
+      "actual_starter": false,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 10.89,
+          "actual": 14.0,
+          "at_actual_minutes": 11.1122,
+          "original_abs_error": 3.1099999999999994,
+          "scaled_abs_error": 2.887755102040817
+        },
+        {
+          "stat": "REB",
+          "projection": 2.32,
+          "actual": 4.0,
+          "at_actual_minutes": 2.3673,
+          "original_abs_error": 1.6800000000000002,
+          "scaled_abs_error": 1.6326530612244898
+        },
+        {
+          "stat": "AST",
+          "projection": 2.03,
+          "actual": 5.0,
+          "at_actual_minutes": 2.0714,
+          "original_abs_error": 2.97,
+          "scaled_abs_error": 2.928571428571429
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.32,
+          "actual": 2.0,
+          "at_actual_minutes": 1.3469,
+          "original_abs_error": 0.6799999999999999,
+          "scaled_abs_error": 0.653061224489796
+        },
+        {
+          "stat": "PRA",
+          "projection": 15.12,
+          "actual": 23.0,
+          "at_actual_minutes": 15.4286,
+          "original_abs_error": 7.880000000000001,
+          "scaled_abs_error": 7.571428571428573
+        }
+      ]
+    },
+    {
+      "game": "Denver Nuggets @ Golden State Warriors",
+      "player": "Yaxel Lendeborg",
+      "projected": 35.7,
+      "base": 31.9,
+      "delta": 3.79,
+      "role": "STARTER",
+      "risk": "STABLE",
+      "generated": "2026-12-26T02:22:16.889087+00:00",
+      "tip": "2026-12-26T03:30Z",
+      "date": "2026-12-25",
+      "status": "MATCHED",
+      "actual": 36.0,
+      "error": -0.29999999999999716,
+      "actual_starter": true,
+      "stat_diagnostic": [
+        {
+          "stat": "PTS",
+          "projection": 18.64,
+          "actual": 15.0,
+          "at_actual_minutes": 18.7966,
+          "original_abs_error": 3.6400000000000006,
+          "scaled_abs_error": 3.796638655462182
+        },
+        {
+          "stat": "REB",
+          "projection": 5.21,
+          "actual": 7.0,
+          "at_actual_minutes": 5.2538,
+          "original_abs_error": 1.79,
+          "scaled_abs_error": 1.746218487394958
+        },
+        {
+          "stat": "AST",
+          "projection": 5.42,
+          "actual": 8.0,
+          "at_actual_minutes": 5.4655,
+          "original_abs_error": 2.58,
+          "scaled_abs_error": 2.534453781512605
+        },
+        {
+          "stat": "THREES",
+          "projection": 1.98,
+          "actual": 1.0,
+          "at_actual_minutes": 1.9966,
+          "original_abs_error": 0.98,
+          "scaled_abs_error": 0.9966386554621847
+        },
+        {
+          "stat": "PRA",
+          "projection": 29.09,
+          "actual": 30.0,
+          "at_actual_minutes": 29.3345,
+          "original_abs_error": 0.9100000000000001,
+          "scaled_abs_error": 0.6655462184873961
+        }
+      ]
+    }
+  ],
   "limitations": [
     "Morning is the saved dated forecast, not guaranteed first observation.",
     "Adjusted sample is priced props with retained execution rows, not the full rotation.",
