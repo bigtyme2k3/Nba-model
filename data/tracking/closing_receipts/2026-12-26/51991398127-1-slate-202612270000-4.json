@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-26T23:42:00.857837+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Toronto Raptors @ Orlando Magic",
+      "schedule_event_id": "401910191",
+      "schedule_commence_time": "2026-12-27T00:00:00+00:00",
+      "provider_event_id": "a6fc2e76df6f3a0287aa5dd686ed7adf",
+      "provider_commence_time": "2026-12-27T00:10:00Z",
+      "safe_cutoff": "2026-12-27T00:00:00+00:00",
+      "claim_token": "b14ff74724154ec780f79718bac38dbd",
+      "captured_at_utc": "2026-12-26T23:42:03.471084+00:00",
+      "schedule_verified_at_utc": "2026-12-26T23:42:03.718551+00:00",
+      "status": "CAPTURED",
+      "rows": 822,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 61
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "12822",
+  "api_requests_remaining": "7178",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-26T23:42:03.725661+00:00",
+  "rows": 822,
+  "candidate_games": 1,
+  "captured_games": 1
+}
