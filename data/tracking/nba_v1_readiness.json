@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-26T22:42:09.703378Z",
+  "generated_at_utc": "2026-12-26T23:42:09.375584Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,9 +96,9 @@
     "prop_bets": 450,
     "roi": -0.029,
     "brier": 0.24899,
-    "clv_matched": 2,
+    "clv_matched": 4,
     "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-    "historical_clv_matched_including_legacy": 16,
+    "historical_clv_matched_including_legacy": 18,
     "beat_close_rate": 0.5,
     "avg_line_clv": 0.0,
     "avg_same_line_price_clv_probability": -0.04673,
@@ -351,14 +351,14 @@
     "clv_by_sportsbook": {
       "draftkings": {
         "entries": 344,
-        "matched_closes": 0,
-        "match_rate": 0.0,
-        "avg_line_clv": null,
-        "positive_line_clv_rate": null,
+        "matched_closes": 2,
+        "match_rate": 0.0058,
+        "avg_line_clv": 0.0,
+        "positive_line_clv_rate": 0.5,
         "same_line_price_rows": 0,
         "avg_same_line_price_clv_probability": null,
-        "beat_close_rows": 0,
-        "beat_close_rate": null
+        "beat_close_rows": 2,
+        "beat_close_rate": 0.5
       },
       "fanatics": {
         "entries": 21,
@@ -372,9 +372,9 @@
         "beat_close_rate": 0.0
       },
       "fanduel": {
-        "entries": 106,
+        "entries": 107,
         "matched_closes": 1,
-        "match_rate": 0.0094,
+        "match_rate": 0.0093,
         "avg_line_clv": 0.0,
         "positive_line_clv_rate": 0.0,
         "same_line_price_rows": 1,
@@ -385,7 +385,7 @@
     },
     "clv_by_stat": {
       "AST": {
-        "entries": 147,
+        "entries": 148,
         "matched_closes": 1,
         "match_rate": 0.0068,
         "avg_line_clv": 0.0,
@@ -408,14 +408,14 @@
       },
       "PTS": {
         "entries": 103,
-        "matched_closes": 0,
-        "match_rate": 0.0,
-        "avg_line_clv": null,
-        "positive_line_clv_rate": null,
+        "matched_closes": 2,
+        "match_rate": 0.0194,
+        "avg_line_clv": 0.0,
+        "positive_line_clv_rate": 0.5,
         "same_line_price_rows": 0,
         "avg_same_line_price_clv_probability": null,
-        "beat_close_rows": 0,
-        "beat_close_rate": null
+        "beat_close_rows": 2,
+        "beat_close_rate": 0.5
       },
       "REB": {
         "entries": 95,

@@ -1,13 +1,14 @@
 {
   "verified_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-  "verified_matched_closes": 2,
+  "verified_matched_closes": 4,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 512
+    "NO_CAPTURE_FOR_GAME": 510,
+    "NO_EXACT_BOOK_PLAYER_STAT_SIDE": 1
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
-    "CAPTURED": 5
+    "CAPTURED": 6
   },
   "status": "READY",
   "coverage_by_slate": {
@@ -1350,48 +1351,46 @@
     },
     "2026-12-26": {
       "observed_games": 8,
-      "captured_games": 3,
+      "captured_games": 4,
       "missing_games": [
         "detroit pistons @ chicago bulls",
         "memphis grizzlies @ la clippers",
         "phoenix suns @ dallas mavericks",
-        "portland trail blazers @ washington wizards",
-        "toronto raptors @ orlando magic"
+        "portland trail blazers @ washington wizards"
       ],
-      "verified_captured_games": 3,
+      "verified_captured_games": 4,
       "legacy_only_captured_games": 0,
       "verified_missing_games": [
         "detroit pistons @ chicago bulls",
         "memphis grizzlies @ la clippers",
         "phoenix suns @ dallas mavericks",
-        "portland trail blazers @ washington wizards",
-        "toronto raptors @ orlando magic"
+        "portland trail blazers @ washington wizards"
       ]
     }
   },
-  "generated_at_utc": "2026-12-26T22:42:08.675724+00:00",
+  "generated_at_utc": "2026-12-26T23:42:08.305044+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "forward_prop_bets": 528,
-  "matched_closes": 16,
-  "match_rate": 0.0303,
-  "avg_line_clv": 0.25,
-  "positive_line_clv_rate": 0.1875,
+  "forward_prop_bets": 529,
+  "matched_closes": 18,
+  "match_rate": 0.034,
+  "avg_line_clv": 0.2222,
+  "positive_line_clv_rate": 0.2222,
   "same_line_price_rows": 11,
   "avg_same_line_price_clv_probability": 0.01523,
-  "beat_close_rows": 16,
-  "beat_close_rate": 0.75,
+  "beat_close_rows": 18,
+  "beat_close_rate": 0.7222,
   "by_sportsbook": {
     "draftkings": {
       "entries": 369,
-      "matched_closes": 10,
-      "match_rate": 0.0271,
-      "avg_line_clv": 0.1,
-      "positive_line_clv_rate": 0.1,
+      "matched_closes": 12,
+      "match_rate": 0.0325,
+      "avg_line_clv": 0.0833,
+      "positive_line_clv_rate": 0.1667,
       "same_line_price_rows": 8,
       "avg_same_line_price_clv_probability": 0.03086,
-      "beat_close_rows": 10,
-      "beat_close_rate": 0.8
+      "beat_close_rows": 12,
+      "beat_close_rate": 0.75
     },
     "fanatics": {
       "entries": 23,
@@ -1405,9 +1404,9 @@
       "beat_close_rate": 0.0
     },
     "fanduel": {
-      "entries": 136,
+      "entries": 137,
       "matched_closes": 5,
-      "match_rate": 0.0368,
+      "match_rate": 0.0365,
       "avg_line_clv": 0.6,
       "positive_line_clv_rate": 0.4,
       "same_line_price_rows": 2,
@@ -1418,9 +1417,9 @@
   },
   "by_stat": {
     "AST": {
-      "entries": 164,
+      "entries": 165,
       "matched_closes": 2,
-      "match_rate": 0.0122,
+      "match_rate": 0.0121,
       "avg_line_clv": 0.0,
       "positive_line_clv_rate": 0.0,
       "same_line_price_rows": 2,
@@ -1441,14 +1440,14 @@
     },
     "PTS": {
       "entries": 113,
-      "matched_closes": 3,
-      "match_rate": 0.0265,
-      "avg_line_clv": 1.3333,
-      "positive_line_clv_rate": 0.6667,
+      "matched_closes": 5,
+      "match_rate": 0.0442,
+      "avg_line_clv": 0.8,
+      "positive_line_clv_rate": 0.6,
       "same_line_price_rows": 1,
       "avg_same_line_price_clv_probability": 0.02291,
-      "beat_close_rows": 3,
-      "beat_close_rate": 1.0
+      "beat_close_rows": 5,
+      "beat_close_rate": 0.8
     },
     "REB": {
       "entries": 109,
@@ -1475,14 +1474,14 @@
   },
   "by_model_artifact": {
     "1b56f899400c78d2cf87c9906dc5ee0e6948aeff78d5cfce6e3e54cb03ac1f18": {
-      "entries": 52,
-      "matched_closes": 2,
-      "match_rate": 0.0385,
+      "entries": 53,
+      "matched_closes": 4,
+      "match_rate": 0.0755,
       "avg_line_clv": 0.0,
-      "positive_line_clv_rate": 0.0,
+      "positive_line_clv_rate": 0.25,
       "same_line_price_rows": 2,
       "avg_same_line_price_clv_probability": -0.04673,
-      "beat_close_rows": 2,
+      "beat_close_rows": 4,
       "beat_close_rate": 0.5
     },
     "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
@@ -1598,15 +1597,15 @@
   },
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 471,
-      "matched_closes": 16,
-      "match_rate": 0.034,
-      "avg_line_clv": 0.25,
-      "positive_line_clv_rate": 0.1875,
+      "entries": 472,
+      "matched_closes": 18,
+      "match_rate": 0.0381,
+      "avg_line_clv": 0.2222,
+      "positive_line_clv_rate": 0.2222,
       "same_line_price_rows": 11,
       "avg_same_line_price_clv_probability": 0.01523,
-      "beat_close_rows": 16,
-      "beat_close_rate": 0.75
+      "beat_close_rows": 18,
+      "beat_close_rate": 0.7222
     },
     "UNKNOWN": {
       "entries": 57,
@@ -1622,26 +1621,26 @@
   },
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
-      "entries": 471,
-      "matched_closes": 2,
-      "match_rate": 0.0042,
+      "entries": 472,
+      "matched_closes": 4,
+      "match_rate": 0.0085,
       "avg_line_clv": 0.0,
-      "positive_line_clv_rate": 0.0,
+      "positive_line_clv_rate": 0.25,
       "same_line_price_rows": 2,
       "avg_same_line_price_clv_probability": -0.04673,
-      "beat_close_rows": 2,
+      "beat_close_rows": 4,
       "beat_close_rate": 0.5,
       "by_sportsbook": {
         "draftkings": {
           "entries": 344,
-          "matched_closes": 0,
-          "match_rate": 0.0,
-          "avg_line_clv": null,
-          "positive_line_clv_rate": null,
+          "matched_closes": 2,
+          "match_rate": 0.0058,
+          "avg_line_clv": 0.0,
+          "positive_line_clv_rate": 0.5,
           "same_line_price_rows": 0,
           "avg_same_line_price_clv_probability": null,
-          "beat_close_rows": 0,
-          "beat_close_rate": null
+          "beat_close_rows": 2,
+          "beat_close_rate": 0.5
         },
         "fanatics": {
           "entries": 21,
@@ -1655,9 +1654,9 @@
           "beat_close_rate": 0.0
         },
         "fanduel": {
-          "entries": 106,
+          "entries": 107,
           "matched_closes": 1,
-          "match_rate": 0.0094,
+          "match_rate": 0.0093,
           "avg_line_clv": 0.0,
           "positive_line_clv_rate": 0.0,
           "same_line_price_rows": 1,
@@ -1668,7 +1667,7 @@
       },
       "by_stat": {
         "AST": {
-          "entries": 147,
+          "entries": 148,
           "matched_closes": 1,
           "match_rate": 0.0068,
           "avg_line_clv": 0.0,
@@ -1691,14 +1690,14 @@
         },
         "PTS": {
           "entries": 103,
-          "matched_closes": 0,
-          "match_rate": 0.0,
-          "avg_line_clv": null,
-          "positive_line_clv_rate": null,
+          "matched_closes": 2,
+          "match_rate": 0.0194,
+          "avg_line_clv": 0.0,
+          "positive_line_clv_rate": 0.5,
           "same_line_price_rows": 0,
           "avg_same_line_price_clv_probability": null,
-          "beat_close_rows": 0,
-          "beat_close_rate": null
+          "beat_close_rows": 2,
+          "beat_close_rate": 0.5
         },
         "REB": {
           "entries": 95,
