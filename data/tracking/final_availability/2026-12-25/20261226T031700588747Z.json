@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-25",
+  "checked_at_utc": "2026-12-26T03:17:00.588747+00:00",
+  "sources": {
+    "injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+    "lineups": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261225.json"
+  },
+  "errors": {
+    "injuries": "No recognizable injury groups"
+  },
+  "games": [
+    {
+      "event_id": "401909101",
+      "tip": "2026-12-26T03:30Z",
+      "teams": {
+        "home": {
+          "id": "9",
+          "code": "GSW",
+          "name": "Golden State Warriors",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Brandin Podziemski",
+                "player_id": "1641764",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Gui Santos",
+                "player_id": "1630611",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Stephen Curry",
+                "player_id": "201939",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Yaxel Lendeborg",
+                "player_id": "1642865",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Draymond Green",
+                "player_id": "203110",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Brandin Podziemski",
+              "nba_player_id": "1641764",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Gui Santos",
+              "nba_player_id": "1630611",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Stephen Curry",
+              "nba_player_id": "201939",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Yaxel Lendeborg",
+              "nba_player_id": "1642865",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Draymond Green",
+              "nba_player_id": "203110",
+              "reported_status": null,
+              "baseline_status": "OUT",
+              "advisory_status": "UNRESOLVED_OUT_CONFLICT",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "7",
+          "code": "DEN",
+          "name": "Denver Nuggets",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Jamal Murray",
+                "player_id": "1627750",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Derrick Jones Jr.",
+                "player_id": "1627884",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Christian Braun",
+                "player_id": "1631128",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Cameron Johnson",
+                "player_id": "1629661",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Nikola Jokić",
+                "player_id": "203999",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Jamal Murray",
+              "nba_player_id": "1627750",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Derrick Jones Jr.",
+              "nba_player_id": "1627884",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Christian Braun",
+              "nba_player_id": "1631128",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Cameron Johnson",
+              "nba_player_id": "1629661",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Nikola Jokić",
+              "nba_player_id": "203999",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-26T03:17:00.588747+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-26T02:21:57.168794+00:00",
+      "warnings": [
+        "GSW injury coverage unverified",
+        "GSW confirmed starter reconciliation requires review",
+        "DEN injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY"
+    }
+  ]
+}
