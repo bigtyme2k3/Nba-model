@@ -1,21 +1,19 @@
 {
   "status": "READY",
   "target_date": "2026-12-25",
-  "generated_at_utc": "2026-12-25T23:52:07.916393+00:00",
+  "generated_at_utc": "2026-12-26T02:22:16.422332+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 111,
+  "injury_rows": 112,
   "slate_teams": [
     "Denver Nuggets",
-    "Golden State Warriors",
-    "Minnesota Timberwolves",
-    "Oklahoma City Thunder"
+    "Golden State Warriors"
   ],
-  "teams_affected": 4,
-  "absences_modeled": 10,
-  "recipient_rows": 36,
-  "unallocated_minutes": -0.0,
+  "teams_affected": 2,
+  "absences_modeled": 5,
+  "recipient_rows": 19,
+  "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 53
+  "adjustment_rows": 26
 }
