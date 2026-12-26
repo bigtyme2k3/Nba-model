@@ -604,6 +604,207 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401909100",
+      "tip": "2026-12-26T01:00Z",
+      "teams": {
+        "home": {
+          "id": "16",
+          "code": "MIN",
+          "name": "Minnesota Timberwolves",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Ayo Dosunmu",
+                "player_id": "1630245",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jaylen Clark",
+                "player_id": "1641740",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "LaMelo Ball",
+                "player_id": "1630163",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jaden McDaniels",
+                "player_id": "1630183",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Rudy Gobert",
+                "player_id": "203497",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Ayo Dosunmu",
+              "nba_player_id": "1630245",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jaylen Clark",
+              "nba_player_id": "1641740",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "LaMelo Ball",
+              "nba_player_id": "1630163",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jaden McDaniels",
+              "nba_player_id": "1630183",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Rudy Gobert",
+              "nba_player_id": "203497",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "25",
+          "code": "OKC",
+          "name": "Oklahoma City Thunder",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Jared McCain",
+                "player_id": "1642272",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Alex Caruso",
+                "player_id": "1627936",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Shai Gilgeous-Alexander",
+                "player_id": "1628983",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Kenrich Williams",
+                "player_id": "1629026",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Isaiah Hartenstein",
+                "player_id": "1628392",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Jared McCain",
+              "nba_player_id": "1642272",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Alex Caruso",
+              "nba_player_id": "1627936",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Shai Gilgeous-Alexander",
+              "nba_player_id": "1628983",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Kenrich Williams",
+              "nba_player_id": "1629026",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Isaiah Hartenstein",
+              "nba_player_id": "1628392",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-26T00:47:00.993842+00:00",
+      "minutes_to_tip": 12.98,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-25T23:51:51.547596+00:00",
+      "warnings": [
+        "MIN injury coverage unverified",
+        "OKC injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
