@@ -8,8 +8,8 @@ captures each distinct tip time itself.
 Safety properties:
 - Each loop re-reads the ESPN schedule, so delayed tips are re-planned and
   postponed, canceled or started games are dropped (they are no longer pregame).
-- One paid request per game: events with a published paid receipt on the
-  latest main, or a paid attempt in this run, are never requested again.
+- One paid request per game: an immutable claim is pushed to main before
+  the paid request. Outstanding claims from another run block new requests.
   An unpaid skip (for example no unique provider event yet) may be retried
   inside the same window, at most UNPAID_RETRIES times per game.
 - Every capture is published to main straight away, before the next one.
@@ -17,8 +17,7 @@ Safety properties:
   deadline and asks for a relay run to carry on with the remaining tips.
 - A provider halt (401/402/403/429) stops all further paid requests.
 
-The capture itself is closing_capture.capture, unchanged: same windows, same
-five markets, same dual-source cutoff and pairing rules.
+Capture keeps the same windows, markets, dual-source cutoff and pairing rules.
 """
 from __future__ import annotations
 
@@ -32,6 +31,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import closing_capture as cc
+from closing_claims import ClaimBlocked, ClaimStore, refresh_main
 from game_markets import timestamp
 
 POLL = 10            # minutes between schedule re-reads while waiting
@@ -65,13 +65,16 @@ def missed_games(games, now, done):
 class Runner:
     def __init__(self, target, deadline, bundles, repo, *, clock=now_utc, sleep=time.sleep,
                  schedule=cc.read_schedule, capture=cc.capture, publish=None, refresh=None,
+                 claims=None, tip_filter=None,
                  log=lambda msg: print(msg, file=sys.stderr)):
         self.target, self.deadline, self.bundles, self.repo = target, deadline, Path(bundles), Path(repo)
         self.clock, self.sleep, self.schedule, self.capture = clock, sleep, schedule, capture
         self.publish = publish or (lambda bundle: True)
         self.refresh = refresh or (lambda: None)
+        self.claims, self.tip_filter = claims, tip_filter
         self.log = log
         self.paid = set()          # events with a paid request in this run
+        self.reserved = set()      # claims, not evidence of paid requests
         self.unpaid = {}           # event -> unpaid attempts in this run
         self.last_try = {}         # tip -> time of last capture call
         self.unpublished = []
@@ -82,7 +85,7 @@ class Runner:
     def done(self):
         receipts = self.repo / cc.RECEIPTS
         exhausted = {e for e, n in self.unpaid.items() if n >= UNPAID_RETRIES}
-        return self.paid | exhausted | cc.paid_events(receipts, self.target)
+        return self.paid | self.reserved | exhausted | cc.paid_events(receipts, self.target)
 
     def wait_until(self, when):
         """Sleep toward `when`, but never longer than POLL, so plans are refreshed."""
@@ -103,7 +106,15 @@ class Runner:
                 return "SCHEDULE_UNAVAILABLE"
             self.sleep(60)
             return None
-        done = self.done()
+        if self.tip_filter:
+            games = [g for g in games if timestamp(g["commence_time"]) == self.tip_filter]
+        try:
+            done = self.done() | (self.claims.state() if self.claims else set())
+        except Exception as exc:
+            reason = str(exc) if isinstance(exc, ClaimBlocked) else type(exc).__name__
+            self.log("Closing safety state unavailable: " + reason)
+            self.summary["safety_stop"] = reason
+            return "CLAIM_BLOCKED"
         tips = pending_tips(games, now, done)
         self.summary["missed_games"] = missed_games(games, now, done)
         if not tips:
@@ -133,42 +144,67 @@ class Runner:
         try:
             # Receipts published by any other run must be visible before paying.
             self.refresh()
-            done = done | self.done()
+            done = done | self.done() | (self.claims.state() if self.claims else set())
+        except Exception as exc:
+            self.log("Could not refresh receipt state (%s)" % type(exc).__name__)
+            return "RECEIPT_REFRESH_FAILED"
+        try:
+            kwargs = {"claim": self.claims.authorize} if self.claims else {}
             games, rows, status = self.capture(self.target, tip.isoformat(),
                                                self.repo / "data/history/nba_prop_closing_snapshots.jsonl",
-                                               receipts=self.repo / cc.RECEIPTS, skip=done)
+                                               receipts=self.repo / cc.RECEIPTS, skip=done, **kwargs)
         except Exception as exc:
-            # We cannot tell whether a paid request went out before the failure,
-            # so these games are given up rather than risk paying twice.
-            self.log("Capture call failed (%s); giving up %d game(s) at %s"
-                     % (type(exc).__name__, len(events), tip.isoformat()))
-            for event in events:
-                self.unpaid[event] = UNPAID_RETRIES
+            # May have spent credits; do not continue with another tip.
+            self.log("Capture outcome uncertain (%s); stopping" % type(exc).__name__)
             self.summary["captures"].append({"tip": tip.isoformat(), "error": type(exc).__name__})
-            return None
+            return "CAPTURE_UNCERTAIN"
         for attempt in status.get("attempts", []):
             event = str(attempt.get("schedule_event_id"))
             if attempt.get("status") in cc.PAID_STATUSES:
                 self.paid.add(event)
+            elif attempt.get("claim_token") or attempt.get("status") == "ALREADY_CLAIMED":
+                self.reserved.add(event)
             elif attempt.get("status") not in {"ALREADY_PUBLISHED", "ALREADY_REQUESTED"}:
                 self.unpaid[event] = self.unpaid.get(event, 0) + 1
         paid_now = [a for a in status.get("attempts", []) if a.get("status") in cc.PAID_STATUSES]
         self.summary["captures"].append({
             "tip": tip.isoformat(), "at": status.get("started_at_utc"),
             "statuses": [a.get("status") for a in status.get("attempts", [])], "rows": len(rows)})
-        if paid_now:
-            # Only a run that spent credits produces evidence worth a receipt.
+        if paid_now or any(a.get("claim_token") for a in status.get("attempts", [])) or status.get("halted_http_status"):
+            # Preserve paid and explicitly not-dispatched outcomes separately.
             self.bundle_count += 1
             key = "slate-%s-%d" % ("".join(c for c in tip.isoformat() if c.isdigit())[:12],
                                    self.bundle_count)
             bundle = self.bundles / key
-            cc.write_bundle(bundle, self.target, os.environ.get("RUN_KEY_PREFIX", "local") + "-" + key,
-                            games, rows, status)
-            if not self.publish(bundle):
+            try:
+                cc.write_bundle(bundle, self.target, os.environ.get("RUN_KEY_PREFIX", "local") + "-" + key,
+                                games, rows, status)
+            except Exception as exc:
+                self.log("Could not persist capture bundle (%s)" % type(exc).__name__)
+                self.summary["safety_stop"] = "BUNDLE_WRITE_FAILED"
+                return "CAPTURE_UNCERTAIN"
+            try:
+                published = self.publish(bundle)
+            except Exception as exc:
+                self.log("Publication outcome uncertain (%s)" % type(exc).__name__)
+                published = False
+            if not published:
                 self.unpublished.append(bundle)
+                return "UNPUBLISHED"
         if status.get("halted_http_status"):
             self.log("Provider halted with HTTP %s; no further paid requests" % status["halted_http_status"])
             return "HALTED"
+        if status.get("claim_blocked"):
+            return "CLAIM_BLOCKED"
+        if self.claims and self.claims.owned:
+            # A completed batch must be durably resolved on main before the
+            # next one. Never implicitly trust an earlier successful return.
+            self.claims.owned.clear()
+            try:
+                self.claims.state()
+            except Exception as exc:
+                self.log("Could not verify published claim outcomes (%s)" % type(exc).__name__)
+                return "CLAIM_BLOCKED"
         return None
 
     def run(self):
@@ -176,8 +212,13 @@ class Runner:
         while result is None:
             result = self.step()
         for bundle in list(self.unpublished):
-            if self.publish(bundle):
-                self.unpublished.remove(bundle)
+            try:
+                if self.publish(bundle):
+                    self.unpublished.remove(bundle)
+            except Exception as exc:
+                self.log("Recovery publication failed (%s)" % type(exc).__name__)
+        # Even if offline replay eventually succeeds, this runner never resumes
+        # payment after an initial publication failure.
         self.summary["result"] = result
         self.summary["unpublished_bundles"] = [str(b) for b in self.unpublished]
         return result
@@ -185,7 +226,7 @@ class Runner:
 
 def git(repo, *args, check=True):
     # stdout goes to stderr: the workflow reads this process's outputs from a file.
-    return subprocess.run(["git", *args], cwd=repo, check=check, stdout=sys.stderr)
+    return subprocess.run(["git", *args], cwd=repo, check=check, stdout=sys.stderr, env=clean_env())
 
 
 def clean_env():
@@ -211,23 +252,16 @@ def publish_to_main(repo, bundle):
     return pushed
 
 
-def refresh_main(repo):
-    try:
-        git(repo, "fetch", "-q", "origin", "main")
-        git(repo, "reset", "-q", "--hard", "origin/main")
-    except subprocess.CalledProcessError as exc:
-        print("Could not refresh main: %s" % exc, file=sys.stderr)
-
-
 def push_evidence(repo, bundle, env):
     for attempt in range(1, PUBLISH_RETRIES + 1):
         git(repo, "fetch", "-q", "origin", "main")
         git(repo, "reset", "-q", "--hard", "origin/main")
         subprocess.run([sys.executable, "publish_closing_bundle.py", "--bundle", str(Path(bundle).resolve())],
                        cwd=repo, check=True, env=env, stdout=sys.stderr)
-        git(repo, "add", "data/raw/closing_captures", "data/tracking/closing_receipts",
-            "data/tracking/closing_schedule", "data/history/nba_prop_closing_snapshots.jsonl",
-            "data/tracking/closing_market_status.json")
+        paths = ("data/raw/closing_captures", "data/tracking/closing_receipts",
+                 "data/tracking/closing_schedule", "data/history/nba_prop_closing_snapshots.jsonl",
+                 "data/tracking/closing_market_status.json")
+        git(repo, "add", "--", *(p for p in paths if (repo / p).exists()))
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode == 0:
             break
         git(repo, "commit", "-q", "-m", "NBA verified closing capture evidence")
@@ -273,7 +307,7 @@ def main():
     parser.add_argument("--deadline-minutes", type=float, default=320,
                         help="Plan no capture that starts later than this after launch")
     parser.add_argument("--summary", type=Path, default=None)
-    parser.add_argument("--no-publish", action="store_true")
+    parser.add_argument("--tip", default="", help="Optional exact ESPN scheduled tip")
     parser.add_argument("--github-output", type=Path, default=None,
                         help="Append key=value results here (stdout is free for logs)")
     args = parser.parse_args()
@@ -291,9 +325,13 @@ def main():
         output(result="SKIPPED", date=target, unpublished=0)
         return
     deadline = now_utc() + timedelta(minutes=args.deadline_minutes)
-    publish = None if args.no_publish else (lambda bundle: publish_to_main(args.repo, bundle))
-    refresh = None if args.no_publish else (lambda: refresh_main(args.repo))
-    runner = Runner(target, deadline, args.bundles, args.repo, publish=publish, refresh=refresh)
+    tip_filter = timestamp(args.tip) if args.tip else None
+    if args.tip and tip_filter is None:
+        raise SystemExit("Invalid scheduled tip")
+    claims = ClaimStore(args.repo, target)
+    runner = Runner(target, deadline, args.bundles, args.repo,
+                    publish=lambda bundle: publish_to_main(args.repo, bundle),
+                    claims=claims, tip_filter=tip_filter)
     result = runner.run()
     text = json.dumps(runner.summary, indent=2)
     print(text, file=sys.stderr)

@@ -31,92 +31,12 @@ on:
         required: false
         default: ''
       slate:
-        description: 'Run the slate runner (capture every remaining tip at T-18)'
+        description: 'Compatibility input; all paid dispatches use the serialized slate runner'
         type: boolean
         required: false
         default: false
 
 jobs:
-  wait:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_run' && inputs.slate != true && inputs.tip != '' && inputs.recover_run_id == '' && inputs.recover_artifact == ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 95
-    permissions:
-      contents: read
-    outputs:
-      eligible: ${{ steps.wait.outputs.eligible }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Wait independently until T-18
-        id: wait
-        env:
-          TIP: ${{ inputs.tip }}
-        run: python3 closing_capture.py wait --tip "$TIP" >> "$GITHUB_OUTPUT"
-
-  capture:
-    needs: wait
-    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'workflow_run' && inputs.slate != true && inputs.recover_run_id == '' && inputs.recover_artifact == '' && (needs.wait.result == 'skipped' || needs.wait.outputs.eligible == 'true')
-    # Do not hold this lock while waiting for a future tip.
-    concurrency:
-      group: nba-closing-capture
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    outputs:
-      found: ${{ steps.collect.outputs.found }}
-      artifact: ${{ steps.collect.outputs.artifact }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Resolve active Eastern slate and check verified pregame schedule
-        id: window
-        env:
-          MANUAL_DATE: ${{ inputs.date }}
-          TIP: ${{ inputs.tip }}
-        run: |
-          TARGET=$(python3 active_slate_date.py --date "$MANUAL_DATE")
-          echo "date=$TARGET" >> "$GITHUB_OUTPUT"
-          python3 closing_capture.py check --date "$TARGET" --tip "$TIP" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@v5
-        if: steps.window.outputs.eligible == 'true'
-        with:
-          python-version: '3.11'
-          cache: pip
-      - name: Install capture dependencies
-        if: steps.window.outputs.eligible == 'true'
-        run: pip install requests==2.31.0 pandas==2.1.0 numpy==1.26.0
-      - name: Capture exact paired prop quotes using verified earlier cutoff
-        id: collect
-        if: steps.window.outputs.eligible == 'true'
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          TARGET: ${{ steps.window.outputs.date }}
-          TIP: ${{ inputs.tip }}
-          RUN_ID: ${{ github.run_id }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          SUFFIX=immediate
-          if [ -n "$TIP" ]; then
-            SUFFIX=$(printf '%s' "$TIP" | tr -cd '0-9')
-          fi
-          RUN_KEY="$RUN_ID-$RUN_ATTEMPT-$SUFFIX"
-          python3 closing_capture.py capture --date "$TARGET" --tip "$TIP" --run-key "$RUN_KEY"
-          test -f closing_bundle/manifest.json
-          echo "found=true" >> "$GITHUB_OUTPUT"
-          echo "artifact=closing-capture-v2-$RUN_KEY" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        if: steps.collect.outputs.found == 'true'
-        with:
-          name: ${{ steps.collect.outputs.artifact }}
-          retention-days: 7
-          path: closing_bundle/
-          if-no-files-found: error
-
   recover:
     if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.recover_run_id != '' && inputs.recover_artifact != ''
     runs-on: ubuntu-latest
@@ -161,8 +81,8 @@ jobs:
           echo "artifact=closing-recovered-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
 
   publish:
-    needs: [capture, recover]
-    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.capture.outputs.found == 'true' || needs.recover.outputs.found == 'true')
+    needs: [recover]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.recover.outputs.found == 'true'
     concurrency:
       group: nba-model-publish
       cancel-in-progress: false
@@ -183,7 +103,7 @@ jobs:
         run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ needs.capture.outputs.artifact || needs.recover.outputs.artifact }}
+          name: ${{ needs.recover.outputs.artifact }}
           path: capture_bundle
       - name: Validate, archive and publish raw evidence before derived reports
         run: |
@@ -254,10 +174,11 @@ jobs:
       ((github.event_name == 'workflow_run' &&
         github.event.workflow_run.head_branch == 'main' &&
         github.event.workflow_run.head_repository.full_name == github.repository) ||
-       (github.event_name == 'workflow_dispatch' && inputs.slate == true &&
+       github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' &&
         inputs.recover_run_id == '' && inputs.recover_artifact == ''))
-    # One runner at a time; later triggers and relays queue behind it and then
-    # only pick up tips that have no paid receipt yet.
+    # Every paid path uses this same lock and the durable claim protocol.
+    # Recovery is offline, and never uses the paid endpoint.
     concurrency:
       group: nba-closing-slate
       cancel-in-progress: false
@@ -302,21 +223,23 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TARGET: ${{ steps.check.outputs.date }}
           RUN_KEY_PREFIX: ${{ github.run_id }}-${{ github.run_attempt }}
+          TIP: ${{ inputs.tip }}
         run: |
           git -C ../pub config user.name "NBA Model Bot"
           git -C ../pub config user.email "actions@github.com"
-          python3 closing_slate.py --date "$TARGET" --repo ../pub --bundles "$RUNNER_TEMP/bundles" \
+          python3 closing_slate.py --date "$TARGET" --tip "$TIP" --repo ../pub --bundles "$RUNNER_TEMP/bundles" \
             --deadline-minutes 320 --summary "$RUNNER_TEMP/bundles/slate_summary.json" \
             --github-output "$GITHUB_OUTPUT"
       - name: Hand remaining tips to a relay run
-        if: steps.run.outputs.result == 'RELAY'
+        if: steps.run.outputs.result == 'RELAY' && steps.run.outputs.unpublished == '0'
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ steps.check.outputs.date }}
+          TIP: ${{ inputs.tip }}
         # workflow_dispatch from GITHUB_TOKEN is allowed to start a new run.
         run: |
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/closing_market.yml/dispatches" \
-            -f ref=main -f "inputs[date]=$TARGET" -F "inputs[slate]=true"
+            -f ref=main -f "inputs[date]=$TARGET" -F "inputs[slate]=true" -f "inputs[tip]=$TIP"
       - name: Keep every capture bundle for offline recovery
         if: always()
         uses: actions/upload-artifact@v4
@@ -325,8 +248,13 @@ jobs:
           path: ${{ runner.temp }}/bundles/
           retention-days: 7
           if-no-files-found: ignore
-      - name: Fail if any capture is still unpublished
-        if: steps.run.outputs.unpublished != '' && steps.run.outputs.unpublished != '0'
+      - name: Fail visibly if capture safety stopped the runner
+        if: always() && steps.run.outputs.result != '' &&
+          (steps.run.outputs.unpublished != '0' ||
+           !contains(fromJSON('["COMPLETE","RELAY","SKIPPED"]'), steps.run.outputs.result))
+        env:
+          RESULT: ${{ steps.run.outputs.result }}
         run: |
-          echo "Unpublished captures remain; recover from artifact closing-slate-${{ github.run_id }}-${{ github.run_attempt }}" >&2
+          echo "Closing runner stopped: $RESULT. Inspect summary and recover any unpublished evidence from closing-slate-${{ github.run_id }}-${{ github.run_attempt }}" >&2
           exit 1
+

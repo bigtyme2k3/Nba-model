@@ -222,7 +222,7 @@ class SlateRunnerTests(unittest.TestCase):
         self.assertEqual(result, "HALTED")
         self.assertEqual([e for e, _ in fake.requests], ["1"])
 
-    def test_capture_exception_gives_game_up(self):
+    def test_capture_exception_stops_whole_runner(self):
         games = [("1", T1, "pre", "STATUS_SCHEDULED"), ("2", T2, "pre", "STATUS_SCHEDULED")]
         clock = Clock(START)
         schedule = lambda target: board(games)
@@ -237,9 +237,9 @@ class SlateRunnerTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             result = runner(tmp, clock, schedule, flaky).run()
-        self.assertEqual(result, "COMPLETE")
-        self.assertEqual(len(calls), 2)          # game 1 is not retried
-        self.assertEqual([e for e, _ in fake.requests], ["2"])
+        self.assertEqual(result, "CAPTURE_UNCERTAIN")
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(fake.requests, [])
 
     def test_schedule_outage_waits_and_recovers(self):
         games = [("1", T1, "pre", "STATUS_SCHEDULED")]
@@ -267,9 +267,10 @@ class SlateRunnerTests(unittest.TestCase):
             return len(attempts) != 1      # first publication fails once
 
         result, fake, r, bundles = self.run_slate(games, publish=publish)
-        self.assertEqual(result, "COMPLETE")
-        self.assertEqual(len(attempts), 3)
-        self.assertEqual(attempts[0], attempts[2])
+        self.assertEqual(result, "UNPUBLISHED")
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0], attempts[1])
+        self.assertEqual([e for e, _ in fake.requests], ["1"])
         self.assertEqual(r.summary["unpublished_bundles"], [])
 
     def test_bundle_names_are_unique_per_capture(self):
@@ -337,11 +338,15 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("branches: [main]", self.head)
         self.assertFalse((ROOT / ".github/workflows/closing_market_followup.yml").exists())
 
-    def test_immediate_capture_and_wait_never_run_on_workflow_run(self):
-        for name in ("wait", "capture"):
-            cond = self.job(name)
-            self.assertIn("github.event_name != 'workflow_run'", cond)
-            self.assertIn("inputs.slate != true", cond)
+    def test_single_paid_job_and_offline_recovery(self):
+        self.assertNotIn("\n  wait:\n", self.text)
+        self.assertNotIn("\n  capture:\n", self.text)
+        self.assertEqual(self.text.count("secrets.ODDS_API_KEY"), 1)
+        self.assertIn("github.event_name == 'workflow_dispatch'", self.job("slate"))
+        self.assertIn("github.event_name == 'push'", self.job("slate"))
+        self.assertIn("needs: [recover]", self.job("publish"))
+        self.assertNotIn("closing_capture.py capture", self.text)
+        self.assertIn("steps.run.outputs.unpublished == '0'", self.text)
 
     def test_slate_job_is_serialized_and_bounded(self):
         job = self.job("slate")
