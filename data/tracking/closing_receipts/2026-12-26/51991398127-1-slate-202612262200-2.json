@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-26T21:42:00.858609+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Indiana Pacers @ Utah Jazz",
+      "schedule_event_id": "401910189",
+      "schedule_commence_time": "2026-12-26T22:00:00+00:00",
+      "provider_event_id": "6d44f442ccd625d5aa74066003030039",
+      "provider_commence_time": "2026-12-26T22:10:00Z",
+      "safe_cutoff": "2026-12-26T22:00:00+00:00",
+      "claim_token": "b14ff74724154ec780f79718bac38dbd",
+      "captured_at_utc": "2026-12-26T21:42:03.462307+00:00",
+      "schedule_verified_at_utc": "2026-12-26T21:42:03.714156+00:00",
+      "status": "CAPTURED",
+      "rows": 838,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 48
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "12728",
+  "api_requests_remaining": "7272",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-26T21:42:03.720872+00:00",
+  "rows": 838,
+  "candidate_games": 1,
+  "captured_games": 1
+}
