@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-26T20:12:01.190555+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Charlotte Hornets @ Atlanta Hawks",
+      "schedule_event_id": "401910188",
+      "schedule_commence_time": "2026-12-26T20:30:00+00:00",
+      "provider_event_id": "9309de3312832381732f0c61d63dbf50",
+      "provider_commence_time": "2026-12-26T20:40:00Z",
+      "safe_cutoff": "2026-12-26T20:30:00+00:00",
+      "claim_token": "b14ff74724154ec780f79718bac38dbd",
+      "captured_at_utc": "2026-12-26T20:12:03.588988+00:00",
+      "schedule_verified_at_utc": "2026-12-26T20:12:03.724752+00:00",
+      "status": "CAPTURED",
+      "rows": 764,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 57
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "12710",
+  "api_requests_remaining": "7290",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-26T20:12:03.731501+00:00",
+  "rows": 764,
+  "candidate_games": 1,
+  "captured_games": 1
+}
