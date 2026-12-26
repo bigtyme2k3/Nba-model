@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "generated_at_utc": "2026-12-26T21:42:00.858609+00:00",
+  "generated_at_utc": "2026-12-26T22:42:01.009116+00:00",
   "games": [
     {
       "event_id": "401910187",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -222.014,
+      "minutes_to_tip": -282.017,
       "eligible": false
     },
     {
@@ -21,9 +21,9 @@
       "away_team": "Charlotte Hornets",
       "game": "Charlotte Hornets @ Atlanta Hawks",
       "state": "in",
-      "status": "STATUS_HALFTIME",
+      "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -72.014,
+      "minutes_to_tip": -132.017,
       "eligible": false
     },
     {
@@ -32,11 +32,11 @@
       "home_team": "Utah Jazz",
       "away_team": "Indiana Pacers",
       "game": "Indiana Pacers @ Utah Jazz",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.986,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.017,
+      "eligible": false
     },
     {
       "event_id": "401910190",
@@ -47,8 +47,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.986,
-      "eligible": false
+      "minutes_to_tip": 17.983,
+      "eligible": true
     },
     {
       "event_id": "401910191",
@@ -59,7 +59,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 137.986,
+      "minutes_to_tip": 77.983,
       "eligible": false
     },
     {
@@ -71,7 +71,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 197.986,
+      "minutes_to_tip": 137.983,
       "eligible": false
     },
     {
@@ -83,7 +83,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 197.986,
+      "minutes_to_tip": 137.983,
       "eligible": false
     },
     {
@@ -95,7 +95,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 347.986,
+      "minutes_to_tip": 287.983,
       "eligible": false
     }
   ]

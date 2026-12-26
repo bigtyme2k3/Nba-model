@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-26T22:42:01.009116+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "New Orleans Pelicans @ Brooklyn Nets",
+      "schedule_event_id": "401910190",
+      "schedule_commence_time": "2026-12-26T23:00:00+00:00",
+      "provider_event_id": "d9c0710852c86a326f1fc450fb4c25cd",
+      "provider_commence_time": "2026-12-26T23:10:00Z",
+      "safe_cutoff": "2026-12-26T23:00:00+00:00",
+      "claim_token": "b14ff74724154ec780f79718bac38dbd",
+      "captured_at_utc": "2026-12-26T22:42:03.777454+00:00",
+      "schedule_verified_at_utc": "2026-12-26T22:42:03.978211+00:00",
+      "status": "CAPTURED",
+      "rows": 820,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 64
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "12733",
+  "api_requests_remaining": "7267",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-26T22:42:03.985191+00:00",
+  "rows": 820,
+  "candidate_games": 1,
+  "captured_games": 1
+}
