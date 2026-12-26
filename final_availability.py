@@ -6,6 +6,7 @@ import csv
 import html
 import json
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -82,34 +83,200 @@ def severity(value):
             "active": "AVAILABLE"}.get(value, "UNKNOWN")
 
 
+def injury_row(item):
+    """Retain named status observations, including unknown statuses for review."""
+    if not isinstance(item, dict):
+        return None
+    athlete = item.get("athlete") or {}
+    if not isinstance(athlete, dict):
+        return None
+    name = athlete.get("displayName") or athlete.get("fullName")
+    if not isinstance(name, str) or not norm(name):
+        return None
+    return {"name": name, "player_id": str(athlete.get("id") or ""),
+            "status": severity(item.get("status") or item.get("type"))}
+
+
+def injury_group(items, source):
+    rows = [injury_row(item) for item in items]
+    named = [r for r in rows if r is not None]
+    names = [norm(r["name"]) for r in named]
+    valid = (len(named) == len(items) and all(r["status"] != "UNKNOWN" for r in named)
+             and len(names) == len(set(names)))
+    return {"verified": valid, "rows": named, "source": source}
+
+
 def injury_groups(payload):
-    """Absent group is unknown, not a clean bill of health."""
+    """Only an explicit ESPN team group establishes team report coverage."""
     groups = {}
-    for group in payload.get("injuries", []):
+    if not isinstance(payload, dict) or not isinstance(payload.get("injuries"), list):
+        return groups
+    for group in payload["injuries"]:
         if not isinstance(group, dict):
             continue
         team = group.get("team") or {}
-        team_id = str(team.get("id") or "")
+        team_id = str(team.get("id") or "") if isinstance(team, dict) else ""
         items = group.get("injuries")
         if not team_id or not isinstance(items, list):
             continue
-        rows = []
-        valid = True
-        for item in items:
-            athlete = item.get("athlete") or {}
-            name = athlete.get("displayName") or athlete.get("fullName")
-            status = severity(item.get("status") or item.get("type"))
-            if not name or status == "UNKNOWN":
-                valid = False
-            if name:
-                rows.append({"name": name, "player_id": str(athlete.get("id") or ""),
-                             "status": status})
-        # Duplicate/ambiguous groups are never verified.
+        parsed = injury_group(items, "ESPN_LEAGUE_TEAM_GROUP")
         if team_id in groups:
             groups[team_id]["verified"] = False
+            groups[team_id]["rows"].extend(parsed["rows"])
         else:
-            groups[team_id] = {"verified": valid, "rows": rows}
+            groups[team_id] = parsed
     return groups
+
+
+def unassigned_injury_rows(payload):
+    """Flat and unscoped groups may contain evidence but not team coverage."""
+    rows = []
+    if not isinstance(payload, dict) or not isinstance(payload.get("injuries"), list):
+        return rows
+    for group in payload["injuries"]:
+        if not isinstance(group, dict):
+            continue
+        team = group.get("team") or {}
+        team_id = str(team.get("id") or "") if isinstance(team, dict) else ""
+        items = group.get("injuries")
+        if isinstance(items, list) and team_id:
+            continue  # explicit group handled above
+        for item in items if isinstance(items, list) else [group]:
+            row = injury_row(item)
+            if row:
+                rows.append(row)
+    return rows
+
+
+def team_injury_group(payload, team_id):
+    """Scoped fallback: require positive, explicitly team-identified evidence.
+
+    ESPN team endpoints can return empty lists even when the league has
+    injuries. Never infer a clean roster from an empty fallback response.
+    """
+    if not isinstance(payload, dict):
+        return None
+    outer_team = payload.get("team")
+    if outer_team is not None and (not isinstance(outer_team, dict)
+                                   or str(outer_team.get("id") or "") not in {"", team_id}):
+        return None
+    groups = injury_groups(payload)
+    if groups:
+        if set(groups) != {team_id} or not groups[team_id]["rows"]:
+            return None
+        return {**groups[team_id], "source": "ESPN_TEAM_ENDPOINT_GROUP"}
+    team = payload.get("team") or {}
+    items = payload.get("injuries")
+    if (not isinstance(team, dict) or str(team.get("id") or "") != team_id
+            or not isinstance(items, list) or not items):
+        return None
+    result = injury_group(items, "ESPN_TEAM_ENDPOINT")
+    return result if result["rows"] else None
+
+
+def fetch_team_injuries(team_id):
+    try:
+        return team_injury_group(get_json(ESPN + "/teams/" + team_id + "/injuries"), team_id)
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def roster_name_index(feed, games):
+    """Use exact official slate roster names only, not prior box-score membership.
+
+    NBA and ESPN IDs are different namespaces. A name-only match is explicitly
+    unverified and cannot establish complete injury coverage or clear a player.
+    """
+    teams = {}
+    pairs = set()
+    for game in games:
+        h, a = game["teams"]["home"], game["teams"]["away"]
+        pairs.add((h["code"], a["code"]))
+        for t in (h, a):
+            teams.setdefault(t["code"], set()).add(t["id"])
+    roster = {}
+    ids = {}
+    if not isinstance(feed, dict) or not isinstance(feed.get("games"), list):
+        return {}
+    def matchup(game):
+        if not isinstance(game, dict):
+            return None
+        home, away = game.get("homeTeam") or {}, game.get("awayTeam") or {}
+        if not isinstance(home, dict) or not isinstance(away, dict):
+            return None
+        return code(home.get("teamAbbreviation")), code(away.get("teamAbbreviation"))
+
+    matchups = [matchup(game) for game in feed["games"]]
+    for game, pair in zip(feed["games"], matchups):
+        if pair is None:
+            continue
+        for side in ("home", "away"):
+            t = game.get(side + "Team") or {}
+            if not isinstance(t, dict):
+                continue
+            team_code = code(t.get("teamAbbreviation"))
+            players = t.get("players")
+            if not team_code or not isinstance(players, list):
+                continue
+            for p in players:
+                if not isinstance(p, dict):
+                    continue
+                name = p.get("playerName") or (
+                    str(p.get("firstName") or "") + " " + str(p.get("lastName") or "")).strip()
+                pid = str(p.get("personId") or "")
+                if norm(name) and pid:
+                    roster.setdefault(norm(name), []).append((team_code, pid, pair))
+                    ids.setdefault(pid, []).append((team_code, norm(name)))
+    return {name: (next(iter(teams[entries[0][0]])), entries[0][1])
+            for name, entries in roster.items() if len(entries) == 1
+            and entries[0][0] in teams and len(teams[entries[0][0]]) == 1
+            and entries[0][2] in pairs and matchups.count(entries[0][2]) == 1
+            and len(ids[entries[0][1]]) == 1}
+
+
+def collect_injury_evidence(payload, feed, games):
+    """Recover explicit team reports first, and retain lower-confidence matches separately."""
+    groups = injury_groups(payload)
+    team_ids = {t["id"] for g in games for t in g["teams"].values()}
+    missing = sorted(team_ids - set(groups))
+    # Limit fallback to the currently eligible games (not every league team).
+    # Parallel bounded requests; capture() still rechecks the exact tip/window.
+    if missing:
+        with ThreadPoolExecutor(max_workers=min(4, len(missing))) as pool:
+            for team_id, result in zip(missing, pool.map(fetch_team_injuries, missing)):
+                if result is not None:
+                    groups[team_id] = result
+    unassigned = unassigned_injury_rows(payload)
+    roster = roster_name_index(feed, games)
+    counts = {}
+    for r in unassigned:
+        key = norm(r["name"])
+        counts[key] = counts.get(key, 0) + 1
+    unresolved = []
+    matched = 0
+    for r in unassigned:
+        key = norm(r["name"])
+        if counts[key] != 1 or key not in roster or r["status"] == "UNKNOWN":
+            unresolved.append(r)
+            continue
+        team_id, nba_id = roster[key]
+        group = groups.setdefault(team_id, {"verified": False, "rows": [],
+                                            "source": "ESPN_LEAGUE_ROSTER_NAME_MATCH"})
+        existing = [x for x in group["rows"] if norm(x["name"]) == key]
+        if len(existing) == 1 and existing[0]["status"] == r["status"]:
+            matched += 1
+            continue
+        # A new or conflicting name-only report cannot certify this team.
+        group["verified"] = False
+        group["rows"].append({**r, "identity_basis": "NBA_ROSTER_NAME_MATCH_UNVERIFIED",
+                              "nba_player_id": nba_id})
+        matched += 1
+    summary = {"explicit_team_reports": sum(g["verified"] for tid, g in groups.items()
+                                           if tid in team_ids),
+               "eligible_teams": len(team_ids), "unassigned_league_rows": len(unassigned),
+               "advisory_roster_matches": matched, "unresolved_rows": len(unresolved),
+               "fallback_teams_checked": len(missing)}
+    return groups, summary, unresolved
 
 
 def nba_lineups(payload, home, away):
@@ -175,8 +342,11 @@ def reconcile_starters(starters, injuries, baseline, team):
     result = []
     for p in starters["players"]:
         name = norm(p["name"])
-        matches = [r["status"] for r in injuries if norm(r["name"]) == name]
-        reported = matches[0] if len(matches) == 1 else None
+        matches = [r for r in injuries if norm(r["name"]) == name]
+        reported = matches[0]["status"] if len(matches) == 1 else None
+        if (reported == "AVAILABLE" and
+                matches[0].get("identity_basis") == "NBA_ROSTER_NAME_MATCH_UNVERIFIED"):
+            reported = None  # never clear an earlier OUT from a name-only report
         before = baseline.get((norm(team["name"]), name))
         keys = [k for k in baseline if k[1] == name]
         if before is None and keys == [("", name)]:
@@ -220,7 +390,8 @@ def audit_game(game, groups, lineup, baseline, baseline_time, checked):
         conflicts = [p["name"] for p in starters["players"]
                      if current.get(norm(p["name"]), {}).get("status") in BLOCKING]
         teams[side] = {**team, "injury_status": "REPORTED" if group["verified"] else "UNVERIFIED",
-                       "injuries": injuries, "changes": changes, "lineup": starters,
+                       "injuries": injuries, "injury_source": group.get("source"),
+                       "changes": changes, "lineup": starters,
                        "starter_injury_conflicts": conflicts,
                        "starter_reconciliation": reconcile_starters(starters, injuries, baseline, team)}
     warnings = []
@@ -261,11 +432,9 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
         return None
     errors = {}
     try:
-        groups = injury_groups(get_json(ESPN + "/injuries"))
-        if not groups:
-            errors["injuries"] = "No recognizable injury groups"
+        injury_payload = get_json(ESPN + "/injuries")
     except Exception as exc:
-        groups = {}
+        injury_payload = {}
         errors["injuries"] = str(exc)
     try:
         feed = get_json(NBA.format(target.replace("-", "")))
@@ -274,6 +443,9 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
     except Exception as exc:
         feed = {}
         errors["lineups"] = str(exc)
+    groups, injury_summary, unresolved = collect_injury_evidence(injury_payload, feed, games)
+    if not injury_summary["explicit_team_reports"] and "injuries" not in errors:
+        errors["injuries"] = "No verified injury team reports; name-only matches are advisory"
     baseline, baseline_time = read_baseline(target)
     # Recheck schedule and pregame status after the slower injury/lineup requests.
     # Never publish a completed check outside the configured capture window.
@@ -296,8 +468,10 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
         return None
     payload = {"date": target, "checked_at_utc": checked.isoformat(),
                "sources": {"injuries": ESPN + "/injuries",
+                           "team_injuries": ESPN + "/teams/{team_id}/injuries",
                            "lineups": NBA.format(target.replace("-", ""))},
-               "errors": errors, "games": rows}
+               "errors": errors, "injury_evidence": injury_summary,
+               "unresolved_injury_rows": unresolved, "games": rows}
     return payload
 
 
@@ -320,7 +494,8 @@ def latest_games(target, root=ROOT):
         for row in payload["games"]:
             key = row["event_id"]
             if key not in games or stamp(row["checked_at_utc"]) > stamp(games[key]["checked_at_utc"]):
-                games[key] = {**row, "source_errors": payload.get("errors", {})}
+                games[key] = {**row, "source_errors": payload.get("errors", {}),
+                              "injury_evidence": payload.get("injury_evidence")}
     return sorted(games.values(), key=lambda g: g["tip"])
 
 
@@ -335,7 +510,9 @@ def publish(target, root=ROOT, public=PUBLIC):
         for side in ("away", "home"):
             t = g["teams"][side]
             starters = ", ".join(p["name"] + " (" + p["status"] + ")" for p in t["lineup"]["players"])
-            injuries = ", ".join(p["name"] + ": " + p["status"] for p in t["injuries"])
+            injuries = ", ".join(p["name"] + ": " + p["status"] +
+                             (" (name match; unverified)" if p.get("identity_basis") else "")
+                             for p in t["injuries"])
             changes = "; ".join(p["name"] + ": " + p["before"] + " → " + p["now"] for p in t["changes"])
             reconciled = "; ".join(p["name"] + ": " + p["advisory_status"] for p in t.get("starter_reconciliation", [])
                                    if p["advisory_status"] != "CONFIRMED_STARTER")
