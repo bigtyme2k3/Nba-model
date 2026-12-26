@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-25",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-26T14:40:53.122899+00:00",
+  "generated_at_utc": "2026-12-26T16:53:41.860754+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -154,8 +154,8 @@
       },
       "PRA": {
         "n": 1982,
-        "original_mae": 6.3318,
-        "actual_minutes_scaled_mae": 5.0581
+        "original_mae": 6.3323,
+        "actual_minutes_scaled_mae": 5.0586
       },
       "PTS": {
         "n": 1982,
@@ -164,8 +164,8 @@
       },
       "REB": {
         "n": 1982,
-        "original_mae": 2.0422,
-        "actual_minutes_scaled_mae": 1.868
+        "original_mae": 2.0427,
+        "actual_minutes_scaled_mae": 1.8685
       },
       "THREES": {
         "n": 1982,
@@ -325,8 +325,8 @@
       },
       "PRA": {
         "n": 2056,
-        "original_mae": 6.4149,
-        "actual_minutes_scaled_mae": 5.2072
+        "original_mae": 6.4154,
+        "actual_minutes_scaled_mae": 5.2077
       },
       "PTS": {
         "n": 2430,
@@ -335,8 +335,8 @@
       },
       "REB": {
         "n": 2312,
-        "original_mae": 2.0938,
-        "actual_minutes_scaled_mae": 1.9172
+        "original_mae": 2.0942,
+        "actual_minutes_scaled_mae": 1.9176
       },
       "THREES": {
         "n": 1993,
