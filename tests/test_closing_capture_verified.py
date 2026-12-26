@@ -116,11 +116,11 @@ class ClosingCaptureTests(unittest.TestCase):
                 fetch.assert_not_called()
 
     def test_mock_capture_rejects_game_started_after_request(self):
-        boards = iter([scoreboard(), scoreboard(), scoreboard(state="in")])
+        boards = iter([scoreboard(), scoreboard(), scoreboard(), scoreboard(state="in")])
         with tempfile.TemporaryDirectory() as tmp, patch("scrape_sportsbook_props.API_KEY", "test"):
             _, rows, receipt = capture.capture(DATE, "", Path(tmp)/"ledger.jsonl",
                 clock=lambda: NOW, schedule=lambda _: next(boards),
-                discover=lambda *_: [provider()], fetch=lambda *_: provider())
+                discover=lambda *_: [provider()], fetch=lambda *_: provider(), claim=lambda event: "a" * 32)
             self.assertEqual(rows, [])
             self.assertEqual(receipt["attempts"][0]["status"], "SCHEDULE_CHANGED_OR_LATE_AFTER_REQUEST")
 
@@ -128,7 +128,7 @@ class ClosingCaptureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch("scrape_sportsbook_props.API_KEY", "test"):
             ledger = Path(tmp)/"ledger.jsonl"
             _, rows, receipt = capture.capture(DATE, "", ledger, clock=lambda: NOW,
-                schedule=lambda _: scoreboard(), discover=lambda *_: [provider()], fetch=lambda *_: provider())
+                schedule=lambda _: scoreboard(), discover=lambda *_: [provider()], fetch=lambda *_: provider(), claim=lambda event: "a" * 32)
             self.assertEqual(receipt["captured_games"], 1)
             df = add_no_vig(pd.DataFrame(rows, columns=COLUMNS+capture.EXTRA_COLUMNS))
             closing_market.append_verified(df, DATE, ledger)
@@ -189,7 +189,7 @@ class ClosingEvidenceTests(unittest.TestCase):
             root = Path(tmp)
             games, rows, status = capture.capture(DATE, "", root/"unused.jsonl",
                 clock=lambda: NOW, schedule=lambda _: scoreboard(),
-                discover=lambda *_: [provider()], fetch=lambda *_: provider())
+                discover=lambda *_: [provider()], fetch=lambda *_: provider(), claim=lambda event: "a" * 32)
             bundle = root/"bundle"
             capture.write_bundle(bundle, DATE, "1-1-immediate", games, rows, status)
             with patch("publish_closing_bundle.subprocess.run") as run:
@@ -213,3 +213,4 @@ class ClosingEvidenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

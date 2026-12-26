@@ -1,8 +1,8 @@
 """Schedule-verified closing prop capture; isolated from forecast collection.
 
-No historical requests. Event discovery is quota-free; each eligible event has
-at most one five-market quote request per invocation. Raw provider tip and the
-ESPN scheduled tip are retained; the earlier one defines the safe cutoff.
+No historical requests. Event discovery is quota-free; a durable main-branch
+claim is required before any five-market quote request. Raw provider and ESPN
+scheduled tips are retained; the earlier one defines the safe cutoff.
 """
 from __future__ import annotations
 
@@ -176,7 +176,7 @@ def accepted_rows(rows, game, provider, captured, checked):
 def published_games(path, target):
     """Only previously published strict paired captures suppress another attempt.
 
-    This is a best-effort quota guard, not a cross-run exactly-once guarantee.
+    The durable closing claim gate independently prevents cross-run payment.
     """
     ids = set()
     if not path.exists():
@@ -190,6 +190,37 @@ def published_games(path, target):
                     ids.add(str(row["schedule_event_id"]))
             except (ValueError, TypeError):
                 continue
+    return ids
+
+
+# Receipt statuses recorded only after a paid event-odds request was sent.
+PAID_STATUSES = {"CAPTURED", "NO_VALID_PAIRED_QUOTES", "QUOTE_REQUEST_FAILED",
+                 "NO_QUOTES_RETURNED", "PROVIDER_EVENT_CHANGED",
+                 "SCHEDULE_CHANGED_OR_LATE_AFTER_REQUEST",
+                 "SCHEDULE_RECHECK_FAILED_AFTER_REQUEST"}
+RECEIPTS = Path("data/tracking/closing_receipts")
+
+
+def paid_events(receipts, target):
+    """Schedule events that already had a paid request on this slate.
+
+    Any published receipt counts, whatever its outcome, so a game is never
+    paid for twice even when the first request returned nothing usable.
+    """
+    ids = set()
+    folder = Path(receipts) / target
+    if not folder.is_dir():
+        return ids
+    for path in sorted(folder.glob("*.json")):
+        try:
+            receipt = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if receipt.get("capture_policy") != POLICY or receipt.get("date") != target:
+            continue
+        for attempt in receipt.get("attempts", []):
+            if attempt.get("status") in PAID_STATUSES and attempt.get("schedule_event_id"):
+                ids.add(str(attempt["schedule_event_id"]))
     return ids
 
 
@@ -207,7 +238,7 @@ def discover_events(api_key, status):
 
 
 def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
-            discover=discover_events, fetch=None):
+            discover=discover_events, fetch=None, receipts=RECEIPTS, skip=(), claim=None):
     import scrape_sportsbook_props as props
     now = clock()
     games = schedule_games(schedule(target), now, target)
@@ -217,11 +248,15 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
     rows = []
     candidates = selected(games, tip_filter)
     previous = published_games(ledger, target)
+    requested = paid_events(receipts, target) | {str(x) for x in skip}
     pending = []
     for game in candidates:
         if game["event_id"] in previous:
             status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
                                        "status": "ALREADY_PUBLISHED"})
+        elif game["event_id"] in requested:
+            status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
+                                       "status": "ALREADY_REQUESTED"})
         else:
             pending.append(game)
     if pending:
@@ -237,6 +272,9 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
                 for game in pending:
                     status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
                                                "status": "DISCOVERY_FAILED", "error_type": type(exc).__name__})
+                response = getattr(exc, "response", None)
+                if getattr(response, "status_code", None) in {401, 402, 403, 429}:
+                    status["halted_http_status"] = response.status_code
                 pending = []
     for game in pending:
         receipt = {"game": game["game"], "schedule_event_id": game["event_id"],
@@ -269,6 +307,28 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
                 continue
         except Exception as exc:
             receipt.update(status="SCHEDULE_RECHECK_FAILED", error_type=type(exc).__name__)
+            continue
+        # No paid endpoint access without a successfully pushed reservation.
+        try:
+            if claim is None:
+                raise RuntimeError("Closing capture requires a durable claim")
+            token = claim(game["event_id"])
+        except Exception as exc:
+            receipt.update(status="CLAIM_BLOCKED", error_type=type(exc).__name__)
+            status["claim_blocked"] = True
+            break
+        if token is None:
+            receipt["status"] = "ALREADY_CLAIMED"
+            continue
+        receipt["claim_token"] = token
+        # The git round trip can cross a cutoff or a reschedule.
+        try:
+            before = schedule_games(schedule(target), clock(), target)
+            if not verified_pregame(game, before, clock()) or not MIN <= minutes(cutoff, clock()) <= MAX:
+                receipt["status"] = "CLAIMED_NO_REQUEST_LATE"
+                continue
+        except Exception as exc:
+            receipt.update(status="CLAIMED_NO_REQUEST_RECHECK_FAILED", error_type=type(exc).__name__)
             continue
         try:
             data = (fetch or props.fetch_event_props)({"event_id": event["id"]}, status)
@@ -310,7 +370,8 @@ def capture(target, tip_filter, ledger, clock=utcnow, schedule=read_schedule,
     for game in candidates:
         if game["event_id"] not in attempted:
             status["attempts"].append({"game": game["game"], "schedule_event_id": game["event_id"],
-                                       "status": "NOT_ATTEMPTED_AFTER_PROVIDER_HALT"})
+                                       "status": ("NOT_ATTEMPTED_AFTER_CLAIM_BLOCK" if status.get("claim_blocked")
+                                                  else "NOT_ATTEMPTED_AFTER_PROVIDER_HALT")})
     return games, rows, status
 
 
@@ -354,11 +415,7 @@ def main():
         games = schedule_games(read_schedule(target), utcnow(), target)
         print("eligible=" + str(bool(selected(games, args.tip))).lower())
         return
-    if not args.run_key or not all(c.isalnum() or c in "-_" for c in args.run_key):
-        raise SystemExit("Invalid run key")
-    games, rows, status = capture(target, args.tip, args.ledger)
-    write_bundle(args.out, target, args.run_key, games, rows, status)
-    print(json.dumps(status, indent=2))
+    raise SystemExit("Paid capture must use closing_slate.py with durable claims")
 
 
 if __name__ == "__main__":
