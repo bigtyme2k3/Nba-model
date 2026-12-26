@@ -433,14 +433,6 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-04,401909933,STATUS_FINAL,True,False,San Antonio Spurs,Dallas Mavericks,112,111,1,223,32.0,36.0,22.0,22.0,26.0,25.0,29.0,31.0,,,Frost Bank Center,18354,2026-12-26T08:05:06.426228
 2026-11-04,401909934,STATUS_FINAL,True,False,Sacramento Kings,Los Angeles Lakers,103,116,-13,219,28.0,26.0,20.0,29.0,28.0,33.0,26.0,29.0,,,Golden 1 Center,14484,2026-12-26T08:05:06.426235
 2026-11-04,401909935,STATUS_FINAL,True,False,LA Clippers,Miami Heat,116,117,-1,233,24.0,43.0,20.0,20.0,33.0,19.0,26.0,29.0,,,Intuit Dome,17504,2026-12-26T08:05:06.426242
-2026-12-26,401910187,STATUS_SCHEDULED,False,False,Washington Wizards,Portland Trail Blazers,0,0,0,0,,,,,,,,,POR -5.5,223.5,Capital One Arena,0,2026-12-26T14:18:53.201406
-2026-12-26,401910188,STATUS_SCHEDULED,False,False,Atlanta Hawks,Charlotte Hornets,0,0,0,0,,,,,,,,,ATL -5.5,214.5,State Farm Arena,0,2026-12-26T14:18:53.201424
-2026-12-26,401910189,STATUS_SCHEDULED,False,False,Utah Jazz,Indiana Pacers,0,0,0,0,,,,,,,,,IND -2.5,232.5,Delta Center,0,2026-12-26T14:18:53.201435
-2026-12-26,401910190,STATUS_SCHEDULED,False,False,Brooklyn Nets,New Orleans Pelicans,0,0,0,0,,,,,,,,,BKN -2.5,225.5,Barclays Center,0,2026-12-26T14:18:53.201446
-2026-12-26,401910191,STATUS_SCHEDULED,False,False,Orlando Magic,Toronto Raptors,0,0,0,0,,,,,,,,,ORL -3.5,216.5,Kia Center,0,2026-12-26T14:18:53.201456
-2026-12-26,401910192,STATUS_SCHEDULED,False,False,Chicago Bulls,Detroit Pistons,0,0,0,0,,,,,,,,,DET -3.5,225.5,United Center,0,2026-12-26T14:18:53.201466
-2026-12-26,401910193,STATUS_SCHEDULED,False,False,Dallas Mavericks,Phoenix Suns,0,0,0,0,,,,,,,,,DAL -3.5,221.5,American Airlines Center,0,2026-12-26T14:18:53.201477
-2026-12-26,401910194,STATUS_SCHEDULED,False,False,LA Clippers,Memphis Grizzlies,0,0,0,0,,,,,,,,,MEM -8.5,219.5,Intuit Dome,0,2026-12-26T14:18:53.201496
 2026-11-22,401910029,STATUS_FINAL,True,False,Atlanta Hawks,Detroit Pistons,107,97,10,204,29.0,22.0,23.0,33.0,26.0,26.0,33.0,12.0,,,State Farm Arena,16631,2026-12-26T14:39:35.118882
 2026-11-22,401910030,STATUS_FINAL,True,False,Miami Heat,Oklahoma City Thunder,123,113,10,236,36.0,31.0,28.0,28.0,24.0,30.0,26.0,33.0,,,Kaseya Center,19801,2026-12-26T14:39:35.118898
 2026-11-22,401910031,STATUS_FINAL,True,False,Washington Wizards,Orlando Magic,116,96,20,212,38.0,25.0,34.0,19.0,21.0,30.0,26.0,19.0,,,Capital One Arena,15896,2026-12-26T14:39:35.118908
@@ -493,3 +485,11 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-20,401909311,STATUS_FINAL,True,False,Utah Jazz,Phoenix Suns,101,111,-10,212,23.0,26.0,27.0,25.0,26.0,35.0,28.0,22.0,,,Delta Center,17867,2026-12-26T16:51:54.221938
 2026-11-20,401909312,STATUS_FINAL,True,False,Denver Nuggets,Houston Rockets,133,124,9,257,31.0,31.0,37.0,34.0,33.0,27.0,42.0,22.0,,,Ball Arena,19566,2026-12-26T16:51:54.221956
 2026-11-20,401909313,STATUS_FINAL,True,False,Los Angeles Lakers,Sacramento Kings,106,104,2,210,28.0,26.0,28.0,24.0,28.0,34.0,22.0,20.0,,,crypto.com Arena,19057,2026-12-26T16:51:54.221967
+2026-12-26,401910187,STATUS_SCHEDULED,False,False,Washington Wizards,Portland Trail Blazers,0,0,0,0,,,,,,,,,POR -7.5,222.5,Capital One Arena,0,2026-12-26T17:51:26.017222
+2026-12-26,401910188,STATUS_SCHEDULED,False,False,Atlanta Hawks,Charlotte Hornets,0,0,0,0,,,,,,,,,ATL -5.5,211.5,State Farm Arena,0,2026-12-26T17:51:26.017240
+2026-12-26,401910189,STATUS_SCHEDULED,False,False,Utah Jazz,Indiana Pacers,0,0,0,0,,,,,,,,,IND -2.5,232.5,Delta Center,0,2026-12-26T17:51:26.017251
+2026-12-26,401910190,STATUS_SCHEDULED,False,False,Brooklyn Nets,New Orleans Pelicans,0,0,0,0,,,,,,,,,BKN -2.5,225.5,Barclays Center,0,2026-12-26T17:51:26.017260
+2026-12-26,401910191,STATUS_SCHEDULED,False,False,Orlando Magic,Toronto Raptors,0,0,0,0,,,,,,,,,ORL -3.5,216.5,Kia Center,0,2026-12-26T17:51:26.017271
+2026-12-26,401910192,STATUS_SCHEDULED,False,False,Chicago Bulls,Detroit Pistons,0,0,0,0,,,,,,,,,DET -4.5,224.5,United Center,0,2026-12-26T17:51:26.017280
+2026-12-26,401910193,STATUS_SCHEDULED,False,False,Dallas Mavericks,Phoenix Suns,0,0,0,0,,,,,,,,,DAL -2.5,221.5,American Airlines Center,0,2026-12-26T17:51:26.017290
+2026-12-26,401910194,STATUS_SCHEDULED,False,False,LA Clippers,Memphis Grizzlies,0,0,0,0,,,,,,,,,MEM -9.5,221.5,Intuit Dome,0,2026-12-26T17:51:26.017307
