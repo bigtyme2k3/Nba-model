@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-27T22:42:16.356613Z",
+  "generated_at_utc": "2026-12-27T23:42:12.569510Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,12 +96,12 @@
     "prop_bets": 463,
     "roi": -0.0343,
     "brier": 0.2487,
-    "clv_matched": 14,
+    "clv_matched": 15,
     "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-    "historical_clv_matched_including_legacy": 28,
-    "beat_close_rate": 0.7857,
-    "avg_line_clv": 0.2857,
-    "avg_same_line_price_clv_probability": -0.0024,
+    "historical_clv_matched_including_legacy": 29,
+    "beat_close_rate": 0.7333,
+    "avg_line_clv": 0.2667,
+    "avg_same_line_price_clv_probability": -0.00773,
     "by_sportsbook": {
       "draftkings": {
         "bets": 338,
@@ -351,14 +351,14 @@
     "clv_by_sportsbook": {
       "draftkings": {
         "entries": 352,
-        "matched_closes": 7,
-        "match_rate": 0.0199,
-        "avg_line_clv": 0.4286,
-        "positive_line_clv_rate": 0.5714,
-        "same_line_price_rows": 2,
-        "avg_same_line_price_clv_probability": 0.01833,
-        "beat_close_rows": 7,
-        "beat_close_rate": 0.8571
+        "matched_closes": 8,
+        "match_rate": 0.0227,
+        "avg_line_clv": 0.375,
+        "positive_line_clv_rate": 0.5,
+        "same_line_price_rows": 3,
+        "avg_same_line_price_clv_probability": -0.00458,
+        "beat_close_rows": 8,
+        "beat_close_rate": 0.75
       },
       "fanatics": {
         "entries": 21,
@@ -419,14 +419,14 @@
       },
       "REB": {
         "entries": 98,
-        "matched_closes": 1,
-        "match_rate": 0.0102,
+        "matched_closes": 2,
+        "match_rate": 0.0204,
         "avg_line_clv": 0.0,
         "positive_line_clv_rate": 0.0,
-        "same_line_price_rows": 1,
-        "avg_same_line_price_clv_probability": 0.00326,
-        "beat_close_rows": 1,
-        "beat_close_rate": 1.0
+        "same_line_price_rows": 2,
+        "avg_same_line_price_clv_probability": -0.02357,
+        "beat_close_rows": 2,
+        "beat_close_rate": 0.5
       },
       "THREES": {
         "entries": 88,
