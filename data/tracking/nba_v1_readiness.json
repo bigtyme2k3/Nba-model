@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-27T18:15:31.589898Z",
+  "generated_at_utc": "2026-12-27T20:12:09.448945Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,11 +96,11 @@
     "prop_bets": 463,
     "roi": -0.0343,
     "brier": 0.2487,
-    "clv_matched": 10,
+    "clv_matched": 11,
     "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-    "historical_clv_matched_including_legacy": 24,
-    "beat_close_rate": 0.7,
-    "avg_line_clv": 0.1,
+    "historical_clv_matched_including_legacy": 25,
+    "beat_close_rate": 0.7273,
+    "avg_line_clv": 0.1818,
     "avg_same_line_price_clv_probability": -0.00462,
     "by_sportsbook": {
       "draftkings": {
@@ -351,14 +351,14 @@
     "clv_by_sportsbook": {
       "draftkings": {
         "entries": 352,
-        "matched_closes": 3,
-        "match_rate": 0.0085,
-        "avg_line_clv": 0.0,
-        "positive_line_clv_rate": 0.3333,
+        "matched_closes": 4,
+        "match_rate": 0.0114,
+        "avg_line_clv": 0.25,
+        "positive_line_clv_rate": 0.5,
         "same_line_price_rows": 1,
         "avg_same_line_price_clv_probability": 0.02351,
-        "beat_close_rows": 3,
-        "beat_close_rate": 0.6667
+        "beat_close_rows": 4,
+        "beat_close_rate": 0.75
       },
       "fanatics": {
         "entries": 21,
@@ -386,14 +386,14 @@
     "clv_by_stat": {
       "AST": {
         "entries": 151,
-        "matched_closes": 5,
-        "match_rate": 0.0331,
-        "avg_line_clv": 0.0,
-        "positive_line_clv_rate": 0.0,
+        "matched_closes": 6,
+        "match_rate": 0.0397,
+        "avg_line_clv": 0.1667,
+        "positive_line_clv_rate": 0.1667,
         "same_line_price_rows": 5,
         "avg_same_line_price_clv_probability": 0.01351,
-        "beat_close_rows": 5,
-        "beat_close_rate": 0.8
+        "beat_close_rows": 6,
+        "beat_close_rate": 0.8333
       },
       "PRA": {
         "entries": 39,
