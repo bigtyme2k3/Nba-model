@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-27",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-27T20:12:00.896900+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Oklahoma City Thunder @ Houston Rockets",
+      "schedule_event_id": "401910195",
+      "schedule_commence_time": "2026-12-27T20:30:00+00:00",
+      "provider_event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+      "provider_commence_time": "2026-12-27T20:40:00Z",
+      "safe_cutoff": "2026-12-27T20:30:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T20:12:03.042418+00:00",
+      "schedule_verified_at_utc": "2026-12-27T20:12:03.183926+00:00",
+      "status": "CAPTURED",
+      "rows": 840,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 65
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13338",
+  "api_requests_remaining": "6662",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-27T20:12:03.189870+00:00",
+  "rows": 840,
+  "candidate_games": 1,
+  "captured_games": 1
+}
