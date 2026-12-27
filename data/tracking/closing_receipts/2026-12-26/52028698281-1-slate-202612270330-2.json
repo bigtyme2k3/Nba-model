@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-27T03:12:00.712171+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Memphis Grizzlies @ LA Clippers",
+      "schedule_event_id": "401910194",
+      "schedule_commence_time": "2026-12-27T03:30:00+00:00",
+      "provider_event_id": "ab2c8ee57af001c27ae4db05e15e3b00",
+      "provider_commence_time": "2026-12-27T03:40:00Z",
+      "safe_cutoff": "2026-12-27T03:30:00+00:00",
+      "claim_token": "cf9ce49a581d411f8d77bf4607c01de1",
+      "captured_at_utc": "2026-12-27T03:12:03.578824+00:00",
+      "schedule_verified_at_utc": "2026-12-27T03:12:03.644272+00:00",
+      "status": "CAPTURED",
+      "rows": 894,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 57
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "12914",
+  "api_requests_remaining": "7086",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-27T03:12:03.650301+00:00",
+  "rows": 894,
+  "candidate_games": 1,
+  "captured_games": 1
+}
