@@ -1,11 +1,11 @@
 {
   "status": "ok",
   "target_date": "2026-12-27",
-  "rows": 111,
-  "out": 88,
-  "questionable": 23,
+  "rows": 109,
+  "out": 89,
+  "questionable": 20,
   "error": null,
-  "generated_at_utc": "2026-12-27T14:19:02.395543+00:00",
+  "generated_at_utc": "2026-12-27T18:13:41.661915+00:00",
   "sources": [
     "espn_league",
     "espn_team_fallback",
@@ -13,5 +13,5 @@
   ],
   "teams_checked": 30,
   "empty_feed_warning": false,
-  "completed_at_utc": "2026-12-27T14:19:02.506937+00:00"
+  "completed_at_utc": "2026-12-27T18:13:41.816181+00:00"
 }
