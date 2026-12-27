@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-27",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-27T22:42:00.625780+00:00",
+  "http_calls": 5,
+  "attempts": [
+    {
+      "game": "Washington Wizards @ Cleveland Cavaliers",
+      "schedule_event_id": "401910196",
+      "schedule_commence_time": "2026-12-27T23:00:00+00:00",
+      "provider_event_id": "c5c7e995033853dc33d3f59eec77f0d5",
+      "provider_commence_time": "2026-12-27T23:10:00Z",
+      "safe_cutoff": "2026-12-27T23:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T22:42:02.452851+00:00",
+      "schedule_verified_at_utc": "2026-12-27T22:42:02.514174+00:00",
+      "status": "CAPTURED",
+      "rows": 820,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 58
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Charlotte Hornets @ Miami Heat",
+      "schedule_event_id": "401910197",
+      "schedule_commence_time": "2026-12-27T23:00:00+00:00",
+      "provider_event_id": "6096ed1bf26268622d4bc6f3da0f0c7d",
+      "provider_commence_time": "2026-12-27T23:10:00Z",
+      "safe_cutoff": "2026-12-27T23:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T22:42:04.108510+00:00",
+      "schedule_verified_at_utc": "2026-12-27T22:42:04.174692+00:00",
+      "status": "CAPTURED",
+      "rows": 746,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 45
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Brooklyn Nets @ New York Knicks",
+      "schedule_event_id": "401910198",
+      "schedule_commence_time": "2026-12-27T23:00:00+00:00",
+      "provider_event_id": "0bc6f06ce733090aebc162502efa0d7d",
+      "provider_commence_time": "2026-12-27T23:10:00Z",
+      "safe_cutoff": "2026-12-27T23:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T22:42:05.782076+00:00",
+      "schedule_verified_at_utc": "2026-12-27T22:42:05.851296+00:00",
+      "status": "CAPTURED",
+      "rows": 858,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 43
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Milwaukee Bucks @ Orlando Magic",
+      "schedule_event_id": "401910199",
+      "schedule_commence_time": "2026-12-27T23:00:00+00:00",
+      "provider_event_id": "5629844b64f516e3ac845e724ab277ff",
+      "provider_commence_time": "2026-12-27T23:10:00Z",
+      "safe_cutoff": "2026-12-27T23:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T22:42:07.355876+00:00",
+      "schedule_verified_at_utc": "2026-12-27T22:42:07.416940+00:00",
+      "status": "CAPTURED",
+      "rows": 896,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 28
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Utah Jazz @ Sacramento Kings",
+      "schedule_event_id": "401910200",
+      "schedule_commence_time": "2026-12-27T23:00:00+00:00",
+      "provider_event_id": "c9278850beae8cad061017701480f1cd",
+      "provider_commence_time": "2026-12-27T23:10:00Z",
+      "safe_cutoff": "2026-12-27T23:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T22:42:08.934244+00:00",
+      "schedule_verified_at_utc": "2026-12-27T22:42:08.980437+00:00",
+      "status": "CAPTURED",
+      "rows": 806,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 45
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13496",
+  "api_requests_remaining": "6504",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-27T22:42:08.986581+00:00",
+  "rows": 4126,
+  "candidate_games": 5,
+  "captured_games": 5
+}
