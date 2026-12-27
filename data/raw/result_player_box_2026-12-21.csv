@@ -86,7 +86,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,3064514,Julius Randle,F,True,False,22.0,10.0,5.0,1.0,0.0,0.0,2.0,0.0,5.0,4.0,10.0,1.0,2.0,1.0,2.0,9.0,espn_api
 401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,4702670,Grant Nelson,F,True,False,24.0,4.0,2.0,7.0,0.0,0.0,1.0,1.0,1.0,2.0,4.0,0.0,0.0,0.0,0.0,9.0,espn_api
 401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,5107173,Danny Wolf,F,True,False,25.0,8.0,10.0,3.0,1.0,1.0,1.0,2.0,8.0,3.0,11.0,2.0,6.0,0.0,0.0,7.0,espn_api
-401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,4702177,Keon Ellis,G,True,False,22.0,13.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,8.0,1.0,3.0,6.0,6.0,8.0,espn_api
+401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,4702177,Keon Ellis,G,True,False,22.0,13.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,8.0,1.0,4.0,6.0,6.0,8.0,espn_api
 401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,5175643,Egor Demin,G,True,False,30.0,19.0,2.0,2.0,1.0,2.0,5.0,0.0,2.0,6.0,15.0,3.0,9.0,4.0,4.0,8.0,espn_api
 401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,4712896,Noah Clowney,F,False,False,24.0,7.0,4.0,4.0,2.0,1.0,0.0,1.0,3.0,2.0,5.0,1.0,3.0,2.0,2.0,18.0,espn_api
 401910162,2026,2026-12-21,Nets,Brooklyn,BKN,home,4870564,Joshua Jefferson,F,False,False,26.0,6.0,9.0,1.0,1.0,1.0,2.0,1.0,8.0,2.0,3.0,1.0,2.0,1.0,2.0,10.0,espn_api
@@ -146,7 +146,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910164,2026,2026-12-21,Timberwolves,Minnesota,MIN,home,4895758,Cody Williams,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910164,2026,2026-12-21,Timberwolves,Minnesota,MIN,home,5157587,Rocco Zikarsky,C,False,True,,,,,,,,,,,,,,,,,espn_api
 401910165,2026,2026-12-21,Grizzlies,Memphis,MEM,away,4594326,Kris Murray,F,True,False,28.0,7.0,7.0,6.0,1.0,0.0,1.0,1.0,6.0,3.0,5.0,1.0,2.0,0.0,0.0,12.0,espn_api
-401910165,2026,2026-12-21,Grizzlies,Memphis,MEM,away,4903027,Cedric Coward,F,True,False,31.0,18.0,9.0,6.0,2.0,0.0,6.0,3.0,6.0,5.0,13.0,4.0,7.0,4.0,4.0,7.0,espn_api
+401910165,2026,2026-12-21,Grizzlies,Memphis,MEM,away,4903027,Cedric Coward,F,True,False,31.0,18.0,9.0,6.0,2.0,0.0,7.0,3.0,6.0,5.0,13.0,4.0,7.0,4.0,4.0,7.0,espn_api
 401910165,2026,2026-12-21,Grizzlies,Memphis,MEM,away,5112087,Jaylen Wells,F,True,False,11.0,7.0,2.0,0.0,0.0,0.0,1.0,0.0,2.0,3.0,4.0,1.0,2.0,0.0,0.0,5.0,espn_api
 401910165,2026,2026-12-21,Grizzlies,Memphis,MEM,away,4600663,Zach Edey,C,True,False,15.0,11.0,8.0,1.0,0.0,1.0,2.0,3.0,5.0,5.0,7.0,0.0,0.0,1.0,3.0,15.0,espn_api
 401910165,2026,2026-12-21,Grizzlies,Memphis,MEM,away,4433083,Cam Spencer,G,True,False,34.0,14.0,3.0,7.0,3.0,1.0,7.0,1.0,2.0,5.0,11.0,3.0,8.0,1.0,2.0,18.0,espn_api

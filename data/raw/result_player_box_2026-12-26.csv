@@ -3,7 +3,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,4683021,Deni Avdija,F,True,False,34.0,9.0,6.0,4.0,2.0,1.0,3.0,1.0,5.0,3.0,11.0,0.0,3.0,3.0,5.0,-17.0,espn_api
 401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,5105565,Donovan Clingan,C,True,False,24.0,22.0,14.0,1.0,1.0,4.0,0.0,6.0,8.0,11.0,18.0,0.0,2.0,0.0,0.0,-2.0,espn_api
 401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,4279888,Ja Morant,G,True,False,36.0,35.0,8.0,9.0,0.0,0.0,6.0,3.0,5.0,12.0,26.0,3.0,8.0,8.0,9.0,-4.0,espn_api
-401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,4703889,Jayson Kent,G,True,False,14.0,3.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,3.0,1.0,1.0,0.0,0.0,6.0,espn_api
+401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,4703889,Jayson Kent,G,True,False,14.0,3.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,3.0,1.0,2.0,0.0,0.0,6.0,espn_api
 401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,4066211,Robert Williams III,C,False,False,17.0,6.0,10.0,1.0,0.0,1.0,1.0,5.0,5.0,3.0,3.0,0.0,0.0,0.0,0.0,-4.0,espn_api
 401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,5217746,Yang Hansen,C,False,False,3.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,espn_api
 401910187,2026,2026-12-26,Trail Blazers,Portland,POR,away,3995,Jrue Holiday,G,False,False,29.0,13.0,4.0,4.0,5.0,0.0,3.0,1.0,3.0,3.0,9.0,2.0,5.0,5.0,5.0,2.0,espn_api
@@ -140,10 +140,10 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910192,2026,2026-12-26,Pistons,Detroit,DET,away,5258459,Ebuka Okorie,G,False,False,13.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,5.0,0.0,0.0,0.0,0.0,-10.0,espn_api
 401910192,2026,2026-12-26,Pistons,Detroit,DET,away,4700852,Chaz Lanier,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4432822,Isaac Okoro,F,True,False,27.0,3.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0,2.0,1.0,2.0,0.0,0.0,-4.0,espn_api
-401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4711294,Matas Buzelis,F,True,False,27.0,15.0,7.0,6.0,1.0,1.0,5.0,0.0,7.0,5.0,7.0,1.0,3.0,4.0,5.0,-3.0,espn_api
+401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4711294,Matas Buzelis,F,True,False,27.0,15.0,8.0,6.0,1.0,1.0,5.0,0.0,8.0,5.0,7.0,1.0,3.0,4.0,5.0,-3.0,espn_api
 401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4278067,Nic Claxton,C,True,False,35.0,18.0,15.0,1.0,0.0,0.0,1.0,5.0,10.0,7.0,7.0,0.0,0.0,4.0,10.0,-5.0,espn_api
 401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,2595516,Norman Powell,G,True,False,31.0,21.0,1.0,0.0,1.0,1.0,1.0,0.0,1.0,9.0,17.0,1.0,4.0,2.0,3.0,-2.0,espn_api
-401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4871145,Josh Giddey,G,True,False,32.0,11.0,8.0,9.0,0.0,0.0,4.0,2.0,6.0,5.0,12.0,0.0,3.0,1.0,4.0,-3.0,espn_api
+401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4871145,Josh Giddey,G,True,False,32.0,11.0,7.0,9.0,0.0,0.0,4.0,2.0,5.0,5.0,12.0,0.0,3.0,1.0,4.0,-3.0,espn_api
 401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,4066650,Zach Collins,F,False,False,12.0,0.0,5.0,3.0,0.0,0.0,1.0,2.0,3.0,0.0,2.0,0.0,1.0,0.0,0.0,-2.0,espn_api
 401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,5095151,Caleb Wilson,F,False,False,22.0,8.0,4.0,2.0,0.0,2.0,0.0,1.0,3.0,3.0,8.0,0.0,4.0,2.0,6.0,-11.0,espn_api
 401910192,2026,2026-12-26,Bulls,Chicago,CHI,home,5242496,Noa Essengue,F,False,False,12.0,7.0,2.0,0.0,0.0,0.0,1.0,1.0,1.0,3.0,5.0,0.0,2.0,1.0,1.0,-2.0,espn_api

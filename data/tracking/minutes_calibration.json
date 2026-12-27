@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-26",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-27T15:02:07.418487+00:00",
+  "generated_at_utc": "2026-12-27T17:24:45.877782+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -154,8 +154,8 @@
       },
       "PRA": {
         "n": 2075,
-        "original_mae": 6.3639,
-        "actual_minutes_scaled_mae": 5.0798
+        "original_mae": 6.364,
+        "actual_minutes_scaled_mae": 5.0808
       },
       "PTS": {
         "n": 2075,
@@ -164,8 +164,8 @@
       },
       "REB": {
         "n": 2075,
-        "original_mae": 2.0416,
-        "actual_minutes_scaled_mae": 1.8674
+        "original_mae": 2.0417,
+        "actual_minutes_scaled_mae": 1.8678
       },
       "THREES": {
         "n": 2075,
@@ -325,8 +325,8 @@
       },
       "PRA": {
         "n": 2137,
-        "original_mae": 6.4429,
-        "actual_minutes_scaled_mae": 5.2161
+        "original_mae": 6.4438,
+        "actual_minutes_scaled_mae": 5.2167
       },
       "PTS": {
         "n": 2526,
@@ -335,8 +335,8 @@
       },
       "REB": {
         "n": 2402,
-        "original_mae": 2.0909,
-        "actual_minutes_scaled_mae": 1.9139
+        "original_mae": 2.0912,
+        "actual_minutes_scaled_mae": 1.9141
       },
       "THREES": {
         "n": 2076,
@@ -3578,10 +3578,10 @@
         {
           "stat": "REB",
           "projection": 4.25,
-          "actual": 7.0,
+          "actual": 8.0,
           "at_actual_minutes": 3.5637,
-          "original_abs_error": 2.75,
-          "scaled_abs_error": 3.436335403726708
+          "original_abs_error": 3.75,
+          "scaled_abs_error": 4.436335403726709
         },
         {
           "stat": "THREES",
@@ -3594,10 +3594,10 @@
         {
           "stat": "PRA",
           "projection": 24.04,
-          "actual": 28.0,
+          "actual": 29.0,
           "at_actual_minutes": 20.1578,
-          "original_abs_error": 3.960000000000001,
-          "scaled_abs_error": 7.842236024844723
+          "original_abs_error": 4.960000000000001,
+          "scaled_abs_error": 8.842236024844723
         }
       ]
     },
@@ -6696,10 +6696,10 @@
         {
           "stat": "REB",
           "projection": 7.34,
-          "actual": 8.0,
+          "actual": 7.0,
           "at_actual_minutes": 7.2049,
-          "original_abs_error": 0.6600000000000001,
-          "scaled_abs_error": 0.795092024539878
+          "original_abs_error": 0.33999999999999986,
+          "scaled_abs_error": 0.20490797546012196
         },
         {
           "stat": "AST",
@@ -6720,10 +6720,10 @@
         {
           "stat": "PRA",
           "projection": 28.16,
-          "actual": 28.0,
+          "actual": 27.0,
           "at_actual_minutes": 27.6417,
-          "original_abs_error": 0.16000000000000014,
-          "scaled_abs_error": 0.35828220858895676
+          "original_abs_error": 1.1600000000000001,
+          "scaled_abs_error": 0.6417177914110432
         }
       ]
     },
