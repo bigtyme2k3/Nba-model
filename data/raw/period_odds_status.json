@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "target_date": "2026-12-26",
+  "target_date": "2026-12-27",
   "markets_requested": [
     "spreads_q1",
     "totals_q1",
@@ -12,13 +12,13 @@
     "fanatics",
     "novig"
   ],
-  "events_found": 8,
-  "events_queried": 8,
-  "rows": 112,
-  "http_calls": 8,
-  "generated_at_utc": "2026-12-26T17:51:23.876140+00:00",
+  "events_found": 12,
+  "events_queried": 12,
+  "rows": 168,
+  "http_calls": 12,
+  "generated_at_utc": "2026-12-27T14:19:00.531909+00:00",
   "error": null,
-  "api_requests_remaining": 7380,
+  "api_requests_remaining": 6885,
   "api_requests_last": "3",
   "markets_returned": [
     "h2h_q1",
