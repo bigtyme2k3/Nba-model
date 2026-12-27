@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-26T23:42:09.375584Z",
+  "generated_at_utc": "2026-12-27T00:42:12.026123Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,12 +96,12 @@
     "prop_bets": 450,
     "roi": -0.029,
     "brier": 0.24899,
-    "clv_matched": 4,
+    "clv_matched": 7,
     "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-    "historical_clv_matched_including_legacy": 18,
-    "beat_close_rate": 0.5,
+    "historical_clv_matched_including_legacy": 21,
+    "beat_close_rate": 0.5714,
     "avg_line_clv": 0.0,
-    "avg_same_line_price_clv_probability": -0.04673,
+    "avg_same_line_price_clv_probability": -0.01182,
     "by_sportsbook": {
       "draftkings": {
         "bets": 335,
@@ -373,27 +373,27 @@
       },
       "fanduel": {
         "entries": 107,
-        "matched_closes": 1,
-        "match_rate": 0.0093,
+        "matched_closes": 4,
+        "match_rate": 0.0374,
         "avg_line_clv": 0.0,
         "positive_line_clv_rate": 0.0,
-        "same_line_price_rows": 1,
-        "avg_same_line_price_clv_probability": 0.00967,
-        "beat_close_rows": 1,
-        "beat_close_rate": 1.0
+        "same_line_price_rows": 4,
+        "avg_same_line_price_clv_probability": 0.01101,
+        "beat_close_rows": 4,
+        "beat_close_rate": 0.75
       }
     },
     "clv_by_stat": {
       "AST": {
         "entries": 148,
-        "matched_closes": 1,
-        "match_rate": 0.0068,
+        "matched_closes": 4,
+        "match_rate": 0.027,
         "avg_line_clv": 0.0,
         "positive_line_clv_rate": 0.0,
-        "same_line_price_rows": 1,
-        "avg_same_line_price_clv_probability": 0.00967,
-        "beat_close_rows": 1,
-        "beat_close_rate": 1.0
+        "same_line_price_rows": 4,
+        "avg_same_line_price_clv_probability": 0.01101,
+        "beat_close_rows": 4,
+        "beat_close_rate": 0.75
       },
       "PRA": {
         "entries": 39,
