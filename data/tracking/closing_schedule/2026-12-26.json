@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "generated_at_utc": "2026-12-26T23:42:00.857837+00:00",
+  "generated_at_utc": "2026-12-27T00:42:01.026587+00:00",
   "games": [
     {
       "event_id": "401910187",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -342.014,
+      "minutes_to_tip": -402.017,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -192.014,
+      "minutes_to_tip": -252.017,
       "eligible": false
     },
     {
@@ -32,10 +32,10 @@
       "home_team": "Utah Jazz",
       "away_team": "Indiana Pacers",
       "game": "Indiana Pacers @ Utah Jazz",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -102.014,
+      "minutes_to_tip": -162.017,
       "eligible": false
     },
     {
@@ -47,7 +47,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.014,
+      "minutes_to_tip": -102.017,
       "eligible": false
     },
     {
@@ -56,11 +56,11 @@
       "home_team": "Orlando Magic",
       "away_team": "Toronto Raptors",
       "game": "Toronto Raptors @ Orlando Magic",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.986,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_END_PERIOD",
+      "pregame": false,
+      "minutes_to_tip": -42.017,
+      "eligible": false
     },
     {
       "event_id": "401910192",
@@ -71,8 +71,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.986,
-      "eligible": false
+      "minutes_to_tip": 17.983,
+      "eligible": true
     },
     {
       "event_id": "401910193",
@@ -83,8 +83,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.986,
-      "eligible": false
+      "minutes_to_tip": 17.983,
+      "eligible": true
     },
     {
       "event_id": "401910194",
@@ -95,7 +95,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 227.986,
+      "minutes_to_tip": 167.983,
       "eligible": false
     }
   ]

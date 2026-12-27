@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-26",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-27T00:42:01.026587+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Detroit Pistons @ Chicago Bulls",
+      "schedule_event_id": "401910192",
+      "schedule_commence_time": "2026-12-27T01:00:00+00:00",
+      "provider_event_id": "3301eda55963f5f3b07831c63daf38c8",
+      "provider_commence_time": "2026-12-27T01:10:00Z",
+      "safe_cutoff": "2026-12-27T01:00:00+00:00",
+      "claim_token": "cf9ce49a581d411f8d77bf4607c01de1",
+      "captured_at_utc": "2026-12-27T00:42:03.678484+00:00",
+      "schedule_verified_at_utc": "2026-12-27T00:42:03.860529+00:00",
+      "status": "CAPTURED",
+      "rows": 866,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 57
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Phoenix Suns @ Dallas Mavericks",
+      "schedule_event_id": "401910193",
+      "schedule_commence_time": "2026-12-27T01:00:00+00:00",
+      "provider_event_id": "c93e7c4124dedbbbdae8c014f49b46ce",
+      "provider_commence_time": "2026-12-27T01:10:00Z",
+      "safe_cutoff": "2026-12-27T01:00:00+00:00",
+      "claim_token": "cf9ce49a581d411f8d77bf4607c01de1",
+      "captured_at_utc": "2026-12-27T00:42:05.700964+00:00",
+      "schedule_verified_at_utc": "2026-12-27T00:42:05.977011+00:00",
+      "status": "CAPTURED",
+      "rows": 936,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 64
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "12832",
+  "api_requests_remaining": "7168",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-27T00:42:05.983662+00:00",
+  "rows": 1802,
+  "candidate_games": 2,
+  "captured_games": 2
+}
