@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-27T23:42:00.712234+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Portland Trail Blazers @ Detroit Pistons",
+      "schedule_event_id": "401910201",
+      "schedule_commence_time": "2026-12-28T00:00:00+00:00",
+      "provider_event_id": "c15b99332759d26013dbcfb249f371cb",
+      "provider_commence_time": "2026-12-28T00:10:00Z",
+      "safe_cutoff": "2026-12-28T00:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T23:42:03.095964+00:00",
+      "schedule_verified_at_utc": "2026-12-27T23:42:03.143733+00:00",
+      "status": "CAPTURED",
+      "rows": 826,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 58
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Atlanta Hawks @ San Antonio Spurs",
+      "schedule_event_id": "401910202",
+      "schedule_commence_time": "2026-12-28T00:00:00+00:00",
+      "provider_event_id": "f6dae664b09deb354075b57032fdf18c",
+      "provider_commence_time": "2026-12-28T00:10:00Z",
+      "safe_cutoff": "2026-12-28T00:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-27T23:42:05.153912+00:00",
+      "schedule_verified_at_utc": "2026-12-27T23:42:05.239557+00:00",
+      "status": "CAPTURED",
+      "rows": 892,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 75
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13506",
+  "api_requests_remaining": "6494",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-27T23:42:05.246259+00:00",
+  "rows": 1718,
+  "candidate_games": 2,
+  "captured_games": 2
+}
