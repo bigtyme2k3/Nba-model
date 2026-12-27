@@ -14,7 +14,7 @@ CHECKED = "2026-12-27T22:42:01+00:00"
 
 def quote(p, stat, book, v, late=False):
     t = LATE if late else EARLY
-    r = dict(game_date=DATE, event_id="e1", home_team="Home", away_team="Away",
+    r = dict(game_date=DATE, event_id="e1", home_team="Boston Celtics", away_team="Los Angeles Lakers",
              source="the-odds-api", commence_time=SCHEDULE if late else PROVIDER,
              player=p, stat=stat, market_key=STAT_MARKETS[stat], book_key=book,
              line=str(v), price="-110", scraped_at=t, last_update=t)
@@ -27,7 +27,7 @@ def quote(p, stat, book, v, late=False):
 def receipt(late):
     return {"date": DATE, "capture_policy": CLOSE_POLICY, "rows": len(late), "attempts": [
         {"status": "CAPTURED", "rows": len(late), "claim_token": "claim", "provider_event_id": "e1",
-         "schedule_event_id": "s1", "game": "Away @ Home", "schedule_commence_time": SCHEDULE,
+         "schedule_event_id": "s1", "game": "Los Angeles Lakers @ Boston Celtics", "schedule_commence_time": SCHEDULE,
          "provider_commence_time": PROVIDER, "safe_cutoff": SCHEDULE, "captured_at_utc": LATE,
          "schedule_verified_at_utc": CHECKED}]}
 
@@ -134,6 +134,13 @@ class AvailabilityTests(unittest.TestCase):
         self.assertEqual(result["games_compared"],0)
         self.assertTrue(all(g["warnings"][0]["type"]=="AMBIGUOUS_SCHEDULE_IDENTITY" for g in result["games"]))
 
+    def test_known_clippers_alias_and_unknown_partial_not_matched(self):
+        a,b=fixtures(); a=[dict(x,home_team="Los Angeles Clippers") for x in a]; b=[dict(x,home_team="Los Angeles Clippers") for x in b]
+        r=receipt(b); r["attempts"][0]["game"]="Los Angeles Lakers @ LA Clippers"
+        self.assertEqual(run(a,b,r)["games_compared"],1)
+        a=[dict(x,home_team="Los Angeles") for x in a]
+        self.assertEqual(run(a,b,r)["games_compared"],0)
+
     def test_wrong_team_date_event_and_changed_provider_time(self):
         for key,val in [("home_team","Third"),("game_date","2026-12-26"),("event_id","e2"),
                         ("commence_time","2026-12-27T23:15:00Z"),("source","other")]:
@@ -160,11 +167,11 @@ class AvailabilityTests(unittest.TestCase):
         for r in b:
             if r["player"] in {"Peer One","Peer Two"} and r["stat"] == "pts": r["line"]="7.5"
         forecast={"date":DATE,"generated":"2026-12-27T21:53:00Z","games":[{
-            "home":{"name":"Home"},"away":{"name":"Away"},"tip":SCHEDULE,
-            "props":[{"player":p,"team":"Home"} for p in ("Peer One","Peer Two")]}]}
+            "home":{"name":"Boston Celtics"},"away":{"name":"Los Angeles Lakers"},"tip":SCHEDULE,
+            "props":[{"player":p,"team":"Boston Celtics"} for p in ("Peer One","Peer Two")]}]}
         self.assertEqual(run(a,b,forecast=forecast)["team_clusters"],1)
         self.assertEqual(run(a,b)["team_clusters"],0)
-        forecast["games"][0]["props"].append({"player":"Peer One","team":"Away"})
+        forecast["games"][0]["props"].append({"player":"Peer One","team":"Los Angeles Lakers"})
         self.assertEqual(run(a,b,forecast=forecast)["team_clusters"],0)
         forecast["games"][0]["props"].pop(); forecast["generated"]="2026-12-27T23:01:00Z"
         self.assertEqual(run(a,b,forecast=forecast)["team_clusters"],0)
