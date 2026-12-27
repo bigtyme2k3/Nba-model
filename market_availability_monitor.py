@@ -16,6 +16,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from teams import TEAM_ALIASES
+
 BOOKS = frozenset({"fanduel", "draftkings", "fanatics"})
 STAT_MARKETS = {"pts": "player_points", "reb": "player_rebounds", "ast": "player_assists",
                 "threes": "player_threes", "pra": "player_points_rebounds_assists"}
@@ -57,6 +59,11 @@ def number(value):
     return n
 
 
+def canonical_team(value):
+    """Use only the repository's explicit aliases; no substring/fuzzy matching."""
+    return TEAM_ALIASES.get(str(value or "").strip())
+
+
 def verified_event(early, late, receipts, slate):
     """Match archived pair to one exact, complete, current-policy close receipt."""
     if len(receipts) != 1:
@@ -71,8 +78,10 @@ def verified_event(early, late, receipts, slate):
     event = one(early, "event_id")
     if event != one(late, "event_id") or event != r.get("provider_event_id"):
         raise ValueError("provider event mismatch")
-    home, away = one(early, "home_team"), one(early, "away_team")
-    if home == away or (home, away) != (one(late, "home_team"), one(late, "away_team")) or r.get("game") != f"{away} @ {home}":
+    home, away = (canonical_team(one(early, field)) for field in ("home_team", "away_team"))
+    late_pair = tuple(canonical_team(one(late, field)) for field in ("home_team", "away_team"))
+    receipt_pair = tuple(canonical_team(n) for n in str(r.get("game") or "").split(" @ "))
+    if not home or not away or home == away or (home, away) != late_pair or receipt_pair != (away, home):
         raise ValueError("team identity mismatch")
     if one(late, "schedule_event_id") != str(r.get("schedule_event_id")):
         raise ValueError("schedule event mismatch")
@@ -166,10 +175,9 @@ def missing_observations(before, after, later_rows):
         peers0[b, s].add(p)
     for p, s, b in after:
         peers1[b, s].add(p)
-    candidates, warnings = [], []
+    candidates, warnings, observations = [], [], []
     for player, by_book in sorted(early_players.items()):
-        if name_token(player) in observed:
-            continue
+        present = name_token(player) in observed
         supported = []
         for book, stats in sorted(by_book.items()):
             if len(stats) < 2:
@@ -181,13 +189,19 @@ def missing_observations(before, after, later_rows):
                 coverage.append({"stat": stat, "before_peers": len(peers), "retained_peers": len(retained)})
             if all(x["before_peers"] >= MIN_PEERS and x["retained_peers"] / x["before_peers"] >= PEER_RETENTION for x in coverage):
                 supported.append({"book": book, "coverage": coverage})
-        if len(supported) >= 2:
+        assessable = len(supported) >= 2
+        observations.append({"player": player, "status": ("OBSERVED_CLOSE" if present else "NOT_OBSERVED_REVIEW")
+                             if assessable else "INSUFFICIENT_PEER_COVERAGE",
+                             "supporting_books": [b["book"] for b in supported]})
+        if present:
+            continue
+        if assessable:
             candidates.append({"type": "NOT_OBSERVED_IN_ACCEPTED_CLOSE", "player": player,
                                "review_priority": "HIGH", "books": supported,
                                "reason": "FILTERED_ARCHIVE_ABSENCE_NOT_CONFIRMED_WITHDRAWAL"})
         else:
             warnings.append({"type": "INSUFFICIENT_PEER_COVERAGE", "player": player})
-    return candidates, warnings
+    return candidates, warnings, observations
 
 
 def team_clusters(forecast, slate, home, away, schedule, t0, t1, movements):
@@ -197,13 +211,13 @@ def team_clusters(forecast, slate, home, away, schedule, t0, t1, movements):
     try:
         if forecast.get("date") != slate or not t0 <= stamp(forecast["generated"]) <= t1:
             raise ValueError("wrong or future forecast")
-        matches = [g for g in forecast.get("games", []) if g.get("home", {}).get("name") == home
-                   and g.get("away", {}).get("name") == away and stamp(g["tip"]) == schedule]
+        matches = [g for g in forecast.get("games", []) if canonical_team(g.get("home", {}).get("name")) == home
+                   and canonical_team(g.get("away", {}).get("name")) == away and stamp(g["tip"]) == schedule]
         if len(matches) != 1:
             raise ValueError("no unique game")
         players = grouped(matches[0].get("props", []), lambda p: p.get("player"))
-        teams = {name: rr[0].get("team") for name, rr in players.items()
-                 if name and len(rr) == 1 and rr[0].get("team") in {home, away}}
+        teams = {name: canonical_team(rr[0].get("team")) for name, rr in players.items()
+                 if name and len(rr) == 1 and canonical_team(rr[0].get("team")) in {home, away}}
         by_team = defaultdict(set)
         for m in movements:
             if m["material"] and m["direction"] == "UP" and m["player"] in teams:
@@ -251,12 +265,14 @@ def analyze(early, late, receipt, slate, forecast=None):
         before, reject0 = pairs(e)
         after, reject1 = pairs(l)
         count, moves = line_movements(before, after)
-        missing, warnings = missing_observations(before, after, l)
+        missing, warnings, observations = missing_observations(before, after, l)
         clusters, roster_status = team_clusters(forecast, slate, home, away, schedule, t0, t1, moves)
         active0 = {b for _, _, b in before}; active1 = {b for _, _, b in after}
         for book in sorted(BOOKS - (active0 & active1)):
             warnings.append({"type": "MISSING_VALID_BOOK_COVERAGE", "book": book})
         g.update(game=f"{away} @ {home}", status="COMPARED" if count else "NO_COMPARABLE_QUOTES",
+                 home_team=home, away_team=away, schedule_event_id=one(l, "schedule_event_id"),
+                 scheduled_tip=schedule.isoformat(), player_observations=observations,
                  earlier_at=t0.isoformat(), later_at=t1.isoformat(), safe_cutoff=cutoff.isoformat(),
                  earlier_pairs=len(before), later_pairs=len(after), rejected_earlier_scopes=reject0,
                  rejected_later_scopes=reject1, comparable_markets=count,
