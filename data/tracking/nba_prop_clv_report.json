@@ -1,14 +1,14 @@
 {
   "verified_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-  "verified_matched_closes": 16,
+  "verified_matched_closes": 18,
   "legacy_matched_closes": 14,
   "missing_reason_counts": {
-    "NO_CAPTURE_FOR_GAME": 509,
+    "NO_CAPTURE_FOR_GAME": 507,
     "NO_EXACT_BOOK_PLAYER_STAT_SIDE": 2
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
-    "CAPTURED": 18
+    "CAPTURED": 19
   },
   "status": "READY",
   "coverage_by_slate": {
@@ -1363,44 +1363,42 @@
     },
     "2026-12-27": {
       "observed_games": 12,
-      "captured_games": 9,
+      "captured_games": 10,
       "missing_games": [
         "memphis grizzlies @ los angeles lakers",
-        "minnesota timberwolves @ golden state warriors",
         "philadelphia 76ers @ la clippers"
       ],
-      "verified_captured_games": 9,
+      "verified_captured_games": 10,
       "legacy_only_captured_games": 0,
       "verified_missing_games": [
         "memphis grizzlies @ los angeles lakers",
-        "minnesota timberwolves @ golden state warriors",
         "philadelphia 76ers @ la clippers"
       ]
     }
   },
-  "generated_at_utc": "2026-12-28T00:42:08.603596+00:00",
+  "generated_at_utc": "2026-12-28T01:12:09.544017+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "forward_prop_bets": 541,
-  "matched_closes": 30,
-  "match_rate": 0.0555,
-  "avg_line_clv": 0.2333,
-  "positive_line_clv_rate": 0.2667,
-  "same_line_price_rows": 18,
-  "avg_same_line_price_clv_probability": 0.01064,
-  "beat_close_rows": 30,
-  "beat_close_rate": 0.7333,
+  "matched_closes": 32,
+  "match_rate": 0.0591,
+  "avg_line_clv": 0.1875,
+  "positive_line_clv_rate": 0.25,
+  "same_line_price_rows": 19,
+  "avg_same_line_price_clv_probability": 0.00776,
+  "beat_close_rows": 32,
+  "beat_close_rate": 0.6875,
   "by_sportsbook": {
     "draftkings": {
       "entries": 378,
-      "matched_closes": 18,
-      "match_rate": 0.0476,
-      "avg_line_clv": 0.2222,
-      "positive_line_clv_rate": 0.2778,
-      "same_line_price_rows": 11,
-      "avg_same_line_price_clv_probability": 0.02119,
-      "beat_close_rows": 18,
-      "beat_close_rate": 0.7778
+      "matched_closes": 20,
+      "match_rate": 0.0529,
+      "avg_line_clv": 0.15,
+      "positive_line_clv_rate": 0.25,
+      "same_line_price_rows": 12,
+      "avg_same_line_price_clv_probability": 0.01576,
+      "beat_close_rows": 20,
+      "beat_close_rate": 0.7
     },
     "fanatics": {
       "entries": 23,
@@ -1428,14 +1426,14 @@
   "by_stat": {
     "AST": {
       "entries": 168,
-      "matched_closes": 8,
-      "match_rate": 0.0476,
-      "avg_line_clv": 0.125,
-      "positive_line_clv_rate": 0.125,
-      "same_line_price_rows": 7,
-      "avg_same_line_price_clv_probability": 0.02182,
-      "beat_close_rows": 8,
-      "beat_close_rate": 0.875
+      "matched_closes": 9,
+      "match_rate": 0.0536,
+      "avg_line_clv": 0.1111,
+      "positive_line_clv_rate": 0.1111,
+      "same_line_price_rows": 8,
+      "avg_same_line_price_clv_probability": 0.01359,
+      "beat_close_rows": 9,
+      "beat_close_rate": 0.7778
     },
     "PRA": {
       "entries": 43,
@@ -1450,14 +1448,14 @@
     },
     "PTS": {
       "entries": 118,
-      "matched_closes": 7,
-      "match_rate": 0.0593,
-      "avg_line_clv": 0.8571,
-      "positive_line_clv_rate": 0.7143,
+      "matched_closes": 8,
+      "match_rate": 0.0678,
+      "avg_line_clv": 0.625,
+      "positive_line_clv_rate": 0.625,
       "same_line_price_rows": 1,
       "avg_same_line_price_clv_probability": 0.02291,
-      "beat_close_rows": 7,
-      "beat_close_rate": 0.8571
+      "beat_close_rows": 8,
+      "beat_close_rate": 0.75
     },
     "REB": {
       "entries": 112,
@@ -1485,14 +1483,14 @@
   "by_model_artifact": {
     "1b56f899400c78d2cf87c9906dc5ee0e6948aeff78d5cfce6e3e54cb03ac1f18": {
       "entries": 65,
-      "matched_closes": 16,
-      "match_rate": 0.2462,
-      "avg_line_clv": 0.1875,
-      "positive_line_clv_rate": 0.3125,
-      "same_line_price_rows": 9,
-      "avg_same_line_price_clv_probability": -0.00773,
-      "beat_close_rows": 16,
-      "beat_close_rate": 0.6875
+      "matched_closes": 18,
+      "match_rate": 0.2769,
+      "avg_line_clv": 0.1111,
+      "positive_line_clv_rate": 0.2778,
+      "same_line_price_rows": 10,
+      "avg_same_line_price_clv_probability": -0.01136,
+      "beat_close_rows": 18,
+      "beat_close_rate": 0.6111
     },
     "224095ee4526ad21b0757733218b5765fbd7f7f4535a643b6a047e06fecc474d": {
       "entries": 93,
@@ -1608,14 +1606,14 @@
   "by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
       "entries": 484,
-      "matched_closes": 30,
-      "match_rate": 0.062,
-      "avg_line_clv": 0.2333,
-      "positive_line_clv_rate": 0.2667,
-      "same_line_price_rows": 18,
-      "avg_same_line_price_clv_probability": 0.01064,
-      "beat_close_rows": 30,
-      "beat_close_rate": 0.7333
+      "matched_closes": 32,
+      "match_rate": 0.0661,
+      "avg_line_clv": 0.1875,
+      "positive_line_clv_rate": 0.25,
+      "same_line_price_rows": 19,
+      "avg_same_line_price_clv_probability": 0.00776,
+      "beat_close_rows": 32,
+      "beat_close_rate": 0.6875
     },
     "UNKNOWN": {
       "entries": 57,
@@ -1632,25 +1630,25 @@
   "verified_by_model_family": {
     "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff": {
       "entries": 484,
-      "matched_closes": 16,
-      "match_rate": 0.0331,
-      "avg_line_clv": 0.1875,
-      "positive_line_clv_rate": 0.3125,
-      "same_line_price_rows": 9,
-      "avg_same_line_price_clv_probability": -0.00773,
-      "beat_close_rows": 16,
-      "beat_close_rate": 0.6875,
+      "matched_closes": 18,
+      "match_rate": 0.0372,
+      "avg_line_clv": 0.1111,
+      "positive_line_clv_rate": 0.2778,
+      "same_line_price_rows": 10,
+      "avg_same_line_price_clv_probability": -0.01136,
+      "beat_close_rows": 18,
+      "beat_close_rate": 0.6111,
       "by_sportsbook": {
         "draftkings": {
           "entries": 353,
-          "matched_closes": 8,
-          "match_rate": 0.0227,
-          "avg_line_clv": 0.375,
-          "positive_line_clv_rate": 0.5,
-          "same_line_price_rows": 3,
-          "avg_same_line_price_clv_probability": -0.00458,
-          "beat_close_rows": 8,
-          "beat_close_rate": 0.75
+          "matched_closes": 10,
+          "match_rate": 0.0283,
+          "avg_line_clv": 0.2,
+          "positive_line_clv_rate": 0.4,
+          "same_line_price_rows": 4,
+          "avg_same_line_price_clv_probability": -0.01444,
+          "beat_close_rows": 10,
+          "beat_close_rate": 0.6
         },
         "fanatics": {
           "entries": 21,
@@ -1678,14 +1676,14 @@
       "by_stat": {
         "AST": {
           "entries": 151,
-          "matched_closes": 7,
-          "match_rate": 0.0464,
-          "avg_line_clv": 0.1429,
-          "positive_line_clv_rate": 0.1429,
-          "same_line_price_rows": 6,
-          "avg_same_line_price_clv_probability": 0.01345,
-          "beat_close_rows": 7,
-          "beat_close_rate": 0.8571
+          "matched_closes": 8,
+          "match_rate": 0.053,
+          "avg_line_clv": 0.125,
+          "positive_line_clv_rate": 0.125,
+          "same_line_price_rows": 7,
+          "avg_same_line_price_clv_probability": 0.00523,
+          "beat_close_rows": 8,
+          "beat_close_rate": 0.75
         },
         "PRA": {
           "entries": 39,
@@ -1700,14 +1698,14 @@
         },
         "PTS": {
           "entries": 108,
-          "matched_closes": 4,
-          "match_rate": 0.037,
-          "avg_line_clv": 0.5,
-          "positive_line_clv_rate": 0.75,
+          "matched_closes": 5,
+          "match_rate": 0.0463,
+          "avg_line_clv": 0.2,
+          "positive_line_clv_rate": 0.6,
           "same_line_price_rows": 0,
           "avg_same_line_price_clv_probability": null,
-          "beat_close_rows": 4,
-          "beat_close_rate": 0.75
+          "beat_close_rows": 5,
+          "beat_close_rate": 0.6
         },
         "REB": {
           "entries": 98,
