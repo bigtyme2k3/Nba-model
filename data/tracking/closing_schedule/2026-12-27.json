@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "generated_at_utc": "2026-12-27T23:42:00.712234+00:00",
+  "generated_at_utc": "2026-12-28T00:42:00.861290+00:00",
   "games": [
     {
       "event_id": "401910195",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -192.012,
+      "minutes_to_tip": -252.014,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.012,
+      "minutes_to_tip": -102.014,
       "eligible": false
     },
     {
@@ -35,7 +35,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.012,
+      "minutes_to_tip": -102.014,
       "eligible": false
     },
     {
@@ -47,7 +47,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.012,
+      "minutes_to_tip": -102.014,
       "eligible": false
     },
     {
@@ -59,7 +59,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.012,
+      "minutes_to_tip": -102.014,
       "eligible": false
     },
     {
@@ -71,7 +71,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.012,
+      "minutes_to_tip": -102.014,
       "eligible": false
     },
     {
@@ -80,11 +80,11 @@
       "home_team": "Detroit Pistons",
       "away_team": "Portland Trail Blazers",
       "game": "Portland Trail Blazers @ Detroit Pistons",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.988,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.014,
+      "eligible": false
     },
     {
       "event_id": "401910202",
@@ -92,11 +92,11 @@
       "home_team": "San Antonio Spurs",
       "away_team": "Atlanta Hawks",
       "game": "Atlanta Hawks @ San Antonio Spurs",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.988,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.014,
+      "eligible": false
     },
     {
       "event_id": "401910203",
@@ -107,8 +107,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.988,
-      "eligible": false
+      "minutes_to_tip": 17.986,
+      "eligible": true
     },
     {
       "event_id": "401910204",
@@ -119,7 +119,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 107.988,
+      "minutes_to_tip": 47.986,
       "eligible": false
     },
     {
@@ -131,7 +131,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 137.988,
+      "minutes_to_tip": 77.986,
       "eligible": false
     },
     {
@@ -143,7 +143,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 137.988,
+      "minutes_to_tip": 77.986,
       "eligible": false
     }
   ]

@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-27",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-28T00:42:00.861290+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Indiana Pacers @ Denver Nuggets",
+      "schedule_event_id": "401910203",
+      "schedule_commence_time": "2026-12-28T01:00:00+00:00",
+      "provider_event_id": "169054107e05e46cd457492d878e90fe",
+      "provider_commence_time": "2026-12-28T01:10:00Z",
+      "safe_cutoff": "2026-12-28T01:00:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-28T00:42:03.030388+00:00",
+      "schedule_verified_at_utc": "2026-12-28T00:42:03.116857+00:00",
+      "status": "CAPTURED",
+      "rows": 844,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 60
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13534",
+  "api_requests_remaining": "6466",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-28T00:42:03.123050+00:00",
+  "rows": 844,
+  "candidate_games": 1,
+  "captured_games": 1
+}
