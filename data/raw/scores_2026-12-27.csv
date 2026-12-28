@@ -1,13 +1,13 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-27,401910195,STATUS_FINAL,True,False,Houston Rockets,Oklahoma City Thunder,102,119,-17,221,27.0,33.0,19.0,23.0,31.0,25.0,32.0,31.0,,,Toyota Center (Houston),18055,2026-12-28T18:29:35.108278
-2026-12-27,401910196,STATUS_FINAL,True,False,Cleveland Cavaliers,Washington Wizards,123,104,19,227,30.0,23.0,39.0,31.0,29.0,23.0,20.0,32.0,,,Rocket Arena,19432,2026-12-28T18:29:35.108301
-2026-12-27,401910197,STATUS_FINAL,True,False,Miami Heat,Charlotte Hornets,123,129,-6,252,38.0,30.0,19.0,36.0,27.0,37.0,38.0,27.0,,,Kaseya Center,20147,2026-12-28T18:29:35.108315
-2026-12-27,401910198,STATUS_FINAL,True,False,New York Knicks,Brooklyn Nets,115,106,9,221,29.0,27.0,31.0,28.0,36.0,24.0,22.0,24.0,,,Madison Square Garden,19812,2026-12-28T18:29:35.108327
-2026-12-27,401910199,STATUS_FINAL,True,False,Orlando Magic,Milwaukee Bucks,113,92,21,205,31.0,23.0,34.0,25.0,24.0,23.0,19.0,26.0,,,Kia Center,17918,2026-12-28T18:29:35.108341
-2026-12-27,401910200,STATUS_FINAL,True,False,Sacramento Kings,Utah Jazz,117,122,-5,239,26.0,34.0,33.0,24.0,39.0,36.0,22.0,25.0,,,Golden 1 Center,15552,2026-12-28T18:29:35.108354
-2026-12-27,401910201,STATUS_FINAL,True,False,Detroit Pistons,Portland Trail Blazers,104,97,7,201,34.0,31.0,22.0,17.0,14.0,26.0,25.0,32.0,,,Little Caesars Arena,20178,2026-12-28T18:29:35.108364
-2026-12-27,401910202,STATUS_FINAL,True,False,San Antonio Spurs,Atlanta Hawks,132,96,36,228,28.0,37.0,38.0,29.0,19.0,22.0,31.0,24.0,,,Frost Bank Center,19144,2026-12-28T18:29:35.108384
-2026-12-27,401910203,STATUS_FINAL,True,False,Denver Nuggets,Indiana Pacers,125,102,23,227,38.0,20.0,30.0,37.0,23.0,19.0,29.0,31.0,,,Ball Arena,19820,2026-12-28T18:29:35.108398
-2026-12-27,401910204,STATUS_FINAL,True,False,Golden State Warriors,Minnesota Timberwolves,105,104,1,209,33.0,22.0,20.0,30.0,16.0,32.0,31.0,25.0,,,Chase Center,18064,2026-12-28T18:29:35.108411
-2026-12-27,401910205,STATUS_FINAL,True,False,LA Clippers,Philadelphia 76ers,117,119,-2,236,30.0,28.0,27.0,32.0,34.0,27.0,28.0,30.0,,,Intuit Dome,17927,2026-12-28T18:29:35.108423
-2026-12-27,401910206,STATUS_FINAL,True,False,Los Angeles Lakers,Memphis Grizzlies,110,98,12,208,25.0,24.0,36.0,25.0,30.0,27.0,16.0,25.0,,,crypto.com Arena,19057,2026-12-28T18:29:35.108436
+2026-12-27,401910195,STATUS_FINAL,True,False,Houston Rockets,Oklahoma City Thunder,102,119,-17,221,27.0,33.0,19.0,23.0,31.0,25.0,32.0,31.0,,,Toyota Center (Houston),18055,2026-12-28T21:28:43.970996
+2026-12-27,401910196,STATUS_FINAL,True,False,Cleveland Cavaliers,Washington Wizards,123,104,19,227,30.0,23.0,39.0,31.0,29.0,23.0,20.0,32.0,,,Rocket Arena,19432,2026-12-28T21:28:43.971012
+2026-12-27,401910197,STATUS_FINAL,True,False,Miami Heat,Charlotte Hornets,123,129,-6,252,38.0,30.0,19.0,36.0,27.0,37.0,38.0,27.0,,,Kaseya Center,20147,2026-12-28T21:28:43.971022
+2026-12-27,401910198,STATUS_FINAL,True,False,New York Knicks,Brooklyn Nets,115,106,9,221,29.0,27.0,31.0,28.0,36.0,24.0,22.0,24.0,,,Madison Square Garden,19812,2026-12-28T21:28:43.971030
+2026-12-27,401910199,STATUS_FINAL,True,False,Orlando Magic,Milwaukee Bucks,113,92,21,205,31.0,23.0,34.0,25.0,24.0,23.0,19.0,26.0,,,Kia Center,17918,2026-12-28T21:28:43.971037
+2026-12-27,401910200,STATUS_FINAL,True,False,Sacramento Kings,Utah Jazz,117,122,-5,239,26.0,34.0,33.0,24.0,39.0,36.0,22.0,25.0,,,Golden 1 Center,15552,2026-12-28T21:28:43.971044
+2026-12-27,401910201,STATUS_FINAL,True,False,Detroit Pistons,Portland Trail Blazers,104,97,7,201,34.0,31.0,22.0,17.0,14.0,26.0,25.0,32.0,,,Little Caesars Arena,20178,2026-12-28T21:28:43.971051
+2026-12-27,401910202,STATUS_FINAL,True,False,San Antonio Spurs,Atlanta Hawks,132,96,36,228,28.0,37.0,38.0,29.0,19.0,22.0,31.0,24.0,,,Frost Bank Center,19144,2026-12-28T21:28:43.971066
+2026-12-27,401910203,STATUS_FINAL,True,False,Denver Nuggets,Indiana Pacers,125,102,23,227,38.0,20.0,30.0,37.0,23.0,19.0,29.0,31.0,,,Ball Arena,19820,2026-12-28T21:28:43.971075
+2026-12-27,401910204,STATUS_FINAL,True,False,Golden State Warriors,Minnesota Timberwolves,105,104,1,209,33.0,22.0,20.0,30.0,16.0,32.0,31.0,25.0,,,Chase Center,18064,2026-12-28T21:28:43.971082
+2026-12-27,401910205,STATUS_FINAL,True,False,LA Clippers,Philadelphia 76ers,117,119,-2,236,30.0,28.0,27.0,32.0,34.0,27.0,28.0,30.0,,,Intuit Dome,17927,2026-12-28T21:28:43.971088
+2026-12-27,401910206,STATUS_FINAL,True,False,Los Angeles Lakers,Memphis Grizzlies,110,98,12,208,25.0,24.0,36.0,25.0,30.0,27.0,16.0,25.0,,,crypto.com Arena,19057,2026-12-28T21:28:43.971095
