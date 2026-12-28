@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-28T01:42:01.236187+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Philadelphia 76ers @ LA Clippers",
+      "schedule_event_id": "401910205",
+      "schedule_commence_time": "2026-12-28T02:00:00+00:00",
+      "provider_event_id": "905903cb978f25e3d19378be9f4d166a",
+      "provider_commence_time": "2026-12-28T02:10:00Z",
+      "safe_cutoff": "2026-12-28T02:00:00+00:00",
+      "claim_token": "cad11f6d11d64159b8d1d97675e27540",
+      "captured_at_utc": "2026-12-28T01:42:03.340562+00:00",
+      "schedule_verified_at_utc": "2026-12-28T01:42:03.542028+00:00",
+      "status": "CAPTURED",
+      "rows": 804,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 57
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Memphis Grizzlies @ Los Angeles Lakers",
+      "schedule_event_id": "401910206",
+      "schedule_commence_time": "2026-12-28T02:00:00+00:00",
+      "provider_event_id": "63b6ce78d173fb2b424ca34daf663502",
+      "provider_commence_time": "2026-12-28T02:10:00Z",
+      "safe_cutoff": "2026-12-28T02:00:00+00:00",
+      "claim_token": "cad11f6d11d64159b8d1d97675e27540",
+      "captured_at_utc": "2026-12-28T01:42:05.428471+00:00",
+      "schedule_verified_at_utc": "2026-12-28T01:42:05.483592+00:00",
+      "status": "CAPTURED",
+      "rows": 814,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 70
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13557",
+  "api_requests_remaining": "6443",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-28T01:42:05.492850+00:00",
+  "rows": 1618,
+  "candidate_games": 2,
+  "captured_games": 2
+}

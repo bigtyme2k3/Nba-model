@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "generated_at_utc": "2026-12-28T01:12:00.729101+00:00",
+  "generated_at_utc": "2026-12-28T01:42:01.236187+00:00",
   "games": [
     {
       "event_id": "401910195",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -282.012,
+      "minutes_to_tip": -312.021,
       "eligible": false
     },
     {
@@ -20,10 +20,10 @@
       "home_team": "Cleveland Cavaliers",
       "away_team": "Washington Wizards",
       "game": "Washington Wizards @ Cleveland Cavaliers",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -132.012,
+      "minutes_to_tip": -162.021,
       "eligible": false
     },
     {
@@ -32,10 +32,10 @@
       "home_team": "Miami Heat",
       "away_team": "Charlotte Hornets",
       "game": "Charlotte Hornets @ Miami Heat",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -132.012,
+      "minutes_to_tip": -162.021,
       "eligible": false
     },
     {
@@ -44,10 +44,10 @@
       "home_team": "New York Knicks",
       "away_team": "Brooklyn Nets",
       "game": "Brooklyn Nets @ New York Knicks",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -132.012,
+      "minutes_to_tip": -162.021,
       "eligible": false
     },
     {
@@ -56,10 +56,10 @@
       "home_team": "Orlando Magic",
       "away_team": "Milwaukee Bucks",
       "game": "Milwaukee Bucks @ Orlando Magic",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -132.012,
+      "minutes_to_tip": -162.021,
       "eligible": false
     },
     {
@@ -68,10 +68,10 @@
       "home_team": "Sacramento Kings",
       "away_team": "Utah Jazz",
       "game": "Utah Jazz @ Sacramento Kings",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -132.012,
+      "minutes_to_tip": -162.021,
       "eligible": false
     },
     {
@@ -83,7 +83,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -72.012,
+      "minutes_to_tip": -102.021,
       "eligible": false
     },
     {
@@ -93,9 +93,9 @@
       "away_team": "Atlanta Hawks",
       "game": "Atlanta Hawks @ San Antonio Spurs",
       "state": "in",
-      "status": "STATUS_HALFTIME",
+      "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -72.012,
+      "minutes_to_tip": -102.021,
       "eligible": false
     },
     {
@@ -105,9 +105,9 @@
       "away_team": "Indiana Pacers",
       "game": "Indiana Pacers @ Denver Nuggets",
       "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_END_PERIOD",
       "pregame": false,
-      "minutes_to_tip": -12.012,
+      "minutes_to_tip": -42.021,
       "eligible": false
     },
     {
@@ -119,8 +119,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 17.988,
-      "eligible": true
+      "minutes_to_tip": -12.021,
+      "eligible": false
     },
     {
       "event_id": "401910205",
@@ -131,8 +131,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 47.988,
-      "eligible": false
+      "minutes_to_tip": 17.979,
+      "eligible": true
     },
     {
       "event_id": "401910206",
@@ -143,8 +143,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 47.988,
-      "eligible": false
+      "minutes_to_tip": 17.979,
+      "eligible": true
     }
   ]
 }
