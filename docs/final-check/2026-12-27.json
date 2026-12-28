@@ -1407,6 +1407,209 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910204",
+      "tip": "2026-12-28T01:30Z",
+      "teams": {
+        "home": {
+          "id": "9",
+          "code": "GSW",
+          "name": "Golden State Warriors",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Brandin Podziemski",
+                "player_id": "1641764",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Gui Santos",
+                "player_id": "1630611",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Stephen Curry",
+                "player_id": "201939",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Yaxel Lendeborg",
+                "player_id": "1642865",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Draymond Green",
+                "player_id": "203110",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Brandin Podziemski",
+              "nba_player_id": "1641764",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Gui Santos",
+              "nba_player_id": "1630611",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Stephen Curry",
+              "nba_player_id": "201939",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Yaxel Lendeborg",
+              "nba_player_id": "1642865",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Draymond Green",
+              "nba_player_id": "203110",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "16",
+          "code": "MIN",
+          "name": "Minnesota Timberwolves",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Ayo Dosunmu",
+                "player_id": "1630245",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jonathan Kuminga",
+                "player_id": "1630228",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "LaMelo Ball",
+                "player_id": "1630163",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jaden McDaniels",
+                "player_id": "1630183",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Rudy Gobert",
+                "player_id": "203497",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Ayo Dosunmu",
+              "nba_player_id": "1630245",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jonathan Kuminga",
+              "nba_player_id": "1630228",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "LaMelo Ball",
+              "nba_player_id": "1630163",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jaden McDaniels",
+              "nba_player_id": "1630183",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Rudy Gobert",
+              "nba_player_id": "203497",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-28T01:17:00.431389+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-27T23:51:55.672072+00:00",
+      "warnings": [
+        "GSW injury coverage unverified",
+        "GSW confirmed starter reconciliation requires review",
+        "MIN injury coverage unverified",
+        "MIN confirmed starter reconciliation requires review"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
