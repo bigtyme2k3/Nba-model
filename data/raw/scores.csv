@@ -505,3 +505,7 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-13,401909302,STATUS_FINAL,True,False,San Antonio Spurs,Golden State Warriors,123,85,38,208,38.0,25.0,34.0,26.0,14.0,19.0,27.0,25.0,,,Frost Bank Center,18849,2026-12-28T08:05:23.948293
 2026-11-13,401909303,STATUS_FINAL,True,False,Sacramento Kings,Portland Trail Blazers,107,120,-13,227,25.0,28.0,25.0,29.0,34.0,30.0,29.0,27.0,,,Golden 1 Center,14831,2026-12-28T08:05:23.948311
 2026-11-13,401909304,STATUS_FINAL,True,False,LA Clippers,Oklahoma City Thunder,113,112,1,225,33.0,24.0,25.0,31.0,27.0,17.0,40.0,28.0,,,Intuit Dome,17927,2026-12-28T08:05:23.948323
+2026-12-28,401910207,STATUS_SCHEDULED,False,False,Toronto Raptors,New Orleans Pelicans,0,0,0,0,,,,,,,,,TOR -4.5,223.5,Scotiabank Arena,0,2026-12-28T14:19:50.792641
+2026-12-28,401910208,STATUS_SCHEDULED,False,False,Boston Celtics,Cleveland Cavaliers,0,0,0,0,,,,,,,,,BOS -10.5,221.5,TD Garden,0,2026-12-28T14:19:50.792670
+2026-12-28,401910209,STATUS_SCHEDULED,False,False,Phoenix Suns,Golden State Warriors,0,0,0,0,,,,,,,,,PHX -9.5,219.5,Mortgage Matchup Center,0,2026-12-28T14:19:50.792688
+2026-12-28,401910210,STATUS_SCHEDULED,False,False,Denver Nuggets,Minnesota Timberwolves,0,0,0,0,,,,,,,,,DEN -5.5,231.5,Ball Arena,0,2026-12-28T14:19:50.792703

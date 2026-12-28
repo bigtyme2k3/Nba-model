@@ -1,0 +1,5 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-28,401910207,STATUS_SCHEDULED,False,False,Toronto Raptors,New Orleans Pelicans,0,0,0,0,,,,,,,,,TOR -4.5,223.5,Scotiabank Arena,0,2026-12-28T14:19:50.792641
+2026-12-28,401910208,STATUS_SCHEDULED,False,False,Boston Celtics,Cleveland Cavaliers,0,0,0,0,,,,,,,,,BOS -10.5,221.5,TD Garden,0,2026-12-28T14:19:50.792670
+2026-12-28,401910209,STATUS_SCHEDULED,False,False,Phoenix Suns,Golden State Warriors,0,0,0,0,,,,,,,,,PHX -9.5,219.5,Mortgage Matchup Center,0,2026-12-28T14:19:50.792688
+2026-12-28,401910210,STATUS_SCHEDULED,False,False,Denver Nuggets,Minnesota Timberwolves,0,0,0,0,,,,,,,,,DEN -5.5,231.5,Ball Arena,0,2026-12-28T14:19:50.792703
