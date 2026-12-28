@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-27",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-28T01:12:00.729101+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Minnesota Timberwolves @ Golden State Warriors",
+      "schedule_event_id": "401910204",
+      "schedule_commence_time": "2026-12-28T01:30:00+00:00",
+      "provider_event_id": "0c4be7559b2ad55500930c8d4fb66a9f",
+      "provider_commence_time": "2026-12-28T01:40:00Z",
+      "safe_cutoff": "2026-12-28T01:30:00+00:00",
+      "claim_token": "bfb49ce19fa24dc6ba1b552d886e9f4f",
+      "captured_at_utc": "2026-12-28T01:12:03.351500+00:00",
+      "schedule_verified_at_utc": "2026-12-28T01:12:03.434218+00:00",
+      "status": "CAPTURED",
+      "rows": 804,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 64
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13547",
+  "api_requests_remaining": "6453",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-28T01:12:03.440419+00:00",
+  "rows": 804,
+  "candidate_games": 1,
+  "captured_games": 1
+}

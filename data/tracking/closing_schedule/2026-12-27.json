@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "generated_at_utc": "2026-12-28T00:42:00.861290+00:00",
+  "generated_at_utc": "2026-12-28T01:12:00.729101+00:00",
   "games": [
     {
       "event_id": "401910195",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -252.014,
+      "minutes_to_tip": -282.012,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.014,
+      "minutes_to_tip": -132.012,
       "eligible": false
     },
     {
@@ -35,7 +35,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.014,
+      "minutes_to_tip": -132.012,
       "eligible": false
     },
     {
@@ -47,7 +47,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.014,
+      "minutes_to_tip": -132.012,
       "eligible": false
     },
     {
@@ -59,7 +59,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.014,
+      "minutes_to_tip": -132.012,
       "eligible": false
     },
     {
@@ -71,7 +71,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.014,
+      "minutes_to_tip": -132.012,
       "eligible": false
     },
     {
@@ -83,7 +83,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.014,
+      "minutes_to_tip": -72.012,
       "eligible": false
     },
     {
@@ -93,9 +93,9 @@
       "away_team": "Atlanta Hawks",
       "game": "Atlanta Hawks @ San Antonio Spurs",
       "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_HALFTIME",
       "pregame": false,
-      "minutes_to_tip": -42.014,
+      "minutes_to_tip": -72.012,
       "eligible": false
     },
     {
@@ -104,11 +104,11 @@
       "home_team": "Denver Nuggets",
       "away_team": "Indiana Pacers",
       "game": "Indiana Pacers @ Denver Nuggets",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.986,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -12.012,
+      "eligible": false
     },
     {
       "event_id": "401910204",
@@ -119,8 +119,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 47.986,
-      "eligible": false
+      "minutes_to_tip": 17.988,
+      "eligible": true
     },
     {
       "event_id": "401910205",
@@ -131,7 +131,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.986,
+      "minutes_to_tip": 47.988,
       "eligible": false
     },
     {
@@ -143,7 +143,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.986,
+      "minutes_to_tip": 47.988,
       "eligible": false
     }
   ]
