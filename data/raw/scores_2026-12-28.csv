@@ -1,5 +1,5 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-28,401910207,STATUS_FINAL,True,False,Toronto Raptors,New Orleans Pelicans,108,95,13,203,27.0,28.0,31.0,22.0,26.0,26.0,17.0,26.0,,,Scotiabank Arena,19800,2026-12-29T16:12:18.794126
-2026-12-28,401910208,STATUS_FINAL,True,False,Boston Celtics,Cleveland Cavaliers,134,120,14,254,31.0,29.0,35.0,39.0,26.0,30.0,37.0,27.0,,,TD Garden,19156,2026-12-29T16:12:18.794144
-2026-12-28,401910209,STATUS_FINAL,True,False,Phoenix Suns,Golden State Warriors,110,107,3,217,21.0,39.0,31.0,19.0,26.0,21.0,33.0,27.0,,,Mortgage Matchup Center,17071,2026-12-29T16:12:18.794156
-2026-12-28,401910210,STATUS_FINAL,True,False,Denver Nuggets,Minnesota Timberwolves,101,113,-12,214,22.0,27.0,24.0,28.0,31.0,37.0,18.0,27.0,,,Ball Arena,19854,2026-12-29T16:12:18.794167
+2026-12-28,401910207,STATUS_FINAL,True,False,Toronto Raptors,New Orleans Pelicans,108,95,13,203,27.0,28.0,31.0,22.0,26.0,26.0,17.0,26.0,,,Scotiabank Arena,19800,2026-12-29T18:47:12.695449
+2026-12-28,401910208,STATUS_FINAL,True,False,Boston Celtics,Cleveland Cavaliers,134,120,14,254,31.0,29.0,35.0,39.0,26.0,30.0,37.0,27.0,,,TD Garden,19156,2026-12-29T18:47:12.695467
+2026-12-28,401910209,STATUS_FINAL,True,False,Phoenix Suns,Golden State Warriors,110,107,3,217,21.0,39.0,31.0,19.0,26.0,21.0,33.0,27.0,,,Mortgage Matchup Center,17071,2026-12-29T18:47:12.695476
+2026-12-28,401910210,STATUS_FINAL,True,False,Denver Nuggets,Minnesota Timberwolves,101,113,-12,214,22.0,27.0,24.0,28.0,31.0,37.0,18.0,27.0,,,Ball Arena,19854,2026-12-29T18:47:12.695485
