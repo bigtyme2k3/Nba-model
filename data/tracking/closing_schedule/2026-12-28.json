@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "generated_at_utc": "2026-12-29T01:42:00.946256+00:00",
+  "generated_at_utc": "2026-12-29T03:12:00.920067+00:00",
   "games": [
     {
       "event_id": "401910207",
@@ -8,10 +8,10 @@
       "home_team": "Toronto Raptors",
       "away_team": "New Orleans Pelicans",
       "game": "New Orleans Pelicans @ Toronto Raptors",
-      "state": "in",
-      "status": "STATUS_HALFTIME",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -72.016,
+      "minutes_to_tip": -162.015,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.016,
+      "minutes_to_tip": -132.015,
       "eligible": false
     },
     {
@@ -32,11 +32,11 @@
       "home_team": "Phoenix Suns",
       "away_team": "Golden State Warriors",
       "game": "Golden State Warriors @ Phoenix Suns",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.984,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_HALFTIME",
+      "pregame": false,
+      "minutes_to_tip": -72.015,
+      "eligible": false
     },
     {
       "event_id": "401910210",
@@ -47,8 +47,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 107.984,
-      "eligible": false
+      "minutes_to_tip": 17.985,
+      "eligible": true
     }
   ]
 }
