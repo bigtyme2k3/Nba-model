@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2026-12-29",
-  "generated_at_utc": "2026-12-29T22:52:20.823818+00:00",
+  "generated_at_utc": "2026-12-29T23:12:47.413011+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 115,
+  "injury_rows": 111,
   "slate_teams": [
     "Atlanta Hawks",
     "Brooklyn Nets",
@@ -25,11 +25,11 @@
     "San Antonio Spurs"
   ],
   "teams_affected": 6,
-  "absences_modeled": 8,
+  "absences_modeled": 7,
   "recipient_rows": 58,
   "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 107
+  "adjustment_rows": 105
 }
