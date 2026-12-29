@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-29",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-29T23:42:01.368632+00:00",
+  "http_calls": 3,
+  "attempts": [
+    {
+      "game": "Chicago Bulls @ Atlanta Hawks",
+      "schedule_event_id": "401910211",
+      "schedule_commence_time": "2026-12-30T00:00:00+00:00",
+      "provider_event_id": "4e44986e2a5932d1265491ca01915564",
+      "provider_commence_time": "2026-12-30T00:10:00Z",
+      "safe_cutoff": "2026-12-30T00:00:00+00:00",
+      "claim_token": "9a75e123ba1f4275af3c6c4a4727afb7",
+      "captured_at_utc": "2026-12-29T23:42:04.380957+00:00",
+      "schedule_verified_at_utc": "2026-12-29T23:42:04.709926+00:00",
+      "status": "CAPTURED",
+      "rows": 1028,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 88
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Orlando Magic @ Charlotte Hornets",
+      "schedule_event_id": "401910212",
+      "schedule_commence_time": "2026-12-30T00:00:00+00:00",
+      "provider_event_id": "e8c2d04da871e5407475648c46072552",
+      "provider_commence_time": "2026-12-30T00:10:00Z",
+      "safe_cutoff": "2026-12-30T00:00:00+00:00",
+      "claim_token": "9a75e123ba1f4275af3c6c4a4727afb7",
+      "captured_at_utc": "2026-12-29T23:42:07.196726+00:00",
+      "schedule_verified_at_utc": "2026-12-29T23:42:07.360685+00:00",
+      "status": "CAPTURED",
+      "rows": 912,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 69
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "LA Clippers @ Indiana Pacers",
+      "schedule_event_id": "401910213",
+      "schedule_commence_time": "2026-12-30T00:00:00+00:00",
+      "provider_event_id": "0282962cfa784857a9b7ca32edb5a172",
+      "provider_commence_time": "2026-12-30T00:10:00Z",
+      "safe_cutoff": "2026-12-30T00:00:00+00:00",
+      "claim_token": "9a75e123ba1f4275af3c6c4a4727afb7",
+      "captured_at_utc": "2026-12-29T23:42:09.675668+00:00",
+      "schedule_verified_at_utc": "2026-12-29T23:42:09.845864+00:00",
+      "status": "CAPTURED",
+      "rows": 802,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 83
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "14511",
+  "api_requests_remaining": "5489",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-29T23:42:09.852848+00:00",
+  "rows": 2742,
+  "candidate_games": 3,
+  "captured_games": 3
+}

@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-29",
+  "generated_at_utc": "2026-12-29T23:42:01.368632+00:00",
+  "games": [
+    {
+      "event_id": "401910211",
+      "commence_time": "2026-12-30T00:00:00+00:00",
+      "home_team": "Atlanta Hawks",
+      "away_team": "Chicago Bulls",
+      "game": "Chicago Bulls @ Atlanta Hawks",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 17.977,
+      "eligible": true
+    },
+    {
+      "event_id": "401910212",
+      "commence_time": "2026-12-30T00:00:00+00:00",
+      "home_team": "Charlotte Hornets",
+      "away_team": "Orlando Magic",
+      "game": "Orlando Magic @ Charlotte Hornets",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 17.977,
+      "eligible": true
+    },
+    {
+      "event_id": "401910213",
+      "commence_time": "2026-12-30T00:00:00+00:00",
+      "home_team": "Indiana Pacers",
+      "away_team": "LA Clippers",
+      "game": "LA Clippers @ Indiana Pacers",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 17.977,
+      "eligible": true
+    },
+    {
+      "event_id": "401910214",
+      "commence_time": "2026-12-30T01:00:00+00:00",
+      "home_team": "Dallas Mavericks",
+      "away_team": "Miami Heat",
+      "game": "Miami Heat @ Dallas Mavericks",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 77.977,
+      "eligible": false
+    },
+    {
+      "event_id": "401910215",
+      "commence_time": "2026-12-30T01:00:00+00:00",
+      "home_team": "Memphis Grizzlies",
+      "away_team": "San Antonio Spurs",
+      "game": "San Antonio Spurs @ Memphis Grizzlies",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 77.977,
+      "eligible": false
+    },
+    {
+      "event_id": "401910216",
+      "commence_time": "2026-12-30T01:00:00+00:00",
+      "home_team": "Oklahoma City Thunder",
+      "away_team": "Milwaukee Bucks",
+      "game": "Milwaukee Bucks @ Oklahoma City Thunder",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 77.977,
+      "eligible": false
+    },
+    {
+      "event_id": "401910217",
+      "commence_time": "2026-12-30T03:00:00+00:00",
+      "home_team": "Portland Trail Blazers",
+      "away_team": "Brooklyn Nets",
+      "game": "Brooklyn Nets @ Portland Trail Blazers",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 197.977,
+      "eligible": false
+    },
+    {
+      "event_id": "401910218",
+      "commence_time": "2026-12-30T03:00:00+00:00",
+      "home_team": "Sacramento Kings",
+      "away_team": "Philadelphia 76ers",
+      "game": "Philadelphia 76ers @ Sacramento Kings",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 197.977,
+      "eligible": false
+    },
+    {
+      "event_id": "401910219",
+      "commence_time": "2026-12-30T03:30:00+00:00",
+      "home_team": "Los Angeles Lakers",
+      "away_team": "Houston Rockets",
+      "game": "Houston Rockets @ Los Angeles Lakers",
+      "state": "pre",
+      "status": "STATUS_SCHEDULED",
+      "pregame": true,
+      "minutes_to_tip": 227.977,
+      "eligible": false
+    }
+  ]
+}
