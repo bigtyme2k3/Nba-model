@@ -306,7 +306,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909840,2026,2026-10-21,Rockets,Houston,HOU,home,4711272,Reed Sheppard,G,False,False,16.0,3.0,2.0,4.0,2.0,0.0,3.0,0.0,2.0,1.0,6.0,1.0,6.0,0.0,0.0,-5.0,espn_api
 401909840,2026,2026-10-21,Rockets,Houston,HOU,home,5105837,Bruce Thornton,G,False,False,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,-1.0,espn_api
 401909840,2026,2026-10-21,Rockets,Houston,HOU,home,2991235,Steven Adams,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909092,2026,2026-10-21,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,21.0,2.0,4.0,8.0,1.0,1.0,4.0,0.0,4.0,1.0,4.0,0.0,1.0,0.0,0.0,-22.0,espn_api
+401909092,2026,2026-10-21,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,21.0,2.0,4.0,8.0,1.0,1.0,4.0,0.0,4.0,1.0,4.0,0.0,1.0,0.0,0.0,-22.0,espn_api
 401909092,2026,2026-10-21,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,25.0,12.0,5.0,0.0,1.0,0.0,0.0,2.0,3.0,5.0,10.0,1.0,3.0,1.0,2.0,-14.0,espn_api
 401909092,2026,2026-10-21,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,29.0,12.0,3.0,2.0,1.0,0.0,0.0,2.0,1.0,5.0,11.0,1.0,4.0,1.0,3.0,-21.0,espn_api
 401909092,2026,2026-10-21,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,21.0,23.0,2.0,1.0,2.0,0.0,2.0,1.0,1.0,7.0,15.0,2.0,7.0,7.0,7.0,-22.0,espn_api
@@ -707,7 +707,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909850,2026,2026-10-23,Grizzlies,Memphis,MEM,away,4432185,Micah Peavy,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909850,2026,2026-10-23,Grizzlies,Memphis,MEM,away,4683934,Jahmai Mashack,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909850,2026,2026-10-23,Grizzlies,Memphis,MEM,away,4896372,Walter Clayton Jr.,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909850,2026,2026-10-23,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,31.0,5.0,5.0,6.0,0.0,1.0,5.0,1.0,4.0,2.0,4.0,1.0,2.0,0.0,0.0,-5.0,espn_api
+401909850,2026,2026-10-23,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,31.0,5.0,5.0,6.0,0.0,1.0,5.0,1.0,4.0,2.0,4.0,1.0,2.0,0.0,0.0,-5.0,espn_api
 401909850,2026,2026-10-23,Warriors,Golden State,GS,home,4703396,Graham Ike,F,True,False,12.0,10.0,2.0,1.0,1.0,0.0,0.0,2.0,0.0,4.0,7.0,2.0,2.0,0.0,0.0,-16.0,espn_api
 401909850,2026,2026-10-23,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,37.0,18.0,13.0,6.0,3.0,0.0,6.0,7.0,6.0,4.0,11.0,1.0,3.0,9.0,12.0,-9.0,espn_api
 401909850,2026,2026-10-23,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,30.0,24.0,2.0,4.0,0.0,0.0,0.0,0.0,2.0,5.0,15.0,3.0,10.0,11.0,11.0,-4.0,espn_api
@@ -978,7 +978,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909860,2026,2026-10-24,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,17.0,2.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,-14.0,espn_api
 401909860,2026,2026-10-24,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,False,False,27.0,25.0,5.0,5.0,3.0,0.0,3.0,1.0,4.0,8.0,13.0,4.0,8.0,5.0,5.0,-8.0,espn_api
 401909860,2026,2026-10-24,Warriors,Golden State,GS,away,4433149,LJ Cryer,G,False,False,14.0,3.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0,5.0,1.0,3.0,0.0,0.0,-13.0,espn_api
-401909860,2026,2026-10-24,Warriors,Golden State,GS,away,6589,Draymond Green,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401909860,2026,2026-10-24,Warriors,Golden State,GS,away,6589,Draymond Green,PF,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909860,2026,2026-10-24,Warriors,Golden State,GS,away,4709138,Brandin Podziemski,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909860,2026,2026-10-24,Suns,Phoenix,PHX,home,3155526,Dillon Brooks,F,True,False,34.0,15.0,2.0,5.0,0.0,0.0,2.0,1.0,1.0,6.0,12.0,1.0,3.0,2.0,2.0,-2.0,espn_api
 401909860,2026,2026-10-24,Suns,Phoenix,PHX,home,4066383,Miles Bridges,F,True,False,33.0,16.0,7.0,3.0,0.0,0.0,0.0,2.0,5.0,6.0,11.0,2.0,5.0,2.0,2.0,1.0,espn_api
@@ -1413,7 +1413,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909875,2026,2026-10-26,Jazz,Utah,UTAH,home,4432811,Josh Green,G,False,False,25.0,6.0,4.0,1.0,1.0,0.0,2.0,0.0,4.0,2.0,4.0,1.0,3.0,1.0,1.0,14.0,espn_api
 401909875,2026,2026-10-26,Jazz,Utah,UTAH,home,4683766,Isaiah Collier,G,False,False,21.0,7.0,8.0,8.0,0.0,0.0,0.0,2.0,6.0,2.0,9.0,0.0,3.0,3.0,7.0,-12.0,espn_api
 401909875,2026,2026-10-26,Jazz,Utah,UTAH,home,4396963,Blake Hinson,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909876,2026,2026-10-26,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,27.0,3.0,4.0,7.0,0.0,0.0,5.0,1.0,3.0,1.0,2.0,1.0,2.0,0.0,0.0,7.0,espn_api
+401909876,2026,2026-10-26,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,27.0,3.0,4.0,7.0,0.0,0.0,5.0,1.0,3.0,1.0,2.0,1.0,2.0,0.0,0.0,7.0,espn_api
 401909876,2026,2026-10-26,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,28.0,13.0,3.0,1.0,1.0,0.0,0.0,0.0,3.0,5.0,6.0,1.0,2.0,2.0,2.0,18.0,espn_api
 401909876,2026,2026-10-26,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,31.0,31.0,12.0,6.0,0.0,1.0,3.0,4.0,8.0,9.0,19.0,1.0,8.0,12.0,13.0,27.0,espn_api
 401909876,2026,2026-10-26,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,27.0,24.0,3.0,3.0,2.0,0.0,3.0,0.0,3.0,8.0,8.0,3.0,3.0,5.0,5.0,7.0,espn_api
@@ -1740,7 +1740,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909887,2026,2026-10-28,Bucks,Milwaukee,MIL,home,5082206,Brayden Burries,G,False,False,17.0,10.0,6.0,1.0,1.0,0.0,2.0,3.0,3.0,3.0,6.0,0.0,2.0,4.0,5.0,-18.0,espn_api
 401909887,2026,2026-10-28,Bucks,Milwaukee,MIL,home,5214640,Kasparas Jakucionis,G,False,False,19.0,4.0,2.0,6.0,0.0,0.0,3.0,0.0,2.0,1.0,3.0,0.0,2.0,2.0,4.0,-18.0,espn_api
 401909887,2026,2026-10-28,Bucks,Milwaukee,MIL,home,2991043,Caris LeVert,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909888,2026,2026-10-28,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,32.0,3.0,9.0,6.0,0.0,2.0,3.0,2.0,7.0,1.0,3.0,0.0,0.0,1.0,2.0,3.0,espn_api
+401909888,2026,2026-10-28,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,32.0,3.0,9.0,6.0,0.0,2.0,3.0,2.0,7.0,1.0,3.0,0.0,0.0,1.0,2.0,3.0,espn_api
 401909888,2026,2026-10-28,Warriors,Golden State,GS,away,2990969,Georges Niang,F,True,False,23.0,7.0,3.0,2.0,2.0,0.0,1.0,1.0,2.0,3.0,6.0,1.0,3.0,0.0,0.0,5.0,espn_api
 401909888,2026,2026-10-28,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,35.0,26.0,9.0,1.0,1.0,1.0,7.0,2.0,7.0,11.0,20.0,2.0,5.0,2.0,4.0,2.0,espn_api
 401909888,2026,2026-10-28,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,32.0,44.0,8.0,6.0,2.0,0.0,2.0,1.0,7.0,11.0,27.0,6.0,16.0,16.0,16.0,10.0,espn_api
@@ -2179,7 +2179,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909285,2026,2026-10-30,Lakers,Los Angeles,LAL,away,4868423,Jaden Hardy,G,False,False,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,-3.0,espn_api
 401909285,2026,2026-10-30,Lakers,Los Angeles,LAL,away,3155535,Kevon Looney,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909285,2026,2026-10-30,Lakers,Los Angeles,LAL,away,5114350,AK Okereke,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909285,2026,2026-10-30,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,32.0,2.0,4.0,9.0,3.0,1.0,1.0,1.0,3.0,1.0,3.0,0.0,2.0,0.0,0.0,17.0,espn_api
+401909285,2026,2026-10-30,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,32.0,2.0,4.0,9.0,3.0,1.0,1.0,1.0,3.0,1.0,3.0,0.0,2.0,0.0,0.0,17.0,espn_api
 401909285,2026,2026-10-30,Warriors,Golden State,GS,home,4997536,Gui Santos,F,True,False,16.0,2.0,5.0,1.0,0.0,0.0,2.0,2.0,3.0,1.0,4.0,0.0,1.0,0.0,0.0,9.0,espn_api
 401909285,2026,2026-10-30,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,24.0,6.0,1.0,0.0,0.0,0.0,5.0,0.0,1.0,2.0,3.0,1.0,2.0,1.0,2.0,-20.0,espn_api
 401909285,2026,2026-10-30,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,31.0,31.0,4.0,6.0,1.0,1.0,2.0,0.0,4.0,11.0,23.0,8.0,14.0,1.0,1.0,19.0,espn_api
@@ -2835,7 +2835,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909919,2026,2026-11-02,Suns,Phoenix,PHX,away,5041953,Koa Peat,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909919,2026,2026-11-02,Suns,Phoenix,PHX,away,5105977,Rasheer Fleming,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909919,2026,2026-11-02,Suns,Phoenix,PHX,away,4280245,Jamaree Bouyea,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909919,2026,2026-11-02,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,17.0,4.0,4.0,2.0,1.0,0.0,1.0,1.0,3.0,1.0,2.0,0.0,0.0,2.0,2.0,-6.0,espn_api
+401909919,2026,2026-11-02,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,17.0,4.0,4.0,2.0,1.0,0.0,1.0,1.0,3.0,1.0,2.0,0.0,0.0,2.0,2.0,-6.0,espn_api
 401909919,2026,2026-11-02,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,29.0,16.0,5.0,5.0,1.0,1.0,2.0,2.0,3.0,3.0,10.0,2.0,6.0,8.0,9.0,-11.0,espn_api
 401909919,2026,2026-11-02,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,33.0,34.0,6.0,7.0,1.0,0.0,3.0,1.0,5.0,9.0,21.0,5.0,13.0,11.0,12.0,21.0,espn_api
 401909919,2026,2026-11-02,Warriors,Golden State,GS,home,4709138,Brandin Podziemski,G,True,False,33.0,20.0,3.0,2.0,1.0,0.0,3.0,1.0,2.0,7.0,15.0,3.0,8.0,3.0,4.0,-4.0,espn_api
@@ -3319,7 +3319,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909937,2026,2026-11-05,Heat,Miami,MIA,away,4601025,Pelle Larsson,G,False,False,29.0,13.0,1.0,4.0,3.0,0.0,5.0,0.0,1.0,4.0,9.0,3.0,5.0,2.0,2.0,-15.0,espn_api
 401909937,2026,2026-11-05,Heat,Miami,MIA,away,5107157,Ryan Conwell,G,False,False,30.0,13.0,1.0,2.0,3.0,0.0,0.0,1.0,0.0,4.0,9.0,3.0,6.0,2.0,2.0,-10.0,espn_api
 401909937,2026,2026-11-05,Heat,Miami,MIA,away,3899664,Simone Fontecchio,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909937,2026,2026-11-05,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,27.0,2.0,5.0,11.0,1.0,1.0,3.0,1.0,4.0,1.0,3.0,0.0,2.0,0.0,0.0,13.0,espn_api
+401909937,2026,2026-11-05,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,27.0,2.0,5.0,11.0,1.0,1.0,3.0,1.0,4.0,1.0,3.0,0.0,2.0,0.0,0.0,13.0,espn_api
 401909937,2026,2026-11-05,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,30.0,17.0,8.0,6.0,3.0,1.0,2.0,1.0,7.0,6.0,14.0,1.0,3.0,4.0,6.0,-1.0,espn_api
 401909937,2026,2026-11-05,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,28.0,29.0,1.0,4.0,1.0,0.0,0.0,0.0,1.0,9.0,19.0,6.0,12.0,5.0,5.0,17.0,espn_api
 401909937,2026,2026-11-05,Warriors,Golden State,GS,home,4709138,Brandin Podziemski,G,True,False,32.0,9.0,6.0,3.0,1.0,1.0,1.0,0.0,6.0,3.0,8.0,2.0,6.0,1.0,2.0,5.0,espn_api
@@ -3681,7 +3681,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909942,2026,2026-11-07,Magic,Orlando,ORL,away,3133635,Jevon Carter,G,False,False,15.0,9.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,3.0,7.0,3.0,7.0,0.0,0.0,-8.0,espn_api
 401909942,2026,2026-11-07,Magic,Orlando,ORL,away,4593034,Alex Morales,G,False,False,15.0,0.0,2.0,1.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,espn_api
 401909942,2026,2026-11-07,Magic,Orlando,ORL,away,4397204,Colin Castleton,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909942,2026,2026-11-07,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,34.0,2.0,6.0,13.0,2.0,2.0,4.0,0.0,6.0,1.0,5.0,0.0,1.0,0.0,2.0,11.0,espn_api
+401909942,2026,2026-11-07,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,34.0,2.0,6.0,13.0,2.0,2.0,4.0,0.0,6.0,1.0,5.0,0.0,1.0,0.0,2.0,11.0,espn_api
 401909942,2026,2026-11-07,Warriors,Golden State,GS,home,4997536,Gui Santos,F,True,False,12.0,3.0,1.0,0.0,1.0,0.0,2.0,0.0,1.0,1.0,2.0,0.0,1.0,1.0,2.0,-4.0,espn_api
 401909942,2026,2026-11-07,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,37.0,23.0,8.0,3.0,0.0,3.0,6.0,1.0,7.0,9.0,15.0,2.0,4.0,3.0,4.0,6.0,espn_api
 401909942,2026,2026-11-07,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,36.0,41.0,6.0,6.0,0.0,0.0,3.0,0.0,6.0,13.0,19.0,5.0,10.0,10.0,10.0,11.0,espn_api
@@ -4130,7 +4130,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909959,2026,2026-11-09,Pelicans,New Orleans,NO,away,4683634,Bennedict Mathurin,G,False,False,24.0,6.0,2.0,0.0,0.0,0.0,0.0,2.0,0.0,1.0,9.0,0.0,2.0,4.0,4.0,-32.0,espn_api
 401909959,2026,2026-11-09,Pelicans,New Orleans,NO,away,5170947,AJ Johnson,G,False,False,12.0,2.0,2.0,3.0,1.0,0.0,0.0,1.0,1.0,1.0,3.0,0.0,0.0,0.0,0.0,-4.0,espn_api
 401909959,2026,2026-11-09,Pelicans,New Orleans,NO,away,3442,DeAndre Jordan,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909959,2026,2026-11-09,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,21.0,2.0,3.0,6.0,1.0,0.0,2.0,1.0,2.0,1.0,1.0,0.0,0.0,0.0,0.0,32.0,espn_api
+401909959,2026,2026-11-09,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,21.0,2.0,3.0,6.0,1.0,0.0,2.0,1.0,2.0,1.0,1.0,0.0,0.0,0.0,0.0,32.0,espn_api
 401909959,2026,2026-11-09,Warriors,Golden State,GS,home,4997536,Gui Santos,F,True,False,21.0,3.0,7.0,4.0,0.0,1.0,0.0,1.0,6.0,0.0,3.0,0.0,1.0,3.0,4.0,21.0,espn_api
 401909959,2026,2026-11-09,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,27.0,23.0,7.0,4.0,1.0,0.0,2.0,1.0,6.0,8.0,10.0,4.0,4.0,3.0,4.0,34.0,espn_api
 401909959,2026,2026-11-09,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,21.0,25.0,5.0,2.0,0.0,0.0,1.0,0.0,5.0,6.0,10.0,4.0,7.0,9.0,9.0,32.0,espn_api
@@ -4513,7 +4513,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909973,2026,2026-11-11,Jazz,Utah,UTAH,home,4684793,Kyle Filipowski,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909973,2026,2026-11-11,Jazz,Utah,UTAH,home,4065673,Tony Bradley,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909973,2026,2026-11-11,Jazz,Utah,UTAH,home,4683736,Kobe Bufkin,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909974,2026,2026-11-11,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,27.0,7.0,5.0,7.0,0.0,1.0,1.0,3.0,2.0,3.0,5.0,1.0,1.0,0.0,0.0,-20.0,espn_api
+401909974,2026,2026-11-11,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,27.0,7.0,5.0,7.0,0.0,1.0,1.0,3.0,2.0,3.0,5.0,1.0,1.0,0.0,0.0,-20.0,espn_api
 401909974,2026,2026-11-11,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,36.0,25.0,10.0,0.0,2.0,0.0,2.0,2.0,8.0,9.0,19.0,2.0,7.0,5.0,8.0,-15.0,espn_api
 401909974,2026,2026-11-11,Warriors,Golden State,GS,away,3213,Al Horford,C,True,False,21.0,2.0,1.0,4.0,0.0,0.0,0.0,0.0,1.0,1.0,7.0,0.0,5.0,0.0,0.0,-7.0,espn_api
 401909974,2026,2026-11-11,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,6.0,3.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,3.0,1.0,2.0,0.0,0.0,-9.0,espn_api
@@ -4829,7 +4829,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909301,2026,2026-11-13,Rockets,Houston,HOU,home,3102529,Clint Capela,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909301,2026,2026-11-13,Rockets,Houston,HOU,home,2990992,Marcus Smart,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909301,2026,2026-11-13,Rockets,Houston,HOU,home,5105837,Bruce Thornton,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909302,2026,2026-11-13,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,16.0,4.0,3.0,3.0,1.0,0.0,2.0,0.0,3.0,2.0,5.0,0.0,2.0,0.0,0.0,-23.0,espn_api
+401909302,2026,2026-11-13,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,16.0,4.0,3.0,3.0,1.0,0.0,2.0,0.0,3.0,2.0,5.0,0.0,2.0,0.0,0.0,-23.0,espn_api
 401909302,2026,2026-11-13,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,24.0,3.0,7.0,1.0,0.0,1.0,3.0,2.0,5.0,1.0,13.0,0.0,2.0,1.0,2.0,-40.0,espn_api
 401909302,2026,2026-11-13,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,True,False,18.0,8.0,4.0,3.0,1.0,1.0,0.0,1.0,3.0,3.0,11.0,2.0,6.0,0.0,0.0,-29.0,espn_api
 401909302,2026,2026-11-13,Warriors,Golden State,GS,away,4709138,Brandin Podziemski,G,True,False,22.0,8.0,3.0,0.0,0.0,1.0,0.0,1.0,2.0,2.0,10.0,2.0,5.0,2.0,2.0,-24.0,espn_api
@@ -5423,7 +5423,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909999,2026,2026-11-16,Timberwolves,Minnesota,MIN,home,4432847,Terrence Shannon Jr.,G,False,False,35.0,34.0,3.0,6.0,1.0,0.0,4.0,1.0,2.0,8.0,11.0,3.0,4.0,15.0,16.0,7.0,espn_api
 401909999,2026,2026-11-16,Timberwolves,Minnesota,MIN,home,4592492,Bones Hyland,G,False,False,13.0,5.0,1.0,5.0,1.0,0.0,1.0,1.0,0.0,2.0,9.0,0.0,5.0,1.0,1.0,12.0,espn_api
 401909999,2026,2026-11-16,Timberwolves,Minnesota,MIN,home,4592979,Zyon Pullin,G,False,False,4.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,-10.0,espn_api
-401910000,2026,2026-11-16,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,25.0,2.0,8.0,5.0,1.0,1.0,0.0,2.0,6.0,1.0,3.0,0.0,1.0,0.0,0.0,-13.0,espn_api
+401910000,2026,2026-11-16,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,25.0,2.0,8.0,5.0,1.0,1.0,0.0,2.0,6.0,1.0,3.0,0.0,1.0,0.0,0.0,-13.0,espn_api
 401910000,2026,2026-11-16,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,33.0,28.0,8.0,3.0,1.0,2.0,4.0,4.0,4.0,9.0,23.0,2.0,9.0,8.0,8.0,-30.0,espn_api
 401910000,2026,2026-11-16,Warriors,Golden State,GS,away,3213,Al Horford,C,True,False,14.0,0.0,5.0,0.0,0.0,3.0,0.0,0.0,5.0,0.0,4.0,0.0,2.0,0.0,0.0,-17.0,espn_api
 401910000,2026,2026-11-16,Warriors,Golden State,GS,away,4433149,LJ Cryer,G,True,False,24.0,7.0,1.0,3.0,0.0,0.0,1.0,0.0,1.0,2.0,10.0,1.0,8.0,2.0,2.0,-10.0,espn_api
@@ -5808,7 +5808,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910014,2026,2026-11-18,Thunder,Oklahoma City,OKC,home,5159925,Nikola Topic,G,False,False,5.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-8.0,espn_api
 401910014,2026,2026-11-18,Thunder,Oklahoma City,OKC,home,5241364,Bennett Stirtz,G,False,False,17.0,6.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,2.0,2.0,0.0,0.0,12.0,espn_api
 401910014,2026,2026-11-18,Thunder,Oklahoma City,OKC,home,4684208,Brooks Barnhizer,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910016,2026,2026-11-18,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,23.0,3.0,1.0,2.0,1.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,-28.0,espn_api
+401910016,2026,2026-11-18,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,23.0,3.0,1.0,2.0,1.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,-28.0,espn_api
 401910016,2026,2026-11-18,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,30.0,13.0,5.0,4.0,2.0,0.0,0.0,2.0,3.0,6.0,18.0,0.0,3.0,1.0,2.0,-25.0,espn_api
 401910016,2026,2026-11-18,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,True,False,22.0,10.0,8.0,0.0,1.0,1.0,4.0,3.0,5.0,5.0,8.0,0.0,0.0,0.0,2.0,-27.0,espn_api
 401910016,2026,2026-11-18,Warriors,Golden State,GS,away,4433149,LJ Cryer,G,True,False,19.0,9.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,3.0,8.0,3.0,7.0,0.0,0.0,-21.0,espn_api
@@ -6561,7 +6561,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910035,2026,2026-11-22,Celtics,Boston,BOS,away,4593841,Baylor Scheierman,G,False,False,15.0,3.0,4.0,1.0,0.0,0.0,0.0,3.0,1.0,1.0,2.0,1.0,2.0,0.0,0.0,-6.0,espn_api
 401910035,2026,2026-11-22,Celtics,Boston,BOS,away,4683689,Jordan Walsh,G,False,False,9.0,2.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,-9.0,espn_api
 401910035,2026,2026-11-22,Celtics,Boston,BOS,away,4433188,Devin Carter,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910035,2026,2026-11-22,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,27.0,9.0,6.0,3.0,0.0,0.0,3.0,1.0,5.0,3.0,7.0,3.0,6.0,0.0,0.0,-8.0,espn_api
+401910035,2026,2026-11-22,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,27.0,9.0,6.0,3.0,0.0,0.0,3.0,1.0,5.0,3.0,7.0,3.0,6.0,0.0,0.0,-8.0,espn_api
 401910035,2026,2026-11-22,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,34.0,12.0,8.0,3.0,0.0,0.0,3.0,5.0,3.0,5.0,13.0,1.0,4.0,1.0,2.0,7.0,espn_api
 401910035,2026,2026-11-22,Warriors,Golden State,GS,home,4397886,Charles Bassey,C,True,False,26.0,13.0,9.0,3.0,3.0,0.0,1.0,5.0,4.0,6.0,7.0,0.0,0.0,1.0,2.0,0.0,espn_api
 401910035,2026,2026-11-22,Warriors,Golden State,GS,home,4066436,De'Anthony Melton,G,True,False,27.0,2.0,3.0,7.0,2.0,0.0,2.0,1.0,2.0,0.0,7.0,0.0,5.0,2.0,2.0,-6.0,espn_api
@@ -7118,7 +7118,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909324,2026,2026-11-25,Kings,Sacramento,SAC,away,3137259,Gabe Vincent,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909324,2026,2026-11-25,Kings,Sacramento,SAC,away,4279318,Daeqwon Plowden,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909324,2026,2026-11-25,Kings,Sacramento,SAC,away,4709131,Sean Pedulla,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909324,2026,2026-11-25,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,26.0,6.0,4.0,11.0,0.0,0.0,2.0,1.0,3.0,2.0,5.0,2.0,5.0,0.0,0.0,8.0,espn_api
+401909324,2026,2026-11-25,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,26.0,6.0,4.0,11.0,0.0,0.0,2.0,1.0,3.0,2.0,5.0,2.0,5.0,0.0,0.0,8.0,espn_api
 401909324,2026,2026-11-25,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,31.0,15.0,8.0,2.0,3.0,1.0,4.0,2.0,6.0,6.0,11.0,0.0,3.0,3.0,4.0,8.0,espn_api
 401909324,2026,2026-11-25,Warriors,Golden State,GS,home,4397886,Charles Bassey,C,True,False,22.0,10.0,7.0,1.0,0.0,2.0,2.0,2.0,5.0,4.0,9.0,0.0,1.0,2.0,2.0,-8.0,espn_api
 401909324,2026,2026-11-25,Warriors,Golden State,GS,home,4066436,De'Anthony Melton,G,True,False,27.0,24.0,4.0,7.0,1.0,1.0,4.0,1.0,3.0,8.0,14.0,8.0,12.0,0.0,0.0,4.0,espn_api
@@ -7414,7 +7414,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909335,2026,2026-11-27,Clippers,LA,LAC,home,5075626,Baba Miller,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909335,2026,2026-11-27,Clippers,LA,LAC,home,5105832,Nick Martinelli,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909335,2026,2026-11-27,Clippers,LA,LAC,home,5106258,Gradey Dick,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909336,2026,2026-11-27,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,27.0,3.0,5.0,2.0,1.0,1.0,2.0,3.0,2.0,1.0,7.0,0.0,3.0,1.0,2.0,-12.0,espn_api
+401909336,2026,2026-11-27,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,27.0,3.0,5.0,2.0,1.0,1.0,2.0,3.0,2.0,1.0,7.0,0.0,3.0,1.0,2.0,-12.0,espn_api
 401909336,2026,2026-11-27,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,30.0,18.0,7.0,2.0,1.0,2.0,1.0,3.0,4.0,5.0,14.0,1.0,4.0,7.0,9.0,-18.0,espn_api
 401909336,2026,2026-11-27,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,True,False,23.0,12.0,5.0,2.0,0.0,0.0,3.0,1.0,4.0,6.0,9.0,0.0,0.0,0.0,0.0,-7.0,espn_api
 401909336,2026,2026-11-27,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,True,False,27.0,17.0,7.0,3.0,2.0,0.0,5.0,0.0,7.0,6.0,14.0,5.0,10.0,0.0,0.0,2.0,espn_api
@@ -7783,7 +7783,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910059,2026,2026-11-29,Clippers,LA,LAC,away,5075626,Baba Miller,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910059,2026,2026-11-29,Clippers,LA,LAC,away,4398390,Jalen Pickett,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910059,2026,2026-11-29,Clippers,LA,LAC,away,5106258,Gradey Dick,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910059,2026,2026-11-29,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,26.0,6.0,5.0,2.0,0.0,0.0,4.0,2.0,3.0,2.0,6.0,2.0,4.0,0.0,0.0,-1.0,espn_api
+401910059,2026,2026-11-29,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,26.0,6.0,5.0,2.0,0.0,0.0,4.0,2.0,3.0,2.0,6.0,2.0,4.0,0.0,0.0,-1.0,espn_api
 401910059,2026,2026-11-29,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,38.0,26.0,8.0,6.0,0.0,0.0,4.0,3.0,5.0,10.0,18.0,3.0,7.0,3.0,4.0,6.0,espn_api
 401910059,2026,2026-11-29,Warriors,Golden State,GS,home,4397886,Charles Bassey,C,True,False,23.0,17.0,12.0,0.0,1.0,1.0,3.0,3.0,9.0,8.0,12.0,0.0,0.0,1.0,2.0,8.0,espn_api
 401910059,2026,2026-11-29,Warriors,Golden State,GS,home,4066436,De'Anthony Melton,G,True,False,30.0,3.0,6.0,9.0,2.0,1.0,0.0,2.0,4.0,1.0,9.0,1.0,5.0,0.0,0.0,17.0,espn_api
@@ -8167,7 +8167,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910075,2026,2026-12-01,Jazz,Utah,UTAH,away,4432174,Cam Thomas,G,False,False,16.0,5.0,1.0,2.0,1.0,0.0,1.0,0.0,1.0,2.0,7.0,1.0,3.0,0.0,0.0,11.0,espn_api
 401910075,2026,2026-12-01,Jazz,Utah,UTAH,away,4277919,Mo Bamba,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910075,2026,2026-12-01,Jazz,Utah,UTAH,away,4683766,Isaiah Collier,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910075,2026,2026-12-01,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,24.0,7.0,0.0,1.0,3.0,1.0,1.0,0.0,0.0,1.0,4.0,1.0,4.0,4.0,4.0,-12.0,espn_api
+401910075,2026,2026-12-01,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,24.0,7.0,0.0,1.0,3.0,1.0,1.0,0.0,0.0,1.0,4.0,1.0,4.0,4.0,4.0,-12.0,espn_api
 401910075,2026,2026-12-01,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,34.0,22.0,8.0,3.0,2.0,0.0,6.0,5.0,3.0,7.0,15.0,4.0,9.0,4.0,7.0,1.0,espn_api
 401910075,2026,2026-12-01,Warriors,Golden State,GS,home,4397886,Charles Bassey,C,True,False,22.0,7.0,6.0,3.0,2.0,0.0,1.0,0.0,6.0,3.0,5.0,0.0,0.0,1.0,2.0,-9.0,espn_api
 401910075,2026,2026-12-01,Warriors,Golden State,GS,home,4066436,De'Anthony Melton,G,True,False,24.0,13.0,1.0,3.0,2.0,1.0,2.0,1.0,0.0,4.0,9.0,1.0,5.0,4.0,5.0,2.0,espn_api
@@ -8923,7 +8923,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4683750,Jordan Hawkins,G,False,False,12.0,3.0,1.0,3.0,0.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0,1.0,1.0,1.0,-7.0,espn_api
 401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4848625,Dailyn Swain,G,False,False,24.0,12.0,2.0,3.0,1.0,0.0,3.0,0.0,2.0,5.0,6.0,2.0,2.0,0.0,0.0,-16.0,espn_api
 401937105,2026,2026-12-07,Bulls,Chicago,CHI,home,4898010,Jaylin Sellers,G,False,False,26.0,13.0,0.0,3.0,3.0,0.0,0.0,0.0,0.0,4.0,11.0,3.0,7.0,2.0,2.0,-7.0,espn_api
-401937106,2026,2026-12-07,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,26.0,5.0,10.0,9.0,0.0,0.0,4.0,2.0,8.0,2.0,4.0,0.0,0.0,1.0,4.0,-1.0,espn_api
+401937106,2026,2026-12-07,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,26.0,5.0,10.0,9.0,0.0,0.0,4.0,2.0,8.0,2.0,4.0,0.0,0.0,1.0,4.0,-1.0,espn_api
 401937106,2026,2026-12-07,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,22.0,13.0,8.0,1.0,0.0,0.0,2.0,3.0,5.0,3.0,9.0,2.0,4.0,5.0,6.0,-4.0,espn_api
 401937106,2026,2026-12-07,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,26.0,8.0,9.0,4.0,0.0,0.0,2.0,3.0,6.0,3.0,13.0,0.0,1.0,2.0,4.0,1.0,espn_api
 401937106,2026,2026-12-07,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,31.0,47.0,2.0,3.0,0.0,0.0,2.0,0.0,2.0,14.0,21.0,9.0,12.0,10.0,11.0,12.0,espn_api
@@ -9255,7 +9255,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401937114,2026,2026-12-10,Warriors,Golden State,GS,home,4397040,Brandon Williams,G,False,False,18.0,12.0,3.0,2.0,1.0,0.0,1.0,0.0,3.0,5.0,12.0,1.0,3.0,1.0,1.0,16.0,espn_api
 401937114,2026,2026-12-10,Warriors,Golden State,GS,home,4433149,LJ Cryer,G,False,False,3.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,2.0,3.0,0.0,0.0,2.0,espn_api
 401937114,2026,2026-12-10,Warriors,Golden State,GS,home,4897262,Will Richard,G,False,False,18.0,2.0,4.0,0.0,0.0,1.0,0.0,2.0,2.0,1.0,2.0,0.0,1.0,0.0,0.0,-5.0,espn_api
-401937114,2026,2026-12-10,Warriors,Golden State,GS,home,6589,Draymond Green,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401937114,2026,2026-12-10,Warriors,Golden State,GS,home,6589,Draymond Green,PF,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401937114,2026,2026-12-10,Warriors,Golden State,GS,home,4066436,De'Anthony Melton,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401937115,2026,2026-12-10,Jazz,Utah,UTAH,away,4066336,Lauri Markkanen,F,True,False,29.0,24.0,5.0,0.0,0.0,0.0,1.0,2.0,3.0,7.0,14.0,3.0,7.0,7.0,7.0,-15.0,espn_api
 401937115,2026,2026-12-10,Jazz,Utah,UTAH,away,3102530,Jusuf Nurkic,C,True,False,22.0,8.0,11.0,6.0,2.0,0.0,6.0,2.0,9.0,4.0,5.0,0.0,1.0,0.0,0.0,2.0,espn_api
@@ -9451,7 +9451,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910093,2026,2026-12-12,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,10.0,0.0,4.0,2.0,2.0,0.0,2.0,1.0,3.0,0.0,1.0,0.0,1.0,0.0,0.0,6.0,espn_api
 401910093,2026,2026-12-12,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,False,False,24.0,10.0,2.0,3.0,2.0,1.0,3.0,0.0,2.0,3.0,7.0,2.0,4.0,2.0,3.0,0.0,espn_api
 401910093,2026,2026-12-12,Warriors,Golden State,GS,away,4397040,Brandon Williams,G,False,False,13.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,2.0,4.0,-11.0,espn_api
-401910093,2026,2026-12-12,Warriors,Golden State,GS,away,6589,Draymond Green,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401910093,2026,2026-12-12,Warriors,Golden State,GS,away,6589,Draymond Green,PF,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910093,2026,2026-12-12,Warriors,Golden State,GS,away,4897449,Malevy Leons,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910093,2026,2026-12-12,Warriors,Golden State,GS,away,4433149,LJ Cryer,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910093,2026,2026-12-12,Warriors,Golden State,GS,away,4897262,Will Richard,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
@@ -9881,7 +9881,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910109,2026,2026-12-14,Mavericks,Dallas,DAL,home,4432107,Marcus Sasser,G,False,False,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,-3.0,espn_api
 401910109,2026,2026-12-14,Mavericks,Dallas,DAL,home,4432582,Max Christie,G,False,False,12.0,6.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,2.0,5.0,2.0,4.0,0.0,0.0,2.0,espn_api
 401910109,2026,2026-12-14,Mavericks,Dallas,DAL,home,4896372,Walter Clayton Jr.,G,False,False,21.0,16.0,2.0,1.0,1.0,0.0,1.0,0.0,2.0,4.0,7.0,2.0,5.0,6.0,6.0,14.0,espn_api
-401910110,2026,2026-12-14,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,32.0,10.0,4.0,7.0,2.0,0.0,6.0,1.0,3.0,4.0,5.0,1.0,2.0,1.0,2.0,1.0,espn_api
+401910110,2026,2026-12-14,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,32.0,10.0,4.0,7.0,2.0,0.0,6.0,1.0,3.0,4.0,5.0,1.0,2.0,1.0,2.0,1.0,espn_api
 401910110,2026,2026-12-14,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,22.0,6.0,2.0,3.0,0.0,1.0,2.0,1.0,1.0,1.0,3.0,0.0,2.0,4.0,5.0,0.0,espn_api
 401910110,2026,2026-12-14,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,33.0,12.0,8.0,3.0,0.0,0.0,0.0,2.0,6.0,4.0,11.0,2.0,7.0,2.0,2.0,-15.0,espn_api
 401910110,2026,2026-12-14,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,33.0,40.0,4.0,3.0,0.0,1.0,0.0,1.0,3.0,13.0,23.0,8.0,14.0,6.0,6.0,4.0,espn_api
@@ -10142,7 +10142,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910119,2026,2026-12-16,Pistons,Detroit,DET,home,4700852,Chaz Lanier,G,False,False,23.0,14.0,1.0,3.0,1.0,0.0,0.0,0.0,1.0,5.0,7.0,4.0,6.0,0.0,0.0,-1.0,espn_api
 401910119,2026,2026-12-16,Pistons,Detroit,DET,home,5258459,Ebuka Okorie,G,False,False,19.0,4.0,0.0,2.0,1.0,0.0,2.0,0.0,0.0,2.0,7.0,0.0,1.0,0.0,0.0,-14.0,espn_api
 401910119,2026,2026-12-16,Pistons,Detroit,DET,home,5107818,Isaac Jones,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910120,2026,2026-12-16,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,25.0,0.0,2.0,5.0,1.0,0.0,2.0,2.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,-13.0,espn_api
+401910120,2026,2026-12-16,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,25.0,0.0,2.0,5.0,1.0,0.0,2.0,2.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,-13.0,espn_api
 401910120,2026,2026-12-16,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,25.0,16.0,2.0,2.0,0.0,0.0,0.0,0.0,2.0,6.0,12.0,2.0,7.0,2.0,2.0,-13.0,espn_api
 401910120,2026,2026-12-16,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,29.0,15.0,5.0,4.0,0.0,0.0,5.0,1.0,4.0,6.0,16.0,1.0,4.0,2.0,4.0,-13.0,espn_api
 401910120,2026,2026-12-16,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,True,False,19.0,4.0,6.0,2.0,0.0,0.0,0.0,3.0,3.0,2.0,7.0,0.0,0.0,0.0,0.0,-4.0,espn_api
@@ -10535,7 +10535,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,24.0,18.0,3.0,3.0,3.0,0.0,2.0,1.0,2.0,8.0,11.0,2.0,3.0,0.0,0.0,15.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4397040,Brandon Williams,G,False,False,18.0,12.0,0.0,2.0,0.0,1.0,1.0,0.0,0.0,5.0,10.0,0.0,1.0,2.0,2.0,-8.0,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4897262,Will Richard,G,False,False,13.0,12.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,4.0,4.0,4.0,4.0,0.0,0.0,-1.0,espn_api
-401910139,2026,2026-12-18,Warriors,Golden State,GS,away,6589,Draymond Green,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401910139,2026,2026-12-18,Warriors,Golden State,GS,away,6589,Draymond Green,PF,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4703396,Graham Ike,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4897449,Malevy Leons,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910139,2026,2026-12-18,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
@@ -11087,7 +11087,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,19.0,11.0,7.0,5.0,0.0,0.0,0.0,2.0,5.0,5.0,10.0,1.0,4.0,0.0,0.0,15.0,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4397040,Brandon Williams,G,False,False,19.0,11.0,3.0,2.0,1.0,0.0,2.0,0.0,3.0,1.0,5.0,0.0,4.0,9.0,10.0,-6.0,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4897262,Will Richard,G,False,False,16.0,3.0,6.0,0.0,0.0,1.0,1.0,1.0,5.0,1.0,4.0,1.0,3.0,0.0,0.0,1.0,espn_api
-401910157,2026,2026-12-20,Warriors,Golden State,GS,away,6589,Draymond Green,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
+401910157,2026,2026-12-20,Warriors,Golden State,GS,away,6589,Draymond Green,PF,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4703396,Graham Ike,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4897449,Malevy Leons,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
@@ -11817,7 +11817,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910185,2026,2026-12-23,Kings,Sacramento,SAC,home,5106058,Emanuel Sharp,G,False,False,14.0,5.0,1.0,0.0,3.0,0.0,0.0,0.0,1.0,2.0,2.0,0.0,0.0,1.0,1.0,-11.0,espn_api
 401910185,2026,2026-12-23,Kings,Sacramento,SAC,home,4917149,Alex Karaban,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910185,2026,2026-12-23,Kings,Sacramento,SAC,home,4433174,Dylan Cardwell,C,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910186,2026,2026-12-23,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,31.0,4.0,5.0,8.0,0.0,0.0,3.0,3.0,2.0,2.0,6.0,0.0,2.0,0.0,0.0,4.0,espn_api
+401910186,2026,2026-12-23,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,31.0,4.0,5.0,8.0,0.0,0.0,3.0,3.0,2.0,2.0,6.0,0.0,2.0,0.0,0.0,4.0,espn_api
 401910186,2026,2026-12-23,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,23.0,2.0,1.0,2.0,1.0,2.0,0.0,1.0,0.0,1.0,3.0,0.0,2.0,0.0,0.0,8.0,espn_api
 401910186,2026,2026-12-23,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,34.0,9.0,10.0,8.0,0.0,0.0,1.0,5.0,5.0,3.0,13.0,1.0,6.0,2.0,2.0,9.0,espn_api
 401910186,2026,2026-12-23,Warriors,Golden State,GS,away,3975,Stephen Curry,G,True,False,31.0,32.0,10.0,3.0,2.0,1.0,1.0,1.0,9.0,8.0,22.0,5.0,17.0,11.0,11.0,2.0,espn_api
@@ -11966,7 +11966,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909101,2026,2026-12-25,Nuggets,Denver,DEN,away,5105592,Cam Whitmore,F,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909101,2026,2026-12-25,Nuggets,Denver,DEN,away,3135046,Tyus Jones,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401909101,2026,2026-12-25,Nuggets,Denver,DEN,away,4433629,Ryan Nembhard,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401909101,2026,2026-12-25,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,20.0,3.0,2.0,2.0,0.0,1.0,4.0,1.0,1.0,1.0,6.0,0.0,4.0,1.0,1.0,-17.0,espn_api
+401909101,2026,2026-12-25,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,20.0,3.0,2.0,2.0,0.0,1.0,4.0,1.0,1.0,1.0,6.0,0.0,4.0,1.0,1.0,-17.0,espn_api
 401909101,2026,2026-12-25,Warriors,Golden State,GS,home,4997536,Gui Santos,F,True,False,30.0,17.0,6.0,3.0,0.0,0.0,0.0,1.0,5.0,7.0,12.0,1.0,3.0,2.0,4.0,12.0,espn_api
 401909101,2026,2026-12-25,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,36.0,15.0,7.0,8.0,1.0,0.0,2.0,3.0,4.0,6.0,11.0,1.0,4.0,2.0,4.0,18.0,espn_api
 401909101,2026,2026-12-25,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,30.0,23.0,3.0,2.0,0.0,1.0,6.0,0.0,3.0,6.0,13.0,4.0,10.0,7.0,7.0,-23.0,espn_api
@@ -12422,7 +12422,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910204,2026,2026-12-27,Timberwolves,Minnesota,MIN,away,4592979,Zyon Pullin,G,False,False,18.0,4.0,2.0,4.0,2.0,0.0,3.0,0.0,2.0,2.0,5.0,0.0,1.0,0.0,1.0,-10.0,espn_api
 401910204,2026,2026-12-27,Timberwolves,Minnesota,MIN,away,4432847,Terrence Shannon Jr.,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
 401910204,2026,2026-12-27,Timberwolves,Minnesota,MIN,away,4592492,Bones Hyland,G,False,True,,,0.0,0.0,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,espn_api
-401910204,2026,2026-12-27,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,25.0,8.0,3.0,2.0,2.0,2.0,0.0,0.0,3.0,3.0,3.0,1.0,1.0,1.0,2.0,7.0,espn_api
+401910204,2026,2026-12-27,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,25.0,8.0,3.0,2.0,2.0,2.0,0.0,0.0,3.0,3.0,3.0,1.0,1.0,1.0,2.0,7.0,espn_api
 401910204,2026,2026-12-27,Warriors,Golden State,GS,home,4997536,Gui Santos,F,True,False,30.0,14.0,10.0,2.0,0.0,2.0,1.0,3.0,7.0,5.0,12.0,4.0,7.0,0.0,0.0,-1.0,espn_api
 401910204,2026,2026-12-27,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,34.0,28.0,11.0,4.0,1.0,1.0,3.0,5.0,6.0,9.0,16.0,4.0,7.0,6.0,6.0,7.0,espn_api
 401910204,2026,2026-12-27,Warriors,Golden State,GS,home,3975,Stephen Curry,G,True,False,32.0,23.0,8.0,4.0,2.0,2.0,2.0,0.0,8.0,7.0,21.0,5.0,12.0,4.0,4.0,14.0,espn_api
