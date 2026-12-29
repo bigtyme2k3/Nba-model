@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-28",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-29T00:12:01.090019+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "New Orleans Pelicans @ Toronto Raptors",
+      "schedule_event_id": "401910207",
+      "schedule_commence_time": "2026-12-29T00:30:00+00:00",
+      "provider_event_id": "ceaad85f17bd8cb38c3d891b53f18dc7",
+      "provider_commence_time": "2026-12-29T00:40:00Z",
+      "safe_cutoff": "2026-12-29T00:30:00+00:00",
+      "claim_token": "e2f74b8745524270941c2b0377acf919",
+      "captured_at_utc": "2026-12-29T00:12:03.329715+00:00",
+      "schedule_verified_at_utc": "2026-12-29T00:12:03.436918+00:00",
+      "status": "CAPTURED",
+      "rows": 876,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 59
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13942",
+  "api_requests_remaining": "6058",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-29T00:12:03.443633+00:00",
+  "rows": 876,
+  "candidate_games": 1,
+  "captured_games": 1
+}
