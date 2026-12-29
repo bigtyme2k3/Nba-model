@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-29T03:12:09.966215Z",
+  "generated_at_utc": "2026-12-29T08:05:54.456214Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -92,10 +92,10 @@
       "TOTAL": "4fd4d0311393439186a61dc101757b5b58a7489efbe7fc35089d56a7179cbb09",
       "PROP": "705947d1fed79a1a9f1ae95ec678d0e35882864f55a099b90638ecd0831542ff"
     },
-    "bet_rows": 473,
-    "prop_bets": 473,
-    "roi": -0.0388,
-    "brier": 0.24852,
+    "bet_rows": 485,
+    "prop_bets": 485,
+    "roi": -0.0587,
+    "brier": 0.24797,
     "clv_matched": 32,
     "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
     "historical_clv_matched_including_legacy": 46,
@@ -104,23 +104,23 @@
     "avg_same_line_price_clv_probability": -0.00439,
     "by_sportsbook": {
       "draftkings": {
-        "bets": 347,
-        "resolved": 347,
+        "bets": 356,
+        "resolved": 356,
         "wins": 167,
-        "losses": 180,
+        "losses": 189,
         "pushes": 0,
-        "hit_rate": 0.4813,
-        "profit_units": -26.1048,
-        "roi": -0.0752,
+        "hit_rate": 0.4691,
+        "profit_units": -35.1048,
+        "roi": -0.0986,
         "probability_calibration": {
-          "rows": 347,
-          "brier": 0.24542,
+          "rows": 356,
+          "brier": 0.24455,
           "bins": [
             {
               "range": "0.50-0.55",
-              "n": 144,
-              "avg_predicted": 0.5233,
-              "actual_hit_rate": 0.5278
+              "n": 145,
+              "avg_predicted": 0.5235,
+              "actual_hit_rate": 0.5241
             },
             {
               "range": "0.55-0.60",
@@ -138,17 +138,17 @@
         }
       },
       "fanatics": {
-        "bets": 19,
-        "resolved": 19,
+        "bets": 20,
+        "resolved": 20,
         "wins": 10,
-        "losses": 9,
+        "losses": 10,
         "pushes": 0,
-        "hit_rate": 0.5263,
-        "profit_units": 6.7259,
-        "roi": 0.354,
+        "hit_rate": 0.5,
+        "profit_units": 5.7259,
+        "roi": 0.2863,
         "probability_calibration": {
-          "rows": 19,
-          "brier": 0.28961,
+          "rows": 20,
+          "brier": 0.2874,
           "bins": [
             {
               "range": "0.50-0.55",
@@ -166,29 +166,29 @@
         }
       },
       "fanduel": {
-        "bets": 107,
-        "resolved": 107,
-        "wins": 57,
-        "losses": 50,
+        "bets": 109,
+        "resolved": 109,
+        "wins": 58,
+        "losses": 51,
         "pushes": 0,
-        "hit_rate": 0.5327,
-        "profit_units": 1.0169,
-        "roi": 0.0095,
+        "hit_rate": 0.5321,
+        "profit_units": 0.8941,
+        "roi": 0.0082,
         "probability_calibration": {
-          "rows": 107,
-          "brier": 0.25128,
+          "rows": 109,
+          "brier": 0.25191,
           "bins": [
             {
               "range": "0.50-0.55",
-              "n": 60,
-              "avg_predicted": 0.5134,
-              "actual_hit_rate": 0.5167
+              "n": 61,
+              "avg_predicted": 0.5133,
+              "actual_hit_rate": 0.5246
             },
             {
               "range": "0.55-0.60",
-              "n": 7,
-              "avg_predicted": 0.5837,
-              "actual_hit_rate": 0.5714
+              "n": 8,
+              "avg_predicted": 0.5823,
+              "actual_hit_rate": 0.5
             },
             {
               "range": "0.60-0.65",
@@ -202,29 +202,29 @@
     },
     "by_prop_stat": {
       "AST": {
-        "bets": 145,
-        "resolved": 145,
+        "bets": 148,
+        "resolved": 148,
         "wins": 66,
-        "losses": 79,
+        "losses": 82,
         "pushes": 0,
-        "hit_rate": 0.4552,
-        "profit_units": -21.7632,
-        "roi": -0.1501,
+        "hit_rate": 0.4459,
+        "profit_units": -24.7632,
+        "roi": -0.1673,
         "probability_calibration": {
-          "rows": 145,
-          "brier": 0.24896,
+          "rows": 148,
+          "brier": 0.24976,
           "bins": [
             {
               "range": "0.50-0.55",
-              "n": 55,
-              "avg_predicted": 0.5233,
-              "actual_hit_rate": 0.4545
+              "n": 56,
+              "avg_predicted": 0.5238,
+              "actual_hit_rate": 0.4464
             },
             {
               "range": "0.55-0.60",
-              "n": 33,
-              "avg_predicted": 0.569,
-              "actual_hit_rate": 0.6061
+              "n": 34,
+              "avg_predicted": 0.5691,
+              "actual_hit_rate": 0.5882
             },
             {
               "range": "0.60-0.65",
@@ -258,17 +258,17 @@
         }
       },
       "PTS": {
-        "bets": 108,
-        "resolved": 108,
+        "bets": 110,
+        "resolved": 110,
         "wins": 45,
-        "losses": 63,
+        "losses": 65,
         "pushes": 0,
-        "hit_rate": 0.4167,
-        "profit_units": -23.8441,
-        "roi": -0.2208,
+        "hit_rate": 0.4091,
+        "profit_units": -25.8441,
+        "roi": -0.2349,
         "probability_calibration": {
-          "rows": 108,
-          "brier": 0.24956,
+          "rows": 110,
+          "brier": 0.2494,
           "bins": [
             {
               "range": "0.50-0.55",
@@ -280,23 +280,23 @@
         }
       },
       "REB": {
-        "bets": 97,
-        "resolved": 97,
-        "wins": 51,
-        "losses": 46,
+        "bets": 102,
+        "resolved": 102,
+        "wins": 52,
+        "losses": 50,
         "pushes": 0,
-        "hit_rate": 0.5258,
-        "profit_units": -2.2993,
-        "roi": -0.0237,
+        "hit_rate": 0.5098,
+        "profit_units": -5.4221,
+        "roi": -0.0532,
         "probability_calibration": {
-          "rows": 97,
-          "brier": 0.24724,
+          "rows": 102,
+          "brier": 0.24618,
           "bins": [
             {
               "range": "0.50-0.55",
-              "n": 47,
-              "avg_predicted": 0.5228,
-              "actual_hit_rate": 0.5532
+              "n": 48,
+              "avg_predicted": 0.5225,
+              "actual_hit_rate": 0.5625
             },
             {
               "range": "0.55-0.60",
@@ -314,17 +314,17 @@
         }
       },
       "THREES": {
-        "bets": 85,
-        "resolved": 85,
+        "bets": 87,
+        "resolved": 87,
         "wins": 49,
-        "losses": 36,
+        "losses": 38,
         "pushes": 0,
-        "hit_rate": 0.5765,
-        "profit_units": 24.9168,
-        "roi": 0.2931,
+        "hit_rate": 0.5632,
+        "profit_units": 22.9168,
+        "roi": 0.2634,
         "probability_calibration": {
-          "rows": 85,
-          "brier": 0.24842,
+          "rows": 87,
+          "brier": 0.24547,
           "bins": [
             {
               "range": "0.50-0.55",
