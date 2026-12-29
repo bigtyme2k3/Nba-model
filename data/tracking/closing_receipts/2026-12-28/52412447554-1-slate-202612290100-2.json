@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-28",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-29T00:42:01.002325+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Cleveland Cavaliers @ Boston Celtics",
+      "schedule_event_id": "401910208",
+      "schedule_commence_time": "2026-12-29T01:00:00+00:00",
+      "provider_event_id": "c8af0d9a043ca46ba977a5446546b950",
+      "provider_commence_time": "2026-12-29T01:10:00Z",
+      "safe_cutoff": "2026-12-29T01:00:00+00:00",
+      "claim_token": "e2f74b8745524270941c2b0377acf919",
+      "captured_at_utc": "2026-12-29T00:42:03.306182+00:00",
+      "schedule_verified_at_utc": "2026-12-29T00:42:03.392312+00:00",
+      "status": "CAPTURED",
+      "rows": 1068,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 83
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "13947",
+  "api_requests_remaining": "6053",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-29T00:42:03.399647+00:00",
+  "rows": 1068,
+  "candidate_games": 1,
+  "captured_games": 1
+}
