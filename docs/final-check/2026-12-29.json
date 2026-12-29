@@ -1,0 +1,609 @@
+{
+  "date": "2026-12-29",
+  "games": [
+    {
+      "event_id": "401910211",
+      "tip": "2026-12-30T00:00Z",
+      "teams": {
+        "home": {
+          "id": "1",
+          "code": "ATL",
+          "name": "Atlanta Hawks",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Nickeil Alexander-Walker",
+                "player_id": "1629638",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Dyson Daniels",
+                "player_id": "1630700",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Kingston Flemings",
+                "player_id": "1643412",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Luguentz Dort",
+                "player_id": "1629652",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Onyeka Okongwu",
+                "player_id": "1630168",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Nickeil Alexander-Walker",
+              "nba_player_id": "1629638",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Dyson Daniels",
+              "nba_player_id": "1630700",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Kingston Flemings",
+              "nba_player_id": "1643412",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Luguentz Dort",
+              "nba_player_id": "1629652",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Onyeka Okongwu",
+              "nba_player_id": "1630168",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "4",
+          "code": "CHI",
+          "name": "Chicago Bulls",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Norman Powell",
+                "player_id": "1626181",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Matas Buzelis",
+                "player_id": "1641824",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Josh Giddey",
+                "player_id": "1630581",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Isaac Okoro",
+                "player_id": "1630171",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Nic Claxton",
+                "player_id": "1629651",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Norman Powell",
+              "nba_player_id": "1626181",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Matas Buzelis",
+              "nba_player_id": "1641824",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Josh Giddey",
+              "nba_player_id": "1630581",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Isaac Okoro",
+              "nba_player_id": "1630171",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Nic Claxton",
+              "nba_player_id": "1629651",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-29T23:47:00.631882+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-29T22:52:03.481250+00:00",
+      "warnings": [
+        "ATL injury coverage unverified",
+        "CHI injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
+    },
+    {
+      "event_id": "401910212",
+      "tip": "2026-12-30T00:00Z",
+      "teams": {
+        "home": {
+          "id": "30",
+          "code": "CHA",
+          "name": "Charlotte Hornets",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Brandon Miller",
+                "player_id": "1641706",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Grayson Allen",
+                "player_id": "1628960",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Dennis Schröder",
+                "player_id": "203471",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Naz Reid",
+                "player_id": "1629675",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Moussa Diabaté",
+                "player_id": "1631217",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Brandon Miller",
+              "nba_player_id": "1641706",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Grayson Allen",
+              "nba_player_id": "1628960",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Dennis Schröder",
+              "nba_player_id": "203471",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Naz Reid",
+              "nba_player_id": "1629675",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Moussa Diabaté",
+              "nba_player_id": "1631217",
+              "reported_status": null,
+              "baseline_status": "OUT",
+              "advisory_status": "UNRESOLVED_OUT_CONFLICT",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "19",
+          "code": "ORL",
+          "name": "Orlando Magic",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Desmond Bane",
+                "player_id": "1630217",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Tristan da Silva",
+                "player_id": "1641783",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jalen Suggs",
+                "player_id": "1630591",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Wendell Carter Jr.",
+                "player_id": "1628976",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Nikola Vučević",
+                "player_id": "202696",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Desmond Bane",
+              "nba_player_id": "1630217",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Tristan da Silva",
+              "nba_player_id": "1641783",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jalen Suggs",
+              "nba_player_id": "1630591",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Wendell Carter Jr.",
+              "nba_player_id": "1628976",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Nikola Vučević",
+              "nba_player_id": "202696",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-29T23:47:00.631882+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-29T22:52:03.481250+00:00",
+      "warnings": [
+        "CHA injury coverage unverified",
+        "CHA confirmed starter reconciliation requires review",
+        "ORL injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
+    },
+    {
+      "event_id": "401910213",
+      "tip": "2026-12-30T00:00Z",
+      "teams": {
+        "home": {
+          "id": "11",
+          "code": "IND",
+          "name": "Indiana Pacers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Aaron Nesmith",
+                "player_id": "1630174",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Kelly Oubre Jr.",
+                "player_id": "1626162",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Andrew Nembhard",
+                "player_id": "1629614",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Pascal Siakam",
+                "player_id": "1627783",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Ivica Zubac",
+                "player_id": "1627826",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Aaron Nesmith",
+              "nba_player_id": "1630174",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Kelly Oubre Jr.",
+              "nba_player_id": "1626162",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Andrew Nembhard",
+              "nba_player_id": "1629614",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Pascal Siakam",
+              "nba_player_id": "1627783",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Ivica Zubac",
+              "nba_player_id": "1627826",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "12",
+          "code": "LAC",
+          "name": "LA Clippers",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Kobe Sanders",
+                "player_id": "1642920",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Brandon Ingram",
+                "player_id": "1627742",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Keaton Wagler",
+                "player_id": "1643413",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Aaron Gordon",
+                "player_id": "203932",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Brook Lopez",
+                "player_id": "201572",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Kobe Sanders",
+              "nba_player_id": "1642920",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Brandon Ingram",
+              "nba_player_id": "1627742",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Keaton Wagler",
+              "nba_player_id": "1643413",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Aaron Gordon",
+              "nba_player_id": "203932",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Brook Lopez",
+              "nba_player_id": "201572",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-29T23:47:00.631882+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-29T22:52:03.481250+00:00",
+      "warnings": [
+        "IND injury coverage unverified",
+        "LAC injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
+    }
+  ]
+}
