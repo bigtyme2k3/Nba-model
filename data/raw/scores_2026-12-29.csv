@@ -1,0 +1,10 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-29,401910211,STATUS_SCHEDULED,False,False,Atlanta Hawks,Chicago Bulls,0,0,0,0,,,,,,,,,ATL -5.5,233.5,State Farm Arena,0,2026-12-29T14:19:43.755692
+2026-12-29,401910212,STATUS_SCHEDULED,False,False,Charlotte Hornets,Orlando Magic,0,0,0,0,,,,,,,,,CHA -1.5,204.5,Spectrum Center,0,2026-12-29T14:19:43.755707
+2026-12-29,401910213,STATUS_SCHEDULED,False,False,Indiana Pacers,LA Clippers,0,0,0,0,,,,,,,,,IND -7.5,224.5,Gainbridge Fieldhouse,0,2026-12-29T14:19:43.755716
+2026-12-29,401910214,STATUS_SCHEDULED,False,False,Dallas Mavericks,Miami Heat,0,0,0,0,,,,,,,,,MIA -1.5,233.5,American Airlines Center,0,2026-12-29T14:19:43.755723
+2026-12-29,401910215,STATUS_SCHEDULED,False,False,Memphis Grizzlies,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -4.5,217.5,FedExForum,0,2026-12-29T14:19:43.755730
+2026-12-29,401910216,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Milwaukee Bucks,0,0,0,0,,,,,,,,,OKC -12.5,225.5,Paycom Center,0,2026-12-29T14:19:43.755737
+2026-12-29,401910217,STATUS_SCHEDULED,False,False,Portland Trail Blazers,Brooklyn Nets,0,0,0,0,,,,,,,,,POR -8.5,221.5,Moda Center,0,2026-12-29T14:19:43.755744
+2026-12-29,401910218,STATUS_SCHEDULED,False,False,Sacramento Kings,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHI -9.5,228.5,Golden 1 Center,0,2026-12-29T14:19:43.755758
+2026-12-29,401910219,STATUS_SCHEDULED,False,False,Los Angeles Lakers,Houston Rockets,0,0,0,0,,,,,,,,,HOU -3.5,226.5,crypto.com Arena,0,2026-12-29T14:19:43.755766
