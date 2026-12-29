@@ -188,10 +188,10 @@
           ]
         }
       },
-      "checked_at_utc": "2026-12-29T23:47:00.631882+00:00",
-      "minutes_to_tip": 12.99,
+      "checked_at_utc": "2026-12-29T23:47:01.054450+00:00",
+      "minutes_to_tip": 12.98,
       "target_window": true,
-      "baseline_checked_at_utc": "2026-12-29T22:52:03.481250+00:00",
+      "baseline_checked_at_utc": "2026-12-29T23:12:30.730133+00:00",
       "warnings": [
         "ATL injury coverage unverified",
         "CHI injury coverage unverified"
@@ -281,8 +281,8 @@
               "name": "Naz Reid",
               "nba_player_id": "1629675",
               "reported_status": null,
-              "baseline_status": "QUESTIONABLE",
-              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
               "source": "NBA_CONFIRMED_STARTING_FIVE",
               "model_override": false
             },
@@ -290,8 +290,8 @@
               "name": "Moussa Diabaté",
               "nba_player_id": "1631217",
               "reported_status": null,
-              "baseline_status": "OUT",
-              "advisory_status": "UNRESOLVED_OUT_CONFLICT",
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
               "source": "NBA_CONFIRMED_STARTING_FIVE",
               "model_override": false
             }
@@ -389,13 +389,12 @@
           ]
         }
       },
-      "checked_at_utc": "2026-12-29T23:47:00.631882+00:00",
-      "minutes_to_tip": 12.99,
+      "checked_at_utc": "2026-12-29T23:47:01.054450+00:00",
+      "minutes_to_tip": 12.98,
       "target_window": true,
-      "baseline_checked_at_utc": "2026-12-29T22:52:03.481250+00:00",
+      "baseline_checked_at_utc": "2026-12-29T23:12:30.730133+00:00",
       "warnings": [
         "CHA injury coverage unverified",
-        "CHA confirmed starter reconciliation requires review",
         "ORL injury coverage unverified"
       ],
       "status": "REVIEW_REQUIRED",
@@ -591,10 +590,10 @@
           ]
         }
       },
-      "checked_at_utc": "2026-12-29T23:47:00.631882+00:00",
-      "minutes_to_tip": 12.99,
+      "checked_at_utc": "2026-12-29T23:47:01.054450+00:00",
+      "minutes_to_tip": 12.98,
       "target_window": true,
-      "baseline_checked_at_utc": "2026-12-29T22:52:03.481250+00:00",
+      "baseline_checked_at_utc": "2026-12-29T23:12:30.730133+00:00",
       "warnings": [
         "IND injury coverage unverified",
         "LAC injury coverage unverified"
