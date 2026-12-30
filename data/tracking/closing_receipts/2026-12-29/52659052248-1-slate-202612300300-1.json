@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-29",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-30T02:42:01.092055+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Brooklyn Nets @ Portland Trail Blazers",
+      "schedule_event_id": "401910217",
+      "schedule_commence_time": "2026-12-30T03:00:00+00:00",
+      "provider_event_id": "aac71b496263ce2637259cbac589d7bd",
+      "provider_commence_time": "2026-12-30T03:10:00Z",
+      "safe_cutoff": "2026-12-30T03:00:00+00:00",
+      "claim_token": "198daec01fdf42fc9919f2658f7ed4ee",
+      "captured_at_utc": "2026-12-30T02:42:03.953528+00:00",
+      "schedule_verified_at_utc": "2026-12-30T02:42:04.075861+00:00",
+      "status": "CAPTURED",
+      "rows": 962,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 74
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Philadelphia 76ers @ Sacramento Kings",
+      "schedule_event_id": "401910218",
+      "schedule_commence_time": "2026-12-30T03:00:00+00:00",
+      "provider_event_id": "c8bd3a929fd86a39fe412323fdc811af",
+      "provider_commence_time": "2026-12-30T03:10:00Z",
+      "safe_cutoff": "2026-12-30T03:00:00+00:00",
+      "claim_token": "198daec01fdf42fc9919f2658f7ed4ee",
+      "captured_at_utc": "2026-12-30T02:42:06.142201+00:00",
+      "schedule_verified_at_utc": "2026-12-30T02:42:06.221445+00:00",
+      "status": "CAPTURED",
+      "rows": 838,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 90
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "14642",
+  "api_requests_remaining": "5358",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-30T02:42:06.228524+00:00",
+  "rows": 1800,
+  "candidate_games": 2,
+  "captured_games": 2
+}
