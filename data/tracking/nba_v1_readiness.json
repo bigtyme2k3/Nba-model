@@ -1,7 +1,7 @@
 {
   "version": "NBA_V1.0",
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
-  "generated_at_utc": "2026-12-30T02:42:15.069805Z",
+  "generated_at_utc": "2026-12-30T03:12:12.161715Z",
   "data_model_healthy": true,
   "ready_for_forward_testing": true,
   "production_ready": false,
@@ -96,12 +96,12 @@
     "prop_bets": 485,
     "roi": -0.0587,
     "brier": 0.24797,
-    "clv_matched": 45,
+    "clv_matched": 46,
     "clv_capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
-    "historical_clv_matched_including_legacy": 59,
-    "beat_close_rate": 0.5111,
-    "avg_line_clv": -0.0222,
-    "avg_same_line_price_clv_probability": -0.00213,
+    "historical_clv_matched_including_legacy": 60,
+    "beat_close_rate": 0.5,
+    "avg_line_clv": -0.0217,
+    "avg_same_line_price_clv_probability": -0.00207,
     "by_sportsbook": {
       "draftkings": {
         "bets": 356,
@@ -362,14 +362,14 @@
       },
       "fanatics": {
         "entries": 26,
-        "matched_closes": 5,
-        "match_rate": 0.1923,
+        "matched_closes": 6,
+        "match_rate": 0.2308,
         "avg_line_clv": 0.0,
         "positive_line_clv_rate": 0.0,
-        "same_line_price_rows": 5,
-        "avg_same_line_price_clv_probability": -0.01671,
-        "beat_close_rows": 5,
-        "beat_close_rate": 0.4
+        "same_line_price_rows": 6,
+        "avg_same_line_price_clv_probability": -0.01393,
+        "beat_close_rows": 6,
+        "beat_close_rate": 0.3333
       },
       "fanduel": {
         "entries": 117,
@@ -430,14 +430,14 @@
       },
       "THREES": {
         "entries": 96,
-        "matched_closes": 8,
-        "match_rate": 0.0833,
-        "avg_line_clv": -0.125,
+        "matched_closes": 9,
+        "match_rate": 0.0938,
+        "avg_line_clv": -0.1111,
         "positive_line_clv_rate": 0.0,
-        "same_line_price_rows": 7,
-        "avg_same_line_price_clv_probability": -0.01074,
-        "beat_close_rows": 8,
-        "beat_close_rate": 0.375
+        "same_line_price_rows": 8,
+        "avg_same_line_price_clv_probability": -0.0094,
+        "beat_close_rows": 9,
+        "beat_close_rate": 0.3333
       }
     },
     "evidence_checks": {
