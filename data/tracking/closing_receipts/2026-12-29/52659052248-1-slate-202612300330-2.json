@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-29",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-30T03:12:00.930884+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Houston Rockets @ Los Angeles Lakers",
+      "schedule_event_id": "401910219",
+      "schedule_commence_time": "2026-12-30T03:30:00+00:00",
+      "provider_event_id": "d71e6cdb6fb61191229763c7fbf314cb",
+      "provider_commence_time": "2026-12-30T03:40:00Z",
+      "safe_cutoff": "2026-12-30T03:30:00+00:00",
+      "claim_token": "198daec01fdf42fc9919f2658f7ed4ee",
+      "captured_at_utc": "2026-12-30T03:12:04.251053+00:00",
+      "schedule_verified_at_utc": "2026-12-30T03:12:04.499147+00:00",
+      "status": "CAPTURED",
+      "rows": 854,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 71
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "14647",
+  "api_requests_remaining": "5353",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-30T03:12:04.505937+00:00",
+  "rows": 854,
+  "candidate_games": 1,
+  "captured_games": 1
+}

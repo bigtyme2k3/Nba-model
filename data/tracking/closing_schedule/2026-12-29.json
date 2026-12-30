@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "generated_at_utc": "2026-12-30T02:42:01.092055+00:00",
+  "generated_at_utc": "2026-12-30T03:12:00.930884+00:00",
   "games": [
     {
       "event_id": "401910211",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -162.018,
+      "minutes_to_tip": -192.016,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -162.018,
+      "minutes_to_tip": -192.016,
       "eligible": false
     },
     {
@@ -35,7 +35,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -162.018,
+      "minutes_to_tip": -192.016,
       "eligible": false
     },
     {
@@ -47,7 +47,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.018,
+      "minutes_to_tip": -132.016,
       "eligible": false
     },
     {
@@ -59,7 +59,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.018,
+      "minutes_to_tip": -132.016,
       "eligible": false
     },
     {
@@ -71,7 +71,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -102.018,
+      "minutes_to_tip": -132.016,
       "eligible": false
     },
     {
@@ -83,8 +83,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 17.982,
-      "eligible": true
+      "minutes_to_tip": -12.016,
+      "eligible": false
     },
     {
       "event_id": "401910218",
@@ -92,11 +92,11 @@
       "home_team": "Sacramento Kings",
       "away_team": "Philadelphia 76ers",
       "game": "Philadelphia 76ers @ Sacramento Kings",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.982,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -12.016,
+      "eligible": false
     },
     {
       "event_id": "401910219",
@@ -107,8 +107,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 47.982,
-      "eligible": false
+      "minutes_to_tip": 17.984,
+      "eligible": true
     }
   ]
 }
