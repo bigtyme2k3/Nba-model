@@ -23,6 +23,14 @@ def log_fixture():
     return pd.DataFrame(rows)
 
 
+def append_fixture(logs, source, **updates):
+    # Construct independent records instead of concatenating datetime blocks
+    # (pandas 2.1 can create a malformed block after DataFrame.assign).
+    return pd.DataFrame.from_records(
+        logs.to_dict("records") + [dict(row, **updates) for row in source.to_dict("records")]
+    )
+
+
 class RotationStudyTests(unittest.TestCase):
     def test_pair_shrink_and_cutoff(self):
         logs=log_fixture()
@@ -31,8 +39,8 @@ class RotationStudyTests(unittest.TestCase):
         self.assertEqual((p['with_n'],p['without_n']),(8,4))
         self.assertAlmostEqual(p['raw_lift'],10)
         self.assertAlmostEqual(p['lift'],40/9)
-        future=logs.iloc[:9].assign(game_date=pd.Timestamp(DAY),actual_minutes=45,game_id=99)
-        self.assertEqual(p,RotationHistory(pd.concat([logs,future]),DAY).pair(TEAM,'1','2'))
+        future=append_fixture(logs,logs.iloc[:9],game_date=pd.Timestamp(DAY),actual_minutes=45,game_id=99)
+        self.assertEqual(p,RotationHistory(future,DAY).pair(TEAM,'1','2'))
 
     def test_incomplete_game_not_absence(self):
         logs=log_fixture()
@@ -43,8 +51,8 @@ class RotationStudyTests(unittest.TestCase):
 
     def test_trade_resets_same_team_history(self):
         logs=log_fixture()
-        trade=logs.iloc[:1].assign(team='Miami Heat',game_date=pd.Timestamp('2026-12-08'),game_id=98)
-        h=RotationHistory(pd.concat([logs,trade]),DAY)
+        trade=append_fixture(logs,logs.iloc[:1],team='Miami Heat',game_date=pd.Timestamp('2026-12-08'),game_id=98)
+        h=RotationHistory(trade,DAY)
         self.assertIsNone(h.pair(TEAM,'1','2'))
 
     def test_hard_caps_and_order_independence(self):
@@ -69,8 +77,8 @@ class RotationStudyTests(unittest.TestCase):
 
     def test_no_budget_for_long_absence(self):
         logs=log_fixture()
-        absent=logs[logs.game_id==4].assign(game_date=pd.Timestamp('2026-12-13'),game_id=12)
-        h=RotationHistory(pd.concat([logs,absent]),DAY)  # valid previous game, donor sat
+        absent=append_fixture(logs,logs[logs.game_id==4],game_date=pd.Timestamp('2026-12-13'),game_id=12)
+        h=RotationHistory(absent,DAY)  # valid previous game, donor sat
         identities={f'p{i}':(str(i),TEAM,25) for i in range(1,10)}
         state=team_state(TEAM,identities,h,{'p1':'OUT'})[2]
         self.assertEqual(state['status'],'NO_NEW_OUT_DONOR')
@@ -109,8 +117,8 @@ class RotationStudyTests(unittest.TestCase):
 
     def test_duplicate_profile_aliases_and_snapshot_precision(self):
         logs=log_fixture()
-        alias=logs.iloc[:1].assign(key="alias")
-        h=RotationHistory(pd.concat([logs,alias.assign(game_id=99,game_date=pd.Timestamp("2026-12-13"))]),DAY)
+        alias=append_fixture(logs,logs.iloc[:1],key="alias",game_id=99,game_date=pd.Timestamp("2026-12-13"))
+        h=RotationHistory(alias,DAY)
         profiles=pd.DataFrame([dict(key=k,player_id="1",team=TEAM,projected_minutes=30) for k in ("p1","alias")])
         self.assertEqual(identities_for(profiles,h),{})
         t=datetime(2026,12,30,20,tzinfo=timezone.utc)
