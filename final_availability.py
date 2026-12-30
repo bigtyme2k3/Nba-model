@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 from active_slate_date import resolve_target_date, in_season
 
@@ -97,13 +98,29 @@ def injury_row(item):
             "status": severity(item.get("status") or item.get("type"))}
 
 
-def injury_group(items, source):
-    rows = [injury_row(item) for item in items]
+def item_team_ids(item):
+    """Only explicit team IDs are meaningful; never infer identity from URL/name."""
+    if not isinstance(item, dict):
+        return set()
+    athlete = item.get("athlete")
+    values = [item.get("team")]
+    if isinstance(athlete, dict):
+        values.append(athlete.get("team"))
+    return {str(t["id"]) for t in values if isinstance(t, dict) and t.get("id")}
+
+
+def injury_group(items, source, team_id=None):
+    rows = [injury_row(item) if not (team_id and item_team_ids(item) - {team_id})
+            else None for item in items]
     named = [r for r in rows if r is not None]
     names = [norm(r["name"]) for r in named]
-    valid = (len(named) == len(items) and all(r["status"] != "UNKNOWN" for r in named)
-             and len(names) == len(set(names)))
-    return {"verified": valid, "rows": named, "source": source}
+    ids = [r["player_id"] for r in named if r["player_id"]]
+    valid = (bool(named) and len(named) == len(items)
+             and all(r["status"] != "UNKNOWN" for r in named)
+             and len(names) == len(set(names)) and len(ids) == len(set(ids)))
+    quality = "POSITIVE" if valid else "EMPTY" if not items else "INVALID_OR_CONFLICTING_ROWS"
+    return {"verified": valid, "rows": named, "source": source, "quality": quality,
+            "input_rows": len(items), "rejected_rows": len(items) - len(named)}
 
 
 def injury_groups(payload):
@@ -117,12 +134,22 @@ def injury_groups(payload):
         team = group.get("team") or {}
         team_id = str(team.get("id") or "") if isinstance(team, dict) else ""
         items = group.get("injuries")
-        if not team_id or not isinstance(items, list):
+        if not team_id:
             continue
-        parsed = injury_group(items, "ESPN_LEAGUE_TEAM_GROUP")
+        if not isinstance(items, list):
+            # An identified flat injury item is not an explicit team report.
+            if injury_row(group):
+                continue
+            parsed = {"verified": False, "rows": [], "source": "ESPN_LEAGUE_TEAM_GROUP",
+                      "quality": "MALFORMED_GROUP", "input_rows": 0, "rejected_rows": 0}
+        else:
+            parsed = injury_group(items, "ESPN_LEAGUE_TEAM_GROUP", team_id)
         if team_id in groups:
             groups[team_id]["verified"] = False
+            groups[team_id]["quality"] = "DUPLICATE_GROUP"
             groups[team_id]["rows"].extend(parsed["rows"])
+            groups[team_id]["input_rows"] += parsed["input_rows"]
+            groups[team_id]["rejected_rows"] += parsed["rejected_rows"]
         else:
             groups[team_id] = parsed
     return groups
@@ -144,41 +171,65 @@ def unassigned_injury_rows(payload):
         for item in items if isinstance(items, list) else [group]:
             row = injury_row(item)
             if row:
+                explicit_ids = item_team_ids(item)
+                if explicit_ids:
+                    row["observed_team_ids"] = sorted(explicit_ids)
                 rows.append(row)
     return rows
 
 
-def team_injury_group(payload, team_id):
-    """Scoped fallback: require positive, explicitly team-identified evidence.
-
-    ESPN team endpoints can return empty lists even when the league has
-    injuries. Never infer a clean roster from an empty fallback response.
-    """
-    if not isinstance(payload, dict):
-        return None
+def classify_team_payload(payload, team_id):
+    """Classify a team response, without inferring completeness from HTTP success."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("injuries"), list):
+        return None, "MALFORMED_RESPONSE"
     outer_team = payload.get("team")
-    if outer_team is not None and (not isinstance(outer_team, dict)
-                                   or str(outer_team.get("id") or "") not in {"", team_id}):
-        return None
+    if outer_team is not None and not isinstance(outer_team, dict):
+        return None, "MALFORMED_RESPONSE"
+    outer_id = str((outer_team or {}).get("id") or "")
+    if outer_id and outer_id != team_id:
+        return None, "TEAM_ID_MISMATCH"
+    items = payload["injuries"]
     groups = injury_groups(payload)
     if groups:
-        if set(groups) != {team_id} or not groups[team_id]["rows"]:
-            return None
-        return {**groups[team_id], "source": "ESPN_TEAM_ENDPOINT_GROUP"}
-    team = payload.get("team") or {}
-    items = payload.get("injuries")
-    if (not isinstance(team, dict) or str(team.get("id") or "") != team_id
-            or not isinstance(items, list) or not items):
-        return None
-    result = injury_group(items, "ESPN_TEAM_ENDPOINT")
-    return result if result["rows"] else None
+        if set(groups) != {team_id}:
+            return None, "TEAM_ID_MISMATCH"
+        # Do not silently discard flat rows or additional ambiguous groups.
+        if len(items) != 1 or not isinstance(items[0], dict) or not isinstance(items[0].get("injuries"), list):
+            return None, "AMBIGUOUS_GROUP_SHAPE"
+        result = {**groups[team_id], "source": "ESPN_TEAM_ENDPOINT_GROUP"}
+    else:
+        if outer_id != team_id:
+            return None, "MISSING_TEAM_ID"
+        result = injury_group(items, "ESPN_TEAM_ENDPOINT", team_id)
+    return (result if result["rows"] else None), result["quality"]
+
+
+def team_injury_group(payload, team_id):
+    return classify_team_payload(payload, team_id)[0]
+
+
+def fetch_team_injury_attempt(team_id):
+    """Record receipt and typed failure, never claim freshness of the upstream report."""
+    try:
+        payload = get_json(ESPN + "/teams/" + team_id + "/injuries")
+        received = utcnow().isoformat()
+        group, result = classify_team_payload(payload, team_id)
+        return group, {"result": result, "received_at_utc": received,
+                       "named_rows": len(group["rows"]) if group else 0}
+    except HTTPError as exc:
+        return None, {"result": "HTTP_ERROR", "http_status": exc.code,
+                      "received_at_utc": utcnow().isoformat(), "named_rows": 0}
+    except OSError:
+        return None, {"result": "TRANSPORT_ERROR", "received_at_utc": utcnow().isoformat(),
+                      "named_rows": 0}
+    except (ValueError, TypeError, KeyError):
+        return None, {"result": "DECODE_OR_SCHEMA_ERROR", "received_at_utc": utcnow().isoformat(),
+                      "named_rows": 0}
 
 
 def fetch_team_injuries(team_id):
-    try:
-        return team_injury_group(get_json(ESPN + "/teams/" + team_id + "/injuries"), team_id)
-    except (OSError, ValueError, TypeError, KeyError):
-        return None
+    """Compatibility helper for callers interested only in the parsed group."""
+    return fetch_team_injury_attempt(team_id)[0]
 
 
 def roster_name_index(feed, games):
@@ -235,47 +286,79 @@ def roster_name_index(feed, games):
 
 
 def collect_injury_evidence(payload, feed, games):
-    """Recover explicit team reports first, and retain lower-confidence matches separately."""
+    """Recover positive scoped rows, keeping a diagnostic for each eligible team."""
     groups = injury_groups(payload)
     team_ids = {t["id"] for g in games for t in g["teams"].values()}
-    missing = sorted(team_ids - set(groups))
-    # Limit fallback to the currently eligible games (not every league team).
-    # Parallel bounded requests; capture() still rechecks the exact tip/window.
+    diagnostics = {tid: {"league_result": groups.get(tid, {}).get("quality", "MISSING_GROUP"),
+                         "fallback": None} for tid in sorted(team_ids)}
+    # Empty is unknown. Try recovery for missing/empty groups only; never silently
+    # replace an explicit malformed or contradictory group with a different report.
+    missing = [tid for tid in sorted(team_ids) if tid not in groups or groups[tid]["quality"] == "EMPTY"]
     if missing:
         with ThreadPoolExecutor(max_workers=min(4, len(missing))) as pool:
-            for team_id, result in zip(missing, pool.map(fetch_team_injuries, missing)):
+            for tid, (result, attempt) in zip(missing, pool.map(fetch_team_injury_attempt, missing)):
+                diagnostics[tid]["fallback"] = attempt
                 if result is not None:
-                    groups[team_id] = result
+                    groups[tid] = result
     unassigned = unassigned_injury_rows(payload)
     roster = roster_name_index(feed, games)
     counts = {}
+    id_counts = {}
     for r in unassigned:
         key = norm(r["name"])
         counts[key] = counts.get(key, 0) + 1
+        if r["player_id"]:
+            id_counts[r["player_id"]] = id_counts.get(r["player_id"], 0) + 1
     unresolved = []
     matched = 0
     for r in unassigned:
         key = norm(r["name"])
-        if counts[key] != 1 or key not in roster or r["status"] == "UNKNOWN":
+        scoped_conflict = (key in roster and bool(set(r.get("observed_team_ids", [])) - {roster[key][0]}))
+        if (counts[key] != 1 or key not in roster or r["status"] == "UNKNOWN" or scoped_conflict
+                or id_counts.get(r["player_id"], 0) > 1):
             unresolved.append(r)
+            # If a conflicting unscoped row's name already occurs in an explicit
+            # team report, do not leave that report certified merely because the
+            # row could not be uniquely assigned. This is a downgrade, not a join.
+            for tid in team_ids:
+                group = groups.get(tid)
+                if group and any(norm(x["name"]) == key for x in group["rows"]):
+                    group["verified"] = False
+                    group["quality"] = "UNRESOLVED_NAME_CONFLICT"
+            if key in roster and not scoped_conflict:
+                tid, nba_id = roster[key]
+                group = groups.setdefault(tid, {"verified": False, "rows": [],
+                    "source": "ESPN_LEAGUE_ROSTER_NAME_MATCH", "quality": "ADVISORY_ONLY"})
+                group["verified"] = False
+                group["quality"] = "UNRESOLVED_NAME_CONFLICT"
+                # Preserve the contradiction for starter reconciliation; never clear.
+                group["rows"].append({**r, "identity_basis": "NBA_ROSTER_NAME_MATCH_UNVERIFIED",
+                                      "nba_player_id": nba_id})
             continue
         team_id, nba_id = roster[key]
         group = groups.setdefault(team_id, {"verified": False, "rows": [],
-                                            "source": "ESPN_LEAGUE_ROSTER_NAME_MATCH"})
+                                            "source": "ESPN_LEAGUE_ROSTER_NAME_MATCH", "quality": "ADVISORY_ONLY"})
         existing = [x for x in group["rows"] if norm(x["name"]) == key]
-        if len(existing) == 1 and existing[0]["status"] == r["status"]:
+        if (len(existing) == 1 and existing[0]["status"] == r["status"]
+                and (not existing[0]["player_id"] or not r["player_id"]
+                     or existing[0]["player_id"] == r["player_id"])):
             matched += 1
             continue
-        # A new or conflicting name-only report cannot certify this team.
         group["verified"] = False
+        group["quality"] = "ADVISORY_ONLY" if not existing else "UNRESOLVED_NAME_CONFLICT"
         group["rows"].append({**r, "identity_basis": "NBA_ROSTER_NAME_MATCH_UNVERIFIED",
                               "nba_player_id": nba_id})
         matched += 1
-    summary = {"explicit_team_reports": sum(g["verified"] for tid, g in groups.items()
-                                           if tid in team_ids),
+    for tid, diagnostic in diagnostics.items():
+        group = groups.get(tid, {})
+        diagnostic.update({"final_result": group.get("quality", "NO_REPORT"),
+                           "reported": bool(group.get("verified")), "source": group.get("source"),
+                           "named_rows": len(group.get("rows", []))})
+    summary = {"schema_version": 2,
+               "explicit_team_reports": sum(g["verified"] for tid, g in groups.items() if tid in team_ids),
                "eligible_teams": len(team_ids), "unassigned_league_rows": len(unassigned),
                "advisory_roster_matches": matched, "unresolved_rows": len(unresolved),
-               "fallback_teams_checked": len(missing)}
+               "fallback_teams_checked": len(missing), "teams": diagnostics}
     return groups, summary, unresolved
 
 
@@ -330,7 +413,7 @@ def read_baseline(target, raw=Path("data/raw")):
         return {}, None
 
 
-def reconcile_starters(starters, injuries, baseline, team):
+def reconcile_starters(starters, injuries, baseline, team, group_verified=False):
     """Confirmed lineup is positive evidence, never an automatic model override.
 
     OUT conflicts and duplicate names remain unresolved. ESPN league rows can have
@@ -344,8 +427,8 @@ def reconcile_starters(starters, injuries, baseline, team):
         name = norm(p["name"])
         matches = [r for r in injuries if norm(r["name"]) == name]
         reported = matches[0]["status"] if len(matches) == 1 else None
-        if (reported == "AVAILABLE" and
-                matches[0].get("identity_basis") == "NBA_ROSTER_NAME_MATCH_UNVERIFIED"):
+        if (reported == "AVAILABLE" and (not group_verified or
+                matches[0].get("identity_basis") == "NBA_ROSTER_NAME_MATCH_UNVERIFIED")):
             reported = None  # never clear an earlier OUT from a name-only report
         before = baseline.get((norm(team["name"]), name))
         keys = [k for k in baseline if k[1] == name]
@@ -387,13 +470,13 @@ def audit_game(game, groups, lineup, baseline, baseline_time, checked):
                 if name not in current:
                     changes.append({"name": name, "before": old, "now": "NOT_LISTED_UNVERIFIED"})
         starters = lineup[side]
-        conflicts = [p["name"] for p in starters["players"]
-                     if current.get(norm(p["name"]), {}).get("status") in BLOCKING]
+        conflicts = [p["name"] for p in starters["players"] if any(
+            norm(r["name"]) == norm(p["name"]) and r["status"] in BLOCKING for r in injuries)]
         teams[side] = {**team, "injury_status": "REPORTED" if group["verified"] else "UNVERIFIED",
                        "injuries": injuries, "injury_source": group.get("source"),
                        "changes": changes, "lineup": starters,
                        "starter_injury_conflicts": conflicts,
-                       "starter_reconciliation": reconcile_starters(starters, injuries, baseline, team)}
+                       "starter_reconciliation": reconcile_starters(starters, injuries, baseline, team, group["verified"])}
     warnings = []
     for t in teams.values():
         if t["injury_status"] != "REPORTED":
@@ -422,7 +505,8 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
         return None
     board_url = ESPN + "/scoreboard?dates=" + target.replace("-", "") + "&limit=30"
     board = get_json(board_url)
-    games = eligible_games(board, utcnow(), minimum, maximum)
+    started = utcnow()
+    games = eligible_games(board, started, minimum, maximum)
     if tip_filter is not None:
         wanted = stamp(tip_filter)
         if wanted.tzinfo is None:
@@ -436,6 +520,7 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
     except Exception as exc:
         injury_payload = {}
         errors["injuries"] = str(exc)
+    league_received = utcnow()
     try:
         feed = get_json(NBA.format(target.replace("-", "")))
         if not isinstance(feed.get("games"), list):
@@ -443,6 +528,7 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
     except Exception as exc:
         feed = {}
         errors["lineups"] = str(exc)
+    lineups_received = utcnow()
     groups, injury_summary, unresolved = collect_injury_evidence(injury_payload, feed, games)
     if not injury_summary["explicit_team_reports"] and "injuries" not in errors:
         errors["injuries"] = "No verified injury team reports; name-only matches are advisory"
@@ -451,6 +537,17 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
     # Never publish a completed check outside the configured capture window.
     final_board = get_json(board_url)
     checked = utcnow()
+    if not started <= league_received <= lineups_received <= checked:
+        return None
+    for diagnostic in injury_summary["teams"].values():
+        attempt = diagnostic.get("fallback")
+        if attempt:
+            try:
+                receipt = stamp(attempt["received_at_utc"])
+                if not lineups_received <= receipt <= checked:
+                    return None
+            except (KeyError, TypeError, ValueError):
+                return None
     initial = {(g["event_id"], stamp(g["tip"]), g["teams"]["home"]["id"],
                 g["teams"]["away"]["id"]) for g in games}
     final_games = eligible_games(final_board, checked, minimum, maximum)
@@ -467,6 +564,10 @@ def capture(target, minimum=5, maximum=20, tip_filter=None):
     if not rows:
         return None
     payload = {"date": target, "checked_at_utc": checked.isoformat(),
+               "source_receipts": {"initial_scoreboard_at_utc": started.isoformat(),
+                                   "league_attempt_completed_at_utc": league_received.isoformat(),
+                                   "lineups_attempt_completed_at_utc": lineups_received.isoformat(),
+                                   "final_scoreboard_at_utc": checked.isoformat()},
                "sources": {"injuries": ESPN + "/injuries",
                            "team_injuries": ESPN + "/teams/{team_id}/injuries",
                            "lineups": NBA.format(target.replace("-", ""))},
