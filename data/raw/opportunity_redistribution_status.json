@@ -1,35 +1,23 @@
 {
   "status": "READY",
   "target_date": "2026-12-29",
-  "generated_at_utc": "2026-12-29T23:12:47.413011+00:00",
+  "generated_at_utc": "2026-12-30T01:52:11.883365+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 111,
+  "injury_rows": 106,
   "slate_teams": [
-    "Atlanta Hawks",
     "Brooklyn Nets",
-    "Charlotte Hornets",
-    "Chicago Bulls",
-    "Dallas Mavericks",
     "Houston Rockets",
-    "Indiana Pacers",
-    "Los Angeles Clippers",
     "Los Angeles Lakers",
-    "Memphis Grizzlies",
-    "Miami Heat",
-    "Milwaukee Bucks",
-    "Oklahoma City Thunder",
-    "Orlando Magic",
     "Philadelphia 76ers",
     "Portland Trail Blazers",
-    "Sacramento Kings",
-    "San Antonio Spurs"
+    "Sacramento Kings"
   ],
-  "teams_affected": 6,
-  "absences_modeled": 7,
-  "recipient_rows": 58,
+  "teams_affected": 3,
+  "absences_modeled": 3,
+  "recipient_rows": 30,
   "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 105
+  "adjustment_rows": 40
 }
