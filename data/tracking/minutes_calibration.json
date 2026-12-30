@@ -1,7 +1,7 @@
 {
   "through_date": "2026-12-29",
   "lookback_calendar_days": 30,
-  "generated_at_utc": "2026-12-30T15:47:30.632212+00:00",
+  "generated_at_utc": "2026-12-30T18:28:13.730095+00:00",
   "policy": "DIAGNOSTIC_ONLY_NO_MODEL_CHANGES",
   "morning": {
     "overall": {
@@ -2256,14 +2256,14 @@
           "matched": 112,
           "dnp": 0,
           "missing": 0,
-          "mae": 4.2063,
+          "mae": 4.2062,
           "bias_projected_minus_actual": 1.4634,
           "rmse": 5.7004,
           "within_3": 0.4554,
           "within_5": 0.7054,
           "baseline_matched": 112,
           "baseline_mae": 4.0161,
-          "adjusted_mae_on_baseline_sample": 4.2063
+          "adjusted_mae_on_baseline_sample": 4.2062
         }
       }
     }
