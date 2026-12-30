@@ -1,0 +1,7 @@
+game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
+2026-12-30,401910220,STATUS_SCHEDULED,False,False,Detroit Pistons,New Orleans Pelicans,0,0,0,0,,,,,,,,,DET -9.5,219.5,Little Caesars Arena,0,2026-12-30T14:18:58.337325
+2026-12-30,401910221,STATUS_SCHEDULED,False,False,Toronto Raptors,Washington Wizards,0,0,0,0,,,,,,,,,TOR -7.5,219.5,Scotiabank Arena,0,2026-12-30T14:18:58.337344
+2026-12-30,401910222,STATUS_SCHEDULED,False,False,Chicago Bulls,Boston Celtics,0,0,0,0,,,,,,,,,BOS -12.5,225.5,United Center,0,2026-12-30T14:18:58.337354
+2026-12-30,401910223,STATUS_SCHEDULED,False,False,Phoenix Suns,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHX -3.5,219.5,Mortgage Matchup Center,0,2026-12-30T14:18:58.337363
+2026-12-30,401910224,STATUS_SCHEDULED,False,False,Utah Jazz,New York Knicks,0,0,0,0,,,,,,,,,NY -4.5,226.5,Delta Center,0,2026-12-30T14:18:58.337372
+2026-12-30,401910225,STATUS_SCHEDULED,False,False,Golden State Warriors,Houston Rockets,0,0,0,0,,,,,,,,,HOU -7.5,221.5,Chase Center,0,2026-12-30T14:18:58.337381

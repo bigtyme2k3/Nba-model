@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T08:06:41.467110+00:00",
+  "generated_at_utc": "2026-12-30T14:21:31.919666+00:00",
   "rule": "top 10 per day by raw model probability minus no-vig market probability; flat 1 unit",
   "fade_break_even_note": "fading needs the model side to win less than ~47.6% at -110 both ways",
   "live": {
