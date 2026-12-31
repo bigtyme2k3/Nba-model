@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated_at_utc": "2026-12-31T19:42:01.387446+00:00",
+  "generated_at_utc": "2026-12-31T20:42:00.940060+00:00",
   "games": [
     {
       "event_id": "401910226",
@@ -8,10 +8,10 @@
       "home_team": "Charlotte Hornets",
       "away_team": "San Antonio Spurs",
       "game": "San Antonio Spurs @ Charlotte Hornets",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -102.023,
+      "minutes_to_tip": -162.016,
       "eligible": false
     },
     {
@@ -20,11 +20,11 @@
       "home_team": "Atlanta Hawks",
       "away_team": "Milwaukee Bucks",
       "game": "Milwaukee Bucks @ Atlanta Hawks",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.977,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.016,
+      "eligible": false
     },
     {
       "event_id": "401910228",
@@ -32,11 +32,11 @@
       "home_team": "Cleveland Cavaliers",
       "away_team": "LA Clippers",
       "game": "LA Clippers @ Cleveland Cavaliers",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.977,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.016,
+      "eligible": false
     },
     {
       "event_id": "401910229",
@@ -44,11 +44,11 @@
       "home_team": "Indiana Pacers",
       "away_team": "Orlando Magic",
       "game": "Orlando Magic @ Indiana Pacers",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.977,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.016,
+      "eligible": false
     },
     {
       "event_id": "401910230",
@@ -59,8 +59,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.977,
-      "eligible": false
+      "minutes_to_tip": 17.984,
+      "eligible": true
     },
     {
       "event_id": "401910231",
@@ -71,7 +71,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 197.977,
+      "minutes_to_tip": 137.984,
       "eligible": false
     },
     {
@@ -83,7 +83,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 317.977,
+      "minutes_to_tip": 257.984,
       "eligible": false
     },
     {
@@ -95,7 +95,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 317.977,
+      "minutes_to_tip": 257.984,
       "eligible": false
     },
     {
@@ -107,7 +107,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 377.977,
+      "minutes_to_tip": 317.984,
       "eligible": false
     }
   ]
