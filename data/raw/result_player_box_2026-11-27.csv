@@ -257,7 +257,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909335,2026,2026-11-27,Clippers,LA,LAC,home,5075626,Baba Miller,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401909335,2026,2026-11-27,Clippers,LA,LAC,home,5105832,Nick Martinelli,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401909335,2026,2026-11-27,Clippers,LA,LAC,home,5106258,Gradey Dick,G,False,True,,,,,,,,,,,,,,,,,espn_api
-401909336,2026,2026-11-27,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,27.0,3.0,5.0,2.0,1.0,1.0,2.0,3.0,2.0,1.0,7.0,0.0,3.0,1.0,2.0,-12.0,espn_api
+401909336,2026,2026-11-27,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,27.0,3.0,5.0,2.0,1.0,1.0,2.0,3.0,2.0,1.0,7.0,0.0,3.0,1.0,2.0,-12.0,espn_api
 401909336,2026,2026-11-27,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,30.0,18.0,7.0,2.0,1.0,2.0,1.0,3.0,4.0,5.0,14.0,1.0,4.0,7.0,9.0,-18.0,espn_api
 401909336,2026,2026-11-27,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,True,False,23.0,12.0,5.0,2.0,0.0,0.0,3.0,1.0,4.0,6.0,9.0,0.0,0.0,0.0,0.0,-7.0,espn_api
 401909336,2026,2026-11-27,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,True,False,27.0,17.0,7.0,3.0,2.0,0.0,5.0,0.0,7.0,6.0,14.0,5.0,10.0,0.0,0.0,2.0,espn_api
