@@ -201,6 +201,207 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910221",
+      "tip": "2026-12-31T00:30Z",
+      "teams": {
+        "home": {
+          "id": "28",
+          "code": "TOR",
+          "name": "Toronto Raptors",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Ja'Kobe Walter",
+                "player_id": "1642266",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "RJ Barrett",
+                "player_id": "1629628",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jamal Shead",
+                "player_id": "1642347",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Collin Murray-Boyles",
+                "player_id": "1642867",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jakob Poeltl",
+                "player_id": "1627751",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Ja'Kobe Walter",
+              "nba_player_id": "1642266",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "RJ Barrett",
+              "nba_player_id": "1629628",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jamal Shead",
+              "nba_player_id": "1642347",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Collin Murray-Boyles",
+              "nba_player_id": "1642867",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jakob Poeltl",
+              "nba_player_id": "1627751",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "27",
+          "code": "WAS",
+          "name": "Washington Wizards",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Tre Johnson",
+                "player_id": "1642848",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Bilal Coulibaly",
+                "player_id": "1641731",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Trae Young",
+                "player_id": "1629027",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "AJ Dybantsa",
+                "player_id": "1643407",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Alex Sarr",
+                "player_id": "1642259",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Tre Johnson",
+              "nba_player_id": "1642848",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Bilal Coulibaly",
+              "nba_player_id": "1641731",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Trae Young",
+              "nba_player_id": "1629027",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "AJ Dybantsa",
+              "nba_player_id": "1643407",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Alex Sarr",
+              "nba_player_id": "1642259",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-31T00:17:00.454381+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-30T22:52:05.389245+00:00",
+      "warnings": [
+        "TOR injury coverage unverified",
+        "WAS injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
