@@ -1,7 +1,7 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2026-12-30,401910220,STATUS_FINAL,True,False,Detroit Pistons,New Orleans Pelicans,115,97,18,212,31.0,23.0,34.0,27.0,23.0,34.0,14.0,26.0,,,Little Caesars Arena,20178,2026-12-31T14:15:35.130335
-2026-12-30,401910221,STATUS_FINAL,True,False,Toronto Raptors,Washington Wizards,113,100,13,213,36.0,28.0,24.0,25.0,26.0,32.0,16.0,26.0,,,Scotiabank Arena,19800,2026-12-31T14:15:35.130355
-2026-12-30,401910222,STATUS_FINAL,True,False,Chicago Bulls,Boston Celtics,100,115,-15,215,26.0,25.0,32.0,17.0,28.0,29.0,38.0,20.0,,,United Center,21879,2026-12-31T14:15:35.130367
-2026-12-30,401910223,STATUS_FINAL,True,False,Phoenix Suns,Philadelphia 76ers,123,117,6,240,26.0,29.0,35.0,33.0,33.0,25.0,32.0,27.0,,,Mortgage Matchup Center,17071,2026-12-31T14:15:35.130379
-2026-12-30,401910224,STATUS_FINAL,True,False,Utah Jazz,New York Knicks,111,115,-4,226,29.0,28.0,32.0,22.0,44.0,23.0,17.0,31.0,,,Delta Center,17867,2026-12-31T14:15:35.130391
-2026-12-30,401910225,STATUS_FINAL,True,False,Golden State Warriors,Houston Rockets,106,105,1,211,30.0,27.0,26.0,23.0,30.0,24.0,30.0,21.0,,,Chase Center,18064,2026-12-31T14:15:35.130402
+2026-12-30,401910220,STATUS_FINAL,True,False,Detroit Pistons,New Orleans Pelicans,115,97,18,212,31.0,23.0,34.0,27.0,23.0,34.0,14.0,26.0,,,Little Caesars Arena,20178,2026-12-31T15:57:24.186911
+2026-12-30,401910221,STATUS_FINAL,True,False,Toronto Raptors,Washington Wizards,113,100,13,213,36.0,28.0,24.0,25.0,26.0,32.0,16.0,26.0,,,Scotiabank Arena,19800,2026-12-31T15:57:24.186927
+2026-12-30,401910222,STATUS_FINAL,True,False,Chicago Bulls,Boston Celtics,100,115,-15,215,26.0,25.0,32.0,17.0,28.0,29.0,38.0,20.0,,,United Center,21879,2026-12-31T15:57:24.186936
+2026-12-30,401910223,STATUS_FINAL,True,False,Phoenix Suns,Philadelphia 76ers,123,117,6,240,26.0,29.0,35.0,33.0,33.0,25.0,32.0,27.0,,,Mortgage Matchup Center,17071,2026-12-31T15:57:24.186944
+2026-12-30,401910224,STATUS_FINAL,True,False,Utah Jazz,New York Knicks,111,115,-4,226,29.0,28.0,32.0,22.0,44.0,23.0,17.0,31.0,,,Delta Center,17867,2026-12-31T15:57:24.186951
+2026-12-30,401910225,STATUS_FINAL,True,False,Golden State Warriors,Houston Rockets,106,105,1,211,30.0,27.0,26.0,23.0,30.0,24.0,30.0,21.0,,,Chase Center,18064,2026-12-31T15:57:24.186958
