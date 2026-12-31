@@ -1,21 +1,21 @@
 {
   "status": "READY",
   "date": "2026-12-30",
-  "input": "data/raw/closing_captures/2026-12-30/52852076343-1-slate-202612310000-1.csv",
-  "generated_at_utc": "2026-12-30T23:42:04.296352+00:00",
-  "candidate_rows": 828,
-  "accepted_rows": 828,
+  "input": "data/raw/closing_captures/2026-12-30/52852076343-1-slate-202612310030-2.csv",
+  "generated_at_utc": "2026-12-31T00:12:04.043152+00:00",
+  "candidate_rows": 1010,
+  "accepted_rows": 1010,
   "rejected_rows": 0,
-  "new_rows": 828,
+  "new_rows": 1010,
   "books": [
     "draftkings",
     "fanatics",
     "fanduel",
     "novig"
   ],
-  "players": 14,
-  "min_minutes_to_tip": 17.948,
-  "max_minutes_to_tip": 17.948,
+  "players": 16,
+  "min_minutes_to_tip": 17.953,
+  "max_minutes_to_tip": 17.953,
   "ledger": "data/history/nba_prop_closing_snapshots.jsonl",
   "policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1"
 }
