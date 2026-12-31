@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-30",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-31T01:42:00.797700+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Philadelphia 76ers @ Phoenix Suns",
+      "schedule_event_id": "401910223",
+      "schedule_commence_time": "2026-12-31T02:00:00+00:00",
+      "provider_event_id": "2067f17f6f4960ab53cebd83111bac60",
+      "provider_commence_time": "2026-12-31T02:10:00Z",
+      "safe_cutoff": "2026-12-31T02:00:00+00:00",
+      "claim_token": "79d04e85cce3421698d12e35189c21ab",
+      "captured_at_utc": "2026-12-31T01:42:03.460058+00:00",
+      "schedule_verified_at_utc": "2026-12-31T01:42:03.514619+00:00",
+      "status": "CAPTURED",
+      "rows": 878,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 81
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "New York Knicks @ Utah Jazz",
+      "schedule_event_id": "401910224",
+      "schedule_commence_time": "2026-12-31T02:00:00+00:00",
+      "provider_event_id": "3a1916abebfd93832e2e4509c09135a8",
+      "provider_commence_time": "2026-12-31T02:10:00Z",
+      "safe_cutoff": "2026-12-31T02:00:00+00:00",
+      "claim_token": "79d04e85cce3421698d12e35189c21ab",
+      "captured_at_utc": "2026-12-31T01:42:05.452482+00:00",
+      "schedule_verified_at_utc": "2026-12-31T01:42:05.609150+00:00",
+      "status": "CAPTURED",
+      "rows": 922,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 71
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "15145",
+  "api_requests_remaining": "4855",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-31T01:42:05.629747+00:00",
+  "rows": 1800,
+  "candidate_games": 2,
+  "captured_games": 2
+}
