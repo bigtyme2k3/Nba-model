@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-31",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-31T22:42:01.154608+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Brooklyn Nets @ Sacramento Kings",
+      "schedule_event_id": "401910231",
+      "schedule_commence_time": "2026-12-31T23:00:00+00:00",
+      "provider_event_id": "b7ccf8b2dade04b0ca055b43a1591b9b",
+      "provider_commence_time": "2026-12-31T23:10:00Z",
+      "safe_cutoff": "2026-12-31T23:00:00+00:00",
+      "claim_token": "5195135de844438793821648d941c965",
+      "captured_at_utc": "2026-12-31T22:42:03.976385+00:00",
+      "schedule_verified_at_utc": "2026-12-31T22:42:04.176249+00:00",
+      "status": "CAPTURED",
+      "rows": 864,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 70
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "15740",
+  "api_requests_remaining": "4260",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-31T22:42:04.181533+00:00",
+  "rows": 864,
+  "candidate_games": 1,
+  "captured_games": 1
+}
