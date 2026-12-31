@@ -805,6 +805,207 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910231",
+      "tip": "2026-12-31T23:00Z",
+      "teams": {
+        "home": {
+          "id": "23",
+          "code": "SAC",
+          "name": "Sacramento Kings",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Zach LaVine",
+                "player_id": "203897",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Keegan Murray",
+                "player_id": "1631099",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Darius Acuff Jr.",
+                "player_id": "1643411",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Precious Achiuwa",
+                "player_id": "1630173",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Domantas Sabonis",
+                "player_id": "1627734",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Zach LaVine",
+              "nba_player_id": "203897",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Keegan Murray",
+              "nba_player_id": "1631099",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Darius Acuff Jr.",
+              "nba_player_id": "1643411",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Precious Achiuwa",
+              "nba_player_id": "1630173",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Domantas Sabonis",
+              "nba_player_id": "1627734",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "17",
+          "code": "BKN",
+          "name": "Brooklyn Nets",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Danny Wolf",
+                "player_id": "1642874",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Trey Murphy III",
+                "player_id": "1630530",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Mikel Brown Jr.",
+                "player_id": "1643414",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Julius Randle",
+                "player_id": "203944",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Day'Ron Sharpe",
+                "player_id": "1630549",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Danny Wolf",
+              "nba_player_id": "1642874",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Trey Murphy III",
+              "nba_player_id": "1630530",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Mikel Brown Jr.",
+              "nba_player_id": "1643414",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Julius Randle",
+              "nba_player_id": "203944",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Day'Ron Sharpe",
+              "nba_player_id": "1630549",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2026-12-31T22:47:00.761811+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2026-12-31T21:52:18.049561+00:00",
+      "warnings": [
+        "SAC injury coverage unverified",
+        "BKN injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
