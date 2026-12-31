@@ -1,6 +1,6 @@
 game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,player_name,position,starter,did_not_play,minutes,pts,reb,ast,stl,blk,tov,oreb,dreb,fg_made,fg_att,threes_made,threes_att,ft_made,ft_att,plus_minus,source
 401910220,2026,2026-12-30,Pelicans,New Orleans,NO,away,4395628,Zion Williamson,F,True,False,32.0,17.0,5.0,0.0,2.0,0.0,5.0,1.0,4.0,5.0,15.0,0.0,0.0,7.0,13.0,-27.0,espn_api
-401910220,2026,2026-12-30,Pelicans,New Orleans,NO,away,3442,DeAndre Jordan,C,True,False,19.0,7.0,5.0,3.0,0.0,0.0,1.0,0.0,5.0,3.0,3.0,0.0,0.0,1.0,2.0,-11.0,espn_api
+401910220,2026,2026-12-30,Pelicans,New Orleans,NO,away,3442,DeAndre Jordan,C,True,False,19.0,7.0,5.0,3.0,0.0,1.0,1.0,0.0,5.0,3.0,3.0,0.0,0.0,1.0,2.0,-11.0,espn_api
 401910220,2026,2026-12-30,Pelicans,New Orleans,NO,away,4437244,Jalen Green,G,True,False,28.0,19.0,2.0,1.0,0.0,0.0,0.0,0.0,2.0,7.0,14.0,2.0,5.0,3.0,3.0,-23.0,espn_api
 401910220,2026,2026-12-30,Pelicans,New Orleans,NO,away,4576086,Bryce McGowens,G,True,False,27.0,2.0,3.0,1.0,3.0,0.0,2.0,2.0,1.0,1.0,5.0,0.0,1.0,0.0,1.0,-15.0,espn_api
 401910220,2026,2026-12-30,Pelicans,New Orleans,NO,away,5144091,Jeremiah Fears,G,True,False,30.0,8.0,3.0,3.0,1.0,1.0,3.0,1.0,2.0,4.0,10.0,0.0,2.0,0.0,1.0,-22.0,espn_api
@@ -52,19 +52,19 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4251,Paul George,F,True,False,33.0,25.0,5.0,3.0,2.0,0.0,3.0,1.0,4.0,9.0,15.0,4.0,7.0,3.0,3.0,19.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4065648,Jayson Tatum,F,True,False,35.0,24.0,6.0,10.0,1.0,1.0,4.0,0.0,6.0,6.0,14.0,2.0,8.0,10.0,13.0,1.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4397424,Neemias Queta,C,True,False,20.0,11.0,5.0,0.0,1.0,2.0,0.0,2.0,3.0,3.0,9.0,1.0,1.0,4.0,4.0,-10.0,espn_api
-401910222,2026,2026-12-30,Celtics,Boston,BOS,away,3078576,Derrick White,G,True,False,28.0,5.0,3.0,2.0,1.0,1.0,1.0,1.0,2.0,2.0,12.0,1.0,8.0,0.0,0.0,-7.0,espn_api
+401910222,2026,2026-12-30,Celtics,Boston,BOS,away,3078576,Derrick White,G,True,False,28.0,5.0,3.0,3.0,1.0,1.0,1.0,1.0,2.0,2.0,12.0,1.0,8.0,0.0,0.0,-7.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4683689,Jordan Walsh,G,True,False,7.0,2.0,4.0,0.0,1.0,0.0,0.0,3.0,1.0,1.0,2.0,0.0,1.0,0.0,0.0,-8.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4065804,Sam Hauser,F,False,False,18.0,6.0,3.0,0.0,1.0,0.0,1.0,0.0,3.0,2.0,7.0,2.0,6.0,0.0,0.0,12.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,5142621,Chris Cenac Jr.,F,False,False,4.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,-3.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4277951,Luka Garza,C,False,False,5.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0,2.0,0.0,2.0,7.0,espn_api
-401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4351852,Mitchell Robinson,C,False,False,19.0,2.0,7.0,1.0,2.0,0.0,2.0,2.0,5.0,1.0,1.0,0.0,0.0,0.0,0.0,18.0,espn_api
-401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4066354,Payton Pritchard,G,False,False,35.0,27.0,5.0,3.0,1.0,0.0,2.0,3.0,2.0,10.0,19.0,5.0,12.0,2.0,2.0,19.0,espn_api
+401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4351852,Mitchell Robinson,C,False,False,19.0,2.0,6.0,1.0,3.0,0.0,2.0,2.0,4.0,1.0,1.0,0.0,0.0,0.0,0.0,18.0,espn_api
+401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4066354,Payton Pritchard,G,False,False,35.0,27.0,5.0,2.0,1.0,0.0,2.0,3.0,2.0,10.0,19.0,5.0,12.0,2.0,2.0,19.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4397251,Ron Harper Jr.,G,False,False,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,4593841,Baylor Scheierman,G,False,False,26.0,5.0,8.0,0.0,0.0,0.0,0.0,4.0,4.0,2.0,5.0,1.0,3.0,0.0,0.0,17.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,5175647,Hugo Gonzalez,G,False,False,9.0,5.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,2.0,2.0,1.0,1.0,0.0,0.0,10.0,espn_api
 401910222,2026,2026-12-30,Celtics,Boston,BOS,away,3195,Mike Conley,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4432822,Isaac Okoro,F,True,False,17.0,8.0,4.0,1.0,0.0,0.0,0.0,2.0,2.0,3.0,5.0,2.0,3.0,0.0,0.0,-1.0,espn_api
-401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4711294,Matas Buzelis,F,True,False,29.0,16.0,7.0,1.0,0.0,0.0,1.0,1.0,6.0,5.0,13.0,3.0,9.0,3.0,3.0,2.0,espn_api
+401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4711294,Matas Buzelis,F,True,False,29.0,16.0,7.0,1.0,0.0,0.0,2.0,1.0,6.0,5.0,12.0,3.0,9.0,3.0,3.0,2.0,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4278067,Nic Claxton,C,True,False,28.0,7.0,12.0,3.0,0.0,0.0,0.0,8.0,4.0,2.0,4.0,0.0,0.0,3.0,3.0,7.0,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,2595516,Norman Powell,G,True,False,29.0,17.0,0.0,0.0,3.0,0.0,3.0,0.0,0.0,5.0,12.0,3.0,5.0,4.0,4.0,-6.0,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4871145,Josh Giddey,G,True,False,20.0,8.0,5.0,6.0,0.0,1.0,2.0,1.0,4.0,2.0,10.0,1.0,5.0,3.0,3.0,-5.0,espn_api
@@ -72,10 +72,10 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4431687,Patrick Williams,F,False,False,19.0,5.0,2.0,1.0,0.0,1.0,0.0,0.0,2.0,2.0,3.0,1.0,2.0,0.0,0.0,-1.0,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,5095151,Caleb Wilson,F,False,False,22.0,3.0,5.0,1.0,0.0,0.0,3.0,2.0,3.0,1.0,11.0,0.0,7.0,1.0,2.0,-17.0,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,5242496,Noa Essengue,F,False,False,18.0,11.0,1.0,0.0,1.0,1.0,1.0,0.0,1.0,4.0,8.0,2.0,6.0,1.0,2.0,-24.0,espn_api
-401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,2990984,Buddy Hield,G,False,False,22.0,10.0,6.0,1.0,2.0,0.0,0.0,2.0,4.0,3.0,11.0,2.0,9.0,2.0,2.0,-6.0,espn_api
-401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4395626,Tre Jones,G,False,False,28.0,13.0,3.0,5.0,1.0,0.0,3.0,2.0,1.0,3.0,8.0,0.0,1.0,7.0,8.0,-10.0,espn_api
+401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,2990984,Buddy Hield,G,False,False,22.0,10.0,6.0,0.0,2.0,0.0,0.0,2.0,4.0,3.0,11.0,2.0,9.0,2.0,2.0,-6.0,espn_api
+401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,4395626,Tre Jones,G,False,False,28.0,13.0,3.0,6.0,1.0,0.0,3.0,2.0,1.0,3.0,8.0,0.0,1.0,7.0,8.0,-10.0,espn_api
 401910222,2026,2026-12-30,Bulls,Chicago,CHI,home,5044385,Leonard Miller,F,False,True,,,,,,,,,,,,,,,,,espn_api
-401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4870562,Dominick Barlow,F,True,False,29.0,5.0,3.0,4.0,0.0,1.0,1.0,2.0,1.0,2.0,4.0,0.0,0.0,1.0,1.0,-14.0,espn_api
+401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4870562,Dominick Barlow,F,True,False,29.0,5.0,3.0,4.0,0.0,1.0,2.0,2.0,1.0,2.0,4.0,0.0,0.0,1.0,1.0,-14.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,5105637,Adem Bona,C,True,False,19.0,2.0,6.0,0.0,1.0,1.0,0.0,1.0,5.0,1.0,4.0,0.0,0.0,0.0,0.0,10.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,3917376,Jaylen Brown,G,True,False,37.0,36.0,6.0,3.0,3.0,1.0,3.0,1.0,5.0,14.0,21.0,3.0,7.0,5.0,8.0,-1.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4431678,Tyrese Maxey,G,True,False,38.0,34.0,5.0,8.0,2.0,1.0,3.0,0.0,5.0,12.0,23.0,1.0,8.0,9.0,11.0,11.0,espn_api
@@ -83,7 +83,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,3912848,Dean Wade,F,False,False,26.0,3.0,6.0,2.0,1.0,0.0,0.0,3.0,3.0,1.0,2.0,1.0,2.0,0.0,0.0,4.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4432446,Jabari Walker,F,False,False,12.0,3.0,3.0,0.0,0.0,0.0,0.0,0.0,3.0,1.0,2.0,1.0,2.0,0.0,0.0,-7.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,2581018,Kentavious Caldwell-Pope,G,False,False,24.0,11.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,4.0,9.0,3.0,7.0,0.0,0.0,-12.0,espn_api
-401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4351851,Anfernee Simons,G,False,False,24.0,15.0,3.0,0.0,0.0,0.0,1.0,0.0,3.0,6.0,11.0,3.0,6.0,0.0,0.0,-17.0,espn_api
+401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4351851,Anfernee Simons,G,False,False,24.0,15.0,3.0,0.0,1.0,0.0,1.0,0.0,3.0,6.0,11.0,3.0,6.0,0.0,0.0,-17.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4873090,Labaron Philon Jr.,G,False,False,2.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,3.0,0.0,0.0,-6.0,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,4711297,Justin Edwards,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910223,2026,2026-12-30,76ers,Philadelphia,PHI,away,3904625,Tacko Fall,C,False,True,,,,,,,,,,,,,,,,,espn_api
@@ -96,7 +96,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,4431695,Drew Timme,F,False,False,9.0,5.0,2.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,3.0,1.0,1.0,0.0,0.0,6.0,espn_api
 401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,4601023,Oso Ighodaro,F,False,False,13.0,4.0,6.0,0.0,1.0,0.0,0.0,4.0,2.0,2.0,4.0,0.0,0.0,0.0,0.0,-13.0,espn_api
 401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,5105977,Rasheer Fleming,F,False,False,6.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0,espn_api
-401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,3913174,Luke Kennard,G,False,False,21.0,9.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,3.0,6.0,3.0,4.0,0.0,0.0,14.0,espn_api
+401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,3913174,Luke Kennard,G,False,False,21.0,9.0,1.0,1.0,0.0,0.0,2.0,0.0,1.0,3.0,6.0,3.0,4.0,0.0,0.0,14.0,espn_api
 401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,4278402,Jordan Goodwin,G,False,False,27.0,3.0,7.0,1.0,2.0,0.0,1.0,0.0,7.0,1.0,7.0,1.0,5.0,0.0,0.0,4.0,espn_api
 401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,4278585,Collin Gillespie,G,False,False,27.0,19.0,2.0,4.0,1.0,0.0,2.0,1.0,1.0,6.0,14.0,3.0,8.0,4.0,4.0,21.0,espn_api
 401910223,2026,2026-12-30,Suns,Phoenix,PHX,home,4280245,Jamaree Bouyea,G,False,True,,,,,,,,,,,,,,,,,espn_api

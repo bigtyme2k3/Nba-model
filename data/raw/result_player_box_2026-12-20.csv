@@ -210,7 +210,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,3134903,Gary Payton II,G,False,False,19.0,11.0,7.0,5.0,0.0,0.0,0.0,2.0,5.0,5.0,10.0,1.0,4.0,0.0,0.0,15.0,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4397040,Brandon Williams,G,False,False,19.0,11.0,3.0,2.0,1.0,0.0,2.0,0.0,3.0,1.0,5.0,0.0,4.0,9.0,10.0,-6.0,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4897262,Will Richard,G,False,False,16.0,3.0,6.0,0.0,0.0,1.0,1.0,1.0,5.0,1.0,4.0,1.0,3.0,0.0,0.0,1.0,espn_api
-401910157,2026,2026-12-20,Warriors,Golden State,GS,away,6589,Draymond Green,F,False,True,,,,,,,,,,,,,,,,,espn_api
+401910157,2026,2026-12-20,Warriors,Golden State,GS,away,6589,Draymond Green,PF,False,True,,,,,,,,,,,,,,,,,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4703396,Graham Ike,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4897449,Malevy Leons,F,False,True,,,,,,,,,,,,,,,,,espn_api
 401910157,2026,2026-12-20,Warriors,Golden State,GS,away,4066436,De'Anthony Melton,G,False,True,,,,,,,,,,,,,,,,,espn_api
