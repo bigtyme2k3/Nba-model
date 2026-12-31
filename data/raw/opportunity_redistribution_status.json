@@ -1,7 +1,7 @@
 {
   "status": "READY",
   "target_date": "2026-12-31",
-  "generated_at_utc": "2026-12-31T18:52:59.201561+00:00",
+  "generated_at_utc": "2026-12-31T20:06:31.819789+00:00",
   "injury_feed_status": "ok",
   "injury_rows": 119,
   "slate_teams": [
@@ -22,12 +22,12 @@
     "Phoenix Suns",
     "Sacramento Kings"
   ],
-  "teams_affected": 4,
-  "absences_modeled": 12,
-  "recipient_rows": 36,
-  "unallocated_minutes": 0.045,
+  "teams_affected": 6,
+  "absences_modeled": 14,
+  "recipient_rows": 55,
+  "unallocated_minutes": 0.043,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 81
+  "adjustment_rows": 102
 }

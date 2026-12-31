@@ -1,92 +1,92 @@
 {
-  "generated_at_utc": "2026-12-31T18:42:35.680088+00:00",
+  "generated_at_utc": "2026-12-31T20:07:31.634981+00:00",
   "version": "consistency-v2.0",
   "note": "TREND rows are monitored thresholds (consistency tracking, alternate lines), never wagers. LINE rows are exact sportsbook lines; units are what following would have returned at the recorded best price. Only BET rows are qualified selections.",
-  "graded": 4607,
+  "graded": 4602,
   "individual_trends": {
     "n": 971,
-    "hits": 791,
-    "misses": 180,
+    "hits": 792,
+    "misses": 179,
     "pushes": 0,
     "void_dnp": 25,
-    "hit_rate": 0.8146
+    "hit_rate": 0.8157
   },
   "combined_trends": {
     "n": 1200,
-    "hits": 934,
-    "misses": 266,
+    "hits": 935,
+    "misses": 265,
     "pushes": 0,
     "void_dnp": 36,
-    "hit_rate": 0.7783
+    "hit_rate": 0.7792
   },
   "alternate_thresholds": {
     "n": 2171,
-    "hits": 1725,
-    "misses": 446,
+    "hits": 1727,
+    "misses": 444,
     "pushes": 0,
     "void_dnp": 61,
-    "hit_rate": 0.7946
+    "hit_rate": 0.7955
   },
   "exact_lines": {
-    "n": 2351,
-    "hits": 1290,
-    "misses": 1061,
+    "n": 2346,
+    "hits": 1289,
+    "misses": 1057,
     "pushes": 0,
     "void_dnp": 24,
-    "hit_rate": 0.5487,
-    "units_if_followed": 24.59,
-    "roi_if_followed": 0.0105
+    "hit_rate": 0.5494,
+    "units_if_followed": 27.97,
+    "roi_if_followed": 0.0119
   },
   "exact_lines_individual": {
-    "n": 1874,
-    "hits": 1024,
-    "misses": 850,
+    "n": 1870,
+    "hits": 1023,
+    "misses": 847,
     "pushes": 0,
     "void_dnp": 19,
-    "hit_rate": 0.5464,
-    "units_if_followed": -1.9,
-    "roi_if_followed": -0.001
+    "hit_rate": 0.5471,
+    "units_if_followed": 0.48,
+    "roi_if_followed": 0.0003
   },
   "exact_lines_combined": {
-    "n": 477,
+    "n": 476,
     "hits": 266,
-    "misses": 211,
+    "misses": 210,
     "pushes": 0,
     "void_dnp": 5,
-    "hit_rate": 0.5577,
-    "units_if_followed": 26.49,
-    "roi_if_followed": 0.0555
+    "hit_rate": 0.5588,
+    "units_if_followed": 27.49,
+    "roi_if_followed": 0.0577
   },
   "by_recommendation": {
     "LEAN": {
-      "n": 132,
-      "hits": 67,
+      "n": 131,
+      "hits": 66,
       "misses": 65,
       "pushes": 0,
       "void_dnp": 2,
-      "hit_rate": 0.5076,
-      "units_if_followed": -12.95,
-      "roi_if_followed": -0.0981
+      "hit_rate": 0.5038,
+      "units_if_followed": -13.57,
+      "roi_if_followed": -0.1036
     },
     "PASS": {
-      "n": 1677,
+      "n": 1674,
       "hits": 910,
-      "misses": 767,
+      "misses": 764,
       "pushes": 0,
       "void_dnp": 15,
-      "hit_rate": 0.5426,
-      "units_if_followed": 17.25,
-      "roi_if_followed": 0.0103
+      "hit_rate": 0.5436,
+      "units_if_followed": 20.25,
+      "roi_if_followed": 0.0121
     },
     "WATCH": {
-      "n": 542,
+      "n": 541,
       "hits": 313,
-      "misses": 229,
+      "misses": 228,
       "pushes": 0,
       "void_dnp": 7,
-      "hit_rate": 0.5775,
-      "units_if_followed": 20.29,
-      "roi_if_followed": 0.0374
+      "hit_rate": 0.5786,
+      "units_if_followed": 21.29,
+      "roi_if_followed": 0.0393
     }
   },
   "bet_qualified": {
@@ -94,24 +94,24 @@
   },
   "by_category": {
     "3PM": {
-      "n": 661,
+      "n": 660,
       "hits": 442,
-      "misses": 219,
+      "misses": 218,
       "pushes": 0,
       "void_dnp": 13,
-      "hit_rate": 0.6687,
-      "units_if_followed": 9.32,
-      "roi_if_followed": 0.0213
+      "hit_rate": 0.6697,
+      "units_if_followed": 10.32,
+      "roi_if_followed": 0.0236
     },
     "AST": {
-      "n": 690,
-      "hits": 455,
-      "misses": 235,
+      "n": 689,
+      "hits": 456,
+      "misses": 233,
       "pushes": 0,
       "void_dnp": 11,
-      "hit_rate": 0.6594,
-      "units_if_followed": 16.67,
-      "roi_if_followed": 0.0353
+      "hit_rate": 0.6618,
+      "units_if_followed": 17.67,
+      "roi_if_followed": 0.0375
     },
     "BLK": {
       "n": 20,
@@ -138,42 +138,42 @@
       "hit_rate": 0.7614
     },
     "PRA": {
-      "n": 792,
+      "n": 791,
       "hits": 512,
-      "misses": 280,
+      "misses": 279,
       "pushes": 0,
       "void_dnp": 15,
-      "hit_rate": 0.6465,
-      "units_if_followed": 26.49,
-      "roi_if_followed": 0.0555
+      "hit_rate": 0.6473,
+      "units_if_followed": 27.49,
+      "roi_if_followed": 0.0577
     },
     "PTS": {
-      "n": 770,
+      "n": 769,
       "hits": 460,
-      "misses": 310,
+      "misses": 309,
       "pushes": 0,
       "void_dnp": 14,
-      "hit_rate": 0.5974,
-      "units_if_followed": -36.51,
-      "roi_if_followed": -0.0757
+      "hit_rate": 0.5982,
+      "units_if_followed": -35.5,
+      "roi_if_followed": -0.0738
     },
     "RA": {
       "n": 278,
-      "hits": 225,
-      "misses": 53,
+      "hits": 226,
+      "misses": 52,
       "pushes": 0,
       "void_dnp": 7,
-      "hit_rate": 0.8094
+      "hit_rate": 0.8129
     },
     "REB": {
-      "n": 653,
-      "hits": 403,
+      "n": 652,
+      "hits": 402,
       "misses": 250,
       "pushes": 0,
       "void_dnp": 6,
-      "hit_rate": 0.6172,
-      "units_if_followed": 8.62,
-      "roi_if_followed": 0.0179
+      "hit_rate": 0.6166,
+      "units_if_followed": 8.0,
+      "roi_if_followed": 0.0166
     },
     "STL": {
       "n": 51,
@@ -191,11 +191,11 @@
     ],
     "trends": {
       "n": 479,
-      "hits": 372,
-      "misses": 107,
+      "hits": 374,
+      "misses": 105,
       "pushes": 0,
       "void_dnp": 7,
-      "hit_rate": 0.7766
+      "hit_rate": 0.7808
     },
     "exact_lines": {
       "n": 520,
@@ -1106,7 +1106,7 @@
       "recorded_at_utc": "2026-12-30T22:52:32.714722+00:00",
       "quote_scraped_at": "2026-12-30T22:52:02.999465+00:00",
       "game_id": "401910222",
-      "actual": 2.0,
+      "actual": 3.0,
       "minutes": 28.0,
       "outcome": "LOSS",
       "units_if_followed": -1.0
@@ -1135,9 +1135,9 @@
       "recorded_at_utc": "2026-12-30T22:52:32.714722+00:00",
       "quote_scraped_at": null,
       "game_id": "401910222",
-      "actual": 2.0,
+      "actual": 3.0,
       "minutes": 28.0,
-      "outcome": "MISS",
+      "outcome": "HIT",
       "units_if_followed": null
     },
     {
@@ -1164,7 +1164,7 @@
       "recorded_at_utc": "2026-12-30T22:52:32.714722+00:00",
       "quote_scraped_at": null,
       "game_id": "401910222",
-      "actual": 7.0,
+      "actual": 8.0,
       "minutes": 28.0,
       "outcome": "MISS",
       "units_if_followed": null
@@ -1222,7 +1222,7 @@
       "recorded_at_utc": "2026-12-30T22:52:32.714722+00:00",
       "quote_scraped_at": "2026-12-30T22:52:02.999465+00:00",
       "game_id": "401910222",
-      "actual": 10.0,
+      "actual": 11.0,
       "minutes": 28.0,
       "outcome": "WIN",
       "units_if_followed": 0.962
@@ -1251,7 +1251,7 @@
       "recorded_at_utc": "2026-12-30T22:52:32.714722+00:00",
       "quote_scraped_at": null,
       "game_id": "401910222",
-      "actual": 10.0,
+      "actual": 11.0,
       "minutes": 28.0,
       "outcome": "MISS",
       "units_if_followed": null
@@ -1309,9 +1309,9 @@
       "recorded_at_utc": "2026-12-30T22:52:32.714722+00:00",
       "quote_scraped_at": null,
       "game_id": "401910222",
-      "actual": 5.0,
+      "actual": 6.0,
       "minutes": 28.0,
-      "outcome": "MISS",
+      "outcome": "HIT",
       "units_if_followed": null
     },
     {

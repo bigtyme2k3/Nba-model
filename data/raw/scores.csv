@@ -494,15 +494,6 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-11-12,401909977,STATUS_FINAL,True,False,Washington Wizards,Detroit Pistons,140,144,-4,284,32.0,29.0,29.0,31.0,33.0,31.0,30.0,27.0,,,Capital One Arena,17443,2026-12-31T15:57:47.342188
 2026-11-12,401909978,STATUS_FINAL,True,False,Minnesota Timberwolves,Dallas Mavericks,133,94,39,227,34.0,33.0,36.0,30.0,26.0,26.0,17.0,25.0,,,Target Center,17856,2026-12-31T15:57:47.342196
 2026-11-12,401909979,STATUS_FINAL,True,False,Phoenix Suns,Charlotte Hornets,101,96,5,197,28.0,27.0,17.0,29.0,22.0,28.0,26.0,20.0,,,Mortgage Matchup Center,17071,2026-12-31T15:57:47.342204
-2026-12-31,401910226,STATUS_SCHEDULED,False,False,Charlotte Hornets,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -9.5,205.5,Spectrum Center,0,2026-12-31T16:49:41.413690
-2026-12-31,401910227,STATUS_SCHEDULED,False,False,Atlanta Hawks,Milwaukee Bucks,0,0,0,0,,,,,,,,,ATL -10.5,229.5,State Farm Arena,0,2026-12-31T16:49:41.413705
-2026-12-31,401910228,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,LA Clippers,0,0,0,0,,,,,,,,,CLE -11.5,229.5,Rocket Arena,0,2026-12-31T16:49:41.413713
-2026-12-31,401910229,STATUS_SCHEDULED,False,False,Indiana Pacers,Orlando Magic,0,0,0,0,,,,,,,,,IND -2.5,217.5,Gainbridge Fieldhouse,0,2026-12-31T16:49:41.413720
-2026-12-31,401910230,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -2.5,230.5,Target Center,0,2026-12-31T16:49:41.413728
-2026-12-31,401910231,STATUS_SCHEDULED,False,False,Sacramento Kings,Brooklyn Nets,0,0,0,0,,,,,,,,,BKN -4.5,224.5,Golden 1 Center,0,2026-12-31T16:49:41.413735
-2026-12-31,401910232,STATUS_SCHEDULED,False,False,New Orleans Pelicans,Los Angeles Lakers,0,0,0,0,,,,,,,,,LAL -10.5,226.5,Smoothie King Center,0,2026-12-31T16:49:41.413742
-2026-12-31,401910233,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Miami Heat,0,0,0,0,,,,,,,,,OKC -2.5,226.5,Paycom Center,0,2026-12-31T16:49:41.413756
-2026-12-31,401910234,STATUS_SCHEDULED,False,False,Phoenix Suns,New York Knicks,0,0,0,0,,,,,,,,,NY -2.5,213.5,Mortgage Matchup Center,0,2026-12-31T16:49:41.413765
 2026-12-30,401910220,STATUS_FINAL,True,False,Detroit Pistons,New Orleans Pelicans,115,97,18,212,31.0,23.0,34.0,27.0,23.0,34.0,14.0,26.0,,,Little Caesars Arena,20178,2026-12-31T18:40:48.522012
 2026-12-30,401910221,STATUS_FINAL,True,False,Toronto Raptors,Washington Wizards,113,100,13,213,36.0,28.0,24.0,25.0,26.0,32.0,16.0,26.0,,,Scotiabank Arena,19800,2026-12-31T18:40:48.522028
 2026-12-30,401910222,STATUS_FINAL,True,False,Chicago Bulls,Boston Celtics,100,115,-15,215,26.0,25.0,32.0,17.0,28.0,29.0,38.0,20.0,,,United Center,21879,2026-12-31T18:40:48.522038
@@ -533,3 +524,12 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-12-20,401910156,STATUS_FINAL,True,False,Boston Celtics,Detroit Pistons,118,115,3,233,33.0,32.0,26.0,27.0,37.0,26.0,29.0,23.0,,,TD Garden,19156,2026-12-31T18:41:09.194986
 2026-12-20,401910157,STATUS_FINAL,True,False,Milwaukee Bucks,Golden State Warriors,101,116,-15,217,25.0,28.0,22.0,26.0,21.0,26.0,36.0,33.0,,,Fiserv Forum,17341,2026-12-31T18:41:09.194995
 2026-12-20,401910158,STATUS_FINAL,True,False,LA Clippers,Indiana Pacers,124,132,-8,256,35.0,32.0,31.0,26.0,38.0,29.0,38.0,27.0,,,Intuit Dome,16682,2026-12-31T18:41:09.195003
+2026-12-31,401910226,STATUS_IN_PROGRESS,False,True,Charlotte Hornets,San Antonio Spurs,78,89,-11,167,29.0,29.0,14.0,6.0,24.0,31.0,27.0,7.0,,,Spectrum Center,19682,2026-12-31T20:06:05.447461
+2026-12-31,401910227,STATUS_SCHEDULED,False,False,Atlanta Hawks,Milwaukee Bucks,0,0,0,0,,,,,,,,,ATL -11.5,228.5,State Farm Arena,0,2026-12-31T20:06:05.447476
+2026-12-31,401910228,STATUS_SCHEDULED,False,False,Cleveland Cavaliers,LA Clippers,0,0,0,0,,,,,,,,,CLE -10.5,230.5,Rocket Arena,0,2026-12-31T20:06:05.447484
+2026-12-31,401910229,STATUS_SCHEDULED,False,False,Indiana Pacers,Orlando Magic,0,0,0,0,,,,,,,,,IND -1.5,216.5,Gainbridge Fieldhouse,0,2026-12-31T20:06:05.447489
+2026-12-31,401910230,STATUS_SCHEDULED,False,False,Minnesota Timberwolves,Denver Nuggets,0,0,0,0,,,,,,,,,DEN -1.5,229.5,Target Center,0,2026-12-31T20:06:05.447495
+2026-12-31,401910231,STATUS_SCHEDULED,False,False,Sacramento Kings,Brooklyn Nets,0,0,0,0,,,,,,,,,BKN -4.5,224.5,Golden 1 Center,0,2026-12-31T20:06:05.447500
+2026-12-31,401910232,STATUS_SCHEDULED,False,False,New Orleans Pelicans,Los Angeles Lakers,0,0,0,0,,,,,,,,,LAL -10.5,225.5,Smoothie King Center,0,2026-12-31T20:06:05.447505
+2026-12-31,401910233,STATUS_SCHEDULED,False,False,Oklahoma City Thunder,Miami Heat,0,0,0,0,,,,,,,,,OKC -2.5,226.5,Paycom Center,0,2026-12-31T20:06:05.447518
+2026-12-31,401910234,STATUS_SCHEDULED,False,False,Phoenix Suns,New York Knicks,0,0,0,0,,,,,,,,,NY -2.5,213.5,Mortgage Matchup Center,0,2026-12-31T20:06:05.447525
