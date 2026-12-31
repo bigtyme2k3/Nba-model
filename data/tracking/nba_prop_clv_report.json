@@ -8,7 +8,7 @@
   },
   "exact_candidate_rejection_counts": {},
   "capture_receipt_status_counts": {
-    "CAPTURED": 41
+    "CAPTURED": 44
   },
   "status": "READY",
   "coverage_by_slate": {
@@ -1395,32 +1395,26 @@
     },
     "2026-12-31": {
       "observed_games": 9,
-      "captured_games": 1,
+      "captured_games": 4,
       "missing_games": [
         "brooklyn nets @ sacramento kings",
         "denver nuggets @ minnesota timberwolves",
-        "la clippers @ cleveland cavaliers",
         "los angeles lakers @ new orleans pelicans",
         "miami heat @ oklahoma city thunder",
-        "milwaukee bucks @ atlanta hawks",
-        "new york knicks @ phoenix suns",
-        "orlando magic @ indiana pacers"
+        "new york knicks @ phoenix suns"
       ],
-      "verified_captured_games": 1,
+      "verified_captured_games": 4,
       "legacy_only_captured_games": 0,
       "verified_missing_games": [
         "brooklyn nets @ sacramento kings",
         "denver nuggets @ minnesota timberwolves",
-        "la clippers @ cleveland cavaliers",
         "los angeles lakers @ new orleans pelicans",
         "miami heat @ oklahoma city thunder",
-        "milwaukee bucks @ atlanta hawks",
-        "new york knicks @ phoenix suns",
-        "orlando magic @ indiana pacers"
+        "new york knicks @ phoenix suns"
       ]
     }
   },
-  "generated_at_utc": "2026-12-31T18:41:17.564772+00:00",
+  "generated_at_utc": "2026-12-31T19:42:16.172974+00:00",
   "date_filter": null,
   "evidence_epoch": "NBA_V1_CLEAN_2026-10-27",
   "forward_prop_bets": 590,
