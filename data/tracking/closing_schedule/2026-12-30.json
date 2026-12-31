@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "generated_at_utc": "2026-12-31T00:12:00.729322+00:00",
+  "generated_at_utc": "2026-12-31T00:42:00.718483+00:00",
   "games": [
     {
       "event_id": "401910220",
@@ -9,9 +9,9 @@
       "away_team": "New Orleans Pelicans",
       "game": "New Orleans Pelicans @ Detroit Pistons",
       "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_END_PERIOD",
       "pregame": false,
-      "minutes_to_tip": -12.012,
+      "minutes_to_tip": -42.012,
       "eligible": false
     },
     {
@@ -23,8 +23,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 17.988,
-      "eligible": true
+      "minutes_to_tip": -12.012,
+      "eligible": false
     },
     {
       "event_id": "401910222",
@@ -35,8 +35,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 47.988,
-      "eligible": false
+      "minutes_to_tip": 17.988,
+      "eligible": true
     },
     {
       "event_id": "401910223",
@@ -47,7 +47,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 107.988,
+      "minutes_to_tip": 77.988,
       "eligible": false
     },
     {
@@ -59,7 +59,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 107.988,
+      "minutes_to_tip": 77.988,
       "eligible": false
     },
     {
@@ -71,7 +71,7 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 167.988,
+      "minutes_to_tip": 137.988,
       "eligible": false
     }
   ]

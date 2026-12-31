@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-30",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2026-12-31T00:42:00.718483+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Boston Celtics @ Chicago Bulls",
+      "schedule_event_id": "401910222",
+      "schedule_commence_time": "2026-12-31T01:00:00+00:00",
+      "provider_event_id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+      "provider_commence_time": "2026-12-31T01:10:00Z",
+      "safe_cutoff": "2026-12-31T01:00:00+00:00",
+      "claim_token": "79d04e85cce3421698d12e35189c21ab",
+      "captured_at_utc": "2026-12-31T00:42:02.647066+00:00",
+      "schedule_verified_at_utc": "2026-12-31T00:42:02.768753+00:00",
+      "status": "CAPTURED",
+      "rows": 1000,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 68
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "15049",
+  "api_requests_remaining": "4951",
+  "api_requests_last": "5",
+  "completed_at_utc": "2026-12-31T00:42:02.775488+00:00",
+  "rows": 1000,
+  "candidate_games": 1,
+  "captured_games": 1
+}
