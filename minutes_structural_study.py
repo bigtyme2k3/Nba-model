@@ -417,6 +417,7 @@ def evaluate_date(day, root, logs):
         row = build(st, key, r["base"], r["projected"], r["actual"], r.get("role"), "PROP")
         row["overtime"] = totals.get((box["game_id"], box.get("team_abbr")), 0) > REGULATION_MAX
         row["recon_base"] = base_r.get(key)
+        row["forecast_utc"] = stamp(r["generated"]).isoformat()
         prop.append(row)
 
     # Secondary: every player who played, including players without props, using the latest
@@ -443,6 +444,7 @@ def evaluate_date(day, root, logs):
         v1 = base + st["d1"].get(key, 0.0)
         row = build(st, key, float(base), v1, actual, prof["projected_role"], "FULL")
         row["overtime"] = totals.get((box["game_id"], box.get("team_abbr")), 0) > REGULATION_MAX
+        row["forecast_utc"] = max(by_game_ref[game_n]).isoformat()
         full.append(row)
 
     cov["m5c_budget"] = [dict(v, date=ds, team=t, snapshot_utc=st["taken"].isoformat())
