@@ -143,3 +143,114 @@ MAE 4.6346/4.7050/4.7008. On 176 changed-weight regulation prop rows across 14 d
 No clear incremental signal, M2 better on this matched prop cohort; M5c better on broad played
 rotation. No tuning or promotion. Subsequent dates should be a separate replay, not a
 continuation of this discovery sample. This is **not** exact downstream stat replay evidence.
+
+## January 1 continuation — frozen post-freeze replay
+
+PR #79's preceding head passed NBA Architecture Validation. The R0/R1 rule
+and prior promotion gate are unchanged. Using input commit
+`8bc4ec400de228232f1695a405b4173e9abb7635` and archived execution timestamps,
+injury snapshots and final box scores, Dec 31 is the first eligible
+post-freeze replay date. Offline reconstruction, **not** a live-captured run.
+
+| Cohort | n | M0 | M1 | M2 | M5c | R0 | R1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Regulation prop players | 108 | 3.7731 | 4.1519 | 3.6553 | 3.8039 | 3.7961 | 3.8068 |
+| Positive-budget prop players | 31 | 4.9258 | 5.3903 | 4.8290 | 5.1167 | 5.0056 | 5.0431 |
+| Changed-weight prop players | 10 | 4.5500 | 5.4700 | 4.7300 | 5.4175 | 4.9505 | 5.0666 |
+| Full played rotation | 199 | 4.4070 | 5.0262 | 4.3756 | 4.4296 | 4.4023 | 4.4015 |
+
+18 team-snapshot states, 6 positive budget, 3 changed weights. One listed-OUT
+but played observation excluded; no stricter identity exclusions. No OT prop
+rows. Only one populated post-freeze date, so date-block intervals are
+unavailable and the original 14-date/500-player/100-changed-row review gate
+is not met. M2 remains the better observed primary comparator; no promotion.
+
+## Descriptive with/without profiles (new companion tool)
+
+`rotation_pair_profiles.py` reuses the frozen R1 history, stable ID and
+current same-team stint guards. It does **not** change an allocation, prop
+projection or model. It reports each OUT-labelled donor's historical
+teammate patterns rather than assume a positive lift. For each eligible
+same-team recipient, compute counts and conditional-on-playing means with
+and without the donor: minutes, PTS, REB, AST, 3PM, PRA, FGA, FTA, starter
+rate and usage share. Participation is also reported against all eligible
+team games. For counting stats, exposure-weighted per-36 rates (sum of observed
+stat / sum of observed minutes × 36) separate increased minutes from changed
+per-minute production. PRA requires all three component stats. Missing
+observations never become zeros; support is metric-specific (5 with, 3
+without). Weak samples have counts and an explicit insufficient-sample status,
+not a fabricated estimate. The shrunken minutes contrast uses the existing
+R1 shrinkage constant; other stats are descriptive, not multipliers.
+
+The without cohort is also split into first observed nonappearance (the
+immediately preceding recorded valid team game included the donor), continued
+nonappearance (previous valid recorded team game did not), and unknown
+previous state. Invalid games do not establish a transition; absent whole
+schedule games cannot be detected from player boxes alone. Nonappearance is
+not confirmed injury, lineup decision, trade timing, roster membership or
+causal effect. All observations strictly predate the Eastern slate. Current
+injury status comes only from the dated immutable archive captured before
+the saved forecast, with conservative filename precision and per-row source
+timestamp checks; conflicting status/ID/team prevents donor use. Current
+recipient status is carried as a label, not clearance or projection. The
+report lists prior-profile-compatible OUT rows only and uses
+`NEW_OUT_PROXY` when the donor played the previous valid recorded team game
+and has at least six baseline minutes; other OUT rows are explicitly not
+new-eligible. This is a descriptive cohort, not necessarily an active R0/R1
+budget. No verified current roster source is introduced. Reports remain
+offline, with SHA-256 input provenance.
+
+```bash
+python rotation_pair_profiles.py \
+  --logs /local/player_logs.csv \
+  --forecast /local/predictions_2027-01-01.json \
+  --injury-snapshot /local/injuries_20270101T142008Z.csv.gz \
+  > /local/rotation-without-profiles.json
+python -m unittest discover -s tests -p 'test_rotation*py'
+```
+
+### Coverage replay (seven dated morning/early forecast snapshots)
+
+Use the same Dec 26–Jan 1 dated forecast and eligible archive set as the
+registry-shadow replay (main `8ea9fbb4bcd06249f3eba9c50d8873114781dc72`),
+with processed histories from `8bc4ec400de228232f1695a405b4173e9abb7635`
+restricted to prior dates. These reconstructed histories have no authenticated
+point-in-time version guarantee. Counts repeat across dates and pair groups
+can overlap. This is descriptive discovery, not held-out outcome accuracy.
+
+| Date | OUT donor proxies (new) | All pairs | All-without supported | New OUT pairs | New OUT pairs with all-without support | New OUT pairs with first-absence support |
+|---|---:|---:|---:|---:|---:|---:|
+| Dec 26 | 4 | 650 | 381 | 51 | 10 | 0 |
+| Dec 27 | 7 | 853 | 464 | 99 | 45 | 26 |
+| Dec 28 | 4 | 270 | 166 | 57 | 39 | 37 |
+| Dec 29 | 1 | 565 | 358 | 15 | 0 | 0 |
+| Dec 30 | 3 | 345 | 166 | 39 | 10 | 10 |
+| Dec 31 | 4 | 343 | 156 | 56 | 7 | 7 |
+| Jan 1 | 1 | 349 | 201 | 13 | 0 | 0 |
+| Total | 24 | 3375 | 1892 | 330 | 111 | 80 |
+
+235 donor/slate observations (24 new-eligible proxies, 211 not new-eligible).
+Among all 3,375 repeated pair observations, 1,892 had supported with/all-without
+minutes (56.1%), 691 had first-observed and 1,566 continuing support. Among
+330 new-OUT pair observations, 111 had all-without support (33.6%), 80 had
+first-observed support (24.2%), 64 continuing support. First-absence support
+is much thinner than pooled absence support. January 1 morning: 25 prior-profile
+compatible OUT donor observations, one newly eligible (13 potential pair
+observations, no support), no roster membership or availability verification.
+Do not fill unsupported lifts by borrowing unrelated teammates or future data.
+
+Illustrative actual historical pair, Jan 1 cutoff: Tolu Smith conditional on
+positive playing time, with Cade Cunningham (6 games) vs without (12 games):
+4.0 vs 15.08 minutes, 1.50 vs 4.58 PTS, 1.83 vs 5.25 REB. PTS per 36
+decreased 13.50 → 10.94 despite higher PTS per game; this demonstrates why
+extra minutes and extra per-minute opportunity are different effects. Only
+one first-observed without appearance, insufficient to rate a new absence.
+Do not treat this association as an upcoming projection or infer today’s team
+membership. No raw player data or report dumps committed.
+
+25 focused rotation tests (12 existing, 13 new), structural and M2 focused
+suites pass. No additional subscription, schedule, collector, production
+model or dashboard change. Next: continue unchanged post-freeze collection
+and inspect matched prior-only first/continued profiles; use supported rate
+or minutes features only in a separately preregistered downstream replay with
+the same player-game cohort. No tuning or promotion from this discovery.
