@@ -1,9 +1,9 @@
 {
   "status": "READY",
   "target_date": "2027-01-01",
-  "generated_at_utc": "2027-01-01T14:20:40.783393+00:00",
+  "generated_at_utc": "2027-01-01T20:15:37.789378+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 126,
+  "injury_rows": 130,
   "slate_teams": [
     "Boston Celtics",
     "Dallas Mavericks",
@@ -18,12 +18,12 @@
     "Utah Jazz",
     "Washington Wizards"
   ],
-  "teams_affected": 4,
-  "absences_modeled": 6,
-  "recipient_rows": 38,
+  "teams_affected": 6,
+  "absences_modeled": 10,
+  "recipient_rows": 59,
   "unallocated_minutes": 0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 81
+  "adjustment_rows": 104
 }

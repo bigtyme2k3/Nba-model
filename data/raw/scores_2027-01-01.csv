@@ -1,7 +1,7 @@
 game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,away_score,actual_spread,actual_total,home_q1,home_q2,home_q3,home_q4,away_q1,away_q2,away_q3,away_q4,posted_spread,posted_total,venue,attendance,scraped_at
-2027-01-01,401910235,STATUS_SCHEDULED,False,False,Washington Wizards,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -12.5,217.5,Capital One Arena,0,2027-01-01T14:20:08.285545
-2027-01-01,401910236,STATUS_SCHEDULED,False,False,Detroit Pistons,Orlando Magic,0,0,0,0,,,,,,,,,DET -7.5,211.5,Little Caesars Arena,0,2027-01-01T14:20:08.285564
-2027-01-01,401910237,STATUS_SCHEDULED,False,False,Toronto Raptors,LA Clippers,0,0,0,0,,,,,,,,,TOR -8.5,218.5,Scotiabank Arena,0,2027-01-01T14:20:08.285574
-2027-01-01,401910238,STATUS_SCHEDULED,False,False,Milwaukee Bucks,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHI -11.5,228.5,Fiserv Forum,0,2027-01-01T14:20:08.285582
-2027-01-01,401910239,STATUS_SCHEDULED,False,False,Houston Rockets,Dallas Mavericks,0,0,0,0,,,,,,,,,HOU -14.5,221.5,Toyota Center (Houston),0,2027-01-01T14:20:08.285591
-2027-01-01,401910240,STATUS_SCHEDULED,False,False,Utah Jazz,Boston Celtics,0,0,0,0,,,,,,,,,BOS -8.5,226.5,Delta Center,0,2027-01-01T14:20:08.285621
+2027-01-01,401910235,STATUS_SCHEDULED,False,False,Washington Wizards,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -11.5,216.5,Capital One Arena,0,2027-01-01T20:14:49.598227
+2027-01-01,401910236,STATUS_SCHEDULED,False,False,Detroit Pistons,Orlando Magic,0,0,0,0,,,,,,,,,DET -6.5,213.5,Little Caesars Arena,0,2027-01-01T20:14:49.598246
+2027-01-01,401910237,STATUS_SCHEDULED,False,False,Toronto Raptors,LA Clippers,0,0,0,0,,,,,,,,,TOR -9.5,217.5,Scotiabank Arena,0,2027-01-01T20:14:49.598257
+2027-01-01,401910238,STATUS_SCHEDULED,False,False,Milwaukee Bucks,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHI -12.5,229.5,Fiserv Forum,0,2027-01-01T20:14:49.598267
+2027-01-01,401910239,STATUS_SCHEDULED,False,False,Houston Rockets,Dallas Mavericks,0,0,0,0,,,,,,,,,HOU -13.5,219.5,Toyota Center (Houston),0,2027-01-01T20:14:49.598277
+2027-01-01,401910240,STATUS_SCHEDULED,False,False,Utah Jazz,Boston Celtics,0,0,0,0,,,,,,,,,BOS -7.5,224.5,Delta Center,0,2027-01-01T20:14:49.598286
