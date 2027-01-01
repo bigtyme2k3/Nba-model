@@ -46,3 +46,45 @@ python -m unittest discover -s tests -p 'test_official_injury*shadow.py' -v
 The optional roster field contract is a local interchange schema, not a claim that a provider already offers this format. No automated roster fetching is introduced.
 
 Next: confirm rights for intended use before any live collection; obtain a dated authorized ESPN roster snapshot and validate exact identity coverage, check additional original reports and an independent schedule before considering a separate shadow collection proposal. Existing main-branch reliability and final availability changes remain separate.
+
+## Phase 3 continuation — participation and coverage replay (2027-01-01 ET)
+
+The new `research/official_injury_participation_shadow.py` cross-checks one report slate against archived final scores, raw ESPN result boxes, strictly prior-date ESPN identity history, and the game prediction ledger. It also diagnoses identity field completeness separately from transport health. It does not call providers or change the live health indicator, the existing injury feed, roster, minutes, forecasts, ledgers, or any workflow.
+
+- **Coverage:** compare exact Eastern date and canonical away/home matchup with the independently recorded score-file games; retain missing/extra matches and each report team's submission state. Matching score files does not authenticate the schedule or verify each team's injury coverage.
+- **Timing:** use only ledger tips whose prediction generation and recording timestamps are ordered and whose observation predates the scheduled tip and is at/before the report publication. Conflicting prior archived tips and missing tips remain unknown. Publication before the *scheduled* tip is not proof of pre-tip acquisition, actual game start time, or prospective forecast access. At/after scheduled tip reports are excluded from the pre-tip discrepancy cohort.
+- **Identity and participation:** same exact score event, team and normalized full name; if a unique prior ESPN ID exists, require that ID too. Ambiguous historical identities, name/ID collisions, wrong-source/side/abbreviation rows and duplicate event player IDs cannot clear a match. A postgame-only exact name/team match is a separate retrospective candidate. Positive finite minutes plus explicit non-DNP indicates PLAYED; explicit DNP plus blank or zero minutes indicates DNP_EXPLICIT; all other cases, including an omitted player, stay UNKNOWN. DNP does not establish an injury or a reason; AVAILABLE is not a guarantee of playing. An OUT/PLAYED discrepancy in the before-scheduled-tip cohort requires review, not a conclusion that the source was wrong. Never treat postgame evidence as a pregame roster or upgrade a historical candidate to verified membership.
+- **Feed completeness:** count missing/unknown teams, missing/invalid ESPN ID fields and rows with both identity fields and a normalized name. Count scheduled teams with any team-scoped row, not inferred submission coverage. Field presence alone never verifies identity. An empty feed remains unknown, and `INCOMPLETE` remains distinct from successful retrieval. These are advisory diagnostics; no live gate change.
+
+Manual offline replay (copy the dated, authorized local inputs outside production paths):
+
+```bash
+python -m research.official_injury_participation_shadow \
+  --pdf /local/authorized/report.pdf --slate-date 2026-12-31 \
+  --history /local/espn_current_player_box_2026.csv \
+  --scores /local/scores_2026-12-31.csv \
+  --boxes /local/result_player_box_2026-12-31.csv \
+  --game-ledger /local/nba_game_predictions.jsonl \
+  --injury-feed /local/injuries_2026-12-31.csv
+python -m unittest discover -s tests -p 'test_official_injury*shadow.py' -v
+```
+
+Discovery replay using the previously supplied nine-page December 31 7:30 p.m. ET PDF and main evidence pinned at `8ea9fbb4bcd06249f3eba9c50d8873114781dc72`:
+
+| Diagnostic | Result |
+| --- | --- |
+| Dec 31 report and final score games matched | 9/9 |
+| Dec 31 report team sections listed | 18/18 |
+| Dec 31 listed player rows | 95 |
+| Games before archived scheduled tip / at or after | 3 / 6 |
+| All listed rows corroborated by prior ESPN ID in exact final box | 21/95 |
+| All listed rows: PLAYED / DNP_EXPLICIT / UNKNOWN | 11 / 10 / 74 |
+| Before-scheduled-tip cohort: rows / PLAYED / DNP_EXPLICIT / UNKNOWN | 29 / 4 / 6 / 19 |
+| Before-scheduled-tip OUT: explicit DNP / unknown / played | 3 / 19 / 0 |
+| Verified pre-tip roster memberships | 0 |
+| Dec 31 daily ESPN injury feed missing team and ID fields | 123/123; 0/18 scheduled teams with scoped rows |
+| Jan 1 daily ESPN injury feed missing team and ID fields | 126/126; 0/12 scheduled teams with scoped rows (morning prediction slate) |
+
+The Jan 1 report has 12 sections across six games, including four NOT_YET_SUBMITTED teams; no Jan 1 participation grade was attempted. The 21 postgame identity corroborations are retrospective and come from the same ESPN ID namespace as the prior history, not independent roster verification. Most OUT players were omitted from result boxes; 19 of 22 pre-scheduled-tip OUT records could not be graded. Zero observed OUT/PLAYED conflicts in this small incomplete sample is not a validated false-OUT rate. Original report, derived records and local replay outputs are not committed. 60 focused official-injury tests and 16 final-availability regression tests passed locally.
+
+**Next gate:** acquire separately authorized dated roster snapshots and earlier official reports with known acquisition timestamps; preserve status changes and compare multiple slates before considering any minutes replay based on this input. Do not turn the retrospective score/box comparison into a pre-tip feature.
