@@ -5,6 +5,7 @@ Read source methodology and latest dated output before any claim about progress.
 | --- | --- | --- |
 | V2 challenger / DuckDB | [V2 README](../../v2/README.md) | shadow projections only |
 | Monte Carlo | [methodology](../../docs/V2_MONTE_CARLO.md) | strict gate; no V1 authority |
+| Teammate absence / production rates | [protocol and discovery](../../research/TEAMMATE_ABSENCE_STUDY.md) | read-only; prospective from Dec 25; no automatic promotion |
 | Team context / game box matchups | [methodology](../../research/GAME_BOX_MATCHUPS.md) | isolated candidates; publication gate |
 | Minutes challengers M2 / M3 / M5-lite / M5b / M5c | [V2 shrink](../../research/MINUTES_V2_STUDY.md), [structural](../../research/MINUTES_STRUCTURAL_STUDY.md) | read-only; prospective from Dec 9 (M2), Dec 10 (M3, M5), Dec 11 (M5b) and, Dec 12 (M5c, damped two-sided adjustment; merged Dec 9 UTC) |
 | Rebound fade | [preregistered protocol](../../research/REBOUND_FADE_RESEARCH.md) | discovery Nov 19–20 excluded from prospective confirmation |
