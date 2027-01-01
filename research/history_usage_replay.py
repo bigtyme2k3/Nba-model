@@ -72,7 +72,7 @@ def validate_report(report, forecast, day, bound, hashes):
         raise ValueError("Pair evidence slate scope mismatch")
 
 
-def prepare_evidence(repo, commit, day, producer):
+def prepare_evidence(repo, commit, day, producer, *, evidence_class=None):
     """Run only an explicitly supplied trusted local project producer.
 
     Inputs come solely from the identical immutable forecast commit, never from
@@ -113,7 +113,7 @@ def prepare_evidence(repo, commit, day, producer):
             if i and TEAM_ALIASES.get(r["team"]) and is_prior:
                 by_id[i]={"name":r["player"],"team":TEAM_ALIASES[r["team"]],
                           "minutes":number(r["projected_minutes"])}
-        evidence=Evidence(report,by_id)
+        evidence=(evidence_class or Evidence)(report,by_id)
         dependencies={p:digest(producer.parent/p) for p in ("rotation_pair_profiles.py",
             "rotation_intelligence_study.py","minutes_structural_study.py","minutes_calibration.py",
             "build_player_features.py","teams.py","season_filters.py") if (producer.parent/p).is_file()}

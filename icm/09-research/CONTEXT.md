@@ -10,6 +10,7 @@ Read source methodology and latest dated output before any claim about progress.
 | M2 downstream prop replay | [fixed-input replay](../../research/MINUTES_PROP_REPLAY.md) | offline only; exact archived V1 parity and paired stat/probability comparisons; no V1 authority |
 | Usage-only factorial replay | [usage ablation](../../research/USAGE_PROP_REPLAY.md) | archived fixed-input comparison; no live usage/model authority |
 | Historical first-absence usage residual | [M2H replay](../../research/HISTORY_USAGE_REPLAY.md) | offline only; prior-only pair evidence; no V1 authority |
+| Stat-specific opportunity residual | [M2O replay](../../research/STAT_OPPORTUNITY_REPLAY.md) | offline output residual only; no historical feature substitution or V1 authority |
 | Rebound fade | [preregistered protocol](../../research/REBOUND_FADE_RESEARCH.md) | discovery Nov 19–20 excluded from prospective confirmation |
 | Historical markets / streaks / fade | [methodology](../../docs/NBA_MARKET_RESEARCH.md) | independent; paid access/score coverage blockers |
 | JEV | [shadow workflow](../../.github/workflows/jev-shadow.yml), [code](../../jev_shadow.py) | inspect protocol and actual evidence; no assumed promotion |

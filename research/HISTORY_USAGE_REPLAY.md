@@ -102,3 +102,8 @@ unique played player-game review threshold, explicitly track affected and
 supported samples rather than treating all 500 as affected. Maintain the
 usage ablation as the reference; continue data collection without tuning.
 No promotion based on the present small sample.
+
+Follow-up: [stat-specific opportunity residual](STAT_OPPORTUNITY_REPLAY.md)
+tests per-36 count residuals independently of general usage, with FGA/3PA
+direction gates for scoring, at unchanged M2U0 minutes and usage. Offline
+discovery only; do not treat outputs as a trained attempts model.
