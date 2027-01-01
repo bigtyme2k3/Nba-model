@@ -28,7 +28,7 @@ from rotation_intelligence_study import (
 from teams import TEAM_ALIASES
 
 ET = ZoneInfo("America/New_York")
-COUNT_STATS = ("pts", "reb", "ast", "threes", "pra", "fga", "fta")
+COUNT_STATS = ("pts", "reb", "ast", "threes", "pra", "fga", "fta", "threes_att")
 FIELDS = ("minutes", *COUNT_STATS, "starter_rate", "usage_share")
 SEVERITIES = {"OUT", "DOUBTFUL", "QUESTIONABLE", "PROBABLE", "AVAILABLE"}
 
@@ -45,10 +45,13 @@ def starter_value(x):
 
 def load_full_logs(path):
     required = set(LOG_COLUMNS) | {"fga", "fta"}
-    frame = pd.read_csv(path, usecols=lambda c: c in required,
+    frame = pd.read_csv(path, usecols=lambda c: c in required | {"threes_att"},
                         dtype={"player_id": str, "game_id": str}, low_memory=False)
     if not required <= set(frame):
         raise ValueError("Missing required player-log columns")
+    # 3PA is optional across archive schemas. Missing tracking must never be zero.
+    if "threes_att" not in frame:
+        frame["threes_att"] = None
     frame["game_date"] = pd.to_datetime(frame["game_date"], errors="coerce")
     frame["actual_minutes"] = pd.to_numeric(frame["actual_minutes"], errors="coerce")
     frame["starter_observed"] = frame["starter"].map(starter_value)

@@ -254,3 +254,16 @@ model or dashboard change. Next: continue unchanged post-freeze collection
 and inspect matched prior-only first/continued profiles; use supported rate
 or minutes features only in a separately preregistered downstream replay with
 the same player-game cohort. No tuning or promotion from this discovery.
+
+### Historical rate replay extension (January 1)
+
+The descriptive profiles also expose three-point attempts (3PA, source
+`threes_att`) and 3PA per 36 for supported pairs. The column is optional;
+missing values are excluded, never converted to zero. This is additional
+diagnostic coverage, not a production feature or change to player counts.
+PR #78's separate archived historical-usage challenger explicitly consumes
+this producer with same-commit logs and eligible injury snapshots, checks
+input hashes, and uses only supported first-observed usage share as a
+conservative residual versus baseline usage at fixed M2 minutes. Other
+per-36 statistics remain descriptive and are not injected into the model.
+26 focused rotation tests pass. No production authority.

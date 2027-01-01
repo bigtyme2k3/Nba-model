@@ -23,7 +23,7 @@ def fixture():
             rows.append(dict(game_id=str(j),game_date=dt,team=TEAM,player_id=str(i),
                              key=f"p{i}",player=f"P{i}",actual_minutes=m,
                              starter_observed=float(i==2 and not donor),pts=m/2,reb=4,
-                             ast=3,threes=2,pra=None,fga=m/3,fta=2,usage_actual=.2))
+                             ast=3,threes=2,pra=None,fga=m/3,fta=2,threes_att=m/5,usage_actual=.2))
     return pd.DataFrame.from_records(rows)
 
 
@@ -51,6 +51,8 @@ class PairTests(unittest.TestCase):
         p=PairProfiles(fixture(),DAY).pair(TEAM,"1","2")["contrasts"]["without_all"]["metrics"]
         self.assertEqual(p["pts"]["difference"],5)
         self.assertEqual(p["pts"]["per36_difference"],0)
+        self.assertEqual(p["threes_att"]["difference"],2)
+        self.assertAlmostEqual(p["threes_att"]["per36_difference"],0)
         self.assertEqual(p["starter_rate"]["difference"],1)
         self.assertEqual(p["pra"]["difference"],5)
         self.assertNotIn("with_per36",p["starter_rate"])
@@ -64,6 +66,13 @@ class PairTests(unittest.TestCase):
         self.assertEqual(p["pts"]["status"],"INSUFFICIENT_SAMPLE")
         self.assertEqual(p["pra"]["status"],"INSUFFICIENT_SAMPLE")
         self.assertNotIn("without_mean",p["pts"])
+
+    def test_optional_three_point_attempts_missing_not_zero(self):
+        logs=fixture().drop(columns=["threes_att"])
+        p=PairProfiles(logs,DAY).pair(TEAM,"1","2")["contrasts"]["without_all"]["metrics"]["threes_att"]
+        self.assertEqual(p["with_n"],0)
+        self.assertEqual(p["status"],"INSUFFICIENT_SAMPLE")
+        self.assertNotIn("with_mean",p)
 
     def test_unknown_starter_not_false(self):
         logs=fixture()
