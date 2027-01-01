@@ -108,3 +108,89 @@ fixture tests passed locally. Full CI not yet verified.
 3. Feed the separate registry into a shadow injury/rotation replay, pair the
    exact forecast cohort and test minutes/prop accuracy and coverage before
    seeking approval for live integration.
+
+## January 1 continuation: daily shadow refresh
+
+The new `registry_shadow_refresh.py` ties together the injury archive, historical
+identity registry, optional roster evidence and the dated forecast slate. It is
+deliberately an **offline advisory** command, not a scheduled collector or
+production override. It reports invalid/missing original fields, candidate
+identities, unresolved rows, duplicate names, fresh roster listing matches,
+and candidate counts for each scheduled team.
+
+### Roster source discovery
+
+The [SportsDataverse ESPN NBA roster release](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_rosters)
+publishes season-end-year roster assets. Its documented roster fields include
+`season`, `team_id`, `athlete_id`, `display_name`, `full_name` and status.
+This is the same ESPN ID namespace as our existing box-score registry.
+Published release/documentation metadata inspected January 1 was older than the
+slate; the actual CSV could not be retrieved and its roster observation time,
+coverage and upstream permissions have not been verified. No new paid service
+is required by the implementation, but this is not yet an authorized live feed.
+
+An optional `--roster-seed` local CSV and `--seed-metadata` JSON sidecar accept
+this documented schema (tested with synthetic fixtures). The sidecar requires
+`sha256`, `retrieved_at` (offset-aware), and `source_url` (the matching
+SportsDataverse season CSV release URL). Seeds contribute name/ID evidence
+**only**, never team membership; retrieval time is not source freshness.
+An optional operator-supplied `--roster-bundle` uses the existing capture format
+plus explicit `source_as_of` for each team. Only compatible, fresh declared
+source time and acquisition time, each within 24 hours of the cutoff, permit
+advisory current-team assertions. Missing or stale source time permits only
+identity seeds. Future timestamps, contradictory timestamps, malformed
+payloads, duplicate team captures, and conflicting fresh cross-team identities
+are rejected or isolated. Every franchise is visible in the coverage report.
+A structurally complete bundle means a fresh declared, nonempty listing for
+each of 30 teams, not proof that every player is listed. Neither identity
+matches nor freshness verifies source authenticity, team submission, game
+availability, or eligibility to modify predictions.
+
+### Example
+
+```bash
+python -m registry_shadow_refresh --slate-date 2027-01-01 \
+  --as-of 2027-01-01T14:20:42.052304+00:00 \
+  --current-box /local/espn_current_player_box_2026.csv \
+  --hoopr-box /local/hoopr_player_box_2026.csv \
+  --hoopr-box /local/hoopr_player_box_2025.csv \
+  --injury-snapshot /local/injuries_20270101T142008Z.csv.gz \
+  --slate-json /local/predictions_2027-01-01.json > /local/registry-shadow.json
+# Optionally add --roster-bundle or --roster-seed plus --seed-metadata.
+python -m unittest discover -s tests -p 'test_*registry*.py' -v
+```
+
+Archive filename seconds are treated conservatively as an exclusive capture
+upper bound rounded to the following second; the archive and all row scrape
+timestamps must precede the audit cutoff. Forecast generation must also be
+at or before the cutoff. SHA-256 hashes preserve input provenance.
+
+### Seven-day historical archive replay
+
+Using the pinned base main data and each forecast's own generation time,
+select the latest eligible archived injury snapshot, and only historical box
+games strictly before that Eastern slate date. No external roster or later
+manual evidence included. Historical boxes are reconstructed from the pinned
+repository data, not authenticated point-in-time copies. Counts are rows
+(including repeats across days), not unique players or verified current teams.
+
+| Eastern slate | Raw missing team and ID | Both historical candidates | Fresh roster matches | Candidate rows on slate |
+|---|---:|---:|---:|---:|
+| Dec 26 | 111 | 105 | 0 | 66 |
+| Dec 27 | 109 | 104 | 0 | 89 |
+| Dec 28 | 116 | 111 | 0 | 26 |
+| Dec 29 | 116 | 111 | 0 | 66 |
+| Dec 30 | 112 | 106 | 0 | 44 |
+| Dec 31 | 119 | 113 | 0 | 32 |
+| Jan 1 | 126 | 120 | 0 | 53 |
+| Total | 809 | 770 (95.2%) | 0 | 376 |
+
+All seven eligible archives replayed. 39 rows lack one or both candidates.
+January 1 still has zero supplied fresh roster captures across 30 franchises
+and 6 unresolved identity rows; its 120 historical candidates are distinct
+from the earlier retrospective 125/126 result using later manual evidence.
+These are recovery/coverage results, not accuracy of current roster membership,
+injury status, minutes, or predictions. The priority remains a permitted and
+dated roster capture source followed by prospective shadow comparisons. No
+production integration, collection schedule, or paid calls are enabled here.
+42 focused unit tests (24 original + 18 new) passed locally.

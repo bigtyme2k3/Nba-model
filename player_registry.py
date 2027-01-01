@@ -92,6 +92,14 @@ class BoxIdentity:
 
 
 @dataclass(frozen=True)
+class IdentitySeed:
+    """Name and ID from an operator-supplied source; never a team assertion."""
+    name: str
+    player_id: str
+    source: str
+
+
+@dataclass(frozen=True)
 class TeamEvidence:
     name: str
     player_id: str | None
@@ -148,18 +156,18 @@ def evidence_rows(rows, as_of):
             raise RegistryError("Unexpected team evidence schema")
         observed, effective = stamp(v(r, "observed_at")), stamp(v(r, "effective_at"))
         kind = v(r, "kind")
-        if kind not in {"ROSTER", "TRANSACTION"} or effective > observed:
+        if kind not in {"ROSTER", "ROSTER_SNAPSHOT", "TRANSACTION"} or effective > observed:
             raise RegistryError("Invalid evidence kind or time order")
         if kind == "ROSTER" and effective != observed:
             raise RegistryError("Roster assertion timestamp must be observation time")
-        if observed > as_of or as_of - effective > (ROSTER_MAX_AGE if kind == "ROSTER" else TRANSACTION_MAX_AGE):
+        if observed > as_of or as_of - effective > (ROSTER_MAX_AGE if kind in {"ROSTER", "ROSTER_SNAPSHOT"} else TRANSACTION_MAX_AGE):
             excluded += 1
             continue
         t = team(v(r, "team"))
         prev = team(v(r, "previous_team")) if v(r, "previous_team") else None
         if kind == "TRANSACTION" and (not prev or prev == t):
             raise RegistryError("Transaction needs distinct prior and destination teams")
-        if kind == "ROSTER" and prev:
+        if kind in {"ROSTER", "ROSTER_SNAPSHOT"} and prev:
             raise RegistryError("Roster assertions cannot specify a transfer")
         n, raw_id, namespace, source = (v(r, k) for k in ("player", "player_id", "id_namespace", "source"))
         if not name_key(n) or not source or (raw_id and namespace != ID_NAMESPACE) or (not raw_id and namespace):
@@ -210,13 +218,24 @@ def roster_payload_rows(payload, *, team_id, observed_at, source, expected_seaso
 
 
 class Registry:
-    def __init__(self, history, evidence, cutoff):
+    def __init__(self, history, evidence, cutoff, identity_seeds=()):
         self.cutoff = cutoff
         self.names = defaultdict(set)
         self.displays = defaultdict(set)
         self.boxes = defaultdict(list)
         self.assertions = defaultdict(list)
         self.evidence_by_id = defaultdict(list)
+        self.seed_sources = defaultdict(set)
+        self.seed_names_by_id = defaultdict(set)
+        for r in identity_seeds:
+            key = name_key(r.name)
+            if not key or not r.source:
+                raise RegistryError("Invalid identity seed")
+            pid = athlete_id(r.player_id)
+            self.names[key].add(pid)
+            self.displays[key].add(r.name)
+            self.seed_sources[(key, pid)].add(r.source)
+            self.seed_names_by_id[pid].add(key)
         for r in history:
             key = name_key(r.name)
             self.names[key].add(r.player_id)
@@ -234,7 +253,7 @@ class Registry:
         key = name_key(name)
         ids = self.names.get(key, set())
         out = {"name": name, "player_id": None, "id_namespace": ID_NAMESPACE, "id_evidence": None,
-               "team_candidate": None, "team_evidence": None, "team_source": None,
+               "id_source": None, "team_candidate": None, "team_evidence": None, "team_source": None,
                "latest_box_date": None, "latest_box_team": None, "roster_status": None, "membership_verified": False,
                "model_override": False}
         if not key or len(ids) > 1:
@@ -253,10 +272,19 @@ class Registry:
             prior_names = {name_key(r.name) for r in boxes}
             if (prior_names and supplied_names - prior_names) or (not prior_names and len(supplied_names) > 1):
                 return {**out, "resolution": "SUPPLIED_ID_NAME_CONFLICT"}
+            seed_names = self.seed_names_by_id.get(pid, set())
+            if (prior_names and seed_names - prior_names) or (not prior_names and len(seed_names | supplied_names) > 1):
+                return {**out, "resolution": "SEED_ID_NAME_CONFLICT"}
         # A roster ID may identify an alias explicitly; no suffix stripping/fuzzy name matching.
         direct_id = any(r.player_id == pid and pid for r in assertions)
         if pid:
-            out.update(player_id=pid, id_evidence="SUPPLIED_ESPN_ID" if direct_id else "HISTORICAL_ESPN_ID")
+            old_sources = {r.source for r in boxes if name_key(r.name) == key}
+            seed_sources = self.seed_sources.get((key, pid), set())
+            direct_sources = {r.source for r in assertions if r.player_id == pid}
+            id_evidence = "SUPPLIED_ESPN_ID" if direct_id else (
+                "HISTORICAL_ESPN_ID" if old_sources else "ROSTER_SEED_ESPN_ID")
+            out.update(player_id=pid, id_evidence=id_evidence,
+                       id_source=sorted(old_sources | seed_sources | direct_sources))
         if assertions:
             latest_time = max(r.effective_at for r in assertions)
             newest = [r for r in assertions if r.effective_at == latest_time]
@@ -283,6 +311,8 @@ class Registry:
             return {**out, "resolution": "REVIEWED_TEAM_AND_ID_CANDIDATE" if pid else "REVIEWED_TEAM_ONLY"}
         if not pid:
             return {**out, "resolution": "UNMATCHED"}
+        if not boxes:
+            return {**out, "resolution": "ID_ONLY_SEED"}
         if len(teams) != 1 or len({name_key(r.name) for r in latest_rows}) != 1:
             return {**out, "resolution": "AMBIGUOUS_LATEST_BOX"}
         band = "RECENT_HISTORY" if (self.cutoff - latest).days <= RECENT_HISTORY_DAYS else "STALE_HISTORY"
@@ -323,13 +353,13 @@ def enrich(registry, injuries, slate, as_of):
     return out
 
 
-def audit(current, hoopr, evidence, injuries, slate, as_of):
+def audit(current, hoopr, evidence, injuries, slate, as_of, identity_seeds=()):
     if as_of.astimezone(ET).date() != slate:
         raise RegistryError("Audit cutoff must be on the requested Eastern slate date")
     cutoff = slate
     history = history_rows(current, cutoff) + history_rows(hoopr, cutoff, hoopr=True)
     assertions, excluded = evidence_rows(evidence, as_of)
-    registry = Registry(history, assertions, cutoff)
+    registry = Registry(history, assertions, cutoff, identity_seeds)
     rows = enrich(registry, injuries, slate, as_of)
     hits = [r["identity"] for r in rows]
     index = registry.index()
@@ -341,7 +371,7 @@ def audit(current, hoopr, evidence, injuries, slate, as_of):
             "hoopr_nonplayer_rows_excluded": sum(day(v(r, "game_date")) < cutoff and not v(r, "athlete_display_name") and not v(r, "athlete_id") for r in hoopr),
             "hoopr_exhibition_rows_excluded": sum(day(v(r, "game_date")) < cutoff and (f"{v(r, 'team_location')} {v(r, 'team_name')}", v(r, "team_abbreviation")) in EXHIBITION for r in hoopr),
             "evidence_rows": len(assertions), "excluded_evidence_rows": excluded,
-            "teams_with_any_roster_assertions": len({r.team for r in assertions if r.kind == "ROSTER"}),
+            "teams_with_any_roster_assertions": len({r.team for r in assertions if r.kind in {"ROSTER", "ROSTER_SNAPSHOT"}}),
             "registry_names": len(index), "registry_unique_candidate_ids": len({r["player_id"] for r in index.values() if r["player_id"]}),
             "injury_rows": len(rows),
             "candidate_team_rows": sum(bool(r["team_candidate"]) for r in hits),
