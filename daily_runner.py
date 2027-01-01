@@ -880,7 +880,8 @@ def run_totals(home, away, ctx, bundle):
         return None
 
 
-def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustments=None, availability_ready=True):
+def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustments=None, availability_ready=True,
+              *, minutes_replay_observer=None):
     if bundle is None:
         return []
     models = bundle.get("models", {})
@@ -1042,6 +1043,11 @@ def run_props(home, away, ctx, bundle, posted_lines=None, opportunity_adjustment
             # V1 selects among FanDuel, DraftKings and Fanatics only; Novig is a reference.
             book_offers = [o for o in offers if o.get("book_key") in V1_BOOKS]
             best = _best_prop_offer(pred, m, book_offers, thresh) if book_offers else None
+            # Explicit offline research observer only. No scheduled caller supplies it;
+            # the returned V1 forecast and its quote/qualification are unchanged.
+            if minutes_replay_observer is not None:
+                minutes_replay_observer(player_result, target, row.copy(), tuple(feats),
+                                        m["model"], pred, best)
 
             if best:
                 side = best["side"]
