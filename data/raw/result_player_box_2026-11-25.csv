@@ -196,7 +196,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401909324,2026,2026-11-25,Kings,Sacramento,SAC,away,3137259,Gabe Vincent,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401909324,2026,2026-11-25,Kings,Sacramento,SAC,away,4279318,Daeqwon Plowden,G,False,True,,,,,,,,,,,,,,,,,espn_api
 401909324,2026,2026-11-25,Kings,Sacramento,SAC,away,4709131,Sean Pedulla,G,False,True,,,,,,,,,,,,,,,,,espn_api
-401909324,2026,2026-11-25,Warriors,Golden State,GS,home,6589,Draymond Green,F,True,False,26.0,6.0,4.0,11.0,0.0,0.0,2.0,1.0,3.0,2.0,5.0,2.0,5.0,0.0,0.0,8.0,espn_api
+401909324,2026,2026-11-25,Warriors,Golden State,GS,home,6589,Draymond Green,PF,True,False,26.0,6.0,4.0,11.0,0.0,0.0,2.0,1.0,3.0,2.0,5.0,2.0,5.0,0.0,0.0,8.0,espn_api
 401909324,2026,2026-11-25,Warriors,Golden State,GS,home,5175737,Yaxel Lendeborg,F,True,False,31.0,15.0,8.0,2.0,3.0,1.0,4.0,2.0,6.0,6.0,11.0,0.0,3.0,3.0,4.0,8.0,espn_api
 401909324,2026,2026-11-25,Warriors,Golden State,GS,home,4397886,Charles Bassey,C,True,False,22.0,10.0,7.0,1.0,0.0,2.0,2.0,2.0,5.0,4.0,9.0,0.0,1.0,2.0,2.0,-8.0,espn_api
 401909324,2026,2026-11-25,Warriors,Golden State,GS,home,4066436,De'Anthony Melton,G,True,False,27.0,24.0,4.0,7.0,1.0,1.0,4.0,1.0,3.0,8.0,14.0,8.0,12.0,0.0,0.0,4.0,espn_api
