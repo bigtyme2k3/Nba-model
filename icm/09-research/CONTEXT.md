@@ -10,7 +10,7 @@ Read source methodology and latest dated output before any claim about progress.
 | Rebound fade | [preregistered protocol](../../research/REBOUND_FADE_RESEARCH.md) | discovery Nov 19–20 excluded from prospective confirmation |
 | Historical markets / streaks / fade | [methodology](../../docs/NBA_MARKET_RESEARCH.md) | independent; paid access/score coverage blockers |
 | JEV | [shadow workflow](../../.github/workflows/jev-shadow.yml), [code](../../jev_shadow.py) | inspect protocol and actual evidence; no assumed promotion |
+| Market availability monitor | [protocol](../../research/MARKET_AVAILABILITY_MONITOR.md), [code](../../market_availability_monitor.py) | offline existing quote archives; advisory only; no injury authority |
 
 **Process:** register hypothesis, discovery cutoff, frozen decision rule, data/quote coverage, comparison baseline, holdout dates, uncertainty by date/game, known blockers and explicit review gate. Report unsuccessful experiments too. Do not use discovery evidence as confirmation; do not alter V1, spend paid credits or promote automatically.
 **Output:** keep actual results in each existing research location; link rather than duplicate. For new experiments use [protocol template](EXPERIMENT_TEMPLATE.md).
-
