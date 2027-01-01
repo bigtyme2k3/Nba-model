@@ -27,7 +27,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from minutes_calibration import actual_stat, box_index, game_key, pretip, stamp, number, truth
+from minutes_calibration import actual_stat, box_index, game_key, pretip, stamp, number, truth, norm
 from minutes_v2_study import FROZEN_WEIGHT, PROSPECTIVE_FROM, BOOTSTRAP_DRAWS, BOOTSTRAP_SEED
 
 POLICY = "OFFLINE_M2_MINUTES_ONLY_REPLAY_V1"
@@ -113,10 +113,10 @@ def grade(rows, box_rows, target):
     return out, dict(excluded)
 
 
-def summarize(rows):
+def summarize(rows, arms=ARMS):
     def metric(group, arm):
         errors = [r["predictions"][arm] - r["actual"] for r in group]
-        priced = [r for r in group if r["win"] is not None and all(r["probabilities"][a] is not None for a in ARMS)]
+        priced = [r for r in group if r["win"] is not None and all(r["probabilities"][a] is not None for a in arms)]
         result = {"n": len(errors), "mae": sum(map(abs, errors))/len(errors) if errors else None,
                   "bias": sum(errors)/len(errors) if errors else None, "priced_n": len(priced)}
         clip = lambda p: max(1e-6, min(1-1e-6, p))
@@ -128,7 +128,7 @@ def summarize(rows):
         result["market_brier"] = sum((p-y)**2 for p,y in market_pairs)/len(market_pairs) if market_pairs else None
         result["market_log_loss"] = -sum(y*math.log(clip(p))+(1-y)*math.log(clip(1-p)) for p,y in market_pairs)/len(market_pairs) if market_pairs else None
         return result
-    return {stat: {arm: metric([r for r in rows if r["stat"] == stat], arm) for arm in ARMS} for stat in sorted(STATS)}
+    return {stat: {arm: metric([r for r in rows if r["stat"] == stat], arm) for arm in arms} for stat in sorted(STATS)}
 
 
 def extract(repo, commit, path, root):
@@ -139,7 +139,26 @@ def extract(repo, commit, path, root):
     return dest
 
 
-def run(repo, commit, target, box_path, scores_path=None):
+def stable_id(value):
+    s=str(value or "").strip()
+    if s.endswith(".0"):
+        s=s[:-2]
+    return s if re.fullmatch(r"[1-9][0-9]*",s) else None
+
+
+def unique_profile_ids(frame):
+    """Stable prior IDs for optional replay consumers; no arbitrary duplicates."""
+    if not {"player","player_id"} <= set(frame):
+        return {}
+    rows=frame.to_dict("records")
+    names=Counter(norm(r["player"]) for r in rows)
+    ids=Counter(stable_id(r["player_id"]) for r in rows)
+    return {r["player"]:stable_id(r["player_id"]) for r in rows
+            if norm(r["player"]) and names[norm(r["player"])]==1
+            and stable_id(r["player_id"]) is not None and ids[stable_id(r["player_id"])]==1}
+
+
+def run(repo, commit, target, box_path, scores_path=None, *, capture_extension=None):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Require full immutable commit SHA")
     if target < PROSPECTIVE_FROM:
@@ -187,6 +206,13 @@ def run(repo, commit, target, box_path, scores_path=None):
                 if (not df.empty and set(df["game_date"].astype(str)) != {d}) or df["player"].duplicated().any():
                     raise ValueError("Ambiguous/wrong-date opportunity adjustments")
                 adjustments = {r["player"]: r for r in df.to_dict("records")}
+                # Explicitly optional offline consumer; default M2 path unchanged.
+                if capture_extension is not None:
+                    base_profiles = dict(dr.PLAYER_PROPS)
+                    base_profiles.update(dr.load_player_profiles())
+                    prior_ids = unique_profile_ids(pd.read_csv(paths[2],dtype=str,keep_default_na=False))
+                    base_profiles = {name:{**profile,"archive_player_id":prior_ids.get(name)}
+                                     for name,profile in base_profiles.items()}
                 games = [g for g in forecast["games"] if pretip(generated, g.get("tip")) and pretip(commit_stamp, g.get("tip"))]
                 schedule = dr.attach_schedule_fatigue([{"home": g["home"]["name"], "away": g["away"]["name"], "tip": g["tip"]} for g in games], target)
                 posted = dr.load_sportsbook_props(target, schedule)
@@ -200,6 +226,10 @@ def run(repo, commit, target, box_path, scores_path=None):
                     def observer(player, stat, row, features, model, pred, quote):
                         result = capture(player, stat, row, features, model, pred, quote, dr.prop_model_probability)
                         if result is not None:
+                            if capture_extension is not None:
+                                result = capture_extension(
+                                    result, player, row, features, model, quote, dr.prop_model_probability,
+                                    base_profiles.get(player["player"]), adjustments.get(player["player"]))
                             observed[(player["player"], stat)].append(result)
                     dr.run_props(home, away, dr.build_context(home, away, target, sched), bundle, posted[key],
                                  opportunity_adjustments=adjustments, availability_ready=bool(forecast.get("injury_feed", {}).get("healthy")),

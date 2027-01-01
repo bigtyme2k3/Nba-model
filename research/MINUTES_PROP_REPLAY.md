@@ -54,3 +54,12 @@ python -m unittest discover -s tests -p test_minutes_prop_replay.py -v
 ## Review gate
 
 Keep M2 in shadow. Extend exact pre-tip replay to at least 14 populated slates and 500 played unique player-games, report reconstruction coverage by date and model family, and review paired date-block per-stat MAE vs both controls plus calibration/market comparisons and subgroup bias. Investigate missing parity rather than substituting postgame inputs. No tuning on already observed dates and no live change without independent review and explicit owner approval. An isolated minutes-only experiment holding already-redistributed usage fixed does not validate simultaneous usage redistribution changes.
+
+## January 1 continuation
+
+The [fixed-input usage ablation](USAGE_PROP_REPLAY.md) reuses the exact
+archived replay and separately tests baseline usage at both original and
+frozen M2 minutes. On four completed discovery slates, the primary 113
+changed-usage player-games favored retaining original profile usage over the
+V1 usage bump in all five targets at fixed M2 minutes. No current or
+prospective superiority claim; both experiments remain in shadow.
