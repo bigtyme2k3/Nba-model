@@ -533,3 +533,9 @@ game_date,game_id,status,is_final,in_progress,home_team,away_team,home_score,awa
 2026-12-12,401910095,STATUS_FINAL,True,False,Phoenix Suns,Minnesota Timberwolves,119,131,-12,250,20.0,28.0,37.0,34.0,43.0,28.0,32.0,28.0,,,Mortgage Matchup Center,17071,2027-01-01T08:05:46.337362
 2026-12-12,401910096,STATUS_FINAL,True,False,Utah Jazz,Denver Nuggets,123,137,-14,260,33.0,32.0,26.0,32.0,38.0,32.0,36.0,31.0,,,Delta Center,17867,2027-01-01T08:05:46.337371
 2026-12-12,401910097,STATUS_FINAL,True,False,Portland Trail Blazers,Atlanta Hawks,114,121,-7,235,39.0,22.0,23.0,30.0,24.0,38.0,38.0,21.0,,,Moda Center,19461,2027-01-01T08:05:46.337389
+2027-01-01,401910235,STATUS_SCHEDULED,False,False,Washington Wizards,San Antonio Spurs,0,0,0,0,,,,,,,,,SA -12.5,217.5,Capital One Arena,0,2027-01-01T14:20:08.285545
+2027-01-01,401910236,STATUS_SCHEDULED,False,False,Detroit Pistons,Orlando Magic,0,0,0,0,,,,,,,,,DET -7.5,211.5,Little Caesars Arena,0,2027-01-01T14:20:08.285564
+2027-01-01,401910237,STATUS_SCHEDULED,False,False,Toronto Raptors,LA Clippers,0,0,0,0,,,,,,,,,TOR -8.5,218.5,Scotiabank Arena,0,2027-01-01T14:20:08.285574
+2027-01-01,401910238,STATUS_SCHEDULED,False,False,Milwaukee Bucks,Philadelphia 76ers,0,0,0,0,,,,,,,,,PHI -11.5,228.5,Fiserv Forum,0,2027-01-01T14:20:08.285582
+2027-01-01,401910239,STATUS_SCHEDULED,False,False,Houston Rockets,Dallas Mavericks,0,0,0,0,,,,,,,,,HOU -14.5,221.5,Toyota Center (Houston),0,2027-01-01T14:20:08.285591
+2027-01-01,401910240,STATUS_SCHEDULED,False,False,Utah Jazz,Boston Celtics,0,0,0,0,,,,,,,,,BOS -8.5,226.5,Delta Center,0,2027-01-01T14:20:08.285621

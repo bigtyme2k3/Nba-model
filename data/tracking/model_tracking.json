@@ -1,17 +1,17 @@
 {
-  "overall": "17-19-0",
-  "wins": 17,
+  "overall": "18-19-0",
+  "wins": 18,
   "losses": 19,
   "pushes": 0,
-  "win_pct": 0.472,
-  "roi": -0.098,
-  "profit_units": -3.53,
+  "win_pct": 0.486,
+  "roi": -0.071,
+  "profit_units": -2.62,
   "clv_avg": 0.0,
   "by_type": {
     "SPREAD": {
-      "record": "12-11",
-      "win_pct": 0.522,
-      "bets": 23
+      "record": "13-11",
+      "win_pct": 0.542,
+      "bets": 24
     },
     "TOTAL": {
       "record": "5-8",
@@ -21,9 +21,9 @@
   },
   "by_conf": {
     "HIGH": {
-      "record": "15-16",
-      "win_pct": 0.484,
-      "bets": 31
+      "record": "16-16",
+      "win_pct": 0.5,
+      "bets": 32
     },
     "MED": {
       "record": "2-3",
@@ -32,21 +32,6 @@
     }
   },
   "recent_10": [
-    {
-      "date": "2026-11-08",
-      "type": "TOTAL",
-      "game": "New Orleans Pelicans @ LA Clippers",
-      "play": "OVER 226.83",
-      "conf": "HIGH",
-      "stars": 3,
-      "edge": 7.5,
-      "ev": NaN,
-      "grade": NaN,
-      "result": "WIN",
-      "profit_units": 0.91,
-      "clv": NaN,
-      "graded_at_utc": "2026-11-09T22:55:40.041798+00:00"
-    },
     {
       "date": "2026-11-08",
       "type": "TOTAL",
@@ -181,7 +166,22 @@
       "profit_units": 0.91,
       "clv": NaN,
       "graded_at_utc": "2026-11-10T20:16:23.500497+00:00"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "SPREAD",
+      "game": "Miami Heat @ Oklahoma City Thunder",
+      "play": "Oklahoma City Thunder -2.5",
+      "conf": "HIGH",
+      "stars": 3,
+      "edge": 9.6,
+      "ev": 0.0892936549978824,
+      "grade": NaN,
+      "result": "WIN",
+      "profit_units": 0.91,
+      "clv": NaN,
+      "graded_at_utc": "2027-01-01T14:20:47.525861+00:00"
     }
   ],
-  "last_updated_utc": "2026-12-31T20:06:38.000417+00:00"
+  "last_updated_utc": "2027-01-01T14:20:47.529943+00:00"
 }
