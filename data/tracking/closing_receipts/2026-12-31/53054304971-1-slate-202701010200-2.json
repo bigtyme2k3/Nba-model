@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-31",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-01T01:42:00.815576+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "New York Knicks @ Phoenix Suns",
+      "schedule_event_id": "401910234",
+      "schedule_commence_time": "2027-01-01T02:00:00+00:00",
+      "provider_event_id": "3d321437ea99e86cb237f71333fad8fc",
+      "provider_commence_time": "2027-01-01T02:11:00Z",
+      "safe_cutoff": "2027-01-01T02:00:00+00:00",
+      "claim_token": "0f86bffffa33487e90d59ccaa4ae6e95",
+      "captured_at_utc": "2027-01-01T01:42:03.165919+00:00",
+      "schedule_verified_at_utc": "2027-01-01T01:42:03.359945+00:00",
+      "status": "CAPTURED",
+      "rows": 784,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 42
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "15",
+  "api_requests_remaining": "19985",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-01T01:42:03.364804+00:00",
+  "rows": 784,
+  "candidate_games": 1,
+  "captured_games": 1
+}

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated_at_utc": "2027-01-01T00:42:01.071536+00:00",
+  "generated_at_utc": "2027-01-01T01:42:00.815576+00:00",
   "games": [
     {
       "event_id": "401910226",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -402.018,
+      "minutes_to_tip": -462.014,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -282.018,
+      "minutes_to_tip": -342.014,
       "eligible": false
     },
     {
@@ -35,7 +35,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -282.018,
+      "minutes_to_tip": -342.014,
       "eligible": false
     },
     {
@@ -47,7 +47,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -282.018,
+      "minutes_to_tip": -342.014,
       "eligible": false
     },
     {
@@ -59,7 +59,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -222.018,
+      "minutes_to_tip": -282.014,
       "eligible": false
     },
     {
@@ -68,10 +68,10 @@
       "home_team": "Sacramento Kings",
       "away_team": "Brooklyn Nets",
       "game": "Brooklyn Nets @ Sacramento Kings",
-      "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "state": "post",
+      "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -102.018,
+      "minutes_to_tip": -162.014,
       "eligible": false
     },
     {
@@ -80,11 +80,11 @@
       "home_team": "New Orleans Pelicans",
       "away_team": "Los Angeles Lakers",
       "game": "Los Angeles Lakers @ New Orleans Pelicans",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.982,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.014,
+      "eligible": false
     },
     {
       "event_id": "401910233",
@@ -92,11 +92,11 @@
       "home_team": "Oklahoma City Thunder",
       "away_team": "Miami Heat",
       "game": "Miami Heat @ Oklahoma City Thunder",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.982,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_IN_PROGRESS",
+      "pregame": false,
+      "minutes_to_tip": -42.014,
+      "eligible": false
     },
     {
       "event_id": "401910234",
@@ -107,8 +107,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.982,
-      "eligible": false
+      "minutes_to_tip": 17.986,
+      "eligible": true
     }
   ]
 }
