@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-31",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-01T00:42:01.071536+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Los Angeles Lakers @ New Orleans Pelicans",
+      "schedule_event_id": "401910232",
+      "schedule_commence_time": "2027-01-01T01:00:00+00:00",
+      "provider_event_id": "676fea61db81a60da331758e3f6c434b",
+      "provider_commence_time": "2027-01-01T01:10:00Z",
+      "safe_cutoff": "2027-01-01T01:00:00+00:00",
+      "claim_token": "0f86bffffa33487e90d59ccaa4ae6e95",
+      "captured_at_utc": "2027-01-01T00:42:03.211619+00:00",
+      "schedule_verified_at_utc": "2027-01-01T00:42:03.317493+00:00",
+      "status": "CAPTURED",
+      "rows": 738,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 74
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "Miami Heat @ Oklahoma City Thunder",
+      "schedule_event_id": "401910233",
+      "schedule_commence_time": "2027-01-01T01:00:00+00:00",
+      "provider_event_id": "8d621fd7ab8d2863f8d1423ea8953741",
+      "provider_commence_time": "2027-01-01T01:10:00Z",
+      "safe_cutoff": "2027-01-01T01:00:00+00:00",
+      "claim_token": "0f86bffffa33487e90d59ccaa4ae6e95",
+      "captured_at_utc": "2027-01-01T00:42:05.235739+00:00",
+      "schedule_verified_at_utc": "2027-01-01T00:42:05.324531+00:00",
+      "status": "CAPTURED",
+      "rows": 872,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 59
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "10",
+  "api_requests_remaining": "19990",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-01T00:42:05.329905+00:00",
+  "rows": 1610,
+  "candidate_games": 2,
+  "captured_games": 2
+}
