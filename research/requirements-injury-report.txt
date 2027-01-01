@@ -1,0 +1,4 @@
+# Optional local research dependency; deliberately not in production requirements.
+pdfplumber==0.11.9
+# Optional synthetic-PDF integration test dependency.
+reportlab==4.4.10
