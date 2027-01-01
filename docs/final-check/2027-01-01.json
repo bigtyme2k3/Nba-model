@@ -1,0 +1,207 @@
+{
+  "date": "2027-01-01",
+  "games": [
+    {
+      "event_id": "401910235",
+      "tip": "2027-01-01T22:00Z",
+      "teams": {
+        "home": {
+          "id": "27",
+          "code": "WAS",
+          "name": "Washington Wizards",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Bub Carrington",
+                "player_id": "1642267",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "AJ Dybantsa",
+                "player_id": "1643407",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Trae Young",
+                "player_id": "1629027",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Bilal Coulibaly",
+                "player_id": "1641731",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Alex Sarr",
+                "player_id": "1642259",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Bub Carrington",
+              "nba_player_id": "1642267",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "AJ Dybantsa",
+              "nba_player_id": "1643407",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Trae Young",
+              "nba_player_id": "1629027",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Bilal Coulibaly",
+              "nba_player_id": "1641731",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Alex Sarr",
+              "nba_player_id": "1642259",
+              "reported_status": null,
+              "baseline_status": "QUESTIONABLE",
+              "advisory_status": "AVAILABLE_CONFIRMED_STARTER_REVIEW",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "24",
+          "code": "SAS",
+          "name": "San Antonio Spurs",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Dylan Harper",
+                "player_id": "1642844",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Devin Vassell",
+                "player_id": "1630170",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Ja'Kobi Gillespie",
+                "player_id": "1643551",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Carter Bryant",
+                "player_id": "1642868",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Victor Wembanyama",
+                "player_id": "1641705",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Dylan Harper",
+              "nba_player_id": "1642844",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Devin Vassell",
+              "nba_player_id": "1630170",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Ja'Kobi Gillespie",
+              "nba_player_id": "1643551",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Carter Bryant",
+              "nba_player_id": "1642868",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Victor Wembanyama",
+              "nba_player_id": "1641705",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2027-01-01T21:47:01.140477+00:00",
+      "minutes_to_tip": 12.98,
+      "target_window": true,
+      "baseline_checked_at_utc": "2027-01-01T20:52:08.748116+00:00",
+      "warnings": [
+        "WAS injury coverage unverified",
+        "WAS confirmed starter reconciliation requires review",
+        "SAS injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
+    }
+  ]
+}
