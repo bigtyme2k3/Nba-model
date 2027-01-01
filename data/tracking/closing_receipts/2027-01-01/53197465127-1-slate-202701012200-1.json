@@ -1,0 +1,37 @@
+{
+  "date": "2027-01-01",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-01T21:42:01.970815+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "San Antonio Spurs @ Washington Wizards",
+      "schedule_event_id": "401910235",
+      "schedule_commence_time": "2027-01-01T22:00:00+00:00",
+      "provider_event_id": "6aaf2faa33b42f9639075b084d480ddb",
+      "provider_commence_time": "2027-01-01T22:10:00Z",
+      "safe_cutoff": "2027-01-01T22:00:00+00:00",
+      "claim_token": "8a24bc28f3954d2c8e238533a4aa293f",
+      "captured_at_utc": "2027-01-01T21:42:05.136067+00:00",
+      "schedule_verified_at_utc": "2027-01-01T21:42:05.276310+00:00",
+      "status": "CAPTURED",
+      "rows": 752,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 61
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "458",
+  "api_requests_remaining": "19542",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-01T21:42:05.284011+00:00",
+  "rows": 752,
+  "candidate_games": 1,
+  "captured_games": 1
+}
