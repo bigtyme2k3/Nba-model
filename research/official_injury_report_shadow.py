@@ -230,7 +230,9 @@ def _text(words: list[dict]) -> str:
 
 
 def _extract_page(page) -> LayoutPage:
-    words = page.extract_words()
+    # GemBox places spaces geometrically (no literal space glyph). The normal
+    # 3-point tolerance merges adjacent words into one, including page footers.
+    words = page.extract_words(x_tolerance=1)
     lines = _lines(words)
     headings = [line for line in lines if HEADER.fullmatch(_text(line))]
     footers = [line for line in lines if FOOTER.fullmatch(_text(line))]
@@ -244,13 +246,30 @@ def _extract_page(page) -> LayoutPage:
     # Horizontal rules between entries, spanning player/status/reason, align
     # wrapped text that may sit above/below the player-name baseline.
     bounds = [start, end]
-    for edge in page.edges:
-        if abs(edge["top"] - edge["bottom"]) > 1:
-            continue
-        if edge["x0"] > page.width * .505 or edge["x1"] < page.width * .95:
-            continue
-        if start + 1 < edge["top"] < end - 1:
-            bounds.append(edge["top"])
+    # The original report uses separate collinear line segments per table cell.
+    # Join *only* adjacent segments at the same vertical location, never bridge
+    # unrelated cells or a meaningful gap. Full rules in older fixtures still work.
+    horizontal = sorted(
+        (edge["top"], edge["x0"], edge["x1"]) for edge in page.edges
+        if abs(edge["top"] - edge["bottom"]) <= 1
+        and start + 1 < edge["top"] < end - 1
+    )
+    levels: list[list[tuple[float, float, float]]] = []
+    for segment in horizontal:
+        if not levels or segment[0] - levels[-1][0][0] > .5:
+            levels.append([segment])
+        else:
+            levels[-1].append(segment)
+    for level in levels:
+        merged: list[list[float]] = []
+        for _, left, right in sorted(level, key=lambda e: e[1]):
+            if merged and left <= merged[-1][1] + .5:
+                merged[-1][1] = max(merged[-1][1], right)
+            else:
+                merged.append([left, right])
+        if any(left <= page.width * .505 and right >= page.width * .95
+               for left, right in merged):
+            bounds.append(level[0][0])
     bounds = sorted(bounds)
     unique = [bounds[0]]
     for value in bounds[1:]:

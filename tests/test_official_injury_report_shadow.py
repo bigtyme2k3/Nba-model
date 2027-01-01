@@ -230,6 +230,63 @@ class PDFIntegrationTests(unittest.TestCase):
             self.assertEqual(player["reason"], "Injury - left shoulder recovery")
             self.assertEqual(sections(report)["Oklahoma City Thunder"]["submission"], "NOT_YET_SUBMITTED")
 
+    def test_segmented_rules_tight_geometric_spaces_and_page_split(self):
+        """Fictional regression for the original PDF engine's geometry."""
+        from reportlab.pdfgen import canvas
+        from reportlab.pdfbase.pdfmetrics import stringWidth
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "segmented.pdf"
+            c = canvas.Canvas(str(path), pagesize=(842, 595))
+            positions = [24, 120, 200, 265, 426, 587, 667]
+
+            def tight_text(x, y, text, size=8):
+                # The exporter emits separately positioned words, no space glyph.
+                # The original 3pt tolerance joined these into a single token.
+                c.setFont("Helvetica", size)
+                for word in text.split():
+                    c.drawString(x, y, word)
+                    x += stringWidth(word, "Helvetica", size) + 1.8
+
+            def ruled_row(y, cells):
+                for x, cell in zip(positions, cells):
+                    tight_text(x, y, cell)
+                # Each cell owns only its own rule rather than spanning the row.
+                for left, right in [(421, 582), (582, 662), (662, 823)]:
+                    c.line(left, y - 7, right, y - 7)
+
+            def heading_and_footer(number):
+                tight_text(289, 540, PUBLISHED, 13)
+                tight_text(397, 38, f"Page {number} of 2")
+
+            heading_and_footer(1)
+            ruled_row(480, ("Game Date", "Game Time", "Matchup", "Team",
+                            "Player Name", "Current Status", "Reason"))
+            ruled_row(450, row("12/31/2026", "08:00 (ET)", "MIA@OKC", "Miami Heat",
+                               "Example, Avery", "Out", "Injury - wrist"))
+            ruled_row(410, row(team="Oklahoma City Thunder", player="Example, Blake",
+                               status="Available", reason="Injury - left shoulder"))
+            c.showPage()
+            heading_and_footer(2)
+            ruled_row(505, row(reason="soreness"))
+            ruled_row(475, row(player="Example, Cameron", status="Questionable",
+                               reason="Injury - ankle"))
+            ruled_row(445, row("01/01/2027", "05:00 (ET)", "SAS@WAS", "San Antonio Spurs",
+                               reason="NOT YET SUBMITTED"))
+            ruled_row(415, row(team="Washington Wizards", reason="NONE"))
+            c.save()
+
+            report = parse_pdf(path)
+            by_team = sections(report)
+            self.assertEqual(report["pages"], 2)
+            self.assertEqual(by_team["Miami Heat"]["players"][0]["name"], "Avery Example")
+            self.assertEqual(by_team["Oklahoma City Thunder"]["players"][0]["reason"],
+                             "Injury - left shoulder soreness")
+            self.assertEqual(by_team["Oklahoma City Thunder"]["players"][0]["status"], "AVAILABLE")
+            self.assertEqual(by_team["Oklahoma City Thunder"]["players"][1]["page"], 2)
+            self.assertEqual(by_team["San Antonio Spurs"]["submission"], "NOT_YET_SUBMITTED")
+            self.assertEqual(by_team["Washington Wizards"]["game_date"], "2027-01-01")
+
     def test_unrecognized_pdf_fails_closed(self):
         from reportlab.pdfgen import canvas
         with tempfile.TemporaryDirectory() as tmp:
