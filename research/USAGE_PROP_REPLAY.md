@@ -145,3 +145,8 @@ changed usage samples, confirm stable results by stat and role and review
 bias, probability and data coverage. Future historical-rate experiments use
 the prior-only pair-profile methodology and separately frozen inputs.
 No promotion, thresholds, new subscription or production changes.
+
+January 1 follow-up: [historical first-absence usage residual (M2H)](HISTORY_USAGE_REPLAY.md)
+evaluates a conservative prior-only player-specific usage adjustment using
+the same archived estimator and M2 minutes. Retrospective discovery only;
+unchanged baseline usage remains the comparison reference.

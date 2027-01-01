@@ -170,9 +170,9 @@ def rejected_archive(repo,commit,day,reason):
             "parity_matched":0,"graded":0,"rows":[],"usage_comparison":comparison([])}
 
 
-def run_usage(repo, commit, day, box_path, scores_path=None):
+def run_usage(repo, commit, day, box_path, scores_path=None, *, capture_extension=extension):
     try:
-        old=run(repo,commit,day,box_path,scores_path,capture_extension=extension)
+        old=run(repo,commit,day,box_path,scores_path,capture_extension=capture_extension)
     except (ValueError,subprocess.CalledProcessError) as exc:
         return rejected_archive(repo,commit,day,str(exc) if isinstance(exc,ValueError) else "Missing immutable archive input")
     path=Path(scores_path) if scores_path else Path(box_path).with_name(f"scores_{day}.csv")
