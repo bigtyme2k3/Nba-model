@@ -79,7 +79,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910119,2026,2026-12-16,Pistons,Detroit,DET,home,4700852,Chaz Lanier,G,False,False,23.0,14.0,1.0,3.0,1.0,0.0,0.0,0.0,1.0,5.0,7.0,4.0,6.0,0.0,0.0,-1.0,espn_api
 401910119,2026,2026-12-16,Pistons,Detroit,DET,home,5258459,Ebuka Okorie,G,False,False,19.0,4.0,0.0,2.0,1.0,0.0,2.0,0.0,0.0,2.0,7.0,0.0,1.0,0.0,0.0,-14.0,espn_api
 401910119,2026,2026-12-16,Pistons,Detroit,DET,home,5107818,Isaac Jones,C,False,True,,,,,,,,,,,,,,,,,espn_api
-401910120,2026,2026-12-16,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,25.0,0.0,2.0,5.0,1.0,0.0,2.0,2.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,-13.0,espn_api
+401910120,2026,2026-12-16,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,25.0,0.0,2.0,5.0,1.0,0.0,2.0,2.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,-13.0,espn_api
 401910120,2026,2026-12-16,Warriors,Golden State,GS,away,4997536,Gui Santos,F,True,False,25.0,16.0,2.0,2.0,0.0,0.0,0.0,0.0,2.0,6.0,12.0,2.0,7.0,2.0,2.0,-13.0,espn_api
 401910120,2026,2026-12-16,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,29.0,15.0,5.0,4.0,0.0,0.0,5.0,1.0,4.0,6.0,16.0,1.0,4.0,2.0,4.0,-13.0,espn_api
 401910120,2026,2026-12-16,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,True,False,19.0,4.0,6.0,2.0,0.0,0.0,0.0,3.0,3.0,2.0,7.0,0.0,0.0,0.0,0.0,-4.0,espn_api

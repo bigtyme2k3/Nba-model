@@ -204,7 +204,7 @@ game_id,season,game_date,team_name,team_location,team_abbr,home_away,player_id,p
 401910014,2026,2026-11-18,Thunder,Oklahoma City,OKC,home,5159925,Nikola Topic,G,False,False,5.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-8.0,espn_api
 401910014,2026,2026-11-18,Thunder,Oklahoma City,OKC,home,5241364,Bennett Stirtz,G,False,False,17.0,6.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,2.0,2.0,0.0,0.0,12.0,espn_api
 401910014,2026,2026-11-18,Thunder,Oklahoma City,OKC,home,4684208,Brooks Barnhizer,F,False,True,,,,,,,,,,,,,,,,,espn_api
-401910016,2026,2026-11-18,Warriors,Golden State,GS,away,6589,Draymond Green,F,True,False,23.0,3.0,1.0,2.0,1.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,-28.0,espn_api
+401910016,2026,2026-11-18,Warriors,Golden State,GS,away,6589,Draymond Green,PF,True,False,23.0,3.0,1.0,2.0,1.0,2.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,-28.0,espn_api
 401910016,2026,2026-11-18,Warriors,Golden State,GS,away,5175737,Yaxel Lendeborg,F,True,False,30.0,13.0,5.0,4.0,2.0,0.0,0.0,2.0,3.0,6.0,18.0,0.0,3.0,1.0,2.0,-25.0,espn_api
 401910016,2026,2026-11-18,Warriors,Golden State,GS,away,4397886,Charles Bassey,C,True,False,22.0,10.0,8.0,0.0,1.0,1.0,4.0,3.0,5.0,5.0,8.0,0.0,0.0,0.0,2.0,-27.0,espn_api
 401910016,2026,2026-11-18,Warriors,Golden State,GS,away,4433149,LJ Cryer,G,True,False,19.0,9.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,3.0,8.0,3.0,7.0,0.0,0.0,-21.0,espn_api
