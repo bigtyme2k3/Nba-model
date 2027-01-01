@@ -4,7 +4,8 @@ from unittest.mock import patch
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from final_availability import (eligible_games, nba_lineups, injury_groups, audit_game,
-                                save_snapshot, latest_games, publish, capture, read_baseline)
+                                save_snapshot, latest_games, publish, capture, read_baseline,
+                                collect_injury_evidence, team_injury_group, reconcile_starters)
 
 NOW = datetime(2026, 12, 3, 0, 45, tzinfo=timezone.utc)
 TEAM = {"home": {"id": "1", "code": "ATL", "name": "Atlanta Hawks"},
@@ -68,7 +69,8 @@ class FinalAvailabilityTest(unittest.TestCase):
                 with patch("final_availability.resolve_target_date", return_value="2026-12-02"), \
                      patch("final_availability.get_json", side_effect=[initial, injury, feed(), last]), \
                      patch("final_availability.read_baseline", return_value=({}, None)), \
-                     patch("final_availability.utcnow", side_effect=[NOW, completed]):
+                     patch("final_availability.fetch_team_injury_attempt", return_value=(None, {"result":"TRANSPORT_ERROR","received_at_utc":NOW.isoformat(),"named_rows":0})), \
+                     patch("final_availability.utcnow", side_effect=[NOW, NOW, NOW, completed]):
                     self.assertEqual(capture("2026-12-02") is not None, should_capture)
 
     def test_read_baseline_preserves_duplicate_keys(self):
