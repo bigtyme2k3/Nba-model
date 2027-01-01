@@ -74,6 +74,36 @@ class PairTests(unittest.TestCase):
         self.assertEqual(p["status"],"INSUFFICIENT_SAMPLE")
         self.assertNotIn("with_mean",p)
 
+    def test_opportunity_rate_windows_complete_and_exposure_weighted(self):
+        result=PairProfiles(fixture(),DAY).recent_opportunity_rates(TEAM,"2")
+        self.assertEqual(result["5"]["n"],5)
+        self.assertEqual(result["10"]["n"],10)
+        self.assertEqual(result["20"]["n"],12)
+        self.assertAlmostEqual(result["10"]["per36"]["fga"],12)
+        self.assertAlmostEqual(result["10"]["per36"]["threes_att"],7.2)
+        self.assertIsNone(result["20"]["per36"]["ast"])
+
+    def test_recent_rate_does_not_skip_missing_latest_or_use_future_rows(self):
+        logs=fixture()
+        logs.loc[(logs.player_id=="2") & (logs.game_id=="11"),"ast"]=None
+        h=PairProfiles(logs,DAY)
+        result=h.recent_opportunity_rates(TEAM,"2")
+        self.assertIsNone(result["5"]["per36"]["ast"])
+        self.assertIsNotNone(result["5"]["per36"]["reb"])
+        future=append_rows(logs,[dict(r,game_id="99",game_date=pd.Timestamp(DAY)) for r in logs[logs.game_id=="3"].to_dict("records")])
+        self.assertEqual(result,PairProfiles(future,DAY).recent_opportunity_rates(TEAM,"2"))
+
+    def test_recent_rate_trade_bound_and_shot_identity(self):
+        logs=fixture()
+        logs.loc[(logs.player_id=="2") & (logs.game_id=="11"),"threes_att"]=50
+        result=PairProfiles(logs,DAY).recent_opportunity_rates(TEAM,"2")
+        self.assertIsNone(result["5"]["per36"]["fga"])
+        self.assertIsNone(result["5"]["per36"]["threes_att"])
+        traded=append_rows(logs,[dict(logs.iloc[1],team="Miami Heat",game_id="98",game_date=pd.Timestamp("2026-12-08"))])
+        result=PairProfiles(traded,DAY).recent_opportunity_rates(TEAM,"2")
+        self.assertLess(result["5"]["n"],5)
+        self.assertIsNone(result["5"]["per36"]["reb"])
+
     def test_unknown_starter_not_false(self):
         logs=fixture()
         logs.loc[(logs.player_id=="2") & logs.game_id.isin(["4","5"]),"starter_observed"]=None
@@ -162,6 +192,13 @@ class SnapshotTests(unittest.TestCase):
             self.assertGreater(r["supported_minutes_pairs"]["without_all"],0)
             self.assertFalse(r["model_override"])
             self.assertFalse(r["membership_verified"])
+            self.assertNotIn("recent_opportunity_rates",r)
+            extended=daily_profiles(logs,f,path,include_rates=True)
+            rates=extended.pop("recent_opportunity_rates")
+            self.assertEqual(extended,r)
+            self.assertEqual(rates["windows"],[5,10,20])
+            self.assertEqual(rates["schema"],"prior_rate_windows_v1")
+            self.assertIn("2",{v["player_id"] for v in rates["players"]})
 
     def test_scope_pre_tip_only_and_eastern_date(self):
         f={"date":str(DAY),"generated":"2027-01-01T15:00:00Z","games":[

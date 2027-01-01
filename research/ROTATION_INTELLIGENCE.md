@@ -267,3 +267,18 @@ input hashes, and uses only supported first-observed usage share as a
 conservative residual versus baseline usage at fixed M2 minutes. Other
 per-36 statistics remain descriptive and are not injected into the model.
 26 focused rotation tests pass. No production authority.
+
+### Prior opportunity rate windows
+
+Optional `--opportunity-rates` adds a versioned descriptive section to the
+same hash-verified report, without changing its default output or donor
+profiles. For every coherent prior same-team slate identity, calculate
+exposure-weighted FGA, 3PA, FTA, AST and REB per 36 from the most recent
+5/10/20 valid positive-minute team-box observations within the current
+stint, at most 120 days prior to the slate. Require full history for each
+window and all values for a field; no missing-to-zero fill, no substitution
+of an earlier game for a missing count. Include valid overtime exposure.
+Reject impossible FGA/3PA relationships. Record actual window count,
+minutes and latest prior date, not a lineup confirmation or forecast.
+PR #78 separately uses these optional rates to evaluate unchanged minutes
+and actual-minutes diagnostics. 29 focused rotation tests pass.
