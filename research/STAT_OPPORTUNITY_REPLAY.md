@@ -106,3 +106,7 @@ source, production feature, schedule, training, promotion or threshold
 change. Next research: separately measure whether predicted attempt,
 assist and rebound rates themselves match actual prior-only outcomes
 at observed minutes, before adding an independent forward-rate feature.
+
+Follow-up: [elementary opportunity rate validation](OPPORTUNITY_RATE_VALIDATION.md)
+measures prior per-36 attempts, assists and rebounds directly, at both fixed
+predicted and observed playing time, before further output adjustments.

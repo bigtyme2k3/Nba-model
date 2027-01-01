@@ -72,7 +72,7 @@ def validate_report(report, forecast, day, bound, hashes):
         raise ValueError("Pair evidence slate scope mismatch")
 
 
-def prepare_evidence(repo, commit, day, producer, *, evidence_class=None):
+def prepare_evidence(repo, commit, day, producer, *, evidence_class=None, include_rates=False):
     """Run only an explicitly supplied trusted local project producer.
 
     Inputs come solely from the identical immutable forecast commit, never from
@@ -98,7 +98,7 @@ def prepare_evidence(repo, commit, day, producer, *, evidence_class=None):
         profiles=extract(repo,commit,"data/processed/player_profiles_latest.csv",root)
         expected={"logs":digest(logs),"forecast":digest(forecast_path),"injury_snapshot":digest(injuries)}
         result=subprocess.run([sys.executable,str(producer),"--logs",str(logs),"--forecast",str(forecast_path),
-                               "--injury-snapshot",str(injuries)],cwd=producer.parent,check=True,capture_output=True)
+                               "--injury-snapshot",str(injuries),*(["--opportunity-rates"] if include_rates else [])],cwd=producer.parent,check=True,capture_output=True)
         report=json.loads(result.stdout)
         validate_report(report,forecast,day,bound,expected)
         prior=pd.read_csv(profiles,dtype=str,keep_default_na=False)
