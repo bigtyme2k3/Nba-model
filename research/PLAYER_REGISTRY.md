@@ -194,3 +194,95 @@ injury status, minutes, or predictions. The priority remains a permitted and
 dated roster capture source followed by prospective shadow comparisons. No
 production integration, collection schedule, or paid calls are enabled here.
 42 focused unit tests (24 original + 18 new) passed locally.
+
+## January 1 continuation: minutes-consumer integration (shadow only)
+
+The current V1 allocator already uses player names to recover blank injury team
+fields from profiles; it does not validate the raw player ID, and duplicate OUT
+rows can donate twice. Merely filling missing identity columns should not be
+credited with improving predictions.
+
+`registry_minutes_shadow.py` connects the registry directly to the existing
+`build_opportunity_adjustments()` allocator, unchanged and run in a temporary
+directory. It constructs profiles using only positive-minute logs strictly
+before the Eastern slate date, matching the existing structural study.
+The comparison is a reconstruction, not a production forecast or a new model.
+
+- Match each injury to a unique stable ESPN ID and compatible registry/profile
+  team, including exact-name and ID collision checks and prior-box date checks.
+  Ensure every possible recent recipient has a compatible identity. A donor
+  must still satisfy V1's existing OUT/recent-rotation criteria; questionables
+  cannot donate. Status and identity conflicts block the affected team, not the
+  whole slate. Do not silently drop an ambiguous OUT and then allocate to him.
+- Deduplicate equal-status reports for the same ID; contradictory statuses block.
+  Rows missing profiles cannot donate; unassigned records are counted, not
+  relabeled as available. Do not substitute missing roster data with history.
+- Report per-team fresh-declared listing coverage for relevant profiles. This
+  is not a verified roster, injury submission, or game availability gate. No
+  production action or current roster inference is authorized by the replay.
+- Compare the identical existing allocator on original data versus guarded data.
+  Grade only the same saved pre-tip forecast prop-player cohort with a unique
+  stable ID/team, matching game sides, plausible complete team minutes
+  (including OT, allowing rounding), and positive observed minutes. Missing or
+  ambiguous result rows are excluded and counted, never scored as zero.
+  Also report unadjusted profile minutes and the existing M2 25% shrink
+  principle applied to reconstructed guarded deltas. This is not an exact
+  archived M2 run or a prospective test. No props were rerun or graded.
+
+Run on local authorized inputs only:
+
+```bash
+python -m registry_minutes_shadow \
+  --current-box /local/espn_current_player_box_2026.csv \
+  --hoopr-box /local/hoopr_player_box_2026.csv \
+  --hoopr-box /local/hoopr_player_box_2025.csv \
+  --injury-snapshot /local/injuries_20270101T142008Z.csv.gz \
+  --player-logs /local/player_logs.csv \
+  --forecast /local/predictions_2027-01-01.json > /local/registry-minutes-shadow.json
+python -m unittest discover -s tests -p 'test_*registry*.py' -v
+```
+
+### Actual retrospective results (Dec 26–Jan 1)
+
+Identity boxes, forecasts and eligible archives pinned to main
+`8ea9fbb4bcd06249f3eba9c50d8873114781dc72`; processed player logs from
+`8bc4ec400de228232f1695a405b4173e9abb7635` for prior-only profile reconstruction
+and completed Dec 26–31 outcomes. These versioned histories are not authenticated
+point-in-time input captures. The allocator/profile builder is unchanged
+between the pinned versions. No roster captures or reviewed later evidence
+were supplied. One archive per saved dated forecast, chosen using its generation
+timestamp. The fixture data and raw source rows remain uncommitted.
+
+| Date | Matched injury profiles on slate | Donors with an allocation (both arms) | Paired graded players | Base MAE | Full allocator / guarded MAE | 25% guarded-delta MAE |
+|---|---:|---:|---:|---:|---:|---:|
+| Dec 26 | 56 | 17 | 93 | 4.4092 | 4.2929 | 4.1399 |
+| Dec 27 | 78 | 21 | 131 | 4.0576 | 4.7390 | 4.0737 |
+| Dec 28 | 22 | 9 | 57 | 4.2276 | 5.5302 | 4.4084 |
+| Dec 29 | 58 | 8 | 114 | 3.9984 | 4.2024 | 3.9576 |
+| Dec 30 | 38 | 8 | 74 | 4.1916 | 4.6894 | 4.0767 |
+| Dec 31 | 31 | 11 | 62 | 4.0132 | 4.3972 | 3.9565 |
+| Jan 1 | 44 | 6 | 0 | — | — | — |
+| Total | 327 | 80 | 531 | 4.1382 | 4.5838 | 4.0830 |
+
+Counts are repeated player/slate observations, not unique season players.
+345 injury rows were off-slate profile matches, 98 had identity candidates but
+no minutes profile, 39 lacked a profile and complete identity. All 100
+team-slates were historically eligible, none blocked, none had fresh-declared
+complete profile listing coverage. 27 pre-tip forecast-player rows on the six
+completed slates lacked a unique positive-minutes box; January 1 had no
+eligible outcomes in the pinned data. No graded row changed between original
+and protected allocations. On Jan 1 both arms allocated 160.620 minutes across
+six donor identities. No actual proof of improved roster accuracy or minutes
+performance from the guard; synthetic fixtures demonstrate duplicate and
+contradictory identity/status handling.
+
+Full redistribution was worse than the unadjusted baseline on five of six
+completed slates; full-sample MAE was 0.4456 minutes worse. The existing frozen
+25% shrink principle had lower retrospective MAE (4.0830) than both full
+redistribution and base. This is six dates, dependent observations, an
+exploratory reconstructed comparison, not a promotion gate or a causal
+identification study. Continue the existing M2/rotation study against genuine
+timestamped roster/availability inputs; retain exact paired cohorts and assess
+downstream props separately. No paid calls, schedules, training, production,
+or qualification changes. 60 focused registry tests passed locally
+(42 preceding tests + 18 integration fixtures).
