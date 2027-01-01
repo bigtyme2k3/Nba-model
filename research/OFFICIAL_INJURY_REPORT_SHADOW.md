@@ -25,4 +25,24 @@ python -m research.official_injury_report_shadow --pdf /local/authorized/report.
 
 The optional PDF round-trip tests create fictional multi-page PDFs in a temporary directory (including tight spaces, segmented rules and cross-page wrapped reasons); they skip if PDF dependencies are absent. All pure layout/state/comparison tests run using the standard library. Do not save real reports or output in a public repo or redirect into production paths.
 
-Next: confirm rights for intended use before any live collection; check additional authorized, locally supplied original reports and validate roster IDs and independent schedule before considering a separate shadow collection proposal. Existing main-branch reliability and final availability changes remain separate.
+## Player identity audit (offline extension)
+
+`research/official_injury_identity_shadow.py` produces a separate advisory JSON report. It accepts the original local report plus either/both existing local ESPN box data and an independently sourced roster snapshot. No ID is inserted into the parsed injury report or model data.
+
+- Use only rows explicitly tagged `source=espn_api` from the current season, with a strictly earlier Eastern game date than both the report's publication date and target game date. Current-season raw player boxes include players listed DNP and are preferred over the filtered processed player logs. A DNP box listing is identity history, not verified medical availability or proof of participation. Historical files may have been reconstructed after the fact; the date filter is not knowledge-time provenance.
+- Match normalized full name (including suffix) and exact canonical team. Preserve ESPN athlete identifiers as strings in the explicit `ESPN_ATHLETE` namespace; NBA player IDs are different and must not be interchanged. For historical candidates require one unique ID for the normalized name and a unique latest name/team matching the report. A newer other-team appearance, ambiguous IDs or contradictory latest names/teams are unresolved; do not fall back to an older team. For review only, display candidates with latest box date <=21 days before the exclusive cutoff as recent; older candidates are stale. This is an engineering display assumption, not a calibrated threshold or a production gate.
+- A locally authorized roster snapshot must be one coherent CSV with header `snapshot_at,team,player,player_id,id_namespace,source`, timezone-aware timestamp not after the report and at most 24 hours earlier, explicit namespace `ESPN_ATHLETE`, nonempty provenance, canonical team, full name, and positive integer-string ID. Reject stale/future/mixed snapshots and malformed fields. Exact team/name matches require one row and one identity occurrence across the snapshot; conflicting historical name ID rejects the join. A prior other-team box with the same ID may coexist with a later roster match (possible trade). Cross-team duplicate IDs and same-team name collisions remain unresolved. Do not infer a missing player is healthy, infer tomorrow's membership, or claim current roster authenticity/completeness based only on the provided file. All output remains `current_membership_verified: false`, `model_override: false`. The 24-hour cap is a conservative research assumption.
+- Original-report discovery check: the authorized local original report had 136 entries. Existing current-season raw ESPN boxes yielded 118 unique name/team historical ID candidates (90 recent, 28 stale under the display rule; 18 unresolved), compared with 115 from processed logs alone. No authentic dated complete roster snapshot was available, so zero current memberships were verified. Do not treat this as prospective validation. Actual player rows and source PDFs are not committed.
+- Invocations (read-only, JSON to stdout):
+
+```bash
+python -m research.official_injury_identity_shadow --pdf /local/authorized/report.pdf \
+  --player-logs data/raw/espn_current_player_box_2026.csv
+python -m research.official_injury_identity_shadow --pdf /local/authorized/report.pdf \
+  --player-logs data/processed/player_logs.csv --roster-snapshot /local/authorized/roster.csv
+python -m unittest discover -s tests -p 'test_official_injury*shadow.py' -v
+```
+
+The optional roster field contract is a local interchange schema, not a claim that a provider already offers this format. No automated roster fetching is introduced.
+
+Next: confirm rights for intended use before any live collection; obtain a dated authorized ESPN roster snapshot and validate exact identity coverage, check additional original reports and an independent schedule before considering a separate shadow collection proposal. Existing main-branch reliability and final availability changes remain separate.
