@@ -1,27 +1,21 @@
 {
   "status": "READY",
   "target_date": "2027-01-01",
-  "generated_at_utc": "2027-01-01T23:29:45.936938+00:00",
+  "generated_at_utc": "2027-01-02T01:22:26.401051+00:00",
   "injury_feed_status": "ok",
-  "injury_rows": 132,
+  "injury_rows": 129,
   "slate_teams": [
     "Boston Celtics",
     "Dallas Mavericks",
-    "Detroit Pistons",
     "Houston Rockets",
-    "Los Angeles Clippers",
-    "Milwaukee Bucks",
-    "Orlando Magic",
-    "Philadelphia 76ers",
-    "Toronto Raptors",
     "Utah Jazz"
   ],
-  "teams_affected": 5,
+  "teams_affected": 4,
   "absences_modeled": 9,
-  "recipient_rows": 50,
-  "unallocated_minutes": 0.0,
+  "recipient_rows": 37,
+  "unallocated_minutes": -0.0,
   "method": "POSITION_ROLE_WEIGHTED_CAPPED_REDISTRIBUTION",
   "coach_intent_inferred": false,
   "tracking_opportunity_data_used": false,
-  "adjustment_rows": 85
+  "adjustment_rows": 55
 }
