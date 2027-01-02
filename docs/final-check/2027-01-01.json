@@ -1006,6 +1006,207 @@
       "source_errors": {
         "injuries": "No recognizable injury groups"
       }
+    },
+    {
+      "event_id": "401910240",
+      "tip": "2027-01-02T02:30Z",
+      "teams": {
+        "home": {
+          "id": "26",
+          "code": "UTA",
+          "name": "Utah Jazz",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Josh Okogie",
+                "player_id": "1629006",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Svi Mykhailiuk",
+                "player_id": "1629004",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Keyonte George",
+                "player_id": "1641718",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Lauri Markkanen",
+                "player_id": "1628374",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Jaren Jackson Jr.",
+                "player_id": "1628991",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Josh Okogie",
+              "nba_player_id": "1629006",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Svi Mykhailiuk",
+              "nba_player_id": "1629004",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Keyonte George",
+              "nba_player_id": "1641718",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Lauri Markkanen",
+              "nba_player_id": "1628374",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Jaren Jackson Jr.",
+              "nba_player_id": "1628991",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        },
+        "away": {
+          "id": "2",
+          "code": "BOS",
+          "name": "Boston Celtics",
+          "injury_status": "UNVERIFIED",
+          "injuries": [],
+          "changes": [],
+          "lineup": {
+            "status": "CONFIRMED",
+            "players": [
+              {
+                "name": "Jordan Walsh",
+                "player_id": "1641775",
+                "position": "SG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Paul George",
+                "player_id": "202331",
+                "position": "SF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Derrick White",
+                "player_id": "1628401",
+                "position": "PG",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Baylor Scheierman",
+                "player_id": "1631248",
+                "position": "PF",
+                "status": "CONFIRMED"
+              },
+              {
+                "name": "Neemias Queta",
+                "player_id": "1629674",
+                "position": "C",
+                "status": "CONFIRMED"
+              }
+            ]
+          },
+          "starter_injury_conflicts": [],
+          "starter_reconciliation": [
+            {
+              "name": "Jordan Walsh",
+              "nba_player_id": "1641775",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Paul George",
+              "nba_player_id": "202331",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Derrick White",
+              "nba_player_id": "1628401",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Baylor Scheierman",
+              "nba_player_id": "1631248",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            },
+            {
+              "name": "Neemias Queta",
+              "nba_player_id": "1629674",
+              "reported_status": null,
+              "baseline_status": null,
+              "advisory_status": "CONFIRMED_STARTER",
+              "source": "NBA_CONFIRMED_STARTING_FIVE",
+              "model_override": false
+            }
+          ]
+        }
+      },
+      "checked_at_utc": "2027-01-02T02:17:00.338035+00:00",
+      "minutes_to_tip": 12.99,
+      "target_window": true,
+      "baseline_checked_at_utc": "2027-01-02T01:22:08.347561+00:00",
+      "warnings": [
+        "UTA injury coverage unverified",
+        "BOS injury coverage unverified"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "policy": "ADVISORY_ONLY_NO_BET_AUTHORITY",
+      "source_errors": {
+        "injuries": "No recognizable injury groups"
+      }
     }
   ]
 }
