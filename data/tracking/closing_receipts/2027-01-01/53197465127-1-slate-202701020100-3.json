@@ -1,0 +1,37 @@
+{
+  "date": "2027-01-01",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-02T00:42:01.566035+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Philadelphia 76ers @ Milwaukee Bucks",
+      "schedule_event_id": "401910238",
+      "schedule_commence_time": "2027-01-02T01:00:00+00:00",
+      "provider_event_id": "8e77ce35933c6111ecd32e5cfd7bf93f",
+      "provider_commence_time": "2027-01-02T01:10:00Z",
+      "safe_cutoff": "2027-01-02T01:00:00+00:00",
+      "claim_token": "8a24bc28f3954d2c8e238533a4aa293f",
+      "captured_at_utc": "2027-01-02T00:42:04.995189+00:00",
+      "schedule_verified_at_utc": "2027-01-02T00:42:05.238432+00:00",
+      "status": "CAPTURED",
+      "rows": 938,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 71
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "599",
+  "api_requests_remaining": "19401",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-02T00:42:05.248120+00:00",
+  "rows": 938,
+  "candidate_games": 1,
+  "captured_games": 1
+}
