@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "generated_at_utc": "2027-01-02T01:12:01.539816+00:00",
+  "generated_at_utc": "2027-01-02T02:12:01.346979+00:00",
   "games": [
     {
       "event_id": "401910235",
@@ -11,7 +11,7 @@
       "state": "post",
       "status": "STATUS_FINAL",
       "pregame": false,
-      "minutes_to_tip": -192.026,
+      "minutes_to_tip": -252.022,
       "eligible": false
     },
     {
@@ -23,7 +23,7 @@
       "state": "in",
       "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.026,
+      "minutes_to_tip": -102.022,
       "eligible": false
     },
     {
@@ -33,9 +33,9 @@
       "away_team": "LA Clippers",
       "game": "LA Clippers @ Toronto Raptors",
       "state": "in",
-      "status": "STATUS_END_PERIOD",
+      "status": "STATUS_IN_PROGRESS",
       "pregame": false,
-      "minutes_to_tip": -42.026,
+      "minutes_to_tip": -102.022,
       "eligible": false
     },
     {
@@ -45,9 +45,9 @@
       "away_team": "Philadelphia 76ers",
       "game": "Philadelphia 76ers @ Milwaukee Bucks",
       "state": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_HALFTIME",
       "pregame": false,
-      "minutes_to_tip": -12.026,
+      "minutes_to_tip": -72.022,
       "eligible": false
     },
     {
@@ -56,11 +56,11 @@
       "home_team": "Houston Rockets",
       "away_team": "Dallas Mavericks",
       "game": "Dallas Mavericks @ Houston Rockets",
-      "state": "pre",
-      "status": "STATUS_SCHEDULED",
-      "pregame": true,
-      "minutes_to_tip": 17.974,
-      "eligible": true
+      "state": "in",
+      "status": "STATUS_END_PERIOD",
+      "pregame": false,
+      "minutes_to_tip": -42.022,
+      "eligible": false
     },
     {
       "event_id": "401910240",
@@ -71,8 +71,8 @@
       "state": "pre",
       "status": "STATUS_SCHEDULED",
       "pregame": true,
-      "minutes_to_tip": 77.974,
-      "eligible": false
+      "minutes_to_tip": 17.978,
+      "eligible": true
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "date": "2027-01-01",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-02T02:12:01.346979+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Boston Celtics @ Utah Jazz",
+      "schedule_event_id": "401910240",
+      "schedule_commence_time": "2027-01-02T02:30:00+00:00",
+      "provider_event_id": "1ab2241c43e97bc22420e000a1521e9e",
+      "provider_commence_time": "2027-01-02T02:40:00Z",
+      "safe_cutoff": "2027-01-02T02:30:00+00:00",
+      "claim_token": "2be8a0f9b7444a0980ea50048f611c23",
+      "captured_at_utc": "2027-01-02T02:12:04.151573+00:00",
+      "schedule_verified_at_utc": "2027-01-02T02:12:04.317634+00:00",
+      "status": "CAPTURED",
+      "rows": 1040,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 70
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "617",
+  "api_requests_remaining": "19383",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-02T02:12:04.324911+00:00",
+  "rows": 1040,
+  "candidate_games": 1,
+  "captured_games": 1
+}
