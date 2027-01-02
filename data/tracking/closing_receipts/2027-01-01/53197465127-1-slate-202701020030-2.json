@@ -1,0 +1,59 @@
+{
+  "date": "2027-01-01",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-02T00:12:01.512608+00:00",
+  "http_calls": 2,
+  "attempts": [
+    {
+      "game": "Orlando Magic @ Detroit Pistons",
+      "schedule_event_id": "401910236",
+      "schedule_commence_time": "2027-01-02T00:30:00+00:00",
+      "provider_event_id": "fd7f1e2627194d4c3aac56e52b2313f2",
+      "provider_commence_time": "2027-01-02T00:40:00Z",
+      "safe_cutoff": "2027-01-02T00:30:00+00:00",
+      "claim_token": "8a24bc28f3954d2c8e238533a4aa293f",
+      "captured_at_utc": "2027-01-02T00:12:04.974888+00:00",
+      "schedule_verified_at_utc": "2027-01-02T00:12:05.164162+00:00",
+      "status": "CAPTURED",
+      "rows": 896,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 56
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    },
+    {
+      "game": "LA Clippers @ Toronto Raptors",
+      "schedule_event_id": "401910237",
+      "schedule_commence_time": "2027-01-02T00:30:00+00:00",
+      "provider_event_id": "4bf3ad85e25b0ca7e0a5a6931312fc6c",
+      "provider_commence_time": "2027-01-02T00:40:00Z",
+      "safe_cutoff": "2027-01-02T00:30:00+00:00",
+      "claim_token": "8a24bc28f3954d2c8e238533a4aa293f",
+      "captured_at_utc": "2027-01-02T00:12:07.557378+00:00",
+      "schedule_verified_at_utc": "2027-01-02T00:12:07.685462+00:00",
+      "status": "CAPTURED",
+      "rows": 942,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 77
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "494",
+  "api_requests_remaining": "19506",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-02T00:12:07.695454+00:00",
+  "rows": 1838,
+  "candidate_games": 2,
+  "captured_games": 2
+}
