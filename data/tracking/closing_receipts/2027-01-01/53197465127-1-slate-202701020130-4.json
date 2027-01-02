@@ -1,0 +1,37 @@
+{
+  "date": "2027-01-01",
+  "capture_policy": "ESPN_AND_ODDS_EARLIEST_TIP_V1",
+  "started_at_utc": "2027-01-02T01:12:01.539816+00:00",
+  "http_calls": 1,
+  "attempts": [
+    {
+      "game": "Dallas Mavericks @ Houston Rockets",
+      "schedule_event_id": "401910239",
+      "schedule_commence_time": "2027-01-02T01:30:00+00:00",
+      "provider_event_id": "73848306120bddb1683f27c1ce84357a",
+      "provider_commence_time": "2027-01-02T01:40:00Z",
+      "safe_cutoff": "2027-01-02T01:30:00+00:00",
+      "claim_token": "8a24bc28f3954d2c8e238533a4aa293f",
+      "captured_at_utc": "2027-01-02T01:12:04.836659+00:00",
+      "schedule_verified_at_utc": "2027-01-02T01:12:05.036335+00:00",
+      "status": "CAPTURED",
+      "rows": 860,
+      "rejected": {
+        "UNPAIRED_OR_AMBIGUOUS_MARKET": 64
+      },
+      "books": [
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "novig"
+      ]
+    }
+  ],
+  "api_requests_used": "604",
+  "api_requests_remaining": "19396",
+  "api_requests_last": "5",
+  "completed_at_utc": "2027-01-02T01:12:05.045208+00:00",
+  "rows": 860,
+  "candidate_games": 1,
+  "captured_games": 1
+}
